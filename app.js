@@ -1102,7 +1102,7 @@ var HexEngine = (function () {
             },
 // === [#HEX:F.04.1E.00] END ===
 // === [#HEX:F.04.1F.00] START | name: clear | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.FA.00], [#HEX:F.0C.16.00], [#HEX:F.0C.1F.00]
+// @calls: none | @calledBy: [#HEX:A.05.05.00], [#HEX:A.05.06.00], [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.FA.00]
             clear: function () {
                 _cache = {};
             }
@@ -2473,7 +2473,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // === [#HEX:F.07.02.00] START | name: updateCreditDisplay | lines: 14 ===
-// @calls: [#HEX:B.07.0B.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.17.00], [#HEX:F.04.20C.00], [#HEX:F.04.216.00], [#HEX:F.04.31.00], [#HEX:F.04.3E.00]
+// @calls: [#HEX:B.07.0B.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.17.00], [#HEX:F.04.20C.00], [#HEX:F.04.216.00], [#HEX:F.04.31.00], [#HEX:F.04.374.00]
 function updateCreditDisplay() {
     if (!currentUserEmail) return; // Csak biztonsági check kliens oldalon
     document.getElementById('creditValue').innerText = t('credit_loading');
@@ -8049,7 +8049,7 @@ var userCredits = 0; // Helyi változó a pontos számításhoz
 
 // Inicializálás
 // === [#HEX:F.03.01.00] START | name: initShipyard | lines: 26 ===
-// @calls: [#HEX:B.03.09.00], [#HEX:F.04.1EE.00], [#HEX:F.04.215.00], [#HEX:F.04.217.00], [#HEX:F.04.21A.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.216.00], [#HEX:F.04.21D.00], [#HEX:F.04.265.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:B.03.09.00], [#HEX:F.04.1EE.00], [#HEX:F.04.215.00], [#HEX:F.04.217.00], [#HEX:F.04.21A.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.216.00], [#HEX:F.04.21D.00], [#HEX:F.04.265.00], [#HEX:F.04.374.00]
 function initShipyard() {
     var overlay = document.getElementById('loading-overlay');
     if (overlay) overlay.style.display = 'flex';
@@ -8091,7 +8091,7 @@ function showWorkshopTab(tabName) {
 // === [#HEX:F.04.214.00] END ===
 
 // === [#HEX:F.04.215.00] START | name: renderRepairList | lines: 56 ===
-// @calls: [#HEX:F.04.216.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.03.01.00], [#HEX:F.05.52.00]
+// @calls: [#HEX:F.04.216.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.03.01.00], [#HEX:F.04.374.00], [#HEX:F.05.52.00]
 function renderRepairList() {
     var container = document.getElementById('repair-list');
     if (!container) return;
@@ -8224,7 +8224,7 @@ function confirmRepair(shipId) {
 // === [#HEX:F.04.216.00] END ===
 
 // === [#HEX:F.04.217.00] START | name: renderMarketList | lines: 41 ===
-// @calls: [#HEX:F.04.218.00], [#HEX:F.04.219.00] | @calledBy: [#HEX:F.03.01.00], [#HEX:F.05.54.00]
+// @calls: [#HEX:F.04.218.00], [#HEX:F.04.219.00] | @calledBy: [#HEX:F.03.01.00], [#HEX:F.04.374.00], [#HEX:F.05.54.00]
 function renderMarketList() {
     var sellContainer = document.getElementById('market-sell-list');
     if (sellContainer) {
@@ -8301,7 +8301,7 @@ function confirmBuy(shipId, price) {
 // === [#HEX:F.04.219.00] END ===
 
 // === [#HEX:F.04.21A.00] START | name: updateBuildOptions | lines: 21 ===
-// @calls: [#HEX:F.04.21B.00] | @calledBy: [#HEX:F.03.01.00], [#HEX:F.05.56.00]
+// @calls: [#HEX:F.04.21B.00] | @calledBy: [#HEX:F.03.01.00], [#HEX:F.04.374.00], [#HEX:F.05.56.00]
 function updateBuildOptions() {
     var catEl = document.getElementById('build-category');
     var select = document.getElementById('build-type');
@@ -8326,7 +8326,7 @@ function updateBuildOptions() {
 // === [#HEX:F.04.21A.00] END ===
 
 // === [#HEX:F.04.21B.00] START | name: calculateBuildCost | lines: 13 ===
-// @calls: none | @calledBy: [#HEX:F.04.21A.00], [#HEX:F.05.56.00]
+// @calls: none | @calledBy: [#HEX:F.04.21A.00], [#HEX:F.04.374.00], [#HEX:F.05.56.00]
 function calculateBuildCost() {
     var typeEl = document.getElementById('build-type');
     if (!typeEl) return;
@@ -8439,7 +8439,7 @@ var searchTypeSelect = null;
  * A konyvszentely_oldal.html logikája (Inicializálás)
  */
 // === [#HEX:F.04.21F.00] START | name: initializeKonyvszentely | lines: 33 ===
-// @calls: [#HEX:F.04.220.00], [#HEX:F.04.7B.00], [#HEX:F.04.7C.00], [#HEX:F.04.7E.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.230.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.04.220.00], [#HEX:F.04.7B.00], [#HEX:F.04.7C.00], [#HEX:F.04.7E.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.230.00], [#HEX:F.04.374.00], [#HEX:F.04.FC.00]
 function initializeKonyvszentely(retryCount) {
     retryCount = retryCount || 0;
 
@@ -8479,7 +8479,7 @@ function initializeKonyvszentely(retryCount) {
  * Vagyon lekérdezése (Kristály, Tálentum)
  */
 // === [#HEX:F.04.220.00] START | name: loadWalletStats | lines: 28 ===
-// @calls: [#HEX:B.04.0E.00], [#HEX:F.04.7A.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.21F.00], [#HEX:F.04.7F.00], [#HEX:F.05.3F.00]
+// @calls: [#HEX:B.04.0E.00], [#HEX:F.04.7A.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.21F.00], [#HEX:F.04.374.00], [#HEX:F.04.378.00], [#HEX:F.04.7F.00], [#HEX:F.05.3F.00]
 function loadWalletStats(retryCount) {
     retryCount = retryCount || 0;
     callBackend('getKonyvszentelyStats', [],
@@ -8766,7 +8766,7 @@ function setLoadingState(isLoading, type) {
 // Draft of Könyvszentély 3D Three.js Module and Helper Functions
 
 // === [#HEX:F.05.3D.00] START | name: openSzentelyOltarModal | lines: 5 ===
-// @calls: [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00]
+// @calls: [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00], [#HEX:F.04.374.00]
 function openSzentelyOltarModal() {
     closeAllSzentelyModals();
     var modal = document.getElementById('szentely-oltar-modal');
@@ -8785,7 +8785,7 @@ function closeSzentelyOltarModal() {
 window.closeSzentelyOltarModal = closeSzentelyOltarModal;
 
 // === [#HEX:F.05.3F.00] START | name: openSzentelyAldozatModal | lines: 8 ===
-// @calls: [#HEX:F.04.220.00], [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00]
+// @calls: [#HEX:F.04.220.00], [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00], [#HEX:F.04.374.00]
 function openSzentelyAldozatModal() {
     closeAllSzentelyModals();
     var modal = document.getElementById('szentely-aldozat-modal');
@@ -8807,7 +8807,7 @@ function closeSzentelyAldozatModal() {
 window.closeSzentelyAldozatModal = closeSzentelyAldozatModal;
 
 // === [#HEX:F.05.41.00] START | name: openSzentelyTekercstarModal | lines: 8 ===
-// @calls: [#HEX:F.04.7C.00], [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00]
+// @calls: [#HEX:F.04.7C.00], [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00], [#HEX:F.04.374.00]
 function openSzentelyTekercstarModal() {
     closeAllSzentelyModals();
     var modal = document.getElementById('szentely-tekercstar-modal');
@@ -8829,7 +8829,7 @@ function closeSzentelyTekercstarModal() {
 window.closeSzentelyTekercstarModal = closeSzentelyTekercstarModal;
 
 // === [#HEX:F.04.1F5.00] START | name: openSzentelyPriestess | lines: 11 ===
-// @calls: [#HEX:F.04.E9.00], [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00]
+// @calls: [#HEX:F.04.E9.00], [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00], [#HEX:F.04.374.00]
 function openSzentelyPriestess() {
     closeAllSzentelyModals();
     if (typeof openUniversalNPC === 'function') {
@@ -8845,19 +8845,329 @@ function openSzentelyPriestess() {
 window.openSzentelyPriestess = openSzentelyPriestess;
 
 // === [#HEX:F.05.43.00] START | name: closeAllSzentelyModals | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.04.1F5.00], [#HEX:F.05.3D.00], [#HEX:F.05.3F.00], [#HEX:F.05.41.00], [#HEX:F.05.44.00]
+// @calls: none | @calledBy: [#HEX:F.04.1F5.00], [#HEX:F.04.374.00], [#HEX:F.05.3D.00], [#HEX:F.05.3F.00], [#HEX:F.05.41.00]
 function closeAllSzentelyModals() {
-    var ids = ['szentely-oltar-modal', 'szentely-aldozat-modal', 'szentely-tekercstar-modal', 'szentely-tuzhely-modal', 'universal-npc-modal'];
+    var ids = ['szentely-oltar-modal', 'szentely-aldozat-modal', 'szentely-tekercstar-modal', 'szentely-tuzhely-modal', 'szentely-copy-editor-modal', 'kryst-sync-studio-modal', 'universal-npc-modal'];
     for (var i = 0; i < ids.length; i++) {
         var el = document.getElementById(ids[i]);
         if (el) el.style.display = 'none';
     }
 }
 // === [#HEX:F.05.43.00] END ===
+
+// === [#HEX:F.04.374.00] START | name: _sanctuaryEsc | lines: 4907 ===
+// @calls: [#HEX:B.01.03.00], [#HEX:B.02.11.00], [#HEX:B.05.3E.00], [#HEX:B.05.3F.00], [#HEX:B.05.40.00] | @calledBy: [#HEX:F.04.375.00], [#HEX:F.04.376.00], [#HEX:F.04.377.00]
+function _sanctuaryEsc(val) {
+    return String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// === [#HEX:F.04.375.00] START | name: _appendSanctuaryPaideiaMsg | lines: 12 ===
+// @calls: [#HEX:F.04.374.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.04.378.00], [#HEX:F.04.379.00], [#HEX:F.04.37B.00], [#HEX:F.05.99.00]
+function _appendSanctuaryPaideiaMsg(sender, text) {
+    var logEl = document.getElementById('ksz-paideia-chat-log');
+    if (!logEl) return;
+    var isPaideia = (sender === 'paideia');
+    var bubble = document.createElement('div');
+    bubble.style.cssText = isPaideia
+        ? 'background:rgba(27,56,43,0.9); border-left:3px solid #7df9ff; padding:8px; border-radius:4px; margin-bottom:6px;'
+        : 'background:rgba(76,29,149,0.75); border-right:3px solid #ffd700; padding:8px; border-radius:4px; margin-bottom:6px; text-align:right;';
+    bubble.innerHTML = '<strong>' + (isPaideia ? '👵 Paideia Papnő:' : '🏴‍☠️ Te:') + '</strong><br>' + _sanctuaryEsc(text).replace(/\n/g, '<br>');
+    logEl.appendChild(bubble);
+    logEl.scrollTop = logEl.scrollHeight;
+}
+// === [#HEX:F.04.375.00] END ===
+
+// === [#HEX:F.04.376.00] START | name: renderSanctuaryCopyMapPreview | lines: 19 ===
+// @calls: [#HEX:F.04.374.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.04.377.00], [#HEX:F.04.379.00], [#HEX:F.06.75.00]
+function renderSanctuaryCopyMapPreview(mapOverride) {
+    var box = document.getElementById('ksz-copy-map-preview');
+    if (!box) return;
+    if (!mapOverride || !Array.isArray(mapOverride.nodes) || mapOverride.nodes.length === 0) {
+        box.innerHTML = '<div style="color:#a9dfbf; font-style:italic;">Mentéskor a kapcsolt térkép automatikusan újrarendeződik a szöveg és a megadott helyszínek alapján (kizárólag ezen az egy példányon).</div>';
+        return;
+    }
+    var html = '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">';
+    html += '<strong style="color:#7df9ff;">🗺️ Saját Példány Élő Térképe (Revízió #' + _sanctuaryEsc(mapOverride.revision || 1) + ')</strong>';
+    html += '<span style="background:#065f46; border:1px solid #34d399; color:#ecfdf5; padding:2px 8px; border-radius:10px; font-size:0.8em;">KIZÁRÓLAG SAJÁT PÉLDÁNY</span>';
+    html += '</div><div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">';
+    for (var i = 0; i < mapOverride.nodes.length; i++) {
+        var nd = mapOverride.nodes[i] || {};
+        html += '<span style="padding:3px 9px; background:#1e1b4b; border:1px solid #7df9ff; border-radius:12px; font-size:0.85em;">' + _sanctuaryEsc(nd.order || (i + 1)) + '. ' + _sanctuaryEsc(nd.name || nd.id) + '</span>';
+        if (i < mapOverride.nodes.length - 1) html += '<span style="color:#ffd700; font-weight:bold;">&rarr;</span>';
+    }
+    html += '</div>';
+    box.innerHTML = html;
+}
+// === [#HEX:F.04.376.00] END ===
+
+// === [#HEX:F.04.377.00] START | name: selectSanctuaryEditableBook | lines: 68 ===
+// @calls: [#HEX:F.04.374.00], [#HEX:F.04.376.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.04.378.00], [#HEX:F.05.99.00], [#HEX:F.06.73.00], [#HEX:F.06.74.00]
+function selectSanctuaryEditableBook() {
+    var sel = document.getElementById('ksz-copy-select');
+    var statusEl = document.getElementById('ksz-copy-unlock-status');
+    var unlockBtn = document.getElementById('ksz-copy-unlock-btn');
+    var studioBtn = document.getElementById('ksz-copy-open-studio-btn');
+    var formEl = document.getElementById('ksz-copy-editor-form');
+    if (!sel) return;
+
+    var books = Array.isArray(window.currentSanctuaryEditableBooks) ? window.currentSanctuaryEditableBooks : [];
+    var chosen = null;
+    for (var i = 0; i < books.length; i++) {
+        if (String(books[i].copyId) === String(sel.value)) {
+            chosen = books[i];
+            break;
+        }
+    }
+    window.selectedSanctuaryEditableBook = chosen;
+
+    if (!chosen) {
+        if (statusEl) statusEl.innerHTML = '<span style="color:#fca5a5;">Nincs kiválasztott felszentelt könyv vagy másolat.</span>';
+        if (unlockBtn) unlockBtn.style.display = 'none';
+        if (studioBtn) studioBtn.style.display = 'none';
+        if (formEl) formEl.style.display = 'none';
+        return;
+    }
+
+    if (chosen.unlocked && chosen.override) {
+        if (statusEl) statusEl.innerHTML = '<span style="color:#6ee7b7;">🔓 Feloldva — Bármikor szerkeszthető (kizárólag ez az egy példány: ' + _sanctuaryEsc(chosen.copyId) + ').</span>';
+        if (unlockBtn) unlockBtn.style.display = 'none';
+        if (studioBtn) studioBtn.style.display = 'inline-block';
+        if (formEl) formEl.style.display = 'block';
+
+        var ovr = chosen.override;
+        var vo = ovr.voice_overrides || {};
+        var vLvlEl = document.getElementById('ksz-copy-voice-level');
+        var navVoiceEl = document.getElementById('ksz-copy-narrator-voice');
+        var customVoiceEl = document.getElementById('ksz-copy-custom-voice-name');
+        var voiceNoteEl = document.getElementById('ksz-copy-voice-note');
+        var modelsEl = document.getElementById('ksz-copy-3d-models');
+        var locsEl = document.getElementById('ksz-copy-locations');
+        var storyEl = document.getElementById('ksz-copy-story-text');
+
+        if (vLvlEl) vLvlEl.value = String(vo.voice_level || 2);
+        if (navVoiceEl) navVoiceEl.value = String(vo.narrator_voice || 'berta');
+        if (customVoiceEl) customVoiceEl.value = String(vo.custom_voice_name || '');
+        if (voiceNoteEl) voiceNoteEl.value = String(vo.character_voices_note || '');
+        if (locsEl) locsEl.value = String(ovr.custom_locations || '');
+        if (storyEl) storyEl.value = String(ovr.story_text_overrides || '');
+        if (modelsEl) {
+            var mLines = [];
+            if (Array.isArray(ovr.custom_3d_models)) {
+                for (var mi = 0; mi < ovr.custom_3d_models.length; mi++) {
+                    var mObj = ovr.custom_3d_models[mi];
+                    if (typeof mObj === 'string') mLines.push(mObj);
+                    else if (mObj && (mObj.name || mObj.url_or_ref)) mLines.push((mObj.name || '') + ' | ' + (mObj.url_or_ref || ''));
+                }
+            }
+            modelsEl.value = mLines.join('\n');
+        }
+        renderSanctuaryCopyMapPreview(ovr.map_override || null);
+    } else {
+        var costVal = window.currentSanctuaryEditCost || 5;
+        if (statusEl) statusEl.innerHTML = '<span style="color:#fcd34d;">🔒 A példány még zárolva van. Megnyitás díja: ' + costVal + ' Tálentum (egyszeri díj erre a példányra).</span>';
+        if (unlockBtn) unlockBtn.style.display = 'inline-block';
+        if (studioBtn) studioBtn.style.display = 'none';
+        if (formEl) formEl.style.display = 'none';
+    }
+}
+// === [#HEX:F.04.377.00] END ===
+
+// === [#HEX:F.05.99.00] START | name: openSzentelyCopyEditorModal | lines: 43 ===
+// @calls: [#HEX:B.05.3E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.375.00], [#HEX:F.04.377.00], [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.374.00]
+function openSzentelyCopyEditorModal() {
+    closeAllSzentelyModals();
+    var modal = document.getElementById('szentely-copy-editor-modal');
+    if (modal) modal.style.display = 'flex';
+
+    var sel = document.getElementById('ksz-copy-select');
+    if (sel) sel.innerHTML = '<option value="">Felszentelt könyveid betöltése...</option>';
+    var chatLog = document.getElementById('ksz-paideia-chat-log');
+    if (chatLog) {
+        chatLog.innerHTML = '';
+        _appendSanctuaryPaideiaMsg('paideia', 'Üdvözöllek a Könyvszentélyben! Itt Tálentumért átengedem neked a LET.kryst szerkesztőt a saját felszentelt példányodhoz. Csak ez az egy példányod módosul, a kapcsolt térkép pedig minden mentésnél élőben újrarendeződik — közben a Letmester képzettséged is erősen nő!');
+    }
+
+// === [#HEX:F.06.73.00] START | name: callBackend | lines: 29 ===
+// @calls: [#HEX:B.05.3E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.377.00] | @calledBy: none
+    callBackend('PA_getSanctuaryEditableBooks', [], function (res) {
+        if (!res || !res.success) {
+            uiAlert('Nem sikerült betölteni a felszentelt könyveket: ' + (res && res.error ? res.error : 'Ismeretlen hiba'), 'Könyvszentély');
+            return;
+        }
+        window.currentSanctuaryEditableBooks = Array.isArray(res.books) ? res.books : [];
+        window.currentSanctuaryEditCost = res.editCostTalentum || 5;
+
+        var tBadge = document.getElementById('ksz-copy-talent-badge');
+        var lBadge = document.getElementById('ksz-copy-letmester-badge');
+        if (tBadge) tBadge.textContent = '💎 Tálentum: ' + (res.talentum || 0);
+        if (lBadge) lBadge.textContent = '📚 Letmester: ' + (res.letmesterSkill || 0) + '%';
+
+        if (sel) {
+            sel.innerHTML = '';
+            if (window.currentSanctuaryEditableBooks.length === 0) {
+                sel.innerHTML = '<option value="">Még nincs felszentelt könyved vagy másolatod</option>';
+            } else {
+                for (var i = 0; i < window.currentSanctuaryEditableBooks.length; i++) {
+                    var b = window.currentSanctuaryEditableBooks[i];
+                    var opt = document.createElement('option');
+                    opt.value = b.copyId;
+                    opt.textContent = (b.unlocked ? '🔓 ' : '🔒 ') + b.title + ' (' + (b.sourceSheet === 'konyv' ? 'Könyv' : 'Felszentelt másolat') + ' • ' + b.copyId + ')';
+                    sel.appendChild(opt);
+                }
+            }
+        }
+        selectSanctuaryEditableBook();
+    });
+// === [#HEX:F.06.73.00] END ===
+}
+// === [#HEX:F.05.99.00] END ===
+
+// === [#HEX:F.04.378.00] START | name: unlockSanctuaryCopyEdit | lines: 28 ===
+// @calls: [#HEX:B.05.3F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.220.00], [#HEX:F.04.375.00], [#HEX:F.04.377.00] | @calledBy: [#HEX:F.04.374.00]
+function unlockSanctuaryCopyEdit() {
+    var book = window.selectedSanctuaryEditableBook;
+    if (!book) {
+        uiAlert('Válassz ki először egy felszentelt könyvet vagy másolatot!', 'Könyvszentély');
+        return;
+    }
+    var costVal = window.currentSanctuaryEditCost || 5;
+    if (!confirm('Megnyitod a(z) "' + book.title + '" (' + book.copyId + ') egyedi példányszerkesztőjét ' + costVal + ' Tálentumért? Csak ez az egy példány módosul!')) return;
+
+    showLoading('Paideia feloldja a példányszerkesztőt...');
+// === [#HEX:F.06.74.00] START | name: callBackend | lines: 17 ===
+// @calls: [#HEX:B.05.3F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.220.00], [#HEX:F.04.375.00], [#HEX:F.04.377.00] | @calledBy: none
+    callBackend('PA_unlockSanctuaryCopyEdit', [book.copyId, book.title], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Sikertelen feloldás'), 'Könyvszentély');
+            return;
+        }
+        book.unlocked = true;
+        book.override = res.override;
+        selectSanctuaryEditableBook();
+        if (res.newLetmesterSkill !== undefined) {
+            var lBadge = document.getElementById('ksz-copy-letmester-badge');
+            if (lBadge) lBadge.textContent = '📚 Letmester: ' + res.newLetmesterSkill + '%';
+        }
+        if (typeof loadWalletStats === 'function') loadWalletStats(0);
+        _appendSanctuaryPaideiaMsg('paideia', res.message || 'A szerkesztő megnyílt! Módosítsd bátran a hangokat, a 3D modelleket vagy akár a történetet.');
+        uiAlert(res.message || 'Példányszerkesztő megnyitva!', 'Paideia Áldása');
+    });
+// === [#HEX:F.06.74.00] END ===
+}
+// === [#HEX:F.04.378.00] END ===
+
+// === [#HEX:F.04.379.00] START | name: saveSanctuaryCopyOverride | lines: 57 ===
+// @calls: [#HEX:B.05.40.00], [#HEX:F.04.1EE.00], [#HEX:F.04.375.00], [#HEX:F.04.376.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.374.00]
+function saveSanctuaryCopyOverride() {
+    var book = window.selectedSanctuaryEditableBook;
+    if (!book || !book.unlocked) {
+        uiAlert('Előbb nyisd meg a példányt Tálentummal!', 'Könyvszentély');
+        return;
+    }
+    var vLvlEl = document.getElementById('ksz-copy-voice-level');
+    var navVoiceEl = document.getElementById('ksz-copy-narrator-voice');
+    var customVoiceEl = document.getElementById('ksz-copy-custom-voice-name');
+    var voiceNoteEl = document.getElementById('ksz-copy-voice-note');
+    var modelsEl = document.getElementById('ksz-copy-3d-models');
+    var locsEl = document.getElementById('ksz-copy-locations');
+    var storyEl = document.getElementById('ksz-copy-story-text');
+
+    var parsedModels = [];
+    if (modelsEl && modelsEl.value) {
+        var lines = modelsEl.value.split(/\r?\n/);
+        for (var i = 0; i < lines.length; i++) {
+            var ln = String(lines[i] || '').trim();
+            if (!ln) continue;
+            var parts = ln.split('|');
+            parsedModels.push({
+                name: String(parts[0] || '').trim(),
+                url_or_ref: String(parts[1] || parts[0] || '').trim()
+            });
+        }
+    }
+
+    var payload = {
+        voice_overrides: {
+            voice_level: vLvlEl ? (parseInt(vLvlEl.value, 10) || 2) : 2,
+            narrator_voice: navVoiceEl ? navVoiceEl.value : 'berta',
+            custom_voice_name: customVoiceEl ? customVoiceEl.value.trim() : '',
+            character_voices_note: voiceNoteEl ? voiceNoteEl.value.trim() : ''
+        },
+        custom_3d_models: parsedModels,
+        custom_locations: locsEl ? locsEl.value.trim() : '',
+        story_text_overrides: storyEl ? storyEl.value : ''
+    };
+
+    showLoading('Példány mentése és kapcsolt térkép újragenerálása...');
+// === [#HEX:F.06.75.00] START | name: callBackend | lines: 15 ===
+// @calls: [#HEX:B.05.40.00], [#HEX:F.04.1EE.00], [#HEX:F.04.375.00], [#HEX:F.04.376.00] | @calledBy: none
+    callBackend('PA_saveSanctuaryCopyOverride', [book.copyId, payload], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Mentési hiba: ' + (res && res.error ? res.error : 'Ismeretlen hiba'), 'Könyvszentély');
+            return;
+        }
+        book.override = res.override;
+        renderSanctuaryCopyMapPreview(res.map_override || (res.override ? res.override.map_override : null));
+        if (res.newLetmesterSkill !== undefined) {
+            var lBadge = document.getElementById('ksz-copy-letmester-badge');
+            if (lBadge) lBadge.textContent = '📚 Letmester: ' + res.newLetmesterSkill + '%';
+        }
+        _appendSanctuaryPaideiaMsg('paideia', res.message || 'Módosítás elmentve és a példány térképe frissült!');
+        uiAlert(res.message || 'Mentve!', 'Könyvszentély');
+    });
+// === [#HEX:F.06.75.00] END ===
+}
+// === [#HEX:F.04.379.00] END ===
+
+// === [#HEX:F.04.37A.00] START | name: openSanctuaryKrystStudio | lines: 13 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.05.8D.00] | @calledBy: [#HEX:F.04.374.00]
+function openSanctuaryKrystStudio() {
+    var book = window.selectedSanctuaryEditableBook;
+    if (!book || !book.unlocked) {
+        uiAlert('Előbb oldd fel ezt a felszentelt példányt 5 Tálentummal!', 'Könyvszentély');
+        return;
+    }
+    var q = '?workId=' + encodeURIComponent('COPY_OVR_' + book.copyId) + '&mode=sanctuary_copy&copyId=' + encodeURIComponent(book.copyId);
+    if (typeof openKrystSyncStudioModal === 'function') {
+        openKrystSyncStudioModal(q);
+    } else {
+        uiAlert('A LET.kryst Stúdió indítófüggvény nem érhető el ezen az oldalon.', 'Hiba');
+    }
+}
+// === [#HEX:F.04.37A.00] END ===
+
+// === [#HEX:F.04.37B.00] START | name: sendSanctuaryPaideiaAssist | lines: 15 ===
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.375.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.374.00]
+function sendSanctuaryPaideiaAssist() {
+    var inp = document.getElementById('ksz-paideia-chat-input');
+    if (!inp) return;
+    var msg = String(inp.value || '').trim();
+    if (!msg) return;
+    inp.value = '';
+    _appendSanctuaryPaideiaMsg('user', msg);
+
+    var book = window.selectedSanctuaryEditableBook;
+    var contextPrefix = book ? ('[Könyvszentély LET.kryst szerkesztő | Példány: ' + book.title + ' (' + book.copyId + ')] ') : '[Könyvszentély LET.kryst szerkesztő] ';
+// === [#HEX:F.06.76.00] START | name: callBackend | lines: 4 ===
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.375.00] | @calledBy: none
+    callBackend('handleNPCInteraction', ['priestess', 'CHAT', contextPrefix + msg], function (res) {
+        var reply = (res && res.npcResponse) ? res.npcResponse : 'Paideia bólint: használd bátran a hangválasztót és a [HELYSZIN: ...] jelölőket, mentéskor azonnal újrarendezzük a saját térképedet!';
+        _appendSanctuaryPaideiaMsg('paideia', reply);
+    });
+// === [#HEX:F.06.76.00] END ===
+}
+// === [#HEX:F.04.37B.00] END ===
 window.closeAllSzentelyModals = closeAllSzentelyModals;
 
 // === [#HEX:F.05.44.00] START | name: openSzentelyTuzhelyModal | lines: 7 ===
-// @calls: [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00]
+// @calls: [#HEX:F.05.43.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24B.00], [#HEX:F.04.374.00]
 function openSzentelyTuzhelyModal() {
     closeAllSzentelyModals();
     var modal = document.getElementById('szentely-tuzhely-modal');
@@ -8869,7 +9179,7 @@ function openSzentelyTuzhelyModal() {
 window.openSzentelyTuzhelyModal = openSzentelyTuzhelyModal;
 
 // === [#HEX:F.05.45.00] START | name: closeSzentelyTuzhelyModal | lines: 4 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeSzentelyTuzhelyModal() {
     var modal = document.getElementById('szentely-tuzhely-modal');
     if (modal) modal.style.display = 'none';
@@ -8878,7 +9188,7 @@ function closeSzentelyTuzhelyModal() {
 window.closeSzentelyTuzhelyModal = closeSzentelyTuzhelyModal;
 
 // === [#HEX:F.04.24F.00] START | name: melegedesSzentTuznel | lines: 10 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function melegedesSzentTuznel() {
     var statusMsg = document.getElementById('tuzhely-status-msg');
     if (statusMsg) {
@@ -8893,7 +9203,7 @@ function melegedesSzentTuznel() {
 window.melegedesSzentTuznel = melegedesSzentTuznel;
 
 // === [#HEX:F.04.22F.00] START | name: toggleKonyvszentely2DMenu | lines: 7 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function toggleKonyvszentely2DMenu() {
     var overlay = document.getElementById('konyvszentely-2d-overlay');
     if (overlay) {
@@ -8905,7 +9215,7 @@ function toggleKonyvszentely2DMenu() {
 window.toggleKonyvszentely2DMenu = toggleKonyvszentely2DMenu;
 
 // === [#HEX:F.02.11.00] START | name: resetKonyvszentelyCamera | lines: 7 ===
-// @calls: [#HEX:F.04.160.00] | @calledBy: none
+// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.04.374.00]
 function resetKonyvszentelyCamera() {
     if (window._konyvszentelyControls && window._konyvszentelyDefaultCamPos && window._konyvszentelyDefaultLookAt) {
         window._konyvszentelyControls.target.copy(window._konyvszentelyDefaultLookAt);
@@ -8917,7 +9227,7 @@ function resetKonyvszentelyCamera() {
 window.resetKonyvszentelyCamera = resetKonyvszentelyCamera;
 
 // === [#HEX:F.04.230.00] START | name: initializeKonyvszentelyPage | lines: 12 ===
-// @calls: [#HEX:F.02.12.00], [#HEX:F.04.21F.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.02.12.00], [#HEX:F.04.21F.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.374.00], [#HEX:F.04.FC.00]
 function initializeKonyvszentelyPage() {
     var content = document.getElementById('konyvszentely_oldal-content');
     var splash = document.getElementById('konyvszentely_oldal-splash');
@@ -8934,7 +9244,7 @@ function initializeKonyvszentelyPage() {
 window.initializeKonyvszentelyPage = initializeKonyvszentelyPage;
 
 // === [#HEX:F.02.12.00] START | name: initKonyvszentely3DScene | lines: 71 ===
-// @calls: [#HEX:F.04.233.00], [#HEX:F.04.2D9.00], [#HEX:F.09.05.00] | @calledBy: [#HEX:F.04.230.00], [#HEX:F.04.2F.00]
+// @calls: [#HEX:F.04.233.00], [#HEX:F.04.2D9.00], [#HEX:F.09.05.00] | @calledBy: [#HEX:F.04.230.00], [#HEX:F.04.2F.00], [#HEX:F.04.374.00]
 function initKonyvszentely3DScene() {
     var container = document.getElementById('konyvszentely-webgl-canvas-container');
     if (!container) return;
@@ -9022,7 +9332,7 @@ window.initKonyvszentely3DScene = initKonyvszentely3DScene;
 // keeping the monumental gate arch exit at Z = 7.8
 
 // === [#HEX:F.04.233.00] START | name: runKonyvszentely3DModule | lines: 1045 ===
-// @calls: [#HEX:F.01.1D.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.17.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.12.00]
+// @calls: [#HEX:F.01.1D.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.17.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.12.00], [#HEX:F.04.374.00]
 function runKonyvszentely3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('konyvszentely-webgl-canvas-container');
     var tooltipEl = document.getElementById('konyvszentely-interactive-tooltip');
@@ -9910,7 +10220,7 @@ function runKonyvszentely3DModule(THREE, OrbitControls, GLTFLoader) {
         var dur = duration || 600;
 
 // === [#HEX:F.04.24A.00] START | name: updateGlide | lines: 17 ===
-// @calls: [#HEX:F.02.17.00], [#HEX:F.04.160.00], [#HEX:F.04.2EC.00] | @calledBy: [#HEX:F.02.14.00], [#HEX:F.04.233.00]
+// @calls: [#HEX:F.02.17.00], [#HEX:F.04.160.00], [#HEX:F.04.2EC.00] | @calledBy: [#HEX:F.02.14.00], [#HEX:F.04.233.00], [#HEX:F.04.374.00]
         function updateGlide(now) {
             var progress = Math.min((now - startTime) / dur, 1);
             var ease = 0.5 - Math.cos(progress * Math.PI) / 2;
@@ -9934,7 +10244,7 @@ function runKonyvszentely3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.02.14.00] END ===
 
 // === [#HEX:F.04.24B.00] START | name: onCanvasClick | lines: 50 ===
-// @calls: [#HEX:F.02.2F.00], [#HEX:F.04.1F5.00], [#HEX:F.04.2DD.00], [#HEX:F.04.FC.00], [#HEX:F.05.3D.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24E.00]
+// @calls: [#HEX:F.02.2F.00], [#HEX:F.04.1F5.00], [#HEX:F.04.2DD.00], [#HEX:F.04.FC.00], [#HEX:F.05.3D.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.24E.00], [#HEX:F.04.374.00]
     function onCanvasClick(e) {
         if (isDragging) return;
         var pos = getPointerPos(e);
@@ -9993,7 +10303,7 @@ function runKonyvszentely3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // 13. Méretezés kezelése (Resize Handler)
 // === [#HEX:F.04.25F.00] START | name: onResize | lines: 8 ===
-// @calls: none | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.204.00], [#HEX:F.04.233.00], [#HEX:F.04.24E.00]
+// @calls: none | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.204.00], [#HEX:F.04.233.00], [#HEX:F.04.24E.00], [#HEX:F.04.374.00]
     function onResize() {
         if (!container || !renderer || !camera) return;
         var w = container.clientWidth || window.innerWidth;
@@ -10099,7 +10409,7 @@ function runKonyvszentely3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // 15. Takarítási függvény
 // === [#HEX:F.04.24E.00] START | name: _konyvszentely3DCleanup | lines: 50 ===
-// @calls: [#HEX:F.01.23.00], [#HEX:F.04.137.00], [#HEX:F.04.138.00], [#HEX:F.04.24B.00], [#HEX:F.04.25F.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.01.23.00], [#HEX:F.04.137.00], [#HEX:F.04.138.00], [#HEX:F.04.24B.00], [#HEX:F.04.25F.00] | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.374.00], [#HEX:F.04.FC.00]
     window._konyvszentely3DCleanup = function () {
         if (window.__unregisterEBP3DScene) window.__unregisterEBP3DScene('konyvszentely');
         if (walkController) {
@@ -10176,7 +10486,7 @@ window.runKonyvszentely3DModule = runKonyvszentely3DModule;
 // =========================================================================
 
 // === [#HEX:F.05.50.00] START | name: toggleHajomuhely2DMenu | lines: 6 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function toggleHajomuhely2DMenu() {
     var menu = document.getElementById('hajomuhely-2d-overlay');
     if (menu) {
@@ -10187,7 +10497,7 @@ function toggleHajomuhely2DMenu() {
 window.toggleHajomuhely2DMenu = toggleHajomuhely2DMenu;
 
 // === [#HEX:F.05.51.00] START | name: closeAllHajomuhelyModals | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.05.52.00], [#HEX:F.05.54.00], [#HEX:F.05.56.00], [#HEX:F.05.58.00]
+// @calls: none | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.52.00], [#HEX:F.05.54.00], [#HEX:F.05.56.00], [#HEX:F.05.58.00]
 function closeAllHajomuhelyModals() {
     var ids = ['hajomuhely-repair-modal', 'hajomuhely-market-modal', 'hajomuhely-build-modal', 'hajomuhely-kikoto-confirm-modal', 'universal-npc-modal'];
     for (var i = 0; i < ids.length; i++) {
@@ -10199,7 +10509,7 @@ function closeAllHajomuhelyModals() {
 window.closeAllHajomuhelyModals = closeAllHajomuhelyModals;
 
 // === [#HEX:F.05.52.00] START | name: openHajomuhelyRepairModal | lines: 8 ===
-// @calls: [#HEX:F.04.215.00], [#HEX:F.05.51.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.26E.00], [#HEX:F.04.36C.00]
+// @calls: [#HEX:F.04.215.00], [#HEX:F.05.51.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.26E.00], [#HEX:F.04.36C.00], [#HEX:F.04.374.00]
 function openHajomuhelyRepairModal() {
     closeAllHajomuhelyModals();
     var modal = document.getElementById('hajomuhely-repair-modal');
@@ -10212,7 +10522,7 @@ function openHajomuhelyRepairModal() {
 window.openHajomuhelyRepairModal = openHajomuhelyRepairModal;
 
 // === [#HEX:F.05.53.00] START | name: closeHajomuhelyRepairModal | lines: 4 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeHajomuhelyRepairModal() {
     var modal = document.getElementById('hajomuhely-repair-modal');
     if (modal) modal.style.display = 'none';
@@ -10221,7 +10531,7 @@ function closeHajomuhelyRepairModal() {
 window.closeHajomuhelyRepairModal = closeHajomuhelyRepairModal;
 
 // === [#HEX:F.05.54.00] START | name: openHajomuhelyMarketModal | lines: 8 ===
-// @calls: [#HEX:F.04.217.00], [#HEX:F.05.51.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.274.00]
+// @calls: [#HEX:F.04.217.00], [#HEX:F.05.51.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.274.00], [#HEX:F.04.374.00]
 function openHajomuhelyMarketModal() {
     closeAllHajomuhelyModals();
     var modal = document.getElementById('hajomuhely-market-modal');
@@ -10234,7 +10544,7 @@ function openHajomuhelyMarketModal() {
 window.openHajomuhelyMarketModal = openHajomuhelyMarketModal;
 
 // === [#HEX:F.05.55.00] START | name: closeHajomuhelyMarketModal | lines: 4 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeHajomuhelyMarketModal() {
     var modal = document.getElementById('hajomuhely-market-modal');
     if (modal) modal.style.display = 'none';
@@ -10243,7 +10553,7 @@ function closeHajomuhelyMarketModal() {
 window.closeHajomuhelyMarketModal = closeHajomuhelyMarketModal;
 
 // === [#HEX:F.05.56.00] START | name: openHajomuhelyBuildModal | lines: 11 ===
-// @calls: [#HEX:F.04.21A.00], [#HEX:F.04.21B.00], [#HEX:F.05.51.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.270.00]
+// @calls: [#HEX:F.04.21A.00], [#HEX:F.04.21B.00], [#HEX:F.05.51.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.270.00], [#HEX:F.04.374.00]
 function openHajomuhelyBuildModal() {
     closeAllHajomuhelyModals();
     var modal = document.getElementById('hajomuhely-build-modal');
@@ -10259,7 +10569,7 @@ function openHajomuhelyBuildModal() {
 window.openHajomuhelyBuildModal = openHajomuhelyBuildModal;
 
 // === [#HEX:F.05.57.00] START | name: closeHajomuhelyBuildModal | lines: 4 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeHajomuhelyBuildModal() {
     var modal = document.getElementById('hajomuhely-build-modal');
     if (modal) modal.style.display = 'none';
@@ -10268,7 +10578,7 @@ function closeHajomuhelyBuildModal() {
 window.closeHajomuhelyBuildModal = closeHajomuhelyBuildModal;
 
 // === [#HEX:F.05.58.00] START | name: openHajomuhelyShipwright | lines: 11 ===
-// @calls: [#HEX:F.04.E9.00], [#HEX:F.05.51.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.26C.00]
+// @calls: [#HEX:F.04.E9.00], [#HEX:F.05.51.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.26C.00], [#HEX:F.04.374.00]
 function openHajomuhelyShipwright() {
     closeAllHajomuhelyModals();
     if (typeof openUniversalNPC === 'function') {
@@ -10284,7 +10594,7 @@ function openHajomuhelyShipwright() {
 window.openHajomuhelyShipwright = openHajomuhelyShipwright;
 
 // === [#HEX:F.05.59.00] START | name: openHajomuhelyExitPrompt | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.02.17.00], [#HEX:F.04.235.00], [#HEX:F.04.266.00]
+// @calls: none | @calledBy: [#HEX:F.02.17.00], [#HEX:F.04.235.00], [#HEX:F.04.266.00], [#HEX:F.04.374.00]
 function openHajomuhelyExitPrompt() {
     var modal = document.getElementById('hajomuhely-kikoto-confirm-modal');
     if (modal) modal.style.display = 'flex';
@@ -10293,7 +10603,7 @@ function openHajomuhelyExitPrompt() {
 window.openHajomuhelyExitPrompt = openHajomuhelyExitPrompt;
 
 // === [#HEX:F.05.5A.00] START | name: confirmHajomuhelyExitToKikoto | lines: 14 ===
-// @calls: [#HEX:F.04.FC.00] | @calledBy: none
+// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.374.00]
 function confirmHajomuhelyExitToKikoto() {
     var modal = document.getElementById('hajomuhely-kikoto-confirm-modal');
     if (modal) modal.style.display = 'none';
@@ -10312,7 +10622,7 @@ function confirmHajomuhelyExitToKikoto() {
 window.confirmHajomuhelyExitToKikoto = confirmHajomuhelyExitToKikoto;
 
 // === [#HEX:F.05.5B.00] START | name: cancelHajomuhelyExitToKikoto | lines: 9 ===
-// @calls: [#HEX:F.02.20.00], [#HEX:F.04.269.00] | @calledBy: none
+// @calls: [#HEX:F.02.20.00], [#HEX:F.04.269.00] | @calledBy: [#HEX:F.04.374.00]
 function cancelHajomuhelyExitToKikoto() {
     var modal = document.getElementById('hajomuhely-kikoto-confirm-modal');
     if (modal) modal.style.display = 'none';
@@ -10326,7 +10636,7 @@ function cancelHajomuhelyExitToKikoto() {
 window.cancelHajomuhelyExitToKikoto = cancelHajomuhelyExitToKikoto;
 
 // === [#HEX:F.02.20.00] START | name: resetHajomuhelyCamera | lines: 7 ===
-// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.05.5B.00]
+// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.5B.00]
 function resetHajomuhelyCamera() {
     if (window._hajomuhelyControls && window._hajomuhelyDefaultCamPos && window._hajomuhelyDefaultLookAt) {
         window._hajomuhelyControls.target.copy(window._hajomuhelyDefaultLookAt);
@@ -10338,7 +10648,7 @@ function resetHajomuhelyCamera() {
 window.resetHajomuhelyCamera = resetHajomuhelyCamera;
 
 // === [#HEX:F.04.265.00] START | name: initializeHajomuhelyPage | lines: 12 ===
-// @calls: [#HEX:F.02.21.00], [#HEX:F.03.01.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.02.21.00], [#HEX:F.03.01.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.374.00], [#HEX:F.04.FC.00]
 function initializeHajomuhelyPage() {
     var content = document.getElementById('hajomuhely_oldal-content');
     var splash = document.getElementById('hajomuhely_oldal-splash');
@@ -10355,7 +10665,7 @@ function initializeHajomuhelyPage() {
 window.initializeHajomuhelyPage = initializeHajomuhelyPage;
 
 // === [#HEX:F.02.21.00] START | name: initHajomuhely3DScene | lines: 71 ===
-// @calls: [#HEX:F.04.266.00], [#HEX:F.04.2D9.00], [#HEX:F.09.05.00] | @calledBy: [#HEX:F.04.265.00], [#HEX:F.04.2F.00]
+// @calls: [#HEX:F.04.266.00], [#HEX:F.04.2D9.00], [#HEX:F.09.05.00] | @calledBy: [#HEX:F.04.265.00], [#HEX:F.04.2F.00], [#HEX:F.04.374.00]
 function initHajomuhely3DScene() {
     var container = document.getElementById('hajomuhely-webgl-canvas-container');
     if (!container) return;
@@ -10437,7 +10747,7 @@ function initHajomuhely3DScene() {
 window.initHajomuhely3DScene = initHajomuhely3DScene;
 
 // === [#HEX:F.04.266.00] START | name: runHajomuhely3DModule | lines: 1052 ===
-// @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.17.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.21.00]
+// @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.17.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.21.00], [#HEX:F.04.374.00]
 function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('hajomuhely-webgl-canvas-container');
     var tooltipEl = document.getElementById('hajomuhely-interactive-tooltip');
@@ -10530,7 +10840,7 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
     var innerColliderMesh = null;
 
 // === [#HEX:F.03.1A.00] START | name: buildInnerColliderMesh | lines: 14 ===
-// @calls: none | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.266.00]
+// @calls: none | @calledBy: [#HEX:F.04.233.00], [#HEX:F.04.266.00], [#HEX:F.04.374.00]
     function buildInnerColliderMesh() {
         var geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(HAJOMUHELY_HULL_DATA.vertices), 3));
@@ -10609,7 +10919,7 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // Helper: Kamera visszaugrik a műhelyre rálátó pozícióba a "Nem" gombra
 // === [#HEX:F.04.269.00] START | name: _hajomuhelyResetToOverview | lines: 5 ===
-// @calls: [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.05.5B.00]
+// @calls: [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.374.00], [#HEX:F.05.5B.00]
     window._hajomuhelyResetToOverview = function () {
 // === [#HEX:F.02.18.00] START | name: glideCameraTo | lines: 3 ===
 // @calls: none | @calledBy: none
@@ -10959,7 +11269,7 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
         var trafoLoader = new GLTFLoader();
 
 // === [#HEX:F.04.36D.00] START | name: attachTrafoModel | lines: 21 ===
-// @calls: none | @calledBy: [#HEX:F.04.266.00]
+// @calls: none | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.374.00]
         var attachTrafoModel = function (gltf) {
             if (hajomuhelyDisposed || !gltf || !gltf.scene) return;
             var trafoModel = gltf.scene;
@@ -11011,7 +11321,7 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
         var deskLoader = new GLTFLoader();
 
 // === [#HEX:F.04.36E.00] START | name: attachDeskModel | lines: 21 ===
-// @calls: none | @calledBy: [#HEX:F.04.266.00]
+// @calls: none | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.374.00]
         var attachDeskModel = function (gltf) {
             if (hajomuhelyDisposed || !gltf || !gltf.scene) return;
             var deskModel = gltf.scene;
@@ -11117,7 +11427,7 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
         var kalyhaLoader = new GLTFLoader();
 
 // === [#HEX:F.04.36B.00] START | name: attachKalyhaModel | lines: 16 ===
-// @calls: none | @calledBy: [#HEX:F.04.266.00]
+// @calls: none | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.374.00]
         var attachKalyhaModel = function (gltf) {
             if (hajomuhelyDisposed || !gltf || !gltf.scene) return;
             var kalyhaModel = gltf.scene;
@@ -11530,7 +11840,7 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // 15. Takarító Motor
 // === [#HEX:F.04.267.00] START | name: _hajomuhely3DCleanup | lines: 44 ===
-// @calls: [#HEX:F.01.23.00], [#HEX:F.04.137.00], [#HEX:F.04.138.00], [#HEX:F.04.139.00], [#HEX:F.04.17A.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.01.23.00], [#HEX:F.04.137.00], [#HEX:F.04.138.00], [#HEX:F.04.139.00], [#HEX:F.04.17A.00] | @calledBy: [#HEX:F.04.266.00], [#HEX:F.04.374.00], [#HEX:F.04.FC.00]
     window._hajomuhely3DCleanup = function () {
         hajomuhelyDisposed = true;
         if (holckopfActor && typeof holckopfActor.dispose === 'function') {
@@ -11588,7 +11898,7 @@ window.runHajomuhely3DModule = runHajomuhely3DModule;
 // =========================================================================
 
 // === [#HEX:F.05.60.00] START | name: togglePiac2DMenu | lines: 6 ===
-// @calls: none | @calledBy: [#HEX:F.04.23F.00], [#HEX:F.04.240.00], [#HEX:F.04.281.00]
+// @calls: none | @calledBy: [#HEX:F.04.23F.00], [#HEX:F.04.240.00], [#HEX:F.04.281.00], [#HEX:F.04.374.00]
 function togglePiac2DMenu() {
     var menu = document.getElementById('piac-2d-overlay');
     if (menu) {
@@ -11599,7 +11909,7 @@ function togglePiac2DMenu() {
 window.togglePiac2DMenu = togglePiac2DMenu;
 
 // === [#HEX:F.05.61.00] START | name: openPiacExitPrompt | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.02.13.00], [#HEX:F.04.241.00], [#HEX:F.04.281.00]
+// @calls: none | @calledBy: [#HEX:F.02.13.00], [#HEX:F.04.241.00], [#HEX:F.04.281.00], [#HEX:F.04.374.00]
 function openPiacExitPrompt() {
     var modal = document.getElementById('piac-kikoto-confirm-modal');
     if (modal) modal.style.display = 'flex';
@@ -11608,7 +11918,7 @@ function openPiacExitPrompt() {
 window.openPiacExitPrompt = openPiacExitPrompt;
 
 // === [#HEX:F.05.62.00] START | name: confirmPiacExitToKikoto | lines: 14 ===
-// @calls: [#HEX:F.04.FC.00] | @calledBy: none
+// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.374.00]
 function confirmPiacExitToKikoto() {
     var modal = document.getElementById('piac-kikoto-confirm-modal');
     if (modal) modal.style.display = 'none';
@@ -11627,7 +11937,7 @@ function confirmPiacExitToKikoto() {
 window.confirmPiacExitToKikoto = confirmPiacExitToKikoto;
 
 // === [#HEX:F.05.63.00] START | name: cancelPiacExitToKikoto | lines: 7 ===
-// @calls: [#HEX:F.04.237.00] | @calledBy: none
+// @calls: [#HEX:F.04.237.00] | @calledBy: [#HEX:F.04.374.00]
 function cancelPiacExitToKikoto() {
     var modal = document.getElementById('piac-kikoto-confirm-modal');
     if (modal) modal.style.display = 'none';
@@ -11639,7 +11949,7 @@ function cancelPiacExitToKikoto() {
 window.cancelPiacExitToKikoto = cancelPiacExitToKikoto;
 
 // === [#HEX:F.04.280.00] START | name: initPiac3DScene | lines: 71 ===
-// @calls: [#HEX:F.04.281.00], [#HEX:F.04.2D9.00], [#HEX:F.09.05.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.2F.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.04.281.00], [#HEX:F.04.2D9.00], [#HEX:F.09.05.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.2F.00], [#HEX:F.04.374.00], [#HEX:F.04.FC.00]
 function initPiac3DScene() {
     var container = document.getElementById('piac-webgl-canvas-container');
     if (!container) return;
@@ -11721,7 +12031,7 @@ function initPiac3DScene() {
 window.initPiac3DScene = initPiac3DScene;
 
 // === [#HEX:F.04.281.00] START | name: runPiac3DModule | lines: 734 ===
-// @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.13.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.280.00]
+// @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.13.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.280.00], [#HEX:F.04.374.00]
 function runPiac3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('piac-webgl-canvas-container');
     if (!container) return;
@@ -11805,7 +12115,7 @@ function runPiac3DModule(THREE, OrbitControls, GLTFLoader) {
 
     var innerColliderMesh = null;
 // === [#HEX:F.03.19.00] START | name: buildPiacColliderMesh | lines: 11 ===
-// @calls: none | @calledBy: [#HEX:F.04.281.00]
+// @calls: none | @calledBy: [#HEX:F.04.281.00], [#HEX:F.04.374.00]
     function buildPiacColliderMesh() {
         var geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(PIAC_HULL_DATA.vertices), 3));
@@ -11824,7 +12134,7 @@ function runPiac3DModule(THREE, OrbitControls, GLTFLoader) {
     var isExitPromptOpen = false;
 
 // === [#HEX:F.02.13.00] START | name: updatePiacCameraCollision | lines: 46 ===
-// @calls: [#HEX:F.04.2EC.00], [#HEX:F.05.61.00] | @calledBy: [#HEX:F.04.281.00]
+// @calls: [#HEX:F.04.2EC.00], [#HEX:F.05.61.00] | @calledBy: [#HEX:F.04.281.00], [#HEX:F.04.374.00]
     function updatePiacCameraCollision() {
         if (!innerColliderMesh) return;
 
@@ -11880,7 +12190,7 @@ function runPiac3DModule(THREE, OrbitControls, GLTFLoader) {
     });
 
 // === [#HEX:F.04.237.00] START | name: _piacResetToOverview | lines: 5 ===
-// @calls: [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.281.00], [#HEX:F.05.63.00]
+// @calls: [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.281.00], [#HEX:F.04.374.00], [#HEX:F.05.63.00]
     window._piacResetToOverview = function () {
 // === [#HEX:F.02.16.00] START | name: glideCameraTo | lines: 3 ===
 // @calls: none | @calledBy: none
@@ -12495,7 +12805,7 @@ function runPiac3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // 15. Takarító Motor
 // === [#HEX:F.04.27D.00] START | name: _piac3DCleanup | lines: 39 ===
-// @calls: [#HEX:F.01.23.00], [#HEX:F.04.137.00], [#HEX:F.04.138.00], [#HEX:F.04.139.00], [#HEX:F.04.17A.00] | @calledBy: [#HEX:F.04.281.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.01.23.00], [#HEX:F.04.137.00], [#HEX:F.04.138.00], [#HEX:F.04.139.00], [#HEX:F.04.17A.00] | @calledBy: [#HEX:F.04.281.00], [#HEX:F.04.374.00], [#HEX:F.04.FC.00]
     window._piac3DCleanup = function () {
         if (window.__unregisterEBP3DScene) window.__unregisterEBP3DScene('piac');
         if (walkController) {
@@ -12548,7 +12858,7 @@ window.runPiac3DModule = runPiac3DModule;
 // =========================================================================
 
 // === [#HEX:F.05.64.00] START | name: toggleBank2DMenu | lines: 6 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function toggleBank2DMenu() {
     var menu = document.getElementById('bank-2d-overlay');
     if (menu) {
@@ -12559,7 +12869,7 @@ function toggleBank2DMenu() {
 window.toggleBank2DMenu = toggleBank2DMenu;
 
 // === [#HEX:F.05.65.00] START | name: openBankExitPrompt | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.02.1C.00], [#HEX:F.04.295.00], [#HEX:F.04.2A1.00]
+// @calls: none | @calledBy: [#HEX:F.02.1C.00], [#HEX:F.04.295.00], [#HEX:F.04.2A1.00], [#HEX:F.04.374.00]
 function openBankExitPrompt() {
     var modal = document.getElementById('bank-kikoto-confirm-modal');
     if (modal) modal.style.display = 'flex';
@@ -12568,7 +12878,7 @@ function openBankExitPrompt() {
 window.openBankExitPrompt = openBankExitPrompt;
 
 // === [#HEX:F.05.66.00] START | name: confirmBankExitToKikoto | lines: 14 ===
-// @calls: [#HEX:F.04.FC.00] | @calledBy: none
+// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.374.00]
 function confirmBankExitToKikoto() {
     var modal = document.getElementById('bank-kikoto-confirm-modal');
     if (modal) modal.style.display = 'none';
@@ -12587,7 +12897,7 @@ function confirmBankExitToKikoto() {
 window.confirmBankExitToKikoto = confirmBankExitToKikoto;
 
 // === [#HEX:F.05.67.00] START | name: cancelBankExitToKikoto | lines: 7 ===
-// @calls: [#HEX:F.04.27F.00] | @calledBy: none
+// @calls: [#HEX:F.04.27F.00] | @calledBy: [#HEX:F.04.374.00]
 function cancelBankExitToKikoto() {
     var modal = document.getElementById('bank-kikoto-confirm-modal');
     if (modal) modal.style.display = 'none';
@@ -12599,7 +12909,7 @@ function cancelBankExitToKikoto() {
 window.cancelBankExitToKikoto = cancelBankExitToKikoto;
 
 // === [#HEX:F.05.68.00] START | name: openBankExchangeModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.29C.00]
+// @calls: none | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.29C.00], [#HEX:F.04.374.00]
 function openBankExchangeModal() {
     var modal = document.getElementById('bank-exchange-modal');
     if (modal) modal.style.display = 'block';
@@ -12608,7 +12918,7 @@ function openBankExchangeModal() {
 window.openBankExchangeModal = openBankExchangeModal;
 
 // === [#HEX:F.05.69.00] START | name: closeBankExchangeModal | lines: 4 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeBankExchangeModal() {
     var modal = document.getElementById('bank-exchange-modal');
     if (modal) modal.style.display = 'none';
@@ -12617,7 +12927,7 @@ function closeBankExchangeModal() {
 window.closeBankExchangeModal = closeBankExchangeModal;
 
 // === [#HEX:F.05.6A.00] START | name: openBankSendModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.29E.00]
+// @calls: none | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.29E.00], [#HEX:F.04.374.00]
 function openBankSendModal() {
     var modal = document.getElementById('bank-send-modal');
     if (modal) modal.style.display = 'block';
@@ -12626,7 +12936,7 @@ function openBankSendModal() {
 window.openBankSendModal = openBankSendModal;
 
 // === [#HEX:F.05.6B.00] START | name: closeBankSendModal | lines: 4 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeBankSendModal() {
     var modal = document.getElementById('bank-send-modal');
     if (modal) modal.style.display = 'none';
@@ -12635,7 +12945,7 @@ function closeBankSendModal() {
 window.closeBankSendModal = closeBankSendModal;
 
 // === [#HEX:F.05.6C.00] START | name: openBankVaultModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.2A0.00]
+// @calls: none | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.2A0.00], [#HEX:F.04.374.00]
 function openBankVaultModal() {
     var modal = document.getElementById('bank-vault-modal');
     if (modal) modal.style.display = 'block';
@@ -12644,7 +12954,7 @@ function openBankVaultModal() {
 window.openBankVaultModal = openBankVaultModal;
 
 // === [#HEX:F.05.6D.00] START | name: closeBankVaultModal | lines: 4 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeBankVaultModal() {
     var modal = document.getElementById('bank-vault-modal');
     if (modal) modal.style.display = 'none';
@@ -12666,7 +12976,7 @@ var ebankBookSearchQuery = '';
 window.ebankLiveDataset = null;
 
 // === [#HEX:F.05.6E.00] START | name: formatEuro | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:F.05.72.00], [#HEX:F.05.73.00], [#HEX:F.05.74.00], [#HEX:F.05.81.00], [#HEX:F.05.82.00]
+// @calls: none | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.72.00], [#HEX:F.05.73.00], [#HEX:F.05.74.00], [#HEX:F.05.81.00]
 function formatEuro(num) {
     return Math.round(num || 0).toLocaleString('hu-HU') + ' €';
 }
@@ -12674,7 +12984,7 @@ function formatEuro(num) {
 window.formatEuro = formatEuro;
 
 // === [#HEX:F.05.6F.00] START | name: formatKK | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:F.05.72.00]
+// @calls: none | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.72.00]
 function formatKK(num) {
     return Math.round(num || 0).toLocaleString('hu-HU') + ' KK';
 }
@@ -12682,7 +12992,7 @@ function formatKK(num) {
 window.formatKK = formatKK;
 
 // === [#HEX:F.05.75.00] START | name: getDefaultForecastData | lines: 15 ===
-// @calls: none | @calledBy: [#HEX:F.04.2F7.00], [#HEX:F.05.76.00], [#HEX:F.05.7C.00]
+// @calls: none | @calledBy: [#HEX:F.04.2F7.00], [#HEX:F.04.374.00], [#HEX:F.05.76.00], [#HEX:F.05.7C.00]
 function getDefaultForecastData() {
     // Valós, 4 Google Sheets táblázatból (priori_konyv, konyv, masolat, persely, adomanyok, nyeremenyalap) aggregált alap idősor
     return [
@@ -12702,7 +13012,7 @@ function getDefaultForecastData() {
 window.getDefaultForecastData = getDefaultForecastData;
 
 // === [#HEX:F.04.2FA.00] START | name: getFallbackCatalogBooks | lines: 8 ===
-// @calls: none | @calledBy: [#HEX:F.04.2F9.00], [#HEX:F.04.2FD.00]
+// @calls: none | @calledBy: [#HEX:F.04.2F9.00], [#HEX:F.04.2FD.00], [#HEX:F.04.374.00]
 function getFallbackCatalogBooks() {
     return [
         { title: 'A kincses sziget', author: 'Robert Louis Stevenson', language: 'Magyar', category: 'Regény', publishDate: '2025-10-01', elapsedMonths: 6, basePriceTalentum: 10, currentUnitValue: 14.8, ownedPrioriCount: 1, ownedKonyvCount: 2, ownedMasolatCount: 18, ownedInPlayCount: 4, isOwnedByUser: true, globalKonyvCount: 5, globalMasolatCount: 84, globalInPlayCount: 18, loanDebt: 0, monthlyChurnPct: 5.4, annualChurnPct: 48.6, retentionPct: 51.4, userHoldingsValue: 62.24, referenceValue: 62.24, proj3m: 70.1, proj6m: 78.9, proj12m: 99.8, proj3y: 248.5, proj10y: 790.0, appreciation12mPct: 60.3 },
@@ -12714,7 +13024,7 @@ function getFallbackCatalogBooks() {
 // === [#HEX:F.04.2FA.00] END ===
 
 // === [#HEX:F.04.2FB.00] START | name: applyLiveEbankReportData | lines: 104 ===
-// @calls: [#HEX:F.05.77.00] | @calledBy: [#HEX:F.05.78.00], [#HEX:F.06.63.00], [#HEX:F.06.64.00], [#HEX:F.06.65.00], [#HEX:F.06.66.00]
+// @calls: [#HEX:F.05.77.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.78.00], [#HEX:F.06.63.00], [#HEX:F.06.64.00], [#HEX:F.06.65.00]
 function applyLiveEbankReportData(res) {
     if (!res) return;
     var live = res.liveData || null;
@@ -12823,7 +13133,7 @@ function applyLiveEbankReportData(res) {
 window.applyLiveEbankReportData = applyLiveEbankReportData;
 
 // === [#HEX:F.06.62.00] START | name: openRequestedEbankServiceView | lines: 14 ===
-// @calls: [#HEX:F.05.70.00], [#HEX:F.05.7A.00], [#HEX:F.05.8C.00] | @calledBy: [#HEX:F.06.63.00], [#HEX:F.06.64.00], [#HEX:F.06.65.00]
+// @calls: [#HEX:F.05.70.00], [#HEX:F.05.7A.00], [#HEX:F.05.8C.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.06.63.00], [#HEX:F.06.64.00], [#HEX:F.06.65.00]
 function openRequestedEbankServiceView(serviceType) {
     var overlay2D = document.getElementById('bank-2d-overlay');
     if (overlay2D) overlay2D.style.display = 'none';
@@ -12841,7 +13151,7 @@ function openRequestedEbankServiceView(serviceType) {
 // === [#HEX:F.06.62.00] END ===
 
 // === [#HEX:F.06.63.00] START | name: requestPaidEbankService | lines: 52 ===
-// @calls: [#HEX:B.02.11.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2FB.00], [#HEX:F.06.39.00], [#HEX:F.06.62.00] | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.2FE.00], [#HEX:F.04.2FF.00], [#HEX:F.04.300.00]
+// @calls: [#HEX:B.02.11.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2FB.00], [#HEX:F.06.39.00], [#HEX:F.06.62.00] | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.2FE.00], [#HEX:F.04.2FF.00], [#HEX:F.04.300.00], [#HEX:F.04.374.00]
 function requestPaidEbankService(serviceType) {
     var targetType = serviceType || 'mybooks';
     var pinModal = document.getElementById('monk-pin-modal');
@@ -12904,7 +13214,7 @@ function requestPaidEbankService(serviceType) {
 window.requestPaidEbankService = requestPaidEbankService;
 
 // === [#HEX:F.05.70.00] START | name: openEbankCalcModal | lines: 7 ===
-// @calls: [#HEX:F.05.72.00] | @calledBy: [#HEX:F.06.62.00]
+// @calls: [#HEX:F.05.72.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.06.62.00]
 function openEbankCalcModal() {
     var modal = document.getElementById('ebank-calc-modal');
     if (modal) {
@@ -12916,7 +13226,7 @@ function openEbankCalcModal() {
 window.openEbankCalcModal = openEbankCalcModal;
 
 // === [#HEX:F.05.71.00] START | name: closeEbankCalcModal | lines: 6 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeEbankCalcModal() {
     var modal = document.getElementById('ebank-calc-modal');
     if (modal) {
@@ -12927,7 +13237,7 @@ function closeEbankCalcModal() {
 window.closeEbankCalcModal = closeEbankCalcModal;
 
 // === [#HEX:F.05.72.00] START | name: recalcEbank | lines: 139 ===
-// @calls: [#HEX:F.05.6E.00], [#HEX:F.05.6F.00], [#HEX:F.05.73.00], [#HEX:F.05.74.00] | @calledBy: [#HEX:F.05.70.00], [#HEX:F.05.78.00], [#HEX:F.06.66.00]
+// @calls: [#HEX:F.05.6E.00], [#HEX:F.05.6F.00], [#HEX:F.05.73.00], [#HEX:F.05.74.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.70.00], [#HEX:F.05.78.00], [#HEX:F.06.66.00]
 function recalcEbank() {
     var inBookEl = document.getElementById('in-book-gross');
     if (!inBookEl) return;
@@ -13071,7 +13381,7 @@ function recalcEbank() {
 window.recalcEbank = recalcEbank;
 
 // === [#HEX:F.05.73.00] START | name: renderEbankFlowBar | lines: 23 ===
-// @calls: [#HEX:F.05.6E.00] | @calledBy: [#HEX:F.05.72.00]
+// @calls: [#HEX:F.05.6E.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.72.00]
 function renderEbankFlowBar(total, segments) {
     var barContainer = document.getElementById('ebank-flow-bar');
     var legendContainer = document.getElementById('ebank-flow-legend');
@@ -13099,7 +13409,7 @@ function renderEbankFlowBar(total, segments) {
 window.renderEbankFlowBar = renderEbankFlowBar;
 
 // === [#HEX:F.05.74.00] START | name: renderEbankSankeySvg | lines: 43 ===
-// @calls: [#HEX:F.04.13.00], [#HEX:F.05.6E.00] | @calledBy: [#HEX:F.05.72.00]
+// @calls: [#HEX:F.04.13.00], [#HEX:F.05.6E.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.72.00]
 function renderEbankSankeySvg(data) {
     var box = document.getElementById('ebank-sankey-box');
     if (!box || !data || data.totalGross <= 0) return;
@@ -13147,7 +13457,7 @@ function renderEbankSankeySvg(data) {
 window.renderEbankSankeySvg = renderEbankSankeySvg;
 
 // === [#HEX:F.05.76.00] START | name: loadForecastData | lines: 13 ===
-// @calls: [#HEX:F.05.75.00] | @calledBy: [#HEX:F.04.2F9.00], [#HEX:F.05.7A.00], [#HEX:F.05.81.00]
+// @calls: [#HEX:F.05.75.00] | @calledBy: [#HEX:F.04.2F9.00], [#HEX:F.04.374.00], [#HEX:F.05.7A.00], [#HEX:F.05.81.00]
 function loadForecastData() {
     try {
         var saved = localStorage.getItem(EBANK_STORAGE_KEY);
@@ -13165,7 +13475,7 @@ function loadForecastData() {
 window.loadForecastData = loadForecastData;
 
 // === [#HEX:F.05.77.00] START | name: saveForecastData | lines: 5 ===
-// @calls: none | @calledBy: [#HEX:F.04.2F7.00], [#HEX:F.04.2F8.00], [#HEX:F.04.2FB.00], [#HEX:F.05.7C.00], [#HEX:F.05.7D.00]
+// @calls: none | @calledBy: [#HEX:F.04.2F7.00], [#HEX:F.04.2F8.00], [#HEX:F.04.2FB.00], [#HEX:F.04.374.00], [#HEX:F.05.7C.00]
 function saveForecastData() {
     try {
         localStorage.setItem(EBANK_STORAGE_KEY, JSON.stringify(ebankRevenueLog));
@@ -13175,7 +13485,7 @@ function saveForecastData() {
 window.saveForecastData = saveForecastData;
 
 // === [#HEX:F.05.78.00] START | name: loadForecastFromCloud | lines: 27 ===
-// @calls: [#HEX:B.07.DC.00], [#HEX:F.04.2FB.00], [#HEX:F.05.72.00], [#HEX:F.05.81.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.05.7A.00]
+// @calls: [#HEX:B.07.DC.00], [#HEX:F.04.2FB.00], [#HEX:F.05.72.00], [#HEX:F.05.81.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.7A.00]
 function loadForecastFromCloud() {
     var statusEl = document.getElementById('fc-cloud-sync-status');
     if (statusEl) {
@@ -13210,7 +13520,7 @@ function loadForecastFromCloud() {
 window.loadForecastFromCloud = loadForecastFromCloud;
 
 // === [#HEX:F.05.79.00] START | name: syncForecastWithCloud | lines: 24 ===
-// @calls: [#HEX:B.07.DD.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.2F8.00], [#HEX:F.05.7D.00], [#HEX:F.05.7E.00]
+// @calls: [#HEX:B.07.DD.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.2F8.00], [#HEX:F.04.374.00], [#HEX:F.05.7D.00], [#HEX:F.05.7E.00]
 function syncForecastWithCloud() {
     var statusEl = document.getElementById('fc-cloud-sync-status');
     if (statusEl) {
@@ -13242,7 +13552,7 @@ function syncForecastWithCloud() {
 window.syncForecastWithCloud = syncForecastWithCloud;
 
 // === [#HEX:F.05.7A.00] START | name: openEbankForecastModal | lines: 17 ===
-// @calls: [#HEX:F.05.76.00], [#HEX:F.05.78.00], [#HEX:F.05.81.00] | @calledBy: [#HEX:F.05.8C.00], [#HEX:F.06.62.00]
+// @calls: [#HEX:F.05.76.00], [#HEX:F.05.78.00], [#HEX:F.05.81.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.8C.00], [#HEX:F.06.62.00]
 function openEbankForecastModal() {
     var modal = document.getElementById('ebank-forecast-modal');
     if (modal) {
@@ -13264,7 +13574,7 @@ function openEbankForecastModal() {
 window.openEbankForecastModal = openEbankForecastModal;
 
 // === [#HEX:F.05.7B.00] START | name: closeEbankForecastModal | lines: 6 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function closeEbankForecastModal() {
     var modal = document.getElementById('ebank-forecast-modal');
     if (modal) {
@@ -13275,7 +13585,7 @@ function closeEbankForecastModal() {
 window.closeEbankForecastModal = closeEbankForecastModal;
 
 // === [#HEX:F.05.7C.00] START | name: resetDemoForecastData | lines: 5 ===
-// @calls: [#HEX:F.05.75.00], [#HEX:F.05.77.00], [#HEX:F.05.81.00] | @calledBy: none
+// @calls: [#HEX:F.05.75.00], [#HEX:F.05.77.00], [#HEX:F.05.81.00] | @calledBy: [#HEX:F.04.374.00]
 function resetDemoForecastData() {
     ebankRevenueLog = getDefaultForecastData();
     saveForecastData();
@@ -13285,7 +13595,7 @@ function resetDemoForecastData() {
 window.resetDemoForecastData = resetDemoForecastData;
 
 // === [#HEX:F.05.7D.00] START | name: addForecastRecord | lines: 26 ===
-// @calls: [#HEX:F.05.77.00], [#HEX:F.05.79.00], [#HEX:F.05.81.00] | @calledBy: none
+// @calls: [#HEX:F.05.77.00], [#HEX:F.05.79.00], [#HEX:F.05.81.00] | @calledBy: [#HEX:F.04.374.00]
 function addForecastRecord() {
     var periodEl = document.getElementById('fc-in-period');
     if (!periodEl) return;
@@ -13316,7 +13626,7 @@ function addForecastRecord() {
 window.addForecastRecord = addForecastRecord;
 
 // === [#HEX:F.05.7E.00] START | name: deleteForecastRecord | lines: 7 ===
-// @calls: [#HEX:F.05.77.00], [#HEX:F.05.79.00], [#HEX:F.05.81.00] | @calledBy: [#HEX:F.05.81.00]
+// @calls: [#HEX:F.05.77.00], [#HEX:F.05.79.00], [#HEX:F.05.81.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.81.00]
 function deleteForecastRecord(idx) {
     if (ebankRevenueLog.length <= 1) return;
     ebankRevenueLog.splice(idx, 1);
@@ -13328,7 +13638,7 @@ function deleteForecastRecord(idx) {
 window.deleteForecastRecord = deleteForecastRecord;
 
 // === [#HEX:F.05.7F.00] START | name: pullFromMainCalculator | lines: 8 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function pullFromMainCalculator() {
     var bEl = document.getElementById('in-book-gross');
     var cEl = document.getElementById('in-credit-gross');
@@ -13341,7 +13651,7 @@ function pullFromMainCalculator() {
 window.pullFromMainCalculator = pullFromMainCalculator;
 
 // === [#HEX:F.05.80.00] START | name: resetLangWeights | lines: 10 ===
-// @calls: [#HEX:F.05.81.00] | @calledBy: none
+// @calls: [#HEX:F.05.81.00] | @calledBy: [#HEX:F.04.374.00]
 function resetLangWeights() {
     if (document.getElementById('in-w-hu')) document.getElementById('in-w-hu').value = 1.00;
     if (document.getElementById('in-w-en')) document.getElementById('in-w-en').value = 2.20;
@@ -13356,7 +13666,7 @@ function resetLangWeights() {
 window.resetLangWeights = resetLangWeights;
 
 // === [#HEX:F.05.81.00] START | name: recalculateForecastEngine | lines: 147 ===
-// @calls: [#HEX:F.04.2F9.00], [#HEX:F.05.6E.00], [#HEX:F.05.76.00], [#HEX:F.05.7E.00], [#HEX:F.05.82.00] | @calledBy: [#HEX:F.04.2F7.00], [#HEX:F.04.2F8.00], [#HEX:F.05.78.00], [#HEX:F.05.7A.00], [#HEX:F.05.7C.00]
+// @calls: [#HEX:F.04.2F9.00], [#HEX:F.05.6E.00], [#HEX:F.05.76.00], [#HEX:F.05.7E.00], [#HEX:F.05.82.00] | @calledBy: [#HEX:F.04.2F7.00], [#HEX:F.04.2F8.00], [#HEX:F.04.374.00], [#HEX:F.05.78.00], [#HEX:F.05.7A.00]
 function recalculateForecastEngine() {
     if (!ebankRevenueLog || ebankRevenueLog.length === 0) {
         loadForecastData();
@@ -13508,7 +13818,7 @@ function recalculateForecastEngine() {
 window.recalculateForecastEngine = recalculateForecastEngine;
 
 // === [#HEX:F.05.82.00] START | name: render10YearProjectionMatrix | lines: 85 ===
-// @calls: [#HEX:F.05.6E.00] | @calledBy: [#HEX:F.05.81.00]
+// @calls: [#HEX:F.05.6E.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.81.00]
 function render10YearProjectionMatrix(measuredArpuAnnual, morPct, platPct, novelLifespan, readingSpeed) {
     var baseHuArpu = Math.max(6, Math.min(90, measuredArpuAnnual));
 
@@ -13598,7 +13908,7 @@ function render10YearProjectionMatrix(measuredArpuAnnual, morPct, platPct, novel
 window.render10YearProjectionMatrix = render10YearProjectionMatrix;
 
 // === [#HEX:F.05.83.00] START | name: exportForecastJson | lines: 32 ===
-// @calls: none | @calledBy: none
+// @calls: none | @calledBy: [#HEX:F.04.374.00]
 function exportForecastJson() {
     try {
         var exportData = {
@@ -13635,7 +13945,7 @@ function exportForecastJson() {
 window.exportForecastJson = exportForecastJson;
 
 // === [#HEX:F.04.2F7.00] START | name: applyPresetProfile | lines: 63 ===
-// @calls: [#HEX:F.04.2F9.00], [#HEX:F.05.75.00], [#HEX:F.05.77.00], [#HEX:F.05.81.00] | @calledBy: none
+// @calls: [#HEX:F.04.2F9.00], [#HEX:F.05.75.00], [#HEX:F.05.77.00], [#HEX:F.05.81.00] | @calledBy: [#HEX:F.04.374.00]
 function applyPresetProfile(profileKey) {
     if (profileKey === 'conservative') {
         if (document.getElementById('fc-param-mor')) document.getElementById('fc-param-mor').value = 24;
@@ -13703,7 +14013,7 @@ function applyPresetProfile(profileKey) {
 window.applyPresetProfile = applyPresetProfile;
 
 // === [#HEX:F.04.2F8.00] START | name: importForecastJson | lines: 43 ===
-// @calls: [#HEX:F.04.2F9.00], [#HEX:F.04.F3.00], [#HEX:F.05.77.00], [#HEX:F.05.79.00], [#HEX:F.05.81.00] | @calledBy: none
+// @calls: [#HEX:F.04.2F9.00], [#HEX:F.04.F3.00], [#HEX:F.05.77.00], [#HEX:F.05.79.00], [#HEX:F.05.81.00] | @calledBy: [#HEX:F.04.374.00]
 function importForecastJson(event) {
     var file = event && event.target && event.target.files ? event.target.files[0] : null;
     if (!file) return;
@@ -13751,7 +14061,7 @@ function importForecastJson(event) {
 window.importForecastJson = importForecastJson;
 
 // === [#HEX:F.04.2FC.00] START | name: selectUserBookForAnalysis | lines: 4 ===
-// @calls: [#HEX:F.04.2F9.00] | @calledBy: [#HEX:F.04.2F9.00]
+// @calls: [#HEX:F.04.2F9.00] | @calledBy: [#HEX:F.04.2F9.00], [#HEX:F.04.374.00]
 function selectUserBookForAnalysis(title) {
     ebankSelectedBookTitle = title || '';
     renderActiveRoleContent();
@@ -13760,7 +14070,7 @@ function selectUserBookForAnalysis(title) {
 window.selectUserBookForAnalysis = selectUserBookForAnalysis;
 
 // === [#HEX:F.04.2FD.00] START | name: filterUserBooksByTitle | lines: 21 ===
-// @calls: [#HEX:F.04.2F9.00], [#HEX:F.04.2FA.00] | @calledBy: [#HEX:F.04.2F9.00]
+// @calls: [#HEX:F.04.2F9.00], [#HEX:F.04.2FA.00] | @calledBy: [#HEX:F.04.2F9.00], [#HEX:F.04.374.00]
 function filterUserBooksByTitle(query) {
     ebankBookSearchQuery = String(query || '').trim();
     var live = window.ebankLiveDataset || {};
@@ -13786,7 +14096,7 @@ function filterUserBooksByTitle(query) {
 window.filterUserBooksByTitle = filterUserBooksByTitle;
 
 // === [#HEX:F.09.16.00] START | name: switchRoleView | lines: 15 ===
-// @calls: [#HEX:F.04.2F9.00] | @calledBy: [#HEX:F.05.8C.00]
+// @calls: [#HEX:F.04.2F9.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.8C.00]
 function switchRoleView(roleKey) {
     currentActiveRole = roleKey || 'mybooks';
     var tabs = ['mybooks', 'author', 'dev', 'monk', 'publisher'];
@@ -13806,7 +14116,7 @@ function switchRoleView(roleKey) {
 window.switchRoleView = switchRoleView;
 
 // === [#HEX:F.04.2F9.00] START | name: renderActiveRoleContent | lines: 182 ===
-// @calls: [#HEX:F.04.2FA.00], [#HEX:F.04.2FC.00], [#HEX:F.04.2FD.00], [#HEX:F.05.76.00] | @calledBy: [#HEX:F.04.2F7.00], [#HEX:F.04.2F8.00], [#HEX:F.04.2FC.00], [#HEX:F.04.2FD.00], [#HEX:F.05.81.00]
+// @calls: [#HEX:F.04.2FA.00], [#HEX:F.04.2FC.00], [#HEX:F.04.2FD.00], [#HEX:F.05.76.00] | @calledBy: [#HEX:F.04.2F7.00], [#HEX:F.04.2F8.00], [#HEX:F.04.2FC.00], [#HEX:F.04.2FD.00], [#HEX:F.04.374.00]
 function renderActiveRoleContent() {
     var container = document.getElementById('role-view-container');
     if (!container) return;
@@ -13987,6 +14297,7 @@ function renderActiveRoleContent() {
                 '<td style="color:#c084fc;">' + bkRow.proj3y.toFixed(1) + ' € / ' + bkRow.proj10y.toFixed(1) + ' €</td>' +
                 '</tr>';
         }
+// === [#HEX:F.04.374.00] END ===
         html += '</tbody></table></div>';
     } else if (currentActiveRole === 'author') {
 // === [#HEX:F.04.2F9.00] END ===
@@ -14125,7 +14436,7 @@ function renderActiveRoleContent() {
 window.renderActiveRoleContent = renderActiveRoleContent;
 
 // === [#HEX:F.05.8C.00] START | name: openEbankRoleReportModal | lines: 10 ===
-// @calls: [#HEX:F.04.13.00], [#HEX:F.05.7A.00], [#HEX:F.09.16.00] | @calledBy: [#HEX:F.06.62.00]
+// @calls: [#HEX:F.04.13.00], [#HEX:F.05.7A.00], [#HEX:F.09.16.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.06.62.00]
 function openEbankRoleReportModal(roleKey) {
     openEbankForecastModal();
     switchRoleView(roleKey || 'mybooks');
@@ -14785,7 +15096,7 @@ function runBank3DModule(THREE, OrbitControls, GLTFLoader) {
     });
 
 // === [#HEX:F.04.27F.00] START | name: _bankResetToOverview | lines: 5 ===
-// @calls: [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.295.00], [#HEX:F.05.67.00]
+// @calls: [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.374.00], [#HEX:F.05.67.00]
     window._bankResetToOverview = function () {
 // === [#HEX:F.02.1F.00] START | name: glideCameraTo | lines: 3 ===
 // @calls: none | @calledBy: none
@@ -33933,7 +34244,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 
     // 1. Háromdimenziós Tér Inicializálása
 // === [#HEX:F.04.155.00] START | name: init | lines: 161 ===
-// @calls: [#HEX:F.01.22.00], [#HEX:F.02.02.00], [#HEX:F.02.03.00], [#HEX:F.02.04.00], [#HEX:F.04.137.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.11.00], [#HEX:F.04.20C.00], [#HEX:F.04.266.00]
+// @calls: [#HEX:F.01.22.00], [#HEX:F.02.02.00], [#HEX:F.02.03.00], [#HEX:F.02.04.00], [#HEX:F.04.137.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.11.00], [#HEX:F.04.20C.00], [#HEX:F.04.266.00], [#HEX:F.04.374.00]
     function init() {
         const container = document.getElementById('webgl-canvas-container');
 
@@ -38987,7 +39298,7 @@ function syncKrystIframeHostContext(iframeEl, moduleKey) {
 window.syncKrystIframeHostContext = syncKrystIframeHostContext;
 
 // === [#HEX:F.05.8D.00] START | name: openKrystSyncStudioModal | lines: 18 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.325.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.325.00], [#HEX:F.04.374.00], [#HEX:F.04.37A.00], [#HEX:F.04.C8.00]
 function openKrystSyncStudioModal(extraQuery) {
     var modal = document.getElementById('kryst-sync-studio-modal');
     var iframe = document.getElementById('kryst-sync-studio-iframe');

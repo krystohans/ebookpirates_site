@@ -46,6 +46,7 @@
 
         <p style="color: #e8d8c8; font-size: 0.95rem; margin-bottom: 10px;">Válassz a szentély állomásai közül:</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px;">
+            <button class="btn" style="background: linear-gradient(135deg, #4c1d95, #1a4a35); border: 1px solid #7df9ff; color: #f3e8ff; font-weight: bold;" onclick="openSzentelyCopyEditorModal()">💎 Saját Krystálykönyv Szerkesztése (Paideia + LET.kryst)</button>
             <button class="btn" style="background-color: #1a4a35; border: 1px solid var(--color-gold);" onclick="openSzentelyOltarModal()">✨ Főoltár (Könyvszentelés)</button>
             <button class="btn" style="background-color: #5b2c6f; border: 1px solid var(--color-gold);" onclick="openSzentelyAldozatModal()">💎 Áldozati Kút (Kristály & Tálentum)</button>
             <button class="btn" style="background-color: #4a351a; border: 1px solid var(--color-gold);" onclick="openSzentelyTekercstarModal()">📜 Tekercstár (Keresés)</button>
@@ -248,6 +249,125 @@
             </div>
             
             <input type="hidden" id="current-npc-id" value="">
+        </div>
+    </div>
+
+    <!-- F. SAJÁT KRYSTÁLYKÖNYV PÉLDÁNYSZINTŰ SZERKESZTŐ MODAL (M-KRYST-3, Paideia + LET.kryst, Script-mentes) -->
+    <div id="szentely-copy-editor-modal" class="gamemode-modal" style="display: none; align-items: center; justify-content: center; z-index: 4400;">
+        <div class="gamemode-modal-content" style="position: relative; text-align: left; max-width: 960px; width: 96%; max-height: 90vh; overflow-y: auto; background-color: #0d1712; color: #fdf5e6; border: 2px solid #7df9ff; box-shadow: 0 12px 36px rgba(0,0,0,0.9); border-radius: 8px; padding: 18px;">
+            <button class="btn btn-close" style="position: absolute; top: 10px; right: 10px; padding: 5px 10px; line-height: 1;" onclick="closeAllSzentelyModals()">✕</button>
+            <h4 style="color: #7df9ff; border-bottom: 2px solid var(--color-gold); padding-bottom: 8px; margin-top: 0; font-family: var(--font-serif); font-size: 1.25em;">
+                💎 Paideia Könyvszentély – Egyedi Krystálykönyv Szerkesztő (Csak Saját Példány)
+            </h4>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <div style="background: rgba(125,249,255,0.1); border: 1px solid #7df9ff; border-radius: 6px; padding: 8px 12px; font-size: 0.88em; color: #d8f8ff; flex: 1; min-width: 240px;">
+                    🛡️ <strong>Példányszintű védelem:</strong> Minden változtatás <strong>kizárólag</strong> a kiválasztott felszentelt példányodra érvényes (az eredeti szerzői mű változatlan marad). Mentéskor a kapcsolt térkép élőben frissül, és nő a <strong>Letmester</strong> képzettséged!
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span id="ksz-copy-talent-badge" style="background: #3b1d5e; border: 1px solid #d4af37; padding: 6px 10px; border-radius: 6px; font-weight: bold; color: #ffd700; font-size: 0.9em;">💎 Tálentum: ...</span>
+                    <span id="ksz-copy-letmester-badge" style="background: #143d29; border: 1px solid #34d399; padding: 6px 10px; border-radius: 6px; font-weight: bold; color: #6ee7b7; font-size: 0.9em;">📚 Letmester: ...%</span>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+                <!-- Bal oszlop: Szerkesztő -->
+                <div>
+                    <div style="background: rgba(20,38,28,0.85); border: 1px solid #2e7d32; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+                        <label for="ksz-copy-select" style="display: block; color: #ffd700; font-weight: bold; margin-bottom: 6px;">Felszentelt könyved / másolatod kiválasztása:</label>
+                        <select id="ksz-copy-select" onchange="selectSanctuaryEditableBook()" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000; margin-bottom: 8px;"></select>
+                        <div id="ksz-copy-unlock-status" style="font-size: 0.88em; margin-bottom: 10px;"></div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button type="button" id="ksz-copy-unlock-btn" class="btn" style="background: linear-gradient(135deg, #6d28d9, #4c1d95); border: 1px solid #ffd700; color: #fff; display: none;" onclick="unlockSanctuaryCopyEdit()">🔓 Szerkesztés megnyitása (5 Tálentum)</button>
+                            <button type="button" id="ksz-copy-open-studio-btn" class="btn" style="background: linear-gradient(135deg, #1e1b4b, #312e81); border: 1px solid #c084fc; color: #f3e8ff; display: none;" onclick="openSanctuaryKrystStudio()">🎙️💎 LET.kryst Stúdió megnyitása</button>
+                        </div>
+                    </div>
+
+                    <div id="ksz-copy-editor-form" style="display: none; background: rgba(15,28,22,0.92); border: 1px solid #d4af37; border-radius: 6px; padding: 12px;">
+                        <h5 style="margin-top: 0; color: #ffd700; border-bottom: 1px solid rgba(212,175,55,0.35); padding-bottom: 5px;">🎙️ Hangok, 3D Modellek &amp; Történet-átírás</h5>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 10px;">
+                            <div>
+                                <label for="ksz-copy-voice-level" style="display: block; font-size: 0.82em; color: #a9dfbf;">Szinkronszint:</label>
+                                <select id="ksz-copy-voice-level" style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2e7d32; background: #fff; color: #000;">
+                                    <option value="1">1. szint – Egyhangos felolvasás</option>
+                                    <option value="2">2. szint – Szereplőnkénti hangok</option>
+                                    <option value="3">3. szint – Teljes hangjáték (SFX/BGM)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="ksz-copy-narrator-voice" style="display: block; font-size: 0.82em; color: #a9dfbf;">Felolvasó / Mesélő hang:</label>
+                                <select id="ksz-copy-narrator-voice" style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #2e7d32; background: #fff; color: #000;">
+                                    <option value="berta">Berta (HU női hang)</option>
+                                    <option value="imre">Imre (HU férfi hang)</option>
+                                    <option value="omnivoice_custom">Saját hang / OmniVoice klón</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 8px;">
+                            <label for="ksz-copy-custom-voice-name" style="display: block; font-size: 0.82em; color: #a9dfbf;">Saját hangminta / klónprofil neve (opcionális):</label>
+                            <input type="text" id="ksz-copy-custom-voice-name" placeholder="Pl. Saját felvételem – Mély mesélő" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #2e7d32; background: #fff; color: #000;">
+                        </div>
+
+                        <div style="margin-bottom: 8px;">
+                            <label for="ksz-copy-voice-note" style="display: block; font-size: 0.82em; color: #a9dfbf;">Szereplőhang cserék (pl. Zozó -&gt; saját hang):</label>
+                            <input type="text" id="ksz-copy-voice-note" placeholder="Pl. Kapitány: imre; Papnő: saját hang" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #2e7d32; background: #fff; color: #000;">
+                        </div>
+
+                        <div style="margin-bottom: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <label for="ksz-copy-3d-models" style="font-size: 0.82em; color: #a9dfbf;">Egyedi 3D modellek (soronként: Név | .glb / 5324 ID):</label>
+                                <button type="button" class="btn" style="padding: 3px 8px; font-size: 0.78em; background: #0f766e; border: 1px solid #14b8a6; color: #fff;" onclick="window.open('http://127.0.0.1:5324/', '_blank')">📦 3D Stúdió (5324)</button>
+                            </div>
+                            <textarea id="ksz-copy-3d-models" rows="2" placeholder="Arany Iránytű | compass_ccby.glb" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #2e7d32; background: #fff; color: #000;"></textarea>
+                        </div>
+
+                        <div style="margin-bottom: 8px;">
+                            <label for="ksz-copy-locations" style="display: block; font-size: 0.82em; color: #a9dfbf;">Kapcsolt térkép helyszínei (vesszővel elválasztva):</label>
+                            <input type="text" id="ksz-copy-locations" placeholder="Pl. Ködös Kikötő, Kísértethajó, Arany-sziget" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #2e7d32; background: #fff; color: #000;">
+                        </div>
+
+                        <div style="margin-bottom: 10px;">
+                            <label for="ksz-copy-story-text" style="display: block; font-size: 0.82em; color: #a9dfbf;">Egyedi történet-átírás / jelenet-betét (akár [HELYSZIN: ...] jelölőkkel):</label>
+                            <textarea id="ksz-copy-story-text" rows="4" placeholder="Írd át bátran a nem tetsző szövegrészt vagy tegyél bele új helyszíneket [HELYSZIN: Új Kikötő] jelölővel..." style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #2e7d32; background: #fff; color: #000;"></textarea>
+                        </div>
+
+                        <div id="ksz-copy-map-preview" style="background: rgba(10,20,30,0.85); border: 1px solid #38bdf8; border-radius: 6px; padding: 9px; margin-bottom: 10px; font-size: 0.85em;"></div>
+
+                        <button type="button" class="btn" style="width: 100%; background: linear-gradient(135deg, #2e7d32, #065f46); border: 1px solid #ffd700; color: #fff; font-weight: bold; padding: 10px;" onclick="saveSanctuaryCopyOverride()">
+                            💾 Mentés, Térkép Frissítése &amp; Letmester XP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Jobb oszlop: Paideia Aktív Csevegő Asszisztens -->
+                <div style="display: flex; flex-direction: column; background: rgba(12,26,20,0.92); border: 1px solid #2e7d32; border-radius: 6px; padding: 12px; min-height: 360px;">
+                    <h5 style="margin-top: 0; color: #6ee7b7; border-bottom: 1px solid #2e7d32; padding-bottom: 6px;">👵 Paideia Papnő – Élő Szerkesztői Segítség</h5>
+                    <div id="ksz-paideia-chat-log" style="flex: 1; max-height: 360px; overflow-y: auto; font-size: 0.88em; line-height: 1.45; margin-bottom: 10px; padding-right: 4px;"></div>
+                    <div style="display: flex; gap: 6px;">
+                        <input type="text" id="ksz-paideia-chat-input" placeholder="Kérdezd Paideiát a szerkesztésről..." style="flex: 1; padding: 8px; border-radius: 4px; border: 1px solid #34d399; background: #fff; color: #000;">
+                        <button type="button" class="btn" style="background: #1b382b; border: 1px solid #7df9ff; color: #fff; padding: 0 14px;" onclick="sendSanctuaryPaideiaAssist()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- G. LET.KRYST SZINKRON STÚDIÓ UNIVERZÁLIS KONTÉNER MODAL (Könyvszentély) -->
+    <div id="kryst-sync-studio-modal" class="gamemode-modal" style="display: none; align-items: center; justify-content: center; z-index: 4500;">
+        <div class="gamemode-modal-content" style="width: 98vw; max-width: 1680px; height: 94vh; padding: 0; display: flex; flex-direction: column; overflow: hidden; background: #090d16; border: 2px solid #c084fc; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.92);">
+            <div style="background: linear-gradient(90deg, #1e1b4b, #3b0764); color: #f3e8ff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #c084fc; position: relative; z-index: 10;">
+                <div style="display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <span>🎙️💎 LET.kryst Szinkron Stúdió – Könyvszentély Egyedi Példányszerkesztő</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <button type="button" class="kryst-modal-action-btn" style="position: static; width: auto; margin: 0; padding: 5px 12px; font-size: 0.85em;" onclick="toggleKrystModalFullscreen('kryst-sync-studio-modal')" title="Teljes képernyős mód váltása">⛶ Teljes képernyő</button>
+                    <button type="button" class="kryst-modal-action-btn" style="position: static; width: auto; margin: 0; padding: 5px 12px; font-size: 0.85em;" onclick="openKrystSyncStudioNewTab()" title="Megnyitás egészoldalas külön lapon">↗ Megnyitás külön lapon</button>
+                    <button type="button" class="kryst-modal-close-btn" style="position: static; width: auto; margin: 0; padding: 5px 12px; font-size: 1.05em; line-height: 1;" onclick="closeKrystSyncStudioModal()" title="Bezárás">✕</button>
+                </div>
+            </div>
+            <iframe id="kryst-sync-studio-iframe" src="about:blank" style="flex: 1; width: 100%; height: 100%; border: none; background: #090d16;" allow="autoplay; fullscreen; microphone"></iframe>
         </div>
     </div>
 

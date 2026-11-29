@@ -69,6 +69,7 @@
         <!-- Gyorsgombok a kolostor állomásaihoz -->
         <p style="color: #e8d8c8; font-size: 0.95rem; margin-bottom: 10px;">Válassz a kolostori állomások közül:</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 15px;">
+            <button class="btn" style="background: linear-gradient(135deg, #1e3a8a, #4c1d95); border: 1px solid #38bdf8; color: #e0f2fe; font-weight: bold;" onclick="openScriptoriumStudioModal()">✍️🗺️ Szkriptórium (Béta, KJK &amp; Abrigo Kánon)</button>
             <button class="btn" style="background: linear-gradient(135deg, #4c1d95, #1e1b4b); border: 1px solid #c084fc; color: #f3e8ff; font-weight: bold;" onclick="openKrystSyncStudioModal()"><i class="fas fa-microphone-alt"></i> 🎙️💎 LET.kryst Szinkron Stúdió</button>
             <button class="btn" style="background-color: #5d3a1a; border: 1px solid var(--color-gold);" onclick="openMonasteryWorkbenchModal()"><i class="fas fa-feather-alt"></i> 📜 Szkriptórium Munkapad</button>
             <button class="btn" style="background-color: #b38600; border: 1px solid var(--color-gold);" onclick="openQuizBookModal()"><i class="fas fa-book"></i> 📖 Kvízkérdések Könyve</button>
@@ -254,6 +255,118 @@
                 </div>
             </div>
             <iframe id="kryst-sync-studio-iframe" src="about:blank" style="flex: 1; width: 100%; height: 100%; border: none; background: #090d16;" allow="autoplay; fullscreen; microphone"></iframe>
+        </div>
+    </div>
+
+    <!-- F. SZKRIPTÓRIUM MŰHELY MODAL (Béta, KJK & Abrigo Kánon, M-KRYST-4, Script-mentes) -->
+    <div id="felhokolostor-scriptorium-modal" class="gamemode-modal" style="display: none; align-items: center; justify-content: center; z-index: 4450;">
+        <div class="gamemode-modal-content" style="position: relative; text-align: left; max-width: 1020px; width: 96%; max-height: 92vh; overflow-y: auto; background-color: #0b1120; color: #f8fafc; border: 2px solid #38bdf8; box-shadow: 0 14px 40px rgba(0,0,0,0.92); border-radius: 8px; padding: 18px;">
+            <button class="btn btn-close" style="position: absolute; top: 10px; right: 10px; padding: 5px 10px; line-height: 1;" onclick="closeScriptoriumStudioModal()">✕</button>
+            <h3 style="color: #38bdf8; border-bottom: 2px solid var(--color-gold); padding-bottom: 8px; margin-top: 0; font-family: var(--font-serif); font-size: 1.3em;">
+                ✍️🗺️ Felhőkolostor Szkriptórium – Béta Finomítás, KJK &amp; Abrigo Világfejlesztés
+            </h3>
+
+            <!-- Státusz & Képzettség jelvények -->
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;">
+                <span id="scr-talent-badge" style="background: #3b0764; border: 1px solid #d4af37; padding: 5px 10px; border-radius: 6px; font-weight: bold; color: #ffd700; font-size: 0.88em;">💎 Tálentum: ...</span>
+                <span id="scr-credit-badge" style="background: #3f2b09; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: bold; color: #fde68a; font-size: 0.88em;">🪙 Kredit: ...</span>
+                <span id="scr-letmester-badge" style="background: #143d29; border: 1px solid #34d399; padding: 5px 10px; border-radius: 6px; font-weight: bold; color: #6ee7b7; font-size: 0.88em;">📚 Letmester: ...%</span>
+                <span id="scr-terkepesz-badge" style="background: #0c4a6e; border: 1px solid #38bdf8; padding: 5px 10px; border-radius: 6px; font-weight: bold; color: #bae6fd; font-size: 0.88em;">🗺️ Térképész: ...%</span>
+                <span id="scr-monk-badge" style="display: none; background: #065f46; border: 1px solid #10b981; padding: 5px 10px; border-radius: 6px; font-weight: bold; color: #ecfdf5; font-size: 0.88em;">⚖️ Fejlesztő Monk</span>
+            </div>
+
+            <!-- Belépő & Bérelhető AI Segítő sáv -->
+            <div style="background: rgba(15,23,42,0.9); border: 1px solid #475569; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <div id="scr-pass-status" style="font-size: 0.9em;">Ellenőrzés folyamatban...</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="button" id="scr-enter-btn" class="btn" style="display: none; background: linear-gradient(135deg, #6d28d9, #4c1d95); border: 1px solid #ffd700; color: #fff;" onclick="enterScriptoriumWithTalentum()">🔓 Belépés (5 Tálentum)</button>
+                    <button type="button" id="scr-hire-helper-btn" class="btn" style="background: linear-gradient(135deg, #0369a1, #1e3a8a); border: 1px solid #38bdf8; color: #fff;" onclick="hireScriptoriumAiHelper()">🤖 AI Segítő Bérlése (50 Kalózkredit)</button>
+                </div>
+            </div>
+
+            <!-- Fő Műhely (belépő után aktív) -->
+            <div id="scr-workspace" style="display: none;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;">
+                    <!-- Bal oszlop: Béta, KJK & Előbb-térkép műhely -->
+                    <div style="background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 6px; padding: 12px;">
+                        <h4 style="margin-top: 0; color: #ffd700; border-bottom: 1px solid #334155; padding-bottom: 5px;">📜 1. Béta, KJK &amp; Előbb-Térkép Műhely</h4>
+                        <input type="hidden" id="scr-proj-id" value="">
+
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px;">
+                            <div>
+                                <label for="scr-proj-title" style="display: block; font-size: 0.8em; color: #cbd5e1;">Mű / tervezet címe:</label>
+                                <input type="text" id="scr-proj-title" placeholder="Pl. Abrigo Új Szigete vagy KJK Kódex" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000;">
+                            </div>
+                            <div>
+                                <label for="scr-proj-mode" style="display: block; font-size: 0.8em; color: #cbd5e1;">Üzemmód:</label>
+                                <select id="scr-proj-mode" style="width: 100%; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000;">
+                                    <option value="beta_refine">Bétázás finomítás</option>
+                                    <option value="kjk_game">KJK / Játék-tervezés</option>
+                                    <option value="map_first">Előbb térkép -&gt; majd mű</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label for="scr-proj-feedback" style="display: block; font-size: 0.8em; color: #cbd5e1;">Bétázói visszajelzések &amp; jegyzetek:</label>
+                        <textarea id="scr-proj-feedback" rows="2" placeholder="Tavernai bétázók javaslatai, tempó- észrevételek..." style="width: 100%; box-sizing: border-box; padding: 6px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 8px;"></textarea>
+
+                        <label for="scr-proj-kjk" style="display: block; font-size: 0.8em; color: #cbd5e1;">KJK döntésgráf / játékelágazások:</label>
+                        <textarea id="scr-proj-kjk" rows="2" placeholder="Pl. 1. kikötői találkozás -> [A: Térképész próba | B: Tengeri ütközet]" style="width: 100%; box-sizing: border-box; padding: 6px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 8px;"></textarea>
+
+                        <label for="scr-proj-map-locs" style="display: block; font-size: 0.8em; color: #cbd5e1;">Alakuló térkép helyszínei (vesszővel elválasztva):</label>
+                        <input type="text" id="scr-proj-map-locs" placeholder="Pl. Ködös Zátony, Szélkolostor, Titkos Öböl" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 8px;">
+
+                        <label for="scr-proj-draft" style="display: block; font-size: 0.8em; color: #cbd5e1;">Szövegtervezet / jelenetvázlat:</label>
+                        <textarea id="scr-proj-draft" rows="3" placeholder="Fejlesztés alatt álló szöveg..." style="width: 100%; box-sizing: border-box; padding: 6px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 10px;"></textarea>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                            <button type="button" class="btn" style="background: #15803d; border: 1px solid #86efac;" onclick="saveScriptoriumProject(false)">💾 Mentés (+Képzettség)</button>
+                            <button type="button" class="btn" style="background: #7c3aed; border: 1px solid #ddd6fe;" onclick="saveScriptoriumProject(true)">📨 Beadás AI Papátnak</button>
+                            <button type="button" class="btn" style="background: #312e81; border: 1px solid #c084fc;" onclick="openScriptoriumKrystStudio()">🎙️ LET.kryst Stúdió</button>
+                            <button type="button" class="btn" style="background: #0f766e; border: 1px solid #5eead4;" onclick="openScriptoriumMapGenerator()">🗺️ Térképgenerátor</button>
+                        </div>
+
+                        <h5 style="margin: 8px 0 4px; color: #93c5fd;">Mentett Szkriptórium tervezetek &amp; béta művek:</h5>
+                        <div id="scr-projects-list" style="max-height: 150px; overflow-y: auto; background: rgba(2,6,23,0.7); border: 1px solid #1e293b; border-radius: 4px; padding: 6px; font-size: 0.86em;"></div>
+                    </div>
+
+                    <!-- Jobb oszlop: Abrigo Világfejlesztés + AI Segítő -->
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 6px; padding: 12px;">
+                            <h4 style="margin-top: 0; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 5px;">🌍 2. Abrigo Világfejlesztés &amp; Monk Kanonizálás</h4>
+                            <p style="font-size: 0.8em; color: #cbd5e1; margin: 4px 0 8px;">
+                                Az elfogadott <code>CANON_PRIMARY</code> szegmens elsődleges prioritású (más nem írhatja felül, csak hierarchikus kiegészítést fűzhet hozzá).
+                            </p>
+                            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-bottom: 8px;">
+                                <select id="scr-abrigo-region" style="padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000;">
+                                    <option value="ABR-01">ABR-01 (Hebok-partvidék)</option>
+                                    <option value="ABR-02">ABR-02 (Felhőkolostor-bérc)</option>
+                                    <option value="ABR-03">ABR-03 (Kristály-zátony)</option>
+                                    <option value="ABR-04">ABR-04 (Farkas-szoros)</option>
+                                    <option value="ABR-05">ABR-05 (Vihartenger)</option>
+                                    <option value="ABR-06">ABR-06 (Gőzváros)</option>
+                                    <option value="ABR-07">ABR-07 (Ősi Katakombák)</option>
+                                    <option value="ABR-08">ABR-08 (Külső Szigetvilág)</option>
+                                </select>
+                                <input type="text" id="scr-abrigo-title" placeholder="Új Abrigo szegmens / kiegészítés címe" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000;">
+                            </div>
+                            <textarea id="scr-abrigo-desc" rows="2" placeholder="Szegmens leírása, földrajza és kapcsolódása..." style="width: 100%; box-sizing: border-box; padding: 6px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;"></textarea>
+                            <input type="text" id="scr-abrigo-gcs" placeholder="Opcionális Térképgenerátor JSON / PNG URI..." style="width: 100%; box-sizing: border-box; padding: 6px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 8px;">
+                            <button type="button" class="btn" style="width: 100%; background: #0284c7; border: 1px solid #7dd3fc; margin-bottom: 8px;" onclick="submitAbrigoSegment()">🗺️ Abrigo Szegmens Beküldése Kanonizálásra</button>
+                            <div id="scr-abrigo-list" style="max-height: 145px; overflow-y: auto; background: rgba(2,6,23,0.7); border: 1px solid #1e293b; border-radius: 4px; padding: 6px; font-size: 0.84em;"></div>
+                        </div>
+
+                        <div style="background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; flex: 1;">
+                            <h5 style="margin-top: 0; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 5px;">🤖 3. Bérelhető Szkriptórium AI Segítő</h5>
+                            <div id="scr-helper-chat-log" style="flex: 1; min-height: 110px; max-height: 170px; overflow-y: auto; font-size: 0.85em; margin-bottom: 8px;"></div>
+                            <div style="display: flex; gap: 6px;">
+                                <input type="text" id="scr-helper-chat-input" placeholder="Kérdezz a KJK elágazásról vagy Abrigo kánonról..." style="flex: 1; padding: 7px; border-radius: 4px; border: 1px solid #38bdf8; background: #fff; color: #000;">
+                                <button type="button" class="btn" style="background: #1d4ed8; border: 1px solid #93c5fd; padding: 0 14px;" onclick="sendScriptoriumHelperChat()"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 

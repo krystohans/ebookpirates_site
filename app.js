@@ -18956,6 +18956,384 @@ function closeMonasteryWorkbenchModal() {
     if (modal) modal.style.display = 'none';
 }
 // === [#HEX:F.05.4E.00] END ===
+
+// === [#HEX:F.04.37C.00] START | name: _scrEsc | lines: 131 ===
+// @calls: [#HEX:B.01.15.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37D.00], [#HEX:F.04.37E.00], [#HEX:F.04.37F.00] | @calledBy: [#HEX:F.04.37D.00], [#HEX:F.04.37F.00], [#HEX:F.06.77.00]
+function _scrEsc(val) {
+    return String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// === [#HEX:F.04.37D.00] START | name: _appendScriptoriumHelperMsg | lines: 12 ===
+// @calls: [#HEX:F.04.37C.00] | @calledBy: [#HEX:F.04.37C.00], [#HEX:F.04.381.00], [#HEX:F.04.387.00], [#HEX:F.05.9A.00], [#HEX:F.06.79.00]
+function _appendScriptoriumHelperMsg(sender, text) {
+    var logEl = document.getElementById('scr-helper-chat-log');
+    if (!logEl) return;
+    var isAi = (sender === 'ai');
+    var bubble = document.createElement('div');
+    bubble.style.cssText = isAi
+        ? 'background:rgba(30,58,138,0.85); border-left:3px solid #38bdf8; padding:8px; border-radius:4px; margin-bottom:6px;'
+        : 'background:rgba(76,29,149,0.75); border-right:3px solid #ffd700; padding:8px; border-radius:4px; margin-bottom:6px; text-align:right;';
+    bubble.innerHTML = '<strong>' + (isAi ? '🤖 Szkriptórium AI Segítő:' : '🏴‍☠️ Te:') + '</strong><br>' + _scrEsc(text).replace(/\n/g, '<br>');
+    logEl.appendChild(bubble);
+    logEl.scrollTop = logEl.scrollHeight;
+}
+// === [#HEX:F.04.37D.00] END ===
+
+// === [#HEX:F.05.9A.00] START | name: openScriptoriumStudioModal | lines: 11 ===
+// @calls: [#HEX:F.04.37D.00], [#HEX:F.04.37F.00] | @calledBy: [#HEX:F.04.37C.00]
+function openScriptoriumStudioModal() {
+    var overlay = document.getElementById('felhokolostor-2d-overlay');
+    if (overlay) overlay.style.display = 'none';
+    var modal = document.getElementById('felhokolostor-scriptorium-modal');
+    if (modal) modal.style.display = 'flex';
+    var logEl = document.getElementById('scr-helper-chat-log');
+    if (logEl && !logEl.innerHTML) {
+        _appendScriptoriumHelperMsg('ai', 'Üdv a Felhőkolostor Szkriptóriumában! Tálentummal nyithatsz műhelyt a bétázás, KJK játékkönyv vagy az Abrigo-térkép fejlesztéséhez. Ha szeretnéd, 50 Kalózkreditért bármikor felbérelhetsz engem is aktív alkotótársnak!');
+    }
+    refreshScriptoriumDashboard();
+}
+// === [#HEX:F.05.9A.00] END ===
+
+// === [#HEX:F.05.9B.00] START | name: closeScriptoriumStudioModal | lines: 4 ===
+// @calls: none | @calledBy: [#HEX:F.04.37C.00]
+function closeScriptoriumStudioModal() {
+    var modal = document.getElementById('felhokolostor-scriptorium-modal');
+    if (modal) modal.style.display = 'none';
+}
+// === [#HEX:F.05.9B.00] END ===
+
+// === [#HEX:F.04.37E.00] START | name: loadScriptoriumProjectIntoForm | lines: 25 ===
+// @calls: none | @calledBy: [#HEX:F.04.37C.00], [#HEX:F.04.37F.00], [#HEX:F.06.77.00]
+function loadScriptoriumProjectIntoForm(workId) {
+    var list = Array.isArray(window.currentScriptoriumProjects) ? window.currentScriptoriumProjects : [];
+    var proj = null;
+    for (var i = 0; i < list.length; i++) {
+        if (String(list[i].workId) === String(workId)) {
+            proj = list[i];
+            break;
+        }
+    }
+    if (!proj) return;
+    var idEl = document.getElementById('scr-proj-id');
+    var titleEl = document.getElementById('scr-proj-title');
+    var modeEl = document.getElementById('scr-proj-mode');
+    var fbEl = document.getElementById('scr-proj-feedback');
+    var kjkEl = document.getElementById('scr-proj-kjk');
+    var mapEl = document.getElementById('scr-proj-map-locs');
+    var draftEl = document.getElementById('scr-proj-draft');
+    if (idEl) idEl.value = proj.workId || '';
+    if (titleEl) titleEl.value = proj.title || '';
+    if (modeEl) modeEl.value = proj.mode || 'beta_refine';
+    if (fbEl) fbEl.value = proj.beta_feedback_notes || '';
+    if (kjkEl) kjkEl.value = proj.kjk_branches || '';
+    if (mapEl) mapEl.value = proj.map_first_locations || '';
+    if (draftEl) draftEl.value = proj.story_draft || '';
+}
+// === [#HEX:F.04.37E.00] END ===
+
+// === [#HEX:F.04.37F.00] START | name: refreshScriptoriumDashboard | lines: 98 ===
+// @calls: [#HEX:B.01.15.00], [#HEX:F.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37C.00], [#HEX:F.04.37E.00] | @calledBy: [#HEX:F.04.37C.00], [#HEX:F.04.380.00], [#HEX:F.04.381.00], [#HEX:F.04.382.00], [#HEX:F.04.383.00]
+function refreshScriptoriumDashboard() {
+// === [#HEX:F.06.77.00] START | name: callBackend | lines: 96 ===
+// @calls: [#HEX:B.01.15.00], [#HEX:F.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37C.00], [#HEX:F.04.37E.00] | @calledBy: none
+    callBackend('SCR_getScriptoriumDashboard', [], function (res) {
+        if (!res || !res.success) {
+            uiAlert('Szkriptórium betöltési hiba: ' + (res && res.error ? res.error : 'Ismeretlen hiba'), 'Szkriptórium');
+            return;
+        }
+        window.currentScriptoriumDashboard = res;
+        window.currentScriptoriumProjects = Array.isArray(res.projects) ? res.projects : [];
+
+        var tBadge = document.getElementById('scr-talent-badge');
+        var cBadge = document.getElementById('scr-credit-badge');
+        var lBadge = document.getElementById('scr-letmester-badge');
+        var mBadge = document.getElementById('scr-terkepesz-badge');
+        var monkBadge = document.getElementById('scr-monk-badge');
+        if (tBadge) tBadge.textContent = '💎 Tálentum: ' + (res.talentum || 0);
+        if (cBadge) cBadge.textContent = '🪙 Kredit: ' + (res.kredit || 0);
+        if (lBadge) lBadge.textContent = '📚 Letmester: ' + (res.letmesterSkill || 0) + '%';
+        if (mBadge) mBadge.textContent = '🗺️ Térképész: ' + (res.terkepeszSkill || 0) + '%';
+        if (monkBadge) monkBadge.style.display = res.isMonk ? 'inline-block' : 'none';
+
+        var passEl = document.getElementById('scr-pass-status');
+        var enterBtn = document.getElementById('scr-enter-btn');
+        var hireBtn = document.getElementById('scr-hire-helper-btn');
+        var wsEl = document.getElementById('scr-workspace');
+
+        if (res.hasPass) {
+            if (passEl) passEl.innerHTML = '<span style="color:#6ee7b7;">🔓 Aktív Szkriptórium belépő — LET.kryst Stúdió &amp; Térképgenerátor használatra kész!</span>';
+            if (enterBtn) enterBtn.style.display = 'none';
+            if (wsEl) wsEl.style.display = 'block';
+        } else {
+            if (passEl) passEl.innerHTML = '<span style="color:#fcd34d;">🔒 A Szkriptórium belépő ára ' + (res.entryCostTalentum || 5) + ' Tálentum (bétázás, KJK &amp; Abrigo fejlesztés).</span>';
+            if (enterBtn) enterBtn.style.display = 'inline-block';
+            if (wsEl) wsEl.style.display = 'none';
+        }
+
+        if (hireBtn) {
+            if (res.helperHired) {
+                hireBtn.textContent = '🤖 AI Segítő Aktív (Felbérelve)';
+                hireBtn.disabled = true;
+            } else {
+                hireBtn.textContent = '🤖 AI Segítő Bérlése (' + (res.helperCostCredit || 50) + ' Kalózkredit)';
+                hireBtn.disabled = false;
+            }
+        }
+
+        var projListEl = document.getElementById('scr-projects-list');
+        if (projListEl) {
+            var pHtml = '';
+            var bWorks = Array.isArray(res.betaWorks) ? res.betaWorks : [];
+            if (bWorks.length > 0) {
+                pHtml += '<div style="margin-bottom:8px; padding:6px; background:rgba(30,41,59,0.7); border-radius:4px; font-size:0.84em;"><strong>🧪 Taverna bétázás alatt lévő műveid:</strong> ';
+                for (var bi = 0; bi < bWorks.length; bi++) {
+                    pHtml += '<span style="margin-right:8px;">' + _scrEsc(bWorks[bi].title) + ' (' + _scrEsc(bWorks[bi].status) + ')</span>';
+                }
+                pHtml += '</div>';
+            }
+            if (window.currentScriptoriumProjects.length === 0) {
+                pHtml += '<p style="color:#94a3b8; font-style:italic; margin:4px 0;">Még nincs mentett Szkriptórium tervezeted. Készíts egy újat fent!</p>';
+            } else {
+                for (var pi = 0; pi < window.currentScriptoriumProjects.length; pi++) {
+                    var pr = window.currentScriptoriumProjects[pi];
+                    pHtml += '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px; border-bottom:1px solid #334155;">';
+                    pHtml += '<div><strong>' + _scrEsc(pr.title) + '</strong> <small style="color:#93c5fd;">[' + _scrEsc(pr.mode) + ' • ' + _scrEsc(pr.status) + ']</small></div>';
+                    pHtml += '<button type="button" class="btn" style="padding:3px 9px; font-size:0.8em; background:#1e40af;" onclick="loadScriptoriumProjectIntoForm(\'' + _scrEsc(pr.workId) + '\')">Betöltés</button>';
+                    pHtml += '</div>';
+                }
+// === [#HEX:F.04.37C.00] END ===
+            }
+            projListEl.innerHTML = pHtml;
+        }
+
+        var abrEl = document.getElementById('scr-abrigo-list');
+        if (abrEl) {
+            var segs = Array.isArray(res.abrigoSegments) ? res.abrigoSegments : [];
+            if (segs.length === 0) {
+                abrEl.innerHTML = '<p style="color:#94a3b8; font-style:italic; margin:4px 0;">Még nincs beküldött Abrigo kánon-szegmens.</p>';
+            } else {
+                var aHtml = '';
+                for (var ai = 0; ai < segs.length; ai++) {
+                    var sg = segs[ai];
+                    var badgeBg = (sg.canonPriority === 'CANON_PRIMARY') ? '#065f46' : ((sg.canonPriority === 'HIERARCHICAL_ADDON_APPROVED' || sg.canonPriority === 'HIERARCHICAL_ADDON') ? '#1e40af' : '#92400e');
+                    aHtml += '<div style="padding:8px; border-bottom:1px solid #334155; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">';
+                    aHtml += '<div style="flex:1; min-width:200px;"><strong>' + _scrEsc(sg.title) + '</strong> <span style="background:' + badgeBg + '; padding:1px 6px; border-radius:8px; font-size:0.78em;">' + _scrEsc(sg.canonPriority) + '</span> <small style="color:#cbd5e1;">(' + _scrEsc(sg.regionCode) + ')</small>';
+                    if (sg.parentCanonId) aHtml += '<br><small style="color:#93c5fd;">Szülő kánon: ' + _scrEsc(sg.parentCanonId) + '</small>';
+                    if (sg.description) aHtml += '<br><small style="color:#e2e8f0;">' + _scrEsc(sg.description) + '</small>';
+                    aHtml += '</div>';
+                    if (res.isMonk && (sg.canonPriority === 'PROPOSED_CANON' || sg.canonPriority === 'HIERARCHICAL_ADDON')) {
+                        aHtml += '<div style="display:flex; gap:5px;">';
+                        aHtml += '<button type="button" class="btn" style="padding:4px 8px; font-size:0.78em; background:#059669;" onclick="canonizeAbrigoSegment(\'' + _scrEsc(sg.artifactId) + '\', \'approve\')">✅ Kanonizálás</button>';
+                        aHtml += '<button type="button" class="btn" style="padding:4px 8px; font-size:0.78em; background:#b91c1c;" onclick="canonizeAbrigoSegment(\'' + _scrEsc(sg.artifactId) + '\', \'reject\')">↩️ Vissza</button>';
+                        aHtml += '</div>';
+                    }
+                    aHtml += '</div>';
+                }
+                abrEl.innerHTML = aHtml;
+            }
+        }
+    });
+// === [#HEX:F.06.77.00] END ===
+}
+// === [#HEX:F.04.37F.00] END ===
+
+// === [#HEX:F.04.380.00] START | name: enterScriptoriumWithTalentum | lines: 14 ===
+// @calls: [#HEX:B.01.16.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.6E.00] | @calledBy: none
+function enterScriptoriumWithTalentum() {
+    var costVal = (window.currentScriptoriumDashboard && window.currentScriptoriumDashboard.entryCostTalentum) ? window.currentScriptoriumDashboard.entryCostTalentum : 5;
+    if (!confirm('Belépsz a Szkriptóriumba ' + costVal + ' Tálentumért?')) return;
+    showLoading('Belépés a Szkriptóriumba...');
+// === [#HEX:F.06.78.00] START | name: callBackend | lines: 9 ===
+// @calls: [#HEX:B.01.16.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00] | @calledBy: none
+    callBackend('SCR_enterScriptorium', [], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Sikertelen belépés'), 'Szkriptórium');
+            return;
+        }
+        uiAlert(res.message || 'Belépve a Szkriptóriumba!', 'Szkriptórium');
+        refreshScriptoriumDashboard();
+    });
+// === [#HEX:F.06.78.00] END ===
+}
+// === [#HEX:F.04.380.00] END ===
+
+// === [#HEX:F.04.381.00] START | name: hireScriptoriumAiHelper | lines: 15 ===
+// @calls: [#HEX:B.01.17.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37D.00], [#HEX:F.04.37F.00], [#HEX:F.06.6E.00] | @calledBy: none
+function hireScriptoriumAiHelper() {
+    var costVal = (window.currentScriptoriumDashboard && window.currentScriptoriumDashboard.helperCostCredit) ? window.currentScriptoriumDashboard.helperCostCredit : 50;
+    if (!confirm('Felbérelsz egy Szkriptórium AI Segítőt ' + costVal + ' Kalózkreditért?')) return;
+    showLoading('AI Segítő hívása...');
+// === [#HEX:F.06.79.00] START | name: callBackend | lines: 10 ===
+// @calls: [#HEX:B.01.17.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37D.00], [#HEX:F.04.37F.00] | @calledBy: none
+    callBackend('SCR_hireAiHelper', [], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Sikertelen bérlés'), 'Szkriptórium');
+            return;
+        }
+        _appendScriptoriumHelperMsg('ai', res.message || 'Csatlakoztam hozzád! Mondd el, min dolgozunk.');
+        uiAlert(res.message || 'AI Segítő felbérelve!', 'Szkriptórium');
+        refreshScriptoriumDashboard();
+    });
+// === [#HEX:F.06.79.00] END ===
+}
+// === [#HEX:F.04.381.00] END ===
+
+// === [#HEX:F.04.382.00] START | name: saveScriptoriumProject | lines: 38 ===
+// @calls: [#HEX:B.01.18.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.6E.00] | @calledBy: none
+function saveScriptoriumProject(promoteToPapat) {
+    var idEl = document.getElementById('scr-proj-id');
+    var titleEl = document.getElementById('scr-proj-title');
+    var modeEl = document.getElementById('scr-proj-mode');
+    var fbEl = document.getElementById('scr-proj-feedback');
+    var kjkEl = document.getElementById('scr-proj-kjk');
+    var mapEl = document.getElementById('scr-proj-map-locs');
+    var draftEl = document.getElementById('scr-proj-draft');
+
+    var title = titleEl ? titleEl.value.trim() : '';
+    if (!title) {
+        uiAlert('Add meg a tervezet címét!', 'Szkriptórium');
+        return;
+    }
+    if (promoteToPapat && !confirm('Előkészítetted a művet és beküldöd AI Papátnak teljes szerkesztésre?')) return;
+
+    var payload = {
+        workId: idEl ? idEl.value.trim() : '',
+        title: title,
+        mode: modeEl ? modeEl.value : 'beta_refine',
+        beta_feedback_notes: fbEl ? fbEl.value : '',
+        kjk_branches: kjkEl ? kjkEl.value : '',
+        map_first_locations: mapEl ? mapEl.value : '',
+        story_draft: draftEl ? draftEl.value : '',
+        promote_to_papat: Boolean(promoteToPapat)
+    };
+    showLoading(promoteToPapat ? 'Továbbítás AI Papátnak...' : 'Szkriptórium tervezet mentése...');
+// === [#HEX:F.06.7A.00] START | name: callBackend | lines: 10 ===
+// @calls: [#HEX:B.01.18.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00] | @calledBy: none
+    callBackend('SCR_saveScriptoriumProject', [payload], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Mentési hiba: ' + (res && res.error ? res.error : 'Ismeretlen hiba'), 'Szkriptórium');
+            return;
+        }
+        if (idEl && res.workId) idEl.value = res.workId;
+        uiAlert(res.message || 'Mentve!', 'Szkriptórium');
+        refreshScriptoriumDashboard();
+    });
+// === [#HEX:F.06.7A.00] END ===
+}
+// === [#HEX:F.04.382.00] END ===
+
+// === [#HEX:F.04.383.00] START | name: submitAbrigoSegment | lines: 27 ===
+// @calls: [#HEX:B.01.19.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.6E.00] | @calledBy: none
+function submitAbrigoSegment() {
+    var regEl = document.getElementById('scr-abrigo-region');
+    var titleEl = document.getElementById('scr-abrigo-title');
+    var descEl = document.getElementById('scr-abrigo-desc');
+    var gcsEl = document.getElementById('scr-abrigo-gcs');
+    var title = titleEl ? titleEl.value.trim() : '';
+    if (!title) {
+        uiAlert('Add meg az Abrigo szegmens címét!', 'Abrigo Világfejlesztés');
+        return;
+    }
+    var payload = {
+        regionCode: regEl ? regEl.value : 'ABR-01',
+        title: title,
+        description: descEl ? descEl.value.trim() : '',
+        gcsUri: gcsEl ? gcsEl.value.trim() : ''
+    };
+    showLoading('Abrigo világfejlesztési javaslat beküldése...');
+// === [#HEX:F.06.7B.00] START | name: callBackend | lines: 9 ===
+// @calls: [#HEX:B.01.19.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00] | @calledBy: none
+    callBackend('SCR_submitAbrigoSegment', [payload], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Sikertelen beküldés'), 'Abrigo Világfejlesztés');
+            return;
+        }
+        uiAlert(res.message || 'Beküldve Monk elbírálásra!', 'Abrigo Világfejlesztés');
+        refreshScriptoriumDashboard();
+    });
+// === [#HEX:F.06.7B.00] END ===
+}
+// === [#HEX:F.04.383.00] END ===
+
+// === [#HEX:F.04.384.00] START | name: canonizeAbrigoSegment | lines: 15 ===
+// @calls: [#HEX:B.01.1A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.37F.00], [#HEX:F.06.77.00]
+function canonizeAbrigoSegment(artifactId, decision) {
+    var msg = (decision === 'reject') ? 'Visszaküldöd átdolgozásra?' : 'Kanonizálod ezt az Abrigo térképszegmenst? (Kanonizálás után más nem írhatja felül!)';
+    if (!confirm(msg)) return;
+    var note = prompt('Monk megjegyzés (opcionális):', '') || '';
+    showLoading('Monk kanonizálás folyamatban...');
+// === [#HEX:F.06.7C.00] START | name: callBackend | lines: 9 ===
+// @calls: [#HEX:B.01.1A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00] | @calledBy: none
+    callBackend('SCR_canonizeAbrigoSegment', [artifactId, decision, note], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Nincs Monk jogosultság'), 'Abrigo Kanonizálás');
+            return;
+        }
+        uiAlert(res.message || 'Kanonizálva!', 'Abrigo Kanonizálás');
+        refreshScriptoriumDashboard();
+    });
+// === [#HEX:F.06.7C.00] END ===
+}
+// === [#HEX:F.04.384.00] END ===
+
+// === [#HEX:F.04.385.00] START | name: openScriptoriumKrystStudio | lines: 7 ===
+// @calls: [#HEX:F.05.8D.00] | @calledBy: none
+function openScriptoriumKrystStudio() {
+    var idEl = document.getElementById('scr-proj-id');
+    var wid = (idEl && idEl.value.trim()) ? idEl.value.trim() : 'SCR_DRAFT';
+    if (typeof openKrystSyncStudioModal === 'function') {
+        openKrystSyncStudioModal('?workId=' + encodeURIComponent(wid) + '&mode=scriptorium_beta');
+    }
+}
+// === [#HEX:F.04.385.00] END ===
+
+// === [#HEX:F.04.386.00] START | name: openScriptoriumMapGenerator | lines: 12 ===
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.05.8F.00] | @calledBy: none
+function openScriptoriumMapGenerator() {
+    var idEl = document.getElementById('scr-proj-id');
+    var regEl = document.getElementById('scr-abrigo-region');
+    var wid = (idEl && idEl.value.trim()) ? idEl.value.trim() : 'SCR_DRAFT';
+    var reg = regEl ? regEl.value : 'ABR-01';
+    var q = '?mode=abrigo_world&workId=' + encodeURIComponent(wid) + '&region=' + encodeURIComponent(reg);
+    if (typeof openKrystMapWorkshopModal === 'function') {
+        openKrystMapWorkshopModal(q);
+    } else if (typeof resolveKrystFrontendAppUrl === 'function') {
+        window.open(resolveKrystFrontendAppUrl('KrystMapGenerator', q), '_blank');
+    }
+}
+// === [#HEX:F.04.386.00] END ===
+
+// === [#HEX:F.04.387.00] START | name: sendScriptoriumHelperChat | lines: 15 ===
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.37D.00], [#HEX:F.06.6E.00] | @calledBy: none
+function sendScriptoriumHelperChat() {
+    var inp = document.getElementById('scr-helper-chat-input');
+    if (!inp) return;
+    var msg = String(inp.value || '').trim();
+    if (!msg) return;
+    inp.value = '';
+    _appendScriptoriumHelperMsg('user', msg);
+    var titleEl = document.getElementById('scr-proj-title');
+    var modeEl = document.getElementById('scr-proj-mode');
+    var ctx = '[Szkriptórium AI Segítő | Mód: ' + (modeEl ? modeEl.value : 'beta_refine') + (titleEl && titleEl.value ? (' | Tervezet: ' + titleEl.value) : '') + '] ';
+// === [#HEX:F.06.7D.00] START | name: callBackend | lines: 4 ===
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.37D.00] | @calledBy: none
+    callBackend('handleNPCInteraction', ['scriptorium_helper', 'CHAT', ctx + msg], function (res) {
+        var reply = (res && res.npcResponse) ? res.npcResponse : 'A Szkriptórium Segítő javaslata: rögzítsd a kulcshelyszíneket és KJK elágazásokat, így folyamatosan nő a Letmester és Térképész képzettséged!';
+        _appendScriptoriumHelperMsg('ai', reply);
+    });
+// === [#HEX:F.06.7D.00] END ===
+}
+// === [#HEX:F.04.387.00] END ===
 window.closeMonasteryWorkbenchModal = closeMonasteryWorkbenchModal;
 
 // === [#HEX:F.04.30B.00] START | name: openMonasteryForumModal | lines: 5 ===
@@ -39258,7 +39636,7 @@ window.registerPwaServiceWorker = registerPwaServiceWorker;
 // ==========================================================================
 
 // === [#HEX:F.04.31E.00] START | name: resolveKrystFrontendAppUrl | lines: 13 ===
-// @calls: none | @calledBy: [#HEX:F.04.321.00], [#HEX:F.04.322.00], [#HEX:F.04.323.00], [#HEX:F.04.362.00], [#HEX:F.05.8D.00]
+// @calls: none | @calledBy: [#HEX:F.04.321.00], [#HEX:F.04.322.00], [#HEX:F.04.323.00], [#HEX:F.04.362.00], [#HEX:F.04.386.00]
 function resolveKrystFrontendAppUrl(folderName, extraQuery) {
     var token = localStorage.getItem('session_token') || '';
     var lang = (typeof currentLanguage !== 'undefined' && currentLanguage) ? currentLanguage : (localStorage.getItem('selectedLanguage') || 'hu');
@@ -39298,7 +39676,7 @@ function syncKrystIframeHostContext(iframeEl, moduleKey) {
 window.syncKrystIframeHostContext = syncKrystIframeHostContext;
 
 // === [#HEX:F.05.8D.00] START | name: openKrystSyncStudioModal | lines: 18 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.325.00], [#HEX:F.04.374.00], [#HEX:F.04.37A.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.325.00], [#HEX:F.04.374.00], [#HEX:F.04.37A.00], [#HEX:F.04.385.00], [#HEX:F.04.C8.00]
 function openKrystSyncStudioModal(extraQuery) {
     var modal = document.getElementById('kryst-sync-studio-modal');
     var iframe = document.getElementById('kryst-sync-studio-iframe');
@@ -39378,7 +39756,7 @@ function openKrystSyncStudioNewTab() {
 window.openKrystSyncStudioNewTab = openKrystSyncStudioNewTab;
 
 // === [#HEX:F.05.8F.00] START | name: openKrystMapWorkshopModal | lines: 18 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: none
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.386.00]
 function openKrystMapWorkshopModal(extraQuery) {
     var modal = document.getElementById('kryst-map-workshop-modal');
     var iframe = document.getElementById('kryst-map-workshop-iframe');

@@ -49,7 +49,7 @@ window.preloadPageTemplate = preloadPageTemplate;
 var _universalLoadingWatchdog = null;
 
 // === [#HEX:F.04.01.00] START | name: showUniversalLoading | lines: 34 ===
-// @calls: [#HEX:F.04.03.00], [#HEX:F.04.13.00], [#HEX:F.06.0A.00] | @calledBy: [#HEX:F.04.134.00], [#HEX:F.04.64.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.03.00], [#HEX:F.04.13.00], [#HEX:F.06.0A.00] | @calledBy: [#HEX:F.04.134.00], [#HEX:F.04.64.00]
 function showUniversalLoading(statusText, customPhrases) {
     if (typeof requestLandscapeAndFullscreen === 'function') {
         requestLandscapeAndFullscreen();
@@ -103,7 +103,7 @@ function updateUniversalLoadingProgress(percent, statusText) {
 window.updateUniversalLoadingProgress = updateUniversalLoadingProgress;
 
 // === [#HEX:F.04.03.00] START | name: hideUniversalLoading | lines: 46 ===
-// @calls: [#HEX:F.04.0E.00], [#HEX:F.04.14.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.01.00], [#HEX:F.04.156.00], [#HEX:F.04.17F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.0E.00], [#HEX:F.04.14.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.01.00], [#HEX:F.04.156.00], [#HEX:F.04.17F.00], [#HEX:F.04.FC.00]
 function hideUniversalLoading(completionText, delayMs, force) {
     if (!force) {
         // Ha az aktív céloldal a 3D Kikötő és a 3D modell még töltődik a háttérben, a betöltő aktív marad
@@ -195,7 +195,7 @@ window._hasPreloadedUserData = false;
 var _userDataPreloadCallbacks = [];
 
 // === [#HEX:F.04.05.00] START | name: preloadUserBaseData | lines: 52 ===
-// @calls: [#HEX:B.03.15.00], [#HEX:F.03.03.00], [#HEX:F.04.06.00], [#HEX:F.06.00.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.178.00], [#HEX:F.04.64.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.03.15.00], [#HEX:F.03.03.00], [#HEX:F.04.06.00], [#HEX:F.06.00.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.178.00], [#HEX:F.04.64.00]
 function preloadUserBaseData(user, onComplete) {
     if (typeof onComplete === 'function') {
         _userDataPreloadCallbacks.push(onComplete);
@@ -678,7 +678,7 @@ var clockworkEngine = (function () {
         },
 // === [#HEX:F.04.13.00] END ===
 // === [#HEX:F.04.14.00] START | name: stop | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.03.00], [#HEX:F.04.C8.00], [#HEX:F.05.20.00], [#HEX:F.0C.15.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.03.00], [#HEX:F.05.20.00], [#HEX:F.0C.15.00], [#HEX:F.0C.4D.00]
         stop: function () {
             if (animFrameId) {
                 cancelAnimationFrame(animFrameId);
@@ -692,7 +692,7 @@ var clockworkEngine = (function () {
 window.ClockworkEngine = clockworkEngine;
 
 // === [#HEX:F.04.15.00] START | name: warmup3DHarborAssets | lines: 26 ===
-// @calls: [#HEX:F.04.00.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.178.00], [#HEX:F.04.64.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.00.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.178.00], [#HEX:F.04.64.00]
 function warmup3DHarborAssets() {
     if (window._hasWarmedUp3DHarbor) return;
     window._hasWarmedUp3DHarbor = true;
@@ -1102,7 +1102,7 @@ var HexEngine = (function () {
             },
 // === [#HEX:F.04.1E.00] END ===
 // === [#HEX:F.04.1F.00] START | name: clear | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.C8.00], [#HEX:F.04.FA.00], [#HEX:F.0C.16.00]
+// @calls: none | @calledBy: [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.FA.00], [#HEX:F.0C.16.00], [#HEX:F.0C.1F.00]
             clear: function () {
                 _cache = {};
             }
@@ -1187,7 +1187,7 @@ var HexEngine = (function () {
         dispatcher: {
             handlers: {},
 // === [#HEX:F.01.00.00] START | name: register | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.10.00], [#HEX:F.04.17E.00], [#HEX:F.04.C8.00], [#HEX:F.09.08.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.10.00], [#HEX:F.04.17E.00], [#HEX:F.09.08.00], [#HEX:F.09.0D.00]
             register: function (hexId, handler) {
                 this.handlers[hexId] = handler;
             },
@@ -1649,7 +1649,7 @@ function login() {
 // === [#HEX:F.01.0F.00] END ===
 
 // === [#HEX:F.04.64.00] START | name: initializeApp | lines: 83 ===
-// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.01.00], [#HEX:F.04.05.00], [#HEX:F.04.15.00], [#HEX:F.04.B3.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.0B.00], [#HEX:F.01.0C.00], [#HEX:F.01.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.01.00], [#HEX:F.04.05.00], [#HEX:F.04.15.00], [#HEX:F.04.B3.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.0B.00], [#HEX:F.01.0C.00], [#HEX:F.01.0F.00]
 function initializeApp(user) {
     if (typeof showUniversalLoading === 'function') {
         showUniversalLoading("sot_preload_island");
@@ -1702,7 +1702,7 @@ function initializeApp(user) {
 
     // --- ALOLDALAK PREPOZÍCIONÁLÁSA ÉS ÁTIRÁNYÍTÁS ---
 // === [#HEX:F.04.B3.00] START | name: preloadAllSubpages | lines: 31 ===
-// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.D3.00], [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.178.00], [#HEX:F.04.64.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.D3.00], [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.178.00], [#HEX:F.04.64.00]
     preloadAllSubpages(function () {
         console.log("⚓ Minden aloldal prepozícionálva a memóriában!");
         if (window.pendingMarketingData) {
@@ -5728,7 +5728,7 @@ function runTaverna3DModule(THREE, OrbitControls, GLTFLoader) {
         camPos: new THREE.Vector3(-0.6, 2.2, 4.8),
         lookAt: new THREE.Vector3(-0.6, 1.6, 7.95),
 // === [#HEX:F.04.70.00] START | name: action | lines: 8 ===
-// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.06.55.00]
+// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:B.01.00.00], [#HEX:B.01.03.00], [#HEX:B.01.05.00], [#HEX:B.01.07.00], [#HEX:B.02.0B.00]
         action: function () {
             var modal = document.getElementById('taverna-kikoto-confirm-modal');
             if (modal) {
@@ -18502,7 +18502,7 @@ function finalizeMonkUpload() {
 // === [#HEX:F.04.81.00] END ===
 
 // === [#HEX:F.05.07.00] START | name: closeMonkPinModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.C8.00], [#HEX:F.05.29.00]
+// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.05.29.00]
 function closeMonkPinModal() {
     document.getElementById('monk-pin-modal').style.display = 'none';
     pinCallback = null;
@@ -20923,7 +20923,7 @@ function closeUniversalNPCChat() {
 // === [#HEX:F.04.8B.00] END ===
 
 // === [#HEX:F.05.0A.00] START | name: closeQuizBookModal | lines: 24 ===
-// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.89.00], [#HEX:F.04.C8.00], [#HEX:F.05.0B.00], [#HEX:F.05.29.00]
+// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.89.00], [#HEX:F.05.0B.00], [#HEX:F.05.29.00], [#HEX:F.06.2A.00]
 function closeQuizBookModal() {
     var modal = document.getElementById('quiz-book-modal');
     if (!modal) return;
@@ -23462,8 +23462,8 @@ function displayInReader(htmlContent) {
 // === [#HEX:F.07.0B.00] END ===
 
 // 1. HAJÓNAPLÓ OLVASÓ (Biztos módszer: getLogEntry + Kliens oldali HTML)
-// === [#HEX:F.04.C8.00] START | name: openLogReader | lines: 15683 | action: 'RETURN_TO_SHIP' ===
-// @calls: [#HEX:A.06.10.08], [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
+// === [#HEX:F.04.C8.00] START | name: openLogReader | lines: 3581 ===
+// @calls: [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00], [#HEX:B.02.08.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
 function openLogReader(logId) {
     if (!logId) return;
     console.log(`Napló olvasásának indítása: ${logId}`);
@@ -26955,8 +26955,8 @@ function triggerAgentAnalysis(workId) {
 // === [#HEX:F.04.F6.00] END ===
 
 // --- PAPÁT REPORT MEGJELENÍTŐ LOGIKA ---
-// === [#HEX:F.05.11.00] START | name: openPapatReportModal | lines: 68 ===
-// @calls: [#HEX:F.04.1EE.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C8.00]
+// === [#HEX:F.05.11.00] START | name: openPapatReportModal | lines: 199 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.372.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C8.00]
 function openPapatReportModal(workId) {
     if (!window.currentMonasteryWorks) {
         uiAlert("Hiba: Nem találhatóak a művek a memóriában. Frissítsd a listát!", "Rendszerhiba");
@@ -27018,17 +27018,218 @@ function openPapatReportModal(workId) {
     html += "<h4>📝 Összefoglaló:</h4>";
     html += "<p style='font-style: italic; border-left: 3px solid #8e44ad; padding-left: 10px; color: #555;'>" + (report.summary || 'Nincs összefoglaló.') + "</p>";
 
+// === [#HEX:F.04.372.00] START | name: _esc | lines: 136 ===
+// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.11.00]
+    var _esc = function (val) {
+        return String(val === undefined || val === null ? '' : val)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    };
+
     html += "<h4>⚖️ Kritikai Visszajelzés:</h4>";
-    html += "<p>" + (report.feedback || 'Nincs visszajelzés.') + "</p>";
+    html += "<p>" + _esc(report.feedback || 'Nincs visszajelzés.') + "</p>";
+
+    var journey = (foundWork.checklist && foundWork.checklist.crystal_journey_state && typeof foundWork.checklist.crystal_journey_state === 'object')
+        ? foundWork.checklist.crystal_journey_state
+        : {};
+    var overrides = (journey.author_overrides && typeof journey.author_overrides === 'object')
+        ? journey.author_overrides
+        : {};
+
+    html += "<div style='margin-top:16px; padding:14px; border:1px solid #8e44ad; border-radius:8px; background:#f8f4fc; color:#222;'>";
+    html += "<h4 style='margin-top:0; color:#5b21b6;'>💎 Krystálykönyv Útja — Papát AI Szerkesztés, Eseménygráf &amp; 3-Szintű Szinkron</h4>";
+
+    // 1. Szerkesztői javaslatok
+    var editorialList = Array.isArray(report.editorial_suggestions) ? report.editorial_suggestions : [];
+    if (editorialList.length > 0) {
+        html += "<div style='margin-bottom:12px;'><strong>✍️ Szerkesztői javaslatok (" + editorialList.length + "):</strong><ul style='margin:6px 0 0 18px; padding:0;'>";
+        for (var ei = 0; ei < editorialList.length; ei++) {
+            var sug = editorialList[ei] || {};
+            var prioColor = (sug.priority === 'magas') ? '#dc2626' : ((sug.priority === 'alacsony') ? '#059669' : '#d97706');
+            html += "<li style='margin-bottom:5px;'><span style='display:inline-block; padding:1px 6px; border-radius:4px; background:" + prioColor + "; color:#fff; font-size:0.78em; margin-right:5px;'>" + _esc(sug.priority || 'közepes') + "</span>";
+            html += "<strong>" + _esc(sug.section || '') + "</strong> (" + _esc(sug.category || 'stílus') + "): " + _esc(sug.issue || '') + " &rarr; <em>" + _esc(sug.suggestion || '') + "</em></li>";
+        }
+        html += "</ul></div>";
+    }
+
+    // 2. Eseménygráf-térkép & Kaland / PNG Tekercs kapcsolók
+    var evGraph = (report.story_event_graph && typeof report.story_event_graph === 'object') ? report.story_event_graph : {};
+    var evNodes = Array.isArray(evGraph.nodes) ? evGraph.nodes : (Array.isArray(journey.locations) ? journey.locations : []);
+    html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #d8b4fe; border-radius:6px;'>";
+    html += "<strong>🗺️ Eseménygráf-térkép</strong> <small style='color:#6b7280;'>(Biom: " + _esc(evGraph.biome_theme || 'tengeri_steampunk') + ")</small>";
+    if (evNodes.length > 0) {
+        html += "<div style='display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0;'>";
+        for (var ni = 0; ni < evNodes.length; ni++) {
+            var nd = evNodes[ni] || {};
+            var ord = nd.order || (ni + 1);
+            var choiceTag = nd.is_choice_point ? " <span title='Választópont'>🎲</span>" : "";
+            html += "<span style='padding:4px 8px; background:#ede9fe; border:1px solid #a78bfa; border-radius:12px; font-size:0.85em;'>" + _esc(ord) + ". " + _esc(nd.name || nd.id || 'Helyszín') + choiceTag + "</span>";
+            if (ni < evNodes.length - 1) html += "<span style='color:#7c3aed; font-weight:bold;'>&rarr;</span>";
+        }
+        html += "</div>";
+    } else {
+        html += "<p style='margin:6px 0; font-size:0.85em; color:#6b7280;'>Még nincs kinyert helyszíngráf (az AI elemzés vagy a Térképgenerátor állítja elő).</p>";
+    }
+    var advChecked = journey.wants_playable_adventure ? " checked" : "";
+    var pngChecked = journey.wants_standalone_png_scroll ? " checked" : "";
+    html += "<label style='display:block; margin-top:6px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-playable-adventure'" + advChecked + "> 🎲 Végigjátszható kalandmodult kérek a történet térképére (Játékmester)</label>";
+    html += "<label style='display:block; margin-top:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-png-scroll'" + pngChecked + "> 📜 Külön kereskedhető 30 Kalózkredites kódolt PNG térképtekercset is kérek</label>";
+    html += "</div>";
+
+    // 3. 3-Szintű Szinkron & Szerzői Hangválasztó
+    var voicePlan = (report.voice_sync_plan && typeof report.voice_sync_plan === 'object') ? report.voice_sync_plan : {};
+    var activeVoiceLevel = parseInt(journey.voice_level || voicePlan.recommended_level || 2, 10) || 2;
+    var activeNarratorVoice = overrides.narrator_voice || 'berta';
+    html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #c4b5fd; border-radius:6px;'>";
+    html += "<strong>🎙️ 3-Szintű Szinkron &amp; Szerzői Hangválasztó</strong>";
+    if (voicePlan.rationale) html += "<br><small style='color:#4b5563;'>AI javaslat: " + _esc(voicePlan.rationale) + "</small>";
+    html += "<div style='display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; margin-top:8px;'>";
+    html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Szinkronszint:</label>";
+    html += "<select id='papat-choice-voice-level' style='width:100%; padding:6px; border:1px solid #a78bfa; border-radius:4px;'>";
+    html += "<option value='1'" + (activeVoiceLevel === 1 ? " selected" : "") + ">1. szint — Egyhangos felolvasás (egyetlen mesélő)</option>";
+    html += "<option value='2'" + (activeVoiceLevel === 2 ? " selected" : "") + ">2. szint — Szereplőnkénti hangok (nem/kor/habitus + szerzői módosítás)</option>";
+    html += "<option value='3'" + (activeVoiceLevel === 3 ? " selected" : "") + ">3. szint — Teljes hangjáték (szereplőhangok + zene &amp; SFX)</option>";
+    html += "</select></div>";
+    html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Alapértelmezett Mesélő / Elbeszélő hang:</label>";
+    html += "<select id='papat-choice-narrator-voice' style='width:100%; padding:6px; border:1px solid #a78bfa; border-radius:4px;'>";
+    html += "<option value='berta'" + (activeNarratorVoice === 'berta' ? " selected" : "") + ">Berta (Női meleg mesélői hang)</option>";
+    html += "<option value='imre'" + (activeNarratorVoice === 'imre' ? " selected" : "") + ">Imre (Férfi mély elbeszélői hang)</option>";
+    html += "<option value='omnivoice_custom'" + (activeNarratorVoice === 'omnivoice_custom' ? " selected" : "") + ">OmniVoice / Saját tervezett hang</option>";
+    html += "</select></div></div>";
+
+    var charSheet = Array.isArray(report.character_voice_sheet) && report.character_voice_sheet.length > 0
+        ? report.character_voice_sheet
+        : (Array.isArray(journey.characters) && journey.characters.length > 0 ? journey.characters : [{ id: 'narrator', displayName: 'Mesélő', role: 'NARRATOR', gender: 'female', ageGroup: 'young_adult', temperament: 'nyugodt', voiceMapping: { hu: activeNarratorVoice } }]);
+    var charOverrides = (overrides.character_voice_overrides && typeof overrides.character_voice_overrides === 'object') ? overrides.character_voice_overrides : {};
+    var voiceOptions = [
+        { v: 'berta', l: 'Berta (HU női)' },
+        { v: 'imre', l: 'Imre (HU férfi)' },
+        { v: 'omnivoice_custom', l: 'OmniVoice / Saját hang' },
+        { v: 'bryce', l: 'Bryce (EN)' },
+        { v: 'thorsten', l: 'Thorsten (DE)' },
+        { v: 'davefx', l: 'Davefx (ES)' },
+        { v: 'tom', l: 'Tom (FR)' }
+    ];
+    html += "<div style='margin-top:10px; overflow-x:auto;'><table style='width:100%; border-collapse:collapse; font-size:0.84em;'>";
+    html += "<thead><tr style='background:#ede9fe; text-align:left;'><th style='padding:5px;'>Szereplő</th><th style='padding:5px;'>Szerep / Habitus</th><th style='padding:5px;'>Választott hang</th></tr></thead><tbody>";
+    for (var ci = 0; ci < charSheet.length; ci++) {
+        var ch = charSheet[ci] || {};
+        var chId = String(ch.id || ('char_' + ci));
+        var curVoice = charOverrides[chId] || ch.author_selected_voice || (ch.voiceMapping && ch.voiceMapping.hu) || (ch.gender === 'female' ? 'berta' : 'imre');
+        html += "<tr style='border-top:1px solid #e5e7eb;'><td style='padding:5px;'><strong>" + _esc(ch.displayName || chId) + "</strong></td>";
+        html += "<td style='padding:5px;'>" + _esc(ch.role || 'SUPPORTING') + " &bull; " + _esc(ch.gender || '-') + " / " + _esc(ch.ageGroup || '-') + " &bull; <em>" + _esc(ch.temperament || '') + "</em></td>";
+        html += "<td style='padding:5px;'><select class='papat-char-voice-select' data-char-id='" + _esc(chId) + "' style='padding:4px; border:1px solid #cbd5e1; border-radius:4px;'>";
+        for (var vi = 0; vi < voiceOptions.length; vi++) {
+            var vo = voiceOptions[vi];
+            html += "<option value='" + _esc(vo.v) + "'" + (curVoice === vo.v ? " selected" : "") + ">" + _esc(vo.l) + "</option>";
+        }
+        html += "</select></td></tr>";
+    }
+    html += "</tbody></table></div></div>";
+
+    // 4. 3D Jelenetpromptok & Hiányzó 3D Modellek
+    var scenes3d = Array.isArray(report.scene_3d_prompts) ? report.scene_3d_prompts : [];
+    var missing3d = Array.isArray(report.missing_3d_assets) ? report.missing_3d_assets : [];
+    if (scenes3d.length > 0 || missing3d.length > 0) {
+        html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #c4b5fd; border-radius:6px;'>";
+        html += "<strong>🎬 3D Jelenetpromptok &amp; Hiányzó CC BY 4.0 Modellek</strong>";
+        if (scenes3d.length > 0) {
+            html += "<div style='display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-top:6px;'>";
+            for (var si = 0; si < scenes3d.length; si++) {
+                var sc = scenes3d[si] || {};
+                html += "<div style='padding:7px; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:5px; font-size:0.82em;'>";
+                html += "<strong>" + _esc(sc.title || sc.promptId || 'Jelenet') + "</strong><br>";
+                html += "Helyszín: <code>" + _esc(sc.environment || '') + "</code> | Kamera: <code>" + _esc(sc.camera_shot || '') + "</code><br>";
+                html += "Mozgás: " + _esc(sc.motion || '') + " | Mimika: " + _esc(sc.mimic || '') + "</div>";
+            }
+            html += "</div>";
+        }
+        if (missing3d.length > 0) {
+            html += "<div style='margin-top:8px; font-size:0.85em;'><strong>Hiányzó 3D kellékek (Meshy + Sketchfab CC BY 4.0):</strong><ul style='margin:4px 0 6px 18px; padding:0;'>";
+            for (var mi = 0; mi < missing3d.length; mi++) {
+                var ma = missing3d[mi] || {};
+                html += "<li>" + _esc(ma.name || '') + " (" + _esc(ma.category || 'prop') + ") — keresőszó: <code>" + _esc(ma.search_query_en || '') + "</code></li>";
+            }
+            html += "</ul>";
+            html += "<button type='button' class='btn' style='background:#0f766e; border:1px solid #14b8a6; color:#fff; padding:6px 10px; font-size:0.85em;' onclick=\"window.open('http://127.0.0.1:5324/', '_blank')\">📦 3D Modell Kereső Stúdió megnyitása (5324)</button></div>";
+        }
+// === [#HEX:F.04.372.00] END ===
+        html += "</div>";
+    }
+// === [#HEX:F.05.11.00] END ===
+
+    // 5. Akciógombok
+    html += "<div style='display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;'>";
+    html += "<button type='button' id='papat-save-crystal-choices-btn' class='btn' style='background:#6d28d9; border:1px solid #ddd6fe; color:#fff;'>💾 Szerzői beállítások mentése</button>";
+    html += "<button type='button' id='papat-open-kryst-studio-btn' class='btn' style='background:#1e1b4b; border:1px solid #c084fc; color:#f3e8ff;'>🎙️💎 Megnyitás a LET.kryst Stúdióban</button>";
+    html += "</div></div>";
+
+// === [#HEX:F.04.373.00] START | name: savePapatCrystalChoices | lines: 32 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+    window.savePapatCrystalChoices = function (targetWorkId) {
+        var voiceLvlEl = document.getElementById('papat-choice-voice-level');
+        var narratorEl = document.getElementById('papat-choice-narrator-voice');
+        var advEl = document.getElementById('papat-choice-playable-adventure');
+        var pngEl = document.getElementById('papat-choice-png-scroll');
+        var charSelects = document.querySelectorAll('#papat-report-content .papat-char-voice-select');
+        var charVoiceOverrides = {};
+        for (var idx = 0; idx < charSelects.length; idx++) {
+            var sel = charSelects[idx];
+            var cid = sel.getAttribute('data-char-id');
+            if (cid) charVoiceOverrides[cid] = sel.value;
+        }
+        var payload = {
+            voice_level: voiceLvlEl ? (parseInt(voiceLvlEl.value, 10) || 2) : 2,
+            narrator_voice: narratorEl ? narratorEl.value : 'berta',
+            character_voice_overrides: charVoiceOverrides,
+            wants_playable_adventure: advEl ? Boolean(advEl.checked) : false,
+            wants_standalone_png_scroll: pngEl ? Boolean(pngEl.checked) : false
+        };
+        showLoading("Krystálykönyv beállítások mentése...");
+// === [#HEX:F.06.72.00] START | name: callBackend | lines: 11 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00] | @calledBy: none
+        callBackend('manageWorkStatus', [targetWorkId, 'save_crystal_author_choices', payload], function (res) {
+            hideLoading();
+            if (res && res.success) {
+                if (foundWork && foundWork.checklist) {
+                    foundWork.checklist.crystal_journey_state = res.crystal_journey_state || foundWork.checklist.crystal_journey_state;
+                }
+                uiAlert(res.message || "Krystálykönyv szerzői beállítások elmentve!", "Mentve");
+            } else {
+                uiAlert("Mentési hiba: " + (res && res.error ? res.error : "Ismeretlen hiba"), "Hiba");
+            }
+        });
+// === [#HEX:F.06.72.00] END ===
+    };
+// === [#HEX:F.04.373.00] END ===
 
     document.getElementById('papat-report-content').innerHTML = html;
+    var saveBtn = document.getElementById('papat-save-crystal-choices-btn');
+    if (saveBtn) {
+        saveBtn.onclick = function () { window.savePapatCrystalChoices(workId); };
+    }
+    var studioBtn = document.getElementById('papat-open-kryst-studio-btn');
+    if (studioBtn) {
+        studioBtn.onclick = function () {
+            var vEl = document.getElementById('papat-choice-voice-level');
+            var lvl = vEl ? (parseInt(vEl.value, 10) || 2) : 2;
+            var mEl = document.getElementById('papat-report-modal');
+            if (mEl) mEl.style.display = 'none';
+            if (typeof openKrystSyncStudioModal === 'function') {
+                openKrystSyncStudioModal('?workId=' + encodeURIComponent(workId) + '&mode=author&voiceLevel=' + encodeURIComponent(lvl));
+            }
+        };
+    }
     var modal = document.getElementById('papat-report-modal');
     if (modal) modal.style.display = 'flex';
 }
-// === [#HEX:F.05.11.00] END ===
+// === [#HEX:F.04.C8.00] END ===
 
 // === [#HEX:F.05.12.00] START | name: closePapatReportModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.C8.00], [#HEX:F.05.29.00]
+// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.05.29.00]
 function closePapatReportModal() {
     var modal = document.getElementById('papat-report-modal');
     if (modal) modal.style.display = 'none';
@@ -27040,7 +27241,7 @@ console.log("EOF");
 
 // === KOCSMAI HIRDETOTABLA ===
 // === [#HEX:F.04.225.00] START | name: openNoticeBoard | lines: 18 ===
-// @calls: [#HEX:B.07.B8.00], [#HEX:F.04.F8.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.69.00], [#HEX:F.04.79.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.B8.00], [#HEX:F.04.F8.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.69.00], [#HEX:F.04.79.00]
 function openNoticeBoard() {
     var modal = document.getElementById('notice-board-modal');
     if (modal) modal.style.display = 'flex';
@@ -27065,7 +27266,7 @@ function openNoticeBoard() {
 // === [#HEX:F.04.225.00] END ===
 
 // === [#HEX:F.04.F8.00] START | name: renderNoticeBoard | lines: 68 ===
-// @calls: none | @calledBy: [#HEX:F.04.225.00], [#HEX:F.04.C8.00], [#HEX:F.06.34.00]
+// @calls: none | @calledBy: [#HEX:F.04.225.00], [#HEX:F.06.34.00]
 function renderNoticeBoard(data) {
     var boardDiv = document.getElementById('notice-board-content');
     if (!boardDiv) return;
@@ -27137,7 +27338,7 @@ function renderNoticeBoard(data) {
 // === [#HEX:F.04.F8.00] END ===
 
 // === [#HEX:F.04.F9.00] START | name: reloadCopiesPage | lines: 6 ===
-// @calls: [#HEX:F.04.FC.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.FC.00], [#HEX:F.07.02.00] | @calledBy: none
 function reloadCopiesPage() {
     var modal = document.getElementById('universal-npc-modal');
     if (modal) modal.style.display = 'none';
@@ -27193,7 +27394,7 @@ function openToborzoBarakk() {
 // === [#HEX:F.04.FA.00] END ===
 
 // === [#HEX:F.09.09.00] START | name: switchToborzoTab | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.FA.00]
+// @calls: none | @calledBy: [#HEX:F.04.FA.00]
 function switchToborzoTab(tab) {
     document.getElementById('toborzo-tab-munkavallalo').style.display = (tab === 'munkavallalo') ? 'block' : 'none';
     document.getElementById('toborzo-tab-kapitany').style.display = (tab === 'kapitany') ? 'block' : 'none';
@@ -27504,7 +27705,7 @@ function submitBulkCrewAssignment(shipId) {
 // === [#HEX:F.04.FD.00] END ===
 
 // === [#HEX:F.04.FE.00] START | name: assignToRole | lines: 23 ===
-// @calls: [#HEX:B.03.16.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.03.16.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: none
 function assignToRole(shipId, role) {
     var targetEmail = prompt("Kit szeretnél beosztani a(z) " + role + " pozícióra ezen a hajón?\\n\\nÍrd be a zsoldos/játékos email címét. Ha SAJÁT MAGADAT akarod beosztani, hagyd üresen a mezőt!", "");
 
@@ -27531,7 +27732,7 @@ function assignToRole(shipId, role) {
 // === [#HEX:F.04.FE.00] END ===
 
 // === [#HEX:F.04.FF.00] START | name: removeRole | lines: 20 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: none
 function removeRole(shipId, roleToClear, specificEmail) {
     var msg = specificEmail ? "Biztosan ki akarod rúgni ezt a személyt: " + specificEmail + "?" : "Biztosan ki akarod rúgni a(z) " + roleToClear + " pozíción lévő összes személyt?";
     if (!confirm(msg)) return;
@@ -27682,7 +27883,7 @@ function openHarbormasterModal() {
 window.openHarbormasterModal = openHarbormasterModal;
 
 // === [#HEX:F.05.14.00] START | name: closeHarbormasterModal | lines: 66 ===
-// @calls: [#HEX:F.02.02.00], [#HEX:F.04.108.00], [#HEX:F.04.160.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.C8.00], [#HEX:F.05.29.00]
+// @calls: [#HEX:F.02.02.00], [#HEX:F.04.108.00], [#HEX:F.04.160.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.05.29.00]
 function closeHarbormasterModal(e) {
     if (e) {
         if (e.stopPropagation) e.stopPropagation();
@@ -27753,7 +27954,7 @@ function closeHarbormasterModal(e) {
 window.closeHarbormasterModal = closeHarbormasterModal;
 
 // === [#HEX:F.04.100.00] START | name: setupHarbormasterTooltips | lines: 39 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.13.00]
+// @calls: none | @calledBy: [#HEX:F.05.13.00]
 function setupHarbormasterTooltips() {
     var svg = document.getElementById('harbormaster-interactive-svg');
     var tooltip = document.getElementById('harbormaster-tooltip');
@@ -27848,7 +28049,7 @@ function addBubbleToHarbormaster(sender, text, type, buttons) {
 window.addBubbleToHarbormaster = addBubbleToHarbormaster;
 
 // === [#HEX:F.04.102.00] START | name: handleHarbormasterChipClick | lines: 54 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00], [#HEX:F.04.106.00] | @calledBy: [#HEX:F.04.101.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00], [#HEX:F.04.106.00] | @calledBy: [#HEX:F.04.101.00]
 function handleHarbormasterChipClick(btn) {
     var replyText = btn.reply || btn.payload || btn.text;
     addBubbleToHarbormaster('Te', replyText, 'outgoing');
@@ -27931,7 +28132,7 @@ function removeHarbormasterLoader(loaderId) {
 // === [#HEX:F.04.104.00] END ===
 
 // === [#HEX:F.04.105.00] START | name: sendHarbormasterMessage | lines: 8 ===
-// @calls: [#HEX:F.04.106.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.13.00]
+// @calls: [#HEX:F.04.106.00] | @calledBy: [#HEX:F.05.13.00]
 function sendHarbormasterMessage() {
     var input = document.getElementById('harbormaster-chat-input');
     if (!input) return;
@@ -27944,7 +28145,7 @@ function sendHarbormasterMessage() {
 window.sendHarbormasterMessage = sendHarbormasterMessage;
 
 // === [#HEX:F.04.106.00] START | name: sendHarbormasterMessageText | lines: 21 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.102.00], [#HEX:F.04.105.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.102.00], [#HEX:F.04.105.00]
 function sendHarbormasterMessageText(msg) {
     addBubbleToHarbormaster('Te', msg, 'outgoing');
 
@@ -27970,7 +28171,7 @@ function sendHarbormasterMessageText(msg) {
 window.sendHarbormasterMessageText = sendHarbormasterMessageText;
 
 // === [#HEX:F.04.107.00] START | name: openHarbormasterConsole | lines: 10 ===
-// @calls: none | @calledBy: [#HEX:F.04.10A.00], [#HEX:F.04.10C.00], [#HEX:F.04.10E.00], [#HEX:F.04.110.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.10A.00], [#HEX:F.04.10C.00], [#HEX:F.04.10E.00], [#HEX:F.04.110.00]
 function openHarbormasterConsole(title, contentHtml) {
     var consolePanel = document.getElementById('harbormaster-console-panel');
     var titleEl = document.getElementById('harbormaster-console-title');
@@ -27994,7 +28195,7 @@ function closeHarbormasterConsole() {
 window.closeHarbormasterConsole = closeHarbormasterConsole;
 
 // === [#HEX:F.04.109.00] START | name: triggerHarbormasterAction | lines: 128 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:B.05.09.00], [#HEX:B.05.0B.00], [#HEX:B.05.0D.00], [#HEX:B.05.10.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:B.05.09.00], [#HEX:B.05.0B.00], [#HEX:B.05.0D.00], [#HEX:B.05.10.00] | @calledBy: none
 function triggerHarbormasterAction(monitorId) {
     // 1. Hajóbérlés (balfelso_monitor)
     if (monitorId === 'balfelso_monitor') {
@@ -28127,7 +28328,7 @@ function triggerHarbormasterAction(monitorId) {
 window.triggerHarbormasterAction = triggerHarbormasterAction;
 
 // === [#HEX:F.04.10A.00] START | name: renderRentalsConsole | lines: 21 ===
-// @calls: [#HEX:F.04.107.00], [#HEX:F.04.10B.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.109.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.107.00], [#HEX:F.04.10B.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.109.00]
 function renderRentalsConsole(buttons) {
     var html = '<div class="harbormaster-console-body-scroll"><div class="harbormaster-console-cards-grid">';
     buttons.forEach(function (btn) {
@@ -28153,7 +28354,7 @@ function renderRentalsConsole(buttons) {
 window.renderRentalsConsole = renderRentalsConsole;
 
 // === [#HEX:F.04.10B.00] START | name: executeRentFromConsole | lines: 21 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:B.05.0A.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: [#HEX:F.04.10A.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:B.05.0A.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: [#HEX:F.04.10A.00]
 function executeRentFromConsole(shipId, fee) {
 // === [#HEX:F.06.36.00] START | name: requestPin | lines: 19 ===
 // @calls: [#HEX:B.01.03.00], [#HEX:B.05.0A.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: none
@@ -28182,7 +28383,7 @@ function executeRentFromConsole(shipId, fee) {
 window.executeRentFromConsole = executeRentFromConsole;
 
 // === [#HEX:F.04.10C.00] START | name: renderMapsConsole | lines: 18 ===
-// @calls: [#HEX:F.04.107.00], [#HEX:F.04.10D.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.109.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.107.00], [#HEX:F.04.10D.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.109.00]
 function renderMapsConsole(buttons) {
     var html = '<div class="harbormaster-console-body-scroll"><div class="harbormaster-console-cards-grid">';
     buttons.forEach(function (btn) {
@@ -28205,7 +28406,7 @@ function renderMapsConsole(buttons) {
 window.renderMapsConsole = renderMapsConsole;
 
 // === [#HEX:F.04.10D.00] START | name: executeMapBuyFromConsole | lines: 21 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:B.05.11.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: [#HEX:F.04.10C.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:B.05.11.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: [#HEX:F.04.10C.00]
 function executeMapBuyFromConsole(mapRowIndex) {
 // === [#HEX:F.06.37.00] START | name: requestPin | lines: 19 ===
 // @calls: [#HEX:B.01.03.00], [#HEX:B.05.11.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: none
@@ -28234,7 +28435,7 @@ function executeMapBuyFromConsole(mapRowIndex) {
 window.executeMapBuyFromConsole = executeMapBuyFromConsole;
 
 // === [#HEX:F.04.10E.00] START | name: renderReturnRentalConsole | lines: 16 ===
-// @calls: [#HEX:F.04.107.00], [#HEX:F.04.10F.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.109.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.107.00], [#HEX:F.04.10F.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.109.00]
 function renderReturnRentalConsole(buttons) {
     var html = '<div class="harbormaster-console-body-scroll"><div class="harbormaster-console-cards-grid">';
     buttons.forEach(function (btn) {
@@ -28255,7 +28456,7 @@ function renderReturnRentalConsole(buttons) {
 window.renderReturnRentalConsole = renderReturnRentalConsole;
 
 // === [#HEX:F.04.10F.00] START | name: executeReturnFromConsole | lines: 21 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:B.05.0C.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: [#HEX:F.04.10E.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:B.05.0C.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: [#HEX:F.04.10E.00]
 function executeReturnFromConsole(shipId) {
 // === [#HEX:F.06.38.00] START | name: requestPin | lines: 19 ===
 // @calls: [#HEX:B.01.03.00], [#HEX:B.05.0C.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: none
@@ -28284,7 +28485,7 @@ function executeReturnFromConsole(shipId) {
 window.executeReturnFromConsole = executeReturnFromConsole;
 
 // === [#HEX:F.04.110.00] START | name: renderAdminConsole | lines: 20 ===
-// @calls: [#HEX:F.04.107.00], [#HEX:F.04.111.00], [#HEX:F.04.112.00] | @calledBy: [#HEX:F.04.109.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.107.00], [#HEX:F.04.111.00], [#HEX:F.04.112.00] | @calledBy: [#HEX:F.04.109.00]
 function renderAdminConsole() {
     var html = '<div class="harbormaster-console-body-scroll">';
     html += '<div class="harbormaster-form-group">';
@@ -28310,7 +28511,7 @@ window.renderAdminConsole = renderAdminConsole;
 
 var _currentAdminType = null;
 // === [#HEX:F.04.111.00] START | name: showAdminForm | lines: 20 ===
-// @calls: none | @calledBy: [#HEX:F.04.110.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.110.00]
 function showAdminForm(type) {
     _currentAdminType = type;
     var container = document.getElementById('harbormaster-admin-form-container');
@@ -28335,7 +28536,7 @@ function showAdminForm(type) {
 window.showAdminForm = showAdminForm;
 
 // === [#HEX:F.04.112.00] START | name: submitAdminForm | lines: 36 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:B.05.0F.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: [#HEX:F.04.110.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:B.05.0F.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00] | @calledBy: [#HEX:F.04.110.00]
 function submitAdminForm() {
     var input = document.getElementById('harbormaster-admin-input');
     if (!input || !input.value.trim()) {
@@ -28407,7 +28608,7 @@ let deckExpeditionIsland = '';
 let deckExpeditionBook = '';
 
 // === [#HEX:F.03.03.00] START | name: normalizeShipData | lines: 246 ===
-// @calls: [#HEX:F.04.115.00], [#HEX:F.04.146.00] | @calledBy: [#HEX:F.03.04.00], [#HEX:F.04.05.00], [#HEX:F.04.129.00], [#HEX:F.04.C8.00], [#HEX:F.05.16.00]
+// @calls: [#HEX:F.04.115.00], [#HEX:F.04.146.00] | @calledBy: [#HEX:F.03.04.00], [#HEX:F.04.05.00], [#HEX:F.04.129.00], [#HEX:F.05.16.00], [#HEX:F.06.00.00]
 function normalizeShipData(ship, nameDict) {
     if (!ship || typeof ship !== 'object') return ship;
     nameDict = nameDict || window.toborzoNameDict || (window.toborzoMarketData && window.toborzoMarketData.nameDict) || {};
@@ -28551,7 +28752,7 @@ function normalizeShipData(ship, nameDict) {
     }
 
 // === [#HEX:F.04.115.00] START | name: addMember | lines: 32 ===
-// @calls: [#HEX:F.04.146.00] | @calledBy: [#HEX:F.03.03.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.146.00] | @calledBy: [#HEX:F.03.03.00]
     var addMember = function (rawVal, role) {
         if (!rawVal) return;
         var valStr = String(rawVal).trim();
@@ -28667,7 +28868,7 @@ var isFetchingDeckShips = false;
 var deckShipsCallbacks = [];
 
 // === [#HEX:F.03.04.00] START | name: loadDeckShips | lines: 48 ===
-// @calls: [#HEX:B.03.15.00], [#HEX:F.03.03.00], [#HEX:F.03.05.00], [#HEX:F.04.116.00], [#HEX:F.04.119.00] | @calledBy: [#HEX:F.04.117.00], [#HEX:F.04.11F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.03.15.00], [#HEX:F.03.03.00], [#HEX:F.03.05.00], [#HEX:F.04.116.00], [#HEX:F.04.119.00] | @calledBy: [#HEX:F.04.117.00], [#HEX:F.04.11F.00]
 function loadDeckShips(onComplete) {
     if (onComplete) deckShipsCallbacks.push(onComplete);
 
@@ -28691,7 +28892,7 @@ function loadDeckShips(onComplete) {
     isFetchingDeckShips = true;
 
 // === [#HEX:F.04.116.00] START | name: finishLoading | lines: 9 ===
-// @calls: [#HEX:F.03.05.00], [#HEX:F.04.119.00] | @calledBy: [#HEX:F.03.04.00], [#HEX:F.04.C8.00], [#HEX:F.06.3A.00]
+// @calls: [#HEX:F.03.05.00], [#HEX:F.04.119.00] | @calledBy: [#HEX:F.03.04.00], [#HEX:F.06.3A.00]
     var finishLoading = function (ships) {
         isFetchingDeckShips = false;
         renderDeckShipCards();
@@ -28725,7 +28926,7 @@ function loadDeckShips(onComplete) {
 // === [#HEX:F.03.04.00] END ===
 
 // === [#HEX:F.04.117.00] START | name: initFedelzetOldal | lines: 18 ===
-// @calls: [#HEX:F.01.14.00], [#HEX:F.03.04.00], [#HEX:F.04.118.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.FC.00], [#HEX:F.05.1E.00]
+// @calls: [#HEX:F.01.14.00], [#HEX:F.03.04.00], [#HEX:F.04.118.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.17F.00], [#HEX:F.04.FC.00], [#HEX:F.05.1E.00]
 function initFedelzetOldal() {
     // Háttérvideó garantált némítása
     var bgVid = document.getElementById('fedelzet-video-player');
@@ -28788,7 +28989,7 @@ function populateDeckCrewRecipients() {
     var BLOCKED_SIZE_VALUES = ['xs', 's', 'm', 'l', 'xl', 'xxl', 'true', 'false', 'undefined', 'null'];
 
 // === [#HEX:F.04.11A.00] START | name: resolveName | lines: 8 ===
-// @calls: none | @calledBy: [#HEX:F.04.119.00], [#HEX:F.04.11B.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.119.00], [#HEX:F.04.11B.00]
     var resolveName = function (emailOrName) {
         if (!emailOrName) return '';
         var raw = String(emailOrName).trim();
@@ -28800,7 +29001,7 @@ function populateDeckCrewRecipients() {
 // === [#HEX:F.04.11A.00] END ===
 
 // === [#HEX:F.04.11B.00] START | name: addRecipientOption | lines: 31 ===
-// @calls: [#HEX:F.04.11A.00] | @calledBy: [#HEX:F.04.119.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.11A.00] | @calledBy: [#HEX:F.04.119.00]
     var addRecipientOption = function (rawVal, role) {
         if (!rawVal) return;
         var valStr = String(rawVal).trim();
@@ -28897,7 +29098,7 @@ function populateDeckCrewRecipients() {
 // === [#HEX:F.04.119.00] END ===
 
 // === [#HEX:F.03.05.00] START | name: renderDeckShipCards | lines: 76 ===
-// @calls: [#HEX:F.03.06.00], [#HEX:F.03.07.00], [#HEX:F.04.119.00] | @calledBy: [#HEX:F.03.04.00], [#HEX:F.03.07.00], [#HEX:F.04.116.00], [#HEX:F.04.11F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.03.06.00], [#HEX:F.03.07.00], [#HEX:F.04.119.00] | @calledBy: [#HEX:F.03.04.00], [#HEX:F.03.07.00], [#HEX:F.04.116.00], [#HEX:F.04.11F.00]
 function renderDeckShipCards() {
     var list = document.getElementById('deck-ship-cards-list');
     if (!list) return;
@@ -28977,7 +29178,7 @@ function renderDeckShipCards() {
 // === [#HEX:F.03.05.00] END ===
 
 // === [#HEX:F.03.06.00] START | name: openDeckShipModal | lines: 11 ===
-// @calls: [#HEX:F.04.129.00] | @calledBy: [#HEX:F.03.05.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.129.00] | @calledBy: [#HEX:F.03.05.00]
 function openDeckShipModal(index) {
     if (!window.userShips || !window.userShips[index]) return;
     currentFetchedVehicles = window.userShips;
@@ -28992,7 +29193,7 @@ function openDeckShipModal(index) {
 // === [#HEX:F.03.06.00] END ===
 
 // === [#HEX:F.03.07.00] START | name: selectDeckShip | lines: 22 ===
-// @calls: [#HEX:F.03.05.00], [#HEX:F.04.119.00], [#HEX:F.04.226.00] | @calledBy: [#HEX:F.03.05.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.03.05.00], [#HEX:F.04.119.00], [#HEX:F.04.226.00] | @calledBy: [#HEX:F.03.05.00]
 function selectDeckShip(shipId, isInitial) {
     if (!window.userShips) return;
     var targetId = String(shipId || '').trim();
@@ -29018,7 +29219,7 @@ function selectDeckShip(shipId, isInitial) {
 // === [#HEX:F.03.07.00] END ===
 
 // === [#HEX:F.04.11C.00] START | name: handleDeckElementHover | lines: 47 ===
-// @calls: [#HEX:F.04.118.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.118.00] | @calledBy: none
 function handleDeckElementHover(elemId) {
     var hoverItems = {
         'tekero_gomb': {
@@ -29069,14 +29270,14 @@ function handleDeckElementHover(elemId) {
 // === [#HEX:F.04.11C.00] END ===
 
 // === [#HEX:F.04.11D.00] START | name: handleDeckElementLeave | lines: 3 ===
-// @calls: [#HEX:F.04.118.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.118.00] | @calledBy: none
 function handleDeckElementLeave() {
     setDeckScreenText('');
 }
 // === [#HEX:F.04.11D.00] END ===
 
 // === [#HEX:F.04.11E.00] START | name: handleDeckElementClick | lines: 97 ===
-// @calls: [#HEX:B.07.24.00], [#HEX:F.04.118.00], [#HEX:F.04.11F.00], [#HEX:F.04.121.00], [#HEX:F.04.124.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.24.00], [#HEX:F.04.118.00], [#HEX:F.04.11F.00], [#HEX:F.04.121.00], [#HEX:F.04.124.00] | @calledBy: none
 function handleDeckElementClick(elemId) {
     if (elemId === 'auto_gomb') {
         loadPage('tutorial_oldal');
@@ -29180,7 +29381,7 @@ function handleDeckElementClick(elemId) {
 // === [#HEX:F.04.11E.00] END ===
 
 // === [#HEX:F.04.11F.00] START | name: openDeckConsole | lines: 29 ===
-// @calls: [#HEX:F.03.04.00], [#HEX:F.03.05.00], [#HEX:F.04.119.00] | @calledBy: [#HEX:F.04.11E.00], [#HEX:F.04.C8.00], [#HEX:F.06.3B.00]
+// @calls: [#HEX:F.03.04.00], [#HEX:F.03.05.00], [#HEX:F.04.119.00] | @calledBy: [#HEX:F.04.11E.00], [#HEX:F.06.3B.00]
 function openDeckConsole(subId, titleText) {
     var panel = document.getElementById('deck-console-panel');
     var title = document.getElementById('deck-console-title');
@@ -29213,7 +29414,7 @@ function openDeckConsole(subId, titleText) {
 // === [#HEX:F.04.11F.00] END ===
 
 // === [#HEX:F.04.226.00] START | name: closeDeckConsole | lines: 6 ===
-// @calls: none | @calledBy: [#HEX:F.03.07.00], [#HEX:F.04.31A.00], [#HEX:F.04.31C.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.03.07.00], [#HEX:F.04.31A.00], [#HEX:F.04.31C.00]
 function closeDeckConsole() {
     var panel = document.getElementById('deck-console-panel');
     if (panel) {
@@ -29223,7 +29424,7 @@ function closeDeckConsole() {
 // === [#HEX:F.04.226.00] END ===
 
 // === [#HEX:F.04.31A.00] START | name: executeDeckDeparture | lines: 59 ===
-// @calls: [#HEX:B.07.C2.00], [#HEX:F.04.118.00], [#HEX:F.04.12A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.226.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.C2.00], [#HEX:F.04.118.00], [#HEX:F.04.12A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.226.00] | @calledBy: none
 function executeDeckDeparture(gameType) {
     var ship = selectedShipForDeparture || window.selectedShipForDeparture || (window.userShips && window.userShips[0]);
     if (!ship || !ship.id) {
@@ -29293,7 +29494,7 @@ function executeDeckDeparture(gameType) {
 window.executeDeckDeparture = executeDeckDeparture;
 
 // === [#HEX:F.04.31C.00] START | name: executeDeckCrewMessageSend | lines: 45 ===
-// @calls: [#HEX:B.05.01.00], [#HEX:F.04.118.00], [#HEX:F.04.226.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.05.01.00], [#HEX:F.04.118.00], [#HEX:F.04.226.00], [#HEX:F.06.6E.00] | @calledBy: none
 function executeDeckCrewMessageSend() {
     var select = document.getElementById('deck-msg-recipient-select');
     var subj = document.getElementById('deck-msg-subject-select');
@@ -29349,7 +29550,7 @@ function executeDeckCrewMessageSend() {
 window.executeDeckCrewMessageSend = executeDeckCrewMessageSend;
 
 // === [#HEX:F.04.121.00] START | name: setupDeckLogImagePreview | lines: 32 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.11E.00], [#HEX:F.04.C8.00], [#HEX:F.06.3B.00]
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.11E.00], [#HEX:F.06.3B.00]
 function setupDeckLogImagePreview() {
     var imageInput = document.getElementById('deck-log-image');
     var imagePreview = document.getElementById('deck-log-image-preview');
@@ -29385,7 +29586,7 @@ function setupDeckLogImagePreview() {
 // === [#HEX:F.04.121.00] END ===
 
 // === [#HEX:F.04.122.00] START | name: onDeckLogDateChange | lines: 10 ===
-// @calls: [#HEX:F.04.124.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.124.00] | @calledBy: none
 function onDeckLogDateChange(dateValue) {
     if (!dateValue || typeof dateValue !== 'string') return;
     dateValue = dateValue.trim();
@@ -29400,7 +29601,7 @@ function onDeckLogDateChange(dateValue) {
 window.onDeckLogDateChange = onDeckLogDateChange;
 
 // === [#HEX:F.04.123.00] START | name: getDeckLogGeoLocation | lines: 27 ===
-// @calls: none | @calledBy: [#HEX:F.04.124.00], [#HEX:F.04.C8.00], [#HEX:F.06.3C.00], [#HEX:F.06.3D.00]
+// @calls: none | @calledBy: [#HEX:F.04.124.00], [#HEX:F.06.3C.00], [#HEX:F.06.3D.00]
 function getDeckLogGeoLocation(silent) {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
@@ -29431,7 +29632,7 @@ function getDeckLogGeoLocation(silent) {
 // === [#HEX:F.04.123.00] END ===
 
 // === [#HEX:F.04.124.00] START | name: loadDeckLogEntry | lines: 196 ===
-// @calls: [#HEX:B.07.21.00], [#HEX:B.07.24.00], [#HEX:F.04.123.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.11E.00], [#HEX:F.04.122.00], [#HEX:F.04.125.00], [#HEX:F.04.126.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.21.00], [#HEX:B.07.24.00], [#HEX:F.04.123.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.11E.00], [#HEX:F.04.122.00], [#HEX:F.04.125.00], [#HEX:F.04.126.00], [#HEX:F.06.3B.00]
 function loadDeckLogEntry(entryId) {
     var entryIdInput = document.getElementById('deck-log-entry-id');
     var dateInput = document.getElementById('deck-log-date');
@@ -29637,7 +29838,7 @@ function loadDeckLogEntry(entryId) {
 // === [#HEX:F.04.124.00] END ===
 
 // === [#HEX:F.04.125.00] START | name: navigateDeckLogEntry | lines: 12 ===
-// @calls: [#HEX:F.04.124.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.124.00] | @calledBy: none
 function navigateDeckLogEntry(direction) {
     if (!window.currentDeckLogEntry) return;
     if (direction === 'prev' && window.currentDeckLogEntry.prevId) {
@@ -29653,7 +29854,7 @@ function navigateDeckLogEntry(direction) {
 // === [#HEX:F.04.125.00] END ===
 
 // === [#HEX:F.04.126.00] START | name: executeDeckSaveLogEntry | lines: 101 ===
-// @calls: [#HEX:B.07.1E.00], [#HEX:F.04.118.00], [#HEX:F.04.124.00], [#HEX:F.04.C3.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.1E.00], [#HEX:F.04.118.00], [#HEX:F.04.124.00], [#HEX:F.04.C3.00], [#HEX:F.04.F3.00] | @calledBy: none
 async function executeDeckSaveLogEntry() {
     var dateEl = document.getElementById('deck-log-date');
     var timeEl = document.getElementById('deck-log-time');
@@ -29761,7 +29962,7 @@ async function executeDeckSaveLogEntry() {
 // === [#HEX:F.04.126.00] END ===
 
 // === [#HEX:F.04.127.00] START | name: loadCompletableScrolls | lines: 28 ===
-// @calls: [#HEX:B.04.03.00], [#HEX:F.05.15.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.FC.00], [#HEX:F.05.4A.00]
+// @calls: [#HEX:B.04.03.00], [#HEX:F.05.15.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.FC.00], [#HEX:F.05.4A.00]
 function loadCompletableScrolls() {
 // === [#HEX:F.06.3F.00] START | name: callBackend | lines: 26 ===
 // @calls: [#HEX:B.04.03.00], [#HEX:F.05.15.00] | @calledBy: none
@@ -29796,7 +29997,7 @@ function loadCompletableScrolls() {
 // === [#HEX:F.04.127.00] END ===
 
 // === [#HEX:F.05.15.00] START | name: bindScrolls | lines: 17 ===
-// @calls: [#HEX:B.04.1F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.127.00], [#HEX:F.04.C8.00], [#HEX:F.06.3F.00]
+// @calls: [#HEX:B.04.1F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.127.00], [#HEX:F.06.3F.00]
 function bindScrolls(baseCode) {
     if (!confirm("Biztosan összefűzöd a tekercseket? A felhasznált fejezetek eltűnnek, és egy új Másolat jön létre!")) return;
 
@@ -29824,7 +30025,7 @@ function bindScrolls(baseCode) {
 var currentFetchedVehicles = [];
 
 // === [#HEX:F.05.16.00] START | name: openVehicleModal | lines: 27 ===
-// @calls: [#HEX:B.06.1D.00], [#HEX:F.03.03.00], [#HEX:F.04.128.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.06.1D.00], [#HEX:F.03.03.00], [#HEX:F.04.128.00], [#HEX:F.06.6E.00] | @calledBy: none
 function openVehicleModal(category) {
     var modal = document.getElementById('vehicle-modal');
     var title = document.getElementById('vehicle-modal-title');
@@ -29855,7 +30056,7 @@ function openVehicleModal(category) {
 // === [#HEX:F.05.16.00] END ===
 
 // === [#HEX:F.05.17.00] START | name: closeVehicleModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: none
 function closeVehicleModal() {
     var modal = document.getElementById('vehicle-modal');
     if (modal) modal.style.display = 'none';
@@ -29863,7 +30064,7 @@ function closeVehicleModal() {
 // === [#HEX:F.05.17.00] END ===
 
 // === [#HEX:F.04.128.00] START | name: renderVehicleList | lines: 21 ===
-// @calls: [#HEX:F.04.129.00] | @calledBy: [#HEX:F.04.129.00], [#HEX:F.04.C8.00], [#HEX:F.05.16.00]
+// @calls: [#HEX:F.04.129.00] | @calledBy: [#HEX:F.04.129.00], [#HEX:F.05.16.00]
 function renderVehicleList() {
     var body = document.getElementById('vehicle-modal-body');
     if (currentFetchedVehicles.length === 0) {
@@ -29888,7 +30089,7 @@ function renderVehicleList() {
 // === [#HEX:F.04.128.00] END ===
 
 // === [#HEX:F.04.129.00] START | name: showVehicleDetails | lines: 93 ===
-// @calls: [#HEX:F.03.03.00], [#HEX:F.04.128.00], [#HEX:F.04.13.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.03.06.00], [#HEX:F.03.12.00], [#HEX:F.04.128.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.03.03.00], [#HEX:F.04.128.00], [#HEX:F.04.13.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.03.06.00], [#HEX:F.03.12.00], [#HEX:F.04.128.00]
 function showVehicleDetails(index) {
     var v = currentFetchedVehicles[index];
     if (!v) return;
@@ -29989,7 +30190,7 @@ window.showVehicleDetails = showVehicleDetails;
 var sessionPollInterval = null;
 
 // === [#HEX:F.01.14.00] START | name: startSessionPolling | lines: 5 ===
-// @calls: [#HEX:F.01.07.00], [#HEX:F.01.08.00] | @calledBy: [#HEX:F.04.117.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.07.00], [#HEX:F.01.08.00] | @calledBy: [#HEX:F.04.117.00]
 function startSessionPolling() {
     stopSessionPolling();
     checkActiveSessionStatus(); // Első hívás azonnal
@@ -29998,7 +30199,7 @@ function startSessionPolling() {
 // === [#HEX:F.01.14.00] END ===
 
 // === [#HEX:F.01.07.00] START | name: stopSessionPolling | lines: 6 ===
-// @calls: none | @calledBy: [#HEX:F.01.08.00], [#HEX:F.01.14.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.01.08.00], [#HEX:F.01.14.00]
 function stopSessionPolling() {
     if (sessionPollInterval) {
         clearInterval(sessionPollInterval);
@@ -30008,7 +30209,7 @@ function stopSessionPolling() {
 // === [#HEX:F.01.07.00] END ===
 
 // === [#HEX:F.01.08.00] START | name: checkActiveSessionStatus | lines: 52 ===
-// @calls: [#HEX:B.07.CA.00], [#HEX:F.01.07.00], [#HEX:F.04.12C.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.01.14.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.CA.00], [#HEX:F.01.07.00], [#HEX:F.04.12C.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.01.14.00]
 function checkActiveSessionStatus() {
     if (!selectedShipForDeparture || typeof currentPageName === 'undefined' || currentPageName !== 'fedelzet_oldal') {
         stopSessionPolling();
@@ -30067,7 +30268,7 @@ function checkActiveSessionStatus() {
 // === [#HEX:F.01.08.00] END ===
 
 // === [#HEX:F.04.12A.00] START | name: startFishingMiniGame | lines: 4 ===
-// @calls: [#HEX:F.04.12C.00], [#HEX:F.04.1EE.00] | @calledBy: [#HEX:F.04.31A.00], [#HEX:F.04.C8.00], [#HEX:F.06.60.00]
+// @calls: [#HEX:F.04.12C.00], [#HEX:F.04.1EE.00] | @calledBy: [#HEX:F.04.31A.00], [#HEX:F.06.60.00]
 function startFishingMiniGame() {
     uiAlert("A Hártyahalászat elindult!", "Horgászat");
     loadGamePage({ gameType: 'Hártyahalászat' });
@@ -30075,7 +30276,7 @@ function startFishingMiniGame() {
 // === [#HEX:F.04.12A.00] END ===
 
 // === [#HEX:F.04.227.00] START | name: joinPvpDefense | lines: 3 ===
-// @calls: [#HEX:F.04.1EE.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.1EE.00] | @calledBy: none
 function joinPvpDefense() {
     uiAlert("Mindenki a fedélzetre! Fegyvereket tölts! (PvP Harci modul betöltése)", "Riadó");
 }
@@ -30085,7 +30286,7 @@ function joinPvpDefense() {
 
 // --- GAME OLDAL LOGIKA ---
 // === [#HEX:F.04.12C.00] START | name: loadGamePage | lines: 126 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.228.00], [#HEX:F.04.31D.00], [#HEX:F.04.FC.00], [#HEX:F.07.12.00] | @calledBy: [#HEX:F.01.08.00], [#HEX:F.04.12A.00], [#HEX:F.04.C8.00], [#HEX:F.06.41.00]
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.228.00], [#HEX:F.04.31D.00], [#HEX:F.04.FC.00], [#HEX:F.07.12.00] | @calledBy: [#HEX:F.01.08.00], [#HEX:F.04.12A.00], [#HEX:F.06.41.00]
 function loadGamePage(sessionData) {
     loadPage('game_oldal');
 
@@ -30227,7 +30428,7 @@ var GameAssetPreloader = {
 
     // Képek előtöltése (Fallback)
 // === [#HEX:F.04.12D.00] START | name: preloadImage | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.04.12F.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.12F.00]
     preloadImage: function (url) {
         if (!url || this.preloadedImages[url]) return;
         var img = new Image();
@@ -30239,7 +30440,7 @@ var GameAssetPreloader = {
 
     // Videó / Iframe előtöltése (Láthatatlan DOM elemmel)
 // === [#HEX:F.04.12E.00] START | name: preloadIframe | lines: 34 ===
-// @calls: none | @calledBy: [#HEX:F.04.12F.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.12F.00]
     preloadIframe: function (url) {
         if (!url || this.preloadedIframes[url]) return;
 
@@ -30278,7 +30479,7 @@ var GameAssetPreloader = {
 
     // Intelligens fa-elemző (Kiolvassa a következő lehetséges utakat)
 // === [#HEX:F.04.12F.00] START | name: analyzeAndPreloadNext | lines: 10 ===
-// @calls: [#HEX:F.04.12D.00], [#HEX:F.04.12E.00] | @calledBy: [#HEX:F.04.228.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.12D.00], [#HEX:F.04.12E.00] | @calledBy: [#HEX:F.04.228.00]
     analyzeAndPreloadNext: function (sessionData, currentCheckpoint) {
         if (!sessionData) return;
 
@@ -30312,7 +30513,7 @@ function playMediaSequence(mediaArray, onCompleteCallback) {
     var currentIndex = 0;
 
 // === [#HEX:F.07.10.00] START | name: playNext | lines: 38 ===
-// @calls: [#HEX:F.07.18.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.07.0F.00]
+// @calls: [#HEX:F.07.18.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.07.0F.00]
     function playNext() {
         if (currentIndex >= mediaArray.length) {
             if (onCompleteCallback) onCompleteCallback();
@@ -30358,7 +30559,7 @@ function playMediaSequence(mediaArray, onCompleteCallback) {
 // === [#HEX:F.07.0F.00] END ===
 
 // === [#HEX:F.04.228.00] START | name: renderGameCheckpoint | lines: 197 | action: 'RETURN_TO_SHIP' ===
-// @calls: [#HEX:B.07.CB.00], [#HEX:F.04.12F.00], [#HEX:F.04.131.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.12C.00], [#HEX:F.04.131.00], [#HEX:F.04.C8.00], [#HEX:F.07.11.00]
+// @calls: [#HEX:B.07.CB.00], [#HEX:F.04.12F.00], [#HEX:F.04.131.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.12C.00], [#HEX:F.04.131.00], [#HEX:F.07.11.00]
 function renderGameCheckpoint(sessionData, currentCheckpoint) {
     if (!sessionData || !sessionData.nodes) {
         console.error("Érvénytelen JSON struktúra a renderelőben!");
@@ -30529,7 +30730,7 @@ function renderGameCheckpoint(sessionData, currentCheckpoint) {
             actionsContainer.innerHTML = "<em>Videó betöltése...</em>";
             var kMedia = [{ video_url: currentNode.introVideo, fallback_image: '' }]; // Ideális esetben ez URL lesz, most csak ID van az .md-ben
 // === [#HEX:F.07.12.00] START | name: playMediaSequence | lines: 3 ===
-// @calls: [#HEX:F.04.131.00] | @calledBy: [#HEX:F.04.12C.00], [#HEX:F.04.228.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.131.00] | @calledBy: [#HEX:F.04.12C.00], [#HEX:F.04.228.00]
             playMediaSequence(kMedia, function () {
                 renderKalandjatekOptions(currentNode, sessionData, narrativeText, actionsContainer);
             });
@@ -30577,7 +30778,7 @@ function renderGameCheckpoint(sessionData, currentCheckpoint) {
 // === [#HEX:F.04.228.00] END ===
 
 // === [#HEX:F.04.131.00] START | name: renderKalandjatekOptions | lines: 53 | action: 'CONTINUE_TRAVEL_TO_LOCATION' ===
-// @calls: [#HEX:B.07.CB.00], [#HEX:F.04.1EE.00], [#HEX:F.04.228.00], [#HEX:F.04.2C1.00], [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.228.00], [#HEX:F.04.C8.00], [#HEX:F.07.12.00]
+// @calls: [#HEX:B.07.CB.00], [#HEX:F.04.1EE.00], [#HEX:F.04.228.00], [#HEX:F.04.2C1.00], [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.228.00], [#HEX:F.07.12.00]
 function renderKalandjatekOptions(currentNode, sessionData, narrativeText, actionsContainer) {
     narrativeText.textContent = currentNode.introNarrative || currentNode.narrative || "Esemény a kaland során.";
     actionsContainer.innerHTML = '';
@@ -30643,7 +30844,7 @@ function renderKalandjatekOptions(currentNode, sessionData, narrativeText, actio
 // KRYST TÉRKÉP ÉS EXPEDÍCIÓS DÖNTÉSI GRÁF MEGJELENÍTŐ
 // =====================================================================
 // === [#HEX:F.04.31D.00] START | name: renderKrystMapCheckpoint | lines: 162 ===
-// @calls: [#HEX:F.04.132.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.12C.00], [#HEX:F.04.31F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.132.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.12C.00], [#HEX:F.04.31F.00]
 function renderKrystMapCheckpoint(mapData, currentCheckpointId) {
     if (!mapData) return;
 
@@ -30825,7 +31026,7 @@ window.onDiceRollCompleted = null; // Callback a Kalandjátékhoz
 
 // Ez a függvény bármelyik kaland-gombra ráköthető!
 // === [#HEX:F.04.132.00] START | name: launchDiceRoller | lines: 35 ===
-// @calls: [#HEX:F.04.31B.00], [#HEX:F.04.F3.00], [#HEX:T.04.12.00] | @calledBy: [#HEX:F.04.31D.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.31B.00], [#HEX:F.04.F3.00], [#HEX:T.04.12.00] | @calledBy: [#HEX:F.04.31D.00]
 function launchDiceRoller(callback) {
     var minigameContainer = document.getElementById('game-minigame-container');
     var minigameFrame = document.getElementById('game-minigame-frame');
@@ -30962,7 +31163,7 @@ let kikotoAnimFrameId = null;
 let kikotoCleanupCallbacks = [];
 
 // === [#HEX:F.04.177.00] START | name: cleanupKikotoOldal | lines: 24 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: none
 function cleanupKikotoOldal() {
     kikoto3DRunning = false;
     if (kikotoAnimFrameId) {
@@ -30991,7 +31192,7 @@ function cleanupKikotoOldal() {
 window.cleanupKikotoOldal = cleanupKikotoOldal;
 
 // === [#HEX:F.05.97.00] START | name: flushPendingHarborArrivalModal | lines: 19 ===
-// @calls: [#HEX:F.05.13.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.134.00], [#HEX:F.04.156.00], [#HEX:F.04.C8.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.05.13.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.134.00], [#HEX:F.04.156.00], [#HEX:F.04.FC.00]
 function flushPendingHarborArrivalModal(delayMs) {
     if (!window._pendingHarborArrivalModal) return;
     if (typeof currentPageName !== 'undefined' && currentPageName !== 'kikoto_oldal') return;
@@ -31015,7 +31216,7 @@ function flushPendingHarborArrivalModal(delayMs) {
 window.flushPendingHarborArrivalModal = flushPendingHarborArrivalModal;
 
 // === [#HEX:F.04.134.00] START | name: initializeKikotoOldal | lines: 69 ===
-// @calls: [#HEX:F.02.0F.00], [#HEX:F.04.01.00], [#HEX:F.05.97.00], [#HEX:F.09.05.00] | @calledBy: [#HEX:F.04.114.00], [#HEX:F.04.2E.00], [#HEX:F.04.2F.00], [#HEX:F.04.C8.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:F.02.0F.00], [#HEX:F.04.01.00], [#HEX:F.05.97.00], [#HEX:F.09.05.00] | @calledBy: [#HEX:F.04.114.00], [#HEX:F.04.2E.00], [#HEX:F.04.2F.00], [#HEX:F.04.FC.00]
 function initializeKikotoOldal() {
     var canvasContainer = document.getElementById('webgl-canvas-container');
     var container2D = document.getElementById('kikoto-2d-container');
@@ -31090,7 +31291,7 @@ window.initializeKikotoOldal = initializeKikotoOldal;
 window.initKikotoOldal = initializeKikotoOldal;
 
 // === [#HEX:F.04.135.00] START | name: tryGoToDeck | lines: 11 ===
-// @calls: [#HEX:F.04.FC.00], [#HEX:F.05.1E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.FC.00], [#HEX:F.05.1E.00] | @calledBy: none
 function tryGoToDeck() {
     if (typeof openFedelzetModal === 'function') {
         openFedelzetModal();
@@ -31106,7 +31307,7 @@ function tryGoToDeck() {
 window.tryGoToDeck = tryGoToDeck;
 
 // === [#HEX:F.02.0F.00] START | name: runKikoto3DModule | lines: 4845 ===
-// @calls: [#HEX:A.06.10.08], [#HEX:B.01.03.00], [#HEX:B.03.14.00], [#HEX:B.03.15.00], [#HEX:B.03.1D.00] | @calledBy: [#HEX:F.04.134.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:A.06.10.08], [#HEX:B.01.03.00], [#HEX:B.03.14.00], [#HEX:B.03.15.00], [#HEX:B.03.1D.00] | @calledBy: [#HEX:F.04.134.00]
 function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Water) {
     kikoto3DRunning = true;
 
@@ -31188,7 +31389,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Nyelvi fordítás dinamikus lekérdezése (web_fordito.js / parent ablak alapján)
      */
 // === [#HEX:F.04.229.00] START | name: getLocalizedText | lines: 15 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.137.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.137.00]
     function getLocalizedText(langKey, fallback) {
         try {
             if (window.t && typeof window.t === 'function') {
@@ -31210,7 +31411,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Épület hover derengés / emissive kiemelés aktiválása
      */
 // === [#HEX:F.02.10.00] START | name: applyHighlight | lines: 20 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.137.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.137.00]
     function applyHighlight(meshes) {
         if (!meshes || meshes.length === 0) return;
         meshes.forEach(mesh => {
@@ -31237,7 +31438,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Épület hover derengés visszaállítása alapállapotra
      */
 // === [#HEX:F.02.02.00] START | name: removeHighlight | lines: 15 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.137.00], [#HEX:F.04.155.00], [#HEX:F.04.17C.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.137.00], [#HEX:F.04.155.00], [#HEX:F.04.17C.00], [#HEX:F.05.14.00]
     function removeHighlight(meshes) {
         if (!meshes || meshes.length === 0) return;
         meshes.forEach(mesh => {
@@ -31259,7 +31460,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Dinamikus Modál Állapot Vizsgálat (Garantálja, hogy nyitott felugró ablak esetén ne kattintsunk a színtérre)
      */
 // === [#HEX:F.05.18.00] START | name: isAnyModalOpen | lines: 24 ===
-// @calls: [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.17B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.17B.00]
     function isAnyModalOpen() {
         const modalEls = document.querySelectorAll(
             '#universal-npc-modal, #toborzo-modal, #harbormaster-modal, #fedelzet-modal, ' +
@@ -31322,7 +31523,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Kikötő interakciók azonnali inaktiválása (hover, tooltip, kattintás és orbit vezérlés semlegesítése)
      */
 // === [#HEX:F.09.07.00] START | name: deactivateKikotoInteractions | lines: 18 ===
-// @calls: [#HEX:F.02.02.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.02.02.00] | @calledBy: [#HEX:F.02.0F.00]
     function deactivateKikotoInteractions() {
         pointerDownTime = 0;
         pointerDownPos = { x: 0, y: 0 };
@@ -31508,7 +31709,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Filmes kameraközelítés és sötétedő átmenet aktiválása a kiválasztott épületre
      */
 // === [#HEX:F.04.13A.00] START | name: triggerLocationTransition | lines: 29 ===
-// @calls: [#HEX:F.04.13B.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.139.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.13B.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.139.00]
     function triggerLocationTransition(location) {
         if (isCinematicTransitioning) return;
         isCinematicTransitioning = true;
@@ -31544,7 +31745,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Cél aloldal vagy funkció meghívása a központi rendszeren keresztül
      */
 // === [#HEX:F.04.13B.00] START | name: navigateToSubpage | lines: 128 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.160.00], [#HEX:F.04.E9.00], [#HEX:F.04.FC.00], [#HEX:F.05.13.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13A.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.160.00], [#HEX:F.04.E9.00], [#HEX:F.04.FC.00], [#HEX:F.05.13.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13A.00]
     function navigateToSubpage(target) {
         const pageId = (typeof target === 'object' && target.id) ? target.id : target;
         // 0. Kikötőmester / Barba Negra egyedi multimédiás SVG modál megnyitása
@@ -31679,7 +31880,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
     window.ACTIVE_NPC_CONFIG = {};
 
 // === [#HEX:F.05.19.00] START | name: closeUniversalNPCModal | lines: 49 ===
-// @calls: [#HEX:F.02.02.00], [#HEX:F.04.160.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.22E.00], [#HEX:F.04.C8.00], [#HEX:F.05.29.00]
+// @calls: [#HEX:F.02.02.00], [#HEX:F.04.160.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.22E.00], [#HEX:F.05.29.00]
     window.closeUniversalNPCModal = function (e) {
         if (e) {
             if (e.stopPropagation) e.stopPropagation();
@@ -31732,7 +31933,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.19.00] END ===
 
 // === [#HEX:F.05.1A.00] START | name: closeToborzoModal | lines: 55 ===
-// @calls: [#HEX:F.02.02.00], [#HEX:F.04.160.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.02.02.00], [#HEX:F.04.160.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.02.0F.00]
     window.closeToborzoModal = function (e) {
         if (e) {
             if (e.stopPropagation) e.stopPropagation();
@@ -31927,7 +32128,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
     window.toborzoAvailableCrew = [];
 
 // === [#HEX:F.04.22A.00] START | name: initToborzoSvgInteractions | lines: 40 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00]
     window.initToborzoSvgInteractions = function () {
         var svg = document.getElementById('toborzo-interactive-svg');
         var tooltip = document.getElementById('toborzo-tooltip');
@@ -31971,7 +32172,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.22A.00] END ===
 
 // === [#HEX:F.04.22B.00] START | name: openToborzoConsole | lines: 22 ===
-// @calls: [#HEX:F.03.08.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.03.08.00] | @calledBy: [#HEX:F.02.0F.00]
     window.openToborzoConsole = function (type) {
         var cMunk = document.getElementById('toborzo-console-munkavallalo');
         var cKap = document.getElementById('toborzo-console-kapitany');
@@ -31997,7 +32198,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.22B.00] END ===
 
 // === [#HEX:F.04.141.00] START | name: closeToborzoConsole | lines: 19 ===
-// @calls: [#HEX:F.05.1B.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00], [#HEX:F.04.C8.00], [#HEX:F.07.13.00]
+// @calls: [#HEX:F.05.1B.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00], [#HEX:F.07.13.00]
     window.closeToborzoConsole = function () {
         var cMunk = document.getElementById('toborzo-console-munkavallalo');
         var cKap = document.getElementById('toborzo-console-kapitany');
@@ -32020,7 +32221,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.141.00] END ===
 
 // === [#HEX:F.04.142.00] START | name: hasRequiredRank | lines: 24 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.03.02.00], [#HEX:F.03.08.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.03.02.00], [#HEX:F.03.08.00]
     window.hasRequiredRank = function (playerRank, role) {
         var rankHierarchy = [
             '4. osztályú kalóz', '3. osztályú kalóz', '2. osztályú kalóz', '1. osztályú kalóz',
@@ -32073,7 +32274,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 
         if (typeof window.callBackend === 'function') {
 // === [#HEX:F.04.144.00] START | name: loadFallback | lines: 20 ===
-// @calls: [#HEX:B.03.15.00], [#HEX:F.03.08.00], [#HEX:F.04.145.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.03.15.00], [#HEX:F.03.08.00], [#HEX:F.04.145.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00]
             var loadFallback = function () {
                 window.callBackend('getToborzoData', [],
                     function (fbData) {
@@ -32124,7 +32325,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.143.00] END ===
 
 // === [#HEX:F.04.145.00] START | name: renderToborzoFullMarket | lines: 200 ===
-// @calls: [#HEX:F.04.13.00], [#HEX:F.04.14B.00], [#HEX:F.04.14C.00], [#HEX:F.04.14D.00], [#HEX:F.05.1D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00], [#HEX:F.04.144.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.13.00], [#HEX:F.04.14B.00], [#HEX:F.04.14C.00], [#HEX:F.04.14D.00], [#HEX:F.05.1D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00], [#HEX:F.04.144.00]
     window.renderToborzoFullMarket = function (data) {
         if (!data) return;
 
@@ -32328,7 +32529,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.145.00] END ===
 
 // === [#HEX:F.07.13.00] START | name: savePlayerJobStatus | lines: 57 ===
-// @calls: [#HEX:B.07.BC.00], [#HEX:F.04.141.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.BC.00], [#HEX:F.04.141.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00]
     window.savePlayerJobStatus = function () {
         var stSelect = document.getElementById('toborzo-status-select');
         var rSelect = document.getElementById('toborzo-role-select');
@@ -32389,7 +32590,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.07.13.00] END ===
 
 // === [#HEX:F.03.08.00] START | name: renderSelectedShipCrew | lines: 183 ===
-// @calls: [#HEX:F.04.142.00], [#HEX:F.04.146.00], [#HEX:F.04.147.00], [#HEX:F.05.1C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00], [#HEX:F.04.144.00], [#HEX:F.04.22B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.142.00], [#HEX:F.04.146.00], [#HEX:F.04.147.00], [#HEX:F.05.1C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00], [#HEX:F.04.144.00], [#HEX:F.04.22B.00], [#HEX:F.04.FA.00]
     window.renderSelectedShipCrew = function () {
         var select = document.getElementById('toborzo-myships-select');
         var detailsDiv = document.getElementById('toborzo-myship-details');
@@ -32579,7 +32780,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.03.08.00] END ===
 
 // === [#HEX:F.04.147.00] START | name: submitBulkCrewAssignment | lines: 51 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.03.02.00], [#HEX:F.03.08.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.03.02.00], [#HEX:F.03.08.00]
     window.submitBulkCrewAssignment = function (shipId) {
         var assignmentsMap = {
             "Kapitány": [], "Navigátor": [], "Kormányos": [], "Vitorlamester": [], "Fedélzetmester": [],
@@ -32635,7 +32836,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 
     // ─── SUBMODAL ÉS TOBORZÓBARAKK PIACI LOGIKÁK ──────────────────────────────────
 // === [#HEX:F.05.1B.00] START | name: closeToborzoSubmodals | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.141.00], [#HEX:F.04.148.00], [#HEX:F.04.14A.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.141.00], [#HEX:F.04.148.00], [#HEX:F.04.14A.00]
     window.closeToborzoSubmodals = function () {
         window._lastModalCloseTimestamp = performance.now();
         var postModal = document.getElementById('toborzo-post-job-submodal');
@@ -32646,7 +32847,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.1B.00] END ===
 
 // === [#HEX:F.05.1C.00] START | name: openPostJobSubmodal | lines: 33 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.03.08.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.03.08.00]
     window.openPostJobSubmodal = function (shipId, shipName, role) {
         var submodal = document.getElementById('toborzo-post-job-submodal');
         if (!submodal) return;
@@ -32683,7 +32884,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.1C.00] END ===
 
 // === [#HEX:F.04.148.00] START | name: submitPostJobOpening | lines: 39 ===
-// @calls: [#HEX:B.03.20.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.05.1B.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.03.20.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.05.1B.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00]
     window.submitPostJobOpening = function () {
         var shipId = document.getElementById('post-job-ship-id').value;
         var role = document.getElementById('post-job-role').value;
@@ -32726,7 +32927,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.148.00] END ===
 
 // === [#HEX:F.05.1D.00] START | name: openDirectOfferSubmodal | lines: 24 ===
-// @calls: [#HEX:F.04.149.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.149.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
     window.openDirectOfferSubmodal = function (matrozEmail, matrozName, matrozRole, matrozWage) {
         var submodal = document.getElementById('toborzo-direct-offer-submodal');
         if (!submodal) return;
@@ -32754,7 +32955,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.1D.00] END ===
 
 // === [#HEX:F.04.149.00] START | name: updateDirectOfferRolesDropdown | lines: 28 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00], [#HEX:F.05.1D.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.05.1D.00]
     window.updateDirectOfferRolesDropdown = function () {
         var shipSelect = document.getElementById('direct-offer-ship-select');
         var roleSelect = document.getElementById('direct-offer-role-select');
@@ -32786,7 +32987,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.149.00] END ===
 
 // === [#HEX:F.04.14A.00] START | name: submitDirectJobOffer | lines: 43 ===
-// @calls: [#HEX:B.07.D2.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.05.1B.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.D2.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.05.1B.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00]
     window.submitDirectJobOffer = function () {
         var targetMatrozEmail = document.getElementById('direct-offer-matroz-email').value;
         var shipSelect = document.getElementById('direct-offer-ship-select');
@@ -32833,7 +33034,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.14A.00] END ===
 
 // === [#HEX:F.04.14B.00] START | name: applyForJobOpening | lines: 29 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
     window.applyForJobOpening = function (hirdetesId) {
         if (!confirm("Biztosan jelentkezni szeretnél erre a hajós pozícióra?")) return;
 
@@ -32866,7 +33067,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.14B.00] END ===
 
 // === [#HEX:F.04.14C.00] START | name: reviewJobApplicant | lines: 30 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
     window.reviewJobApplicant = function (jelentkezesId, isApproved) {
         var actionName = isApproved ? "elfogadni és ajánlatot tenni a pozícióra" : "elutasítani ezt a jelentkezést";
         if (!confirm("Biztosan szeretnéd " + actionName + "?")) return;
@@ -32900,7 +33101,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.14C.00] END ===
 
 // === [#HEX:F.04.14D.00] START | name: respondToJobOffer | lines: 32 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
     window.respondToJobOffer = function (ajanlatId, isAccepted) {
         var promptMsg = isAccepted ?
             "Biztosan ELFOGADOD az állásajánlatot? Ezzel a szerződés azonnal megkötésre kerül, és szolgálatba lépsz a hajón!" :
@@ -33152,7 +33353,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.1F.00] END ===
 
 // === [#HEX:F.04.14F.00] START | name: fedelzetInit | lines: 91 ===
-// @calls: [#HEX:B.03.14.00], [#HEX:F.03.09.00], [#HEX:F.04.14E.00], [#HEX:F.06.00.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.03.14.00], [#HEX:F.03.09.00], [#HEX:F.04.14E.00], [#HEX:F.06.00.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00]
     window.fedelzetInit = function () {
         var loadingEl = document.getElementById('fedelzet-loading');
         if (loadingEl) loadingEl.style.display = 'flex';
@@ -33247,7 +33448,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.14F.00] END ===
 
 // === [#HEX:F.03.09.00] START | name: fedelzetSelectShip | lines: 20 ===
-// @calls: [#HEX:F.04.14E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.14F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.14E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.14F.00]
     window.fedelzetSelectShip = function (shipId, isInitial) {
         var ship = (window.fedelzetUserShips || []).find(function (s) { return s.id === shipId; });
         if (ship) {
@@ -33271,7 +33472,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.03.09.00] END ===
 
 // === [#HEX:F.04.150.00] START | name: fedelzetPrepareDeparture | lines: 61 ===
-// @calls: [#HEX:F.04.14E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.153.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.14E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.153.00]
     window.fedelzetPrepareDeparture = function (gameType) {
         window.fedelzetSelectedGameType = gameType;
         var targetInput = document.getElementById('fedelzet-departure-target');
@@ -33336,7 +33537,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.150.00] END ===
 
 // === [#HEX:F.04.151.00] START | name: fedelzetExecuteDeparture | lines: 109 ===
-// @calls: [#HEX:B.03.1D.00], [#HEX:B.07.C2.00], [#HEX:F.04.14E.00], [#HEX:F.04.152.00], [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.153.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.03.1D.00], [#HEX:B.07.C2.00], [#HEX:F.04.14E.00], [#HEX:F.04.152.00], [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.153.00]
     window.fedelzetExecuteDeparture = function () {
         var gameType = window.fedelzetSelectedGameType || 'Hártyahalászat';
         var ship = window.fedelzetSelectedShip;
@@ -33401,7 +33602,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
         }
 
 // === [#HEX:F.04.152.00] START | name: proceedWithDeparture | lines: 45 ===
-// @calls: [#HEX:B.07.C2.00], [#HEX:F.04.14E.00], [#HEX:F.04.FC.00], [#HEX:F.05.1F.00], [#HEX:F.06.00.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.151.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.C2.00], [#HEX:F.04.14E.00], [#HEX:F.04.FC.00], [#HEX:F.05.1F.00], [#HEX:F.06.00.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.151.00]
         function proceedWithDeparture() {
             if (backendCaller) {
                 backendCaller('requestDeparture', [ship.id, gameType, finalTarget],
@@ -33452,7 +33653,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.151.00] END ===
 
 // === [#HEX:F.04.153.00] START | name: fedelzetSendDeckChat | lines: 80 ===
-// @calls: [#HEX:F.04.13.00], [#HEX:F.04.14E.00], [#HEX:F.04.150.00], [#HEX:F.04.151.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.13.00], [#HEX:F.04.14E.00], [#HEX:F.04.150.00], [#HEX:F.04.151.00] | @calledBy: [#HEX:F.02.0F.00]
     window.fedelzetSendDeckChat = function () {
         var input = document.getElementById('fedelzet-deck-chat-input');
         if (!input) return;
@@ -33536,7 +33737,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.153.00] END ===
 
 // === [#HEX:F.04.154.00] START | name: fedelzetJumpToSavedState | lines: 8 ===
-// @calls: [#HEX:F.04.FC.00], [#HEX:F.05.1F.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.FC.00], [#HEX:F.05.1F.00] | @calledBy: [#HEX:F.02.0F.00]
     window.fedelzetJumpToSavedState = function () {
         window.closeFedelzetModal();
         if (window.parent && window.parent !== window && typeof window.parent.loadPage === 'function') {
@@ -33566,7 +33767,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
     ];
 
 // === [#HEX:F.01.09.00] START | name: registerDeckInteractiveElements | lines: 58 ===
-// @calls: [#HEX:F.05.1E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.156.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.05.1E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.156.00]
     function registerDeckInteractiveElements() {
         if (!scene) return;
         deckInteractiveDefs.forEach(def => {
@@ -33632,7 +33833,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Koncentrikus, kifelé terjedő animált hullámokat generál a hajók, mólók, hidak és partvonal körül.
      */
 // === [#HEX:F.03.0A.00] START | name: createBoatRipple | lines: 95 ===
-// @calls: [#HEX:A.06.10.08] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.156.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:A.06.10.08] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.156.00]
     function createBoatRipple(targetOrPos, sizeX, sizeZ, speed, intensity) {
         if (typeof speed === 'undefined') speed = 1.0;
         if (typeof intensity === 'undefined') intensity = 1.0;
@@ -33732,7 +33933,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 
     // 1. Háromdimenziós Tér Inicializálása
 // === [#HEX:F.04.155.00] START | name: init | lines: 161 ===
-// @calls: [#HEX:F.01.22.00], [#HEX:F.02.02.00], [#HEX:F.02.03.00], [#HEX:F.02.04.00], [#HEX:F.04.137.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.11.00], [#HEX:F.04.20C.00], [#HEX:F.04.266.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.22.00], [#HEX:F.02.02.00], [#HEX:F.02.03.00], [#HEX:F.02.04.00], [#HEX:F.04.137.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.11.00], [#HEX:F.04.20C.00], [#HEX:F.04.266.00]
     function init() {
         const container = document.getElementById('webgl-canvas-container');
 
@@ -33898,7 +34099,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 
     // Standard Fényforrások (Alapbeállítások: Napfény 1.0, Dőlésszög 900, Hemi 1.6, Ambient 0.7, IBL 1.0, Köd 0.002)
 // === [#HEX:F.02.03.00] START | name: setupLighting | lines: 31 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.155.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.155.00]
     function setupLighting() {
         // Félgömb / Szórt Égbolt Fény (felül égkék, alul meleg föld/tenger tónus - Hemi: 1.6)
         const hemiLight = new THREE.HemisphereLight(0xffffff, 0x3d4a36, 1.6);
@@ -33937,7 +34138,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * A böngésző helyi órája alapján finoman skálázza a fényeket a beállított alapértékekig.
      */
 // === [#HEX:F.02.04.00] START | name: updateEnvironmentLighting | lines: 188 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.155.00], [#HEX:F.04.156.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.155.00], [#HEX:F.04.156.00]
     function updateEnvironmentLighting() {
         const now = new Date();
         const hrs = now.getHours() + now.getMinutes() / 60;
@@ -34130,7 +34331,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 
     // Modell Betöltő (GLTFLoader)
 // === [#HEX:F.04.156.00] START | name: loadHarborModel | lines: 1511 ===
-// @calls: [#HEX:F.01.09.00], [#HEX:F.02.04.00], [#HEX:F.02.05.00], [#HEX:F.03.0A.00], [#HEX:F.04.03.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.155.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.09.00], [#HEX:F.02.04.00], [#HEX:F.02.05.00], [#HEX:F.03.0A.00], [#HEX:F.04.03.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.155.00]
     function loadHarborModel() {
         const modelPath = 'https://storage.googleapis.com/kalozsziget-assets/assets/3d_webre/Hebok_kikoto_kicsi.glb';
         const loader = new GLTFLoader();
@@ -34269,7 +34470,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
                 let tavernaLampMaterials = [];
 
 // === [#HEX:F.04.157.00] START | name: isTavernaBulb | lines: 6 ===
-// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.156.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.156.00]
                 function isTavernaBulb(mat) {
                     if (!mat || !mat.name) return false;
                     const name = mat.name.trim().toLowerCase();
@@ -35651,7 +35852,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
      * Alapértelmezett Kikötő Kamera Beállítás
      */
 // === [#HEX:F.02.05.00] START | name: setupCameraToModel | lines: 23 ===
-// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.156.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.156.00]
     function setupCameraToModel(model) {
         // Magasabb madártávlati kameraállás (Y: 32m, X: -100m) a bázis centrumára (-12.0, 4.0, 0.0) irányítva
         // Így minden aktív objektum (épületek, mólók, hajók) akadálytalanul látható és klikkelhető
@@ -35679,7 +35880,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 
     // Globális kamera visszaállító
 // === [#HEX:F.02.06.00] START | name: resetPortCamera | lines: 7 ===
-// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.02.0F.00]
     window.resetPortCamera = function () {
         if (controls && defaultCameraPos.length() > 0) {
             camera.position.copy(defaultCameraPos);
@@ -35708,7 +35909,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
     const _kikotoCinematicLookAt = new THREE.Vector3();
 
 // === [#HEX:F.02.2B.00] START | name: resumeKikoto3D | lines: 8 ===
-// @calls: [#HEX:F.04.22D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.35C.00], [#HEX:F.04.C8.00], [#HEX:F.05.20.00]
+// @calls: [#HEX:F.04.22D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.35C.00], [#HEX:F.05.20.00]
     function resumeKikoto3D() {
         if (!kikoto3DRunning || kikotoAnimFrameId !== null) return;
         const kc = document.getElementById('persistent-kikoto-container');
@@ -35719,7 +35920,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
     }
 // === [#HEX:F.02.2B.00] END ===
 // === [#HEX:F.04.35C.00] START | name: onKikotoVisibilityChange | lines: 5 ===
-// @calls: [#HEX:F.02.2B.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.02.2B.00] | @calledBy: [#HEX:F.02.0F.00]
     function onKikotoVisibilityChange() {
         if (!document.hidden) {
             resumeKikoto3D();
@@ -36037,7 +36238,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
     // Indítás
 
 // === [#HEX:F.05.20.00] START | name: resetKikotoViewport | lines: 68 ===
-// @calls: [#HEX:F.02.02.00], [#HEX:F.02.2B.00], [#HEX:F.04.14.00], [#HEX:F.04.160.00], [#HEX:F.04.17A.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.02.02.00], [#HEX:F.02.2B.00], [#HEX:F.04.14.00], [#HEX:F.04.160.00], [#HEX:F.04.17A.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13B.00]
     function resetKikotoViewport() {
         console.log("⚓ 3D Kikötő Viewport Állapot Visszaállítása (0 ms ébresztés)");
         isCinematicTransitioning = false;
@@ -36146,7 +36347,7 @@ var authTerminal3DRunning = false;
 var authTerminal3DInitialized = false;
 
 // === [#HEX:F.01.0A.00] START | name: initAuthTerminal3D | lines: 29 ===
-// @calls: [#HEX:F.01.0B.00], [#HEX:F.04.179.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.02.00], [#HEX:F.01.1E.00], [#HEX:F.04.317.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.0B.00], [#HEX:F.04.179.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.02.00], [#HEX:F.01.1E.00], [#HEX:F.04.317.00]
 function initAuthTerminal3D() {
     if (authTerminal3DRunning || authTerminal3DInitialized) {
         if (typeof window.reset3DTerminalState === 'function') {
@@ -36180,7 +36381,7 @@ function initAuthTerminal3D() {
 window.initAuthTerminal3D = initAuthTerminal3D;
 
 // === [#HEX:F.01.0B.00] START | name: runAuthTerminal3DModule | lines: 2134 ===
-// @calls: [#HEX:B.07.01.00], [#HEX:B.07.DB.00], [#HEX:B.07.E2.00], [#HEX:F.01.00.00], [#HEX:F.01.0C.00] | @calledBy: [#HEX:F.01.0A.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.01.00], [#HEX:B.07.DB.00], [#HEX:B.07.E2.00], [#HEX:F.01.00.00], [#HEX:F.01.0C.00] | @calledBy: [#HEX:F.01.0A.00]
 function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
     if (authTerminal3DRunning) return;
     authTerminal3DRunning = true;
@@ -36234,7 +36435,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- JELSZÓ LÁTHATÓSÁG VÁLTÓ ---
 // === [#HEX:F.09.06.00] START | name: togglePasswordVisibility | lines: 21 ===
-// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.22C.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16C.00], [#HEX:F.04.C8.00], [#HEX:F.09.0A.00]
+// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.22C.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16C.00], [#HEX:F.09.0A.00]
     function togglePasswordVisibility() {
         isPasswordVisible = !isPasswordVisible;
         const modalPassInput = document.querySelector('#m-login-password');
@@ -36260,7 +36461,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
     window.togglePasswordVisibility = togglePasswordVisibility;
 
 // === [#HEX:F.09.0A.00] START | name: setupPasswordToggle | lines: 9 ===
-// @calls: [#HEX:F.09.06.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.09.06.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00]
     function setupPasswordToggle() {
         const toggleModalPass = document.querySelector('#toggle-modal-password');
         if (toggleModalPass) {
@@ -36274,7 +36475,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- THREE.JS INICIALIZÁLÁS ---
 // === [#HEX:F.04.15B.00] START | name: initThree | lines: 85 ===
-// @calls: [#HEX:F.04.15C.00], [#HEX:F.04.161.00], [#HEX:F.04.167.00], [#HEX:F.04.17A.00], [#HEX:F.04.22D.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.15C.00], [#HEX:F.04.161.00], [#HEX:F.04.167.00], [#HEX:F.04.17A.00], [#HEX:F.04.22D.00] | @calledBy: [#HEX:F.01.0B.00]
     function initThree() {
         const container = document.getElementById('webgl-container');
         if (!container) return;
@@ -36364,7 +36565,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- KOZMOSZ GÖMB ---
 // === [#HEX:F.04.15C.00] START | name: initCosmosSphere | lines: 102 ===
-// @calls: [#HEX:F.04.26D.00], [#HEX:F.04.26F.00], [#HEX:F.04.2D7.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.26D.00], [#HEX:F.04.26F.00], [#HEX:F.04.2D7.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00]
     function initCosmosSphere() {
         const textureLoader = new THREE.TextureLoader();
         textureLoader.setCrossOrigin('anonymous');
@@ -36416,14 +36617,14 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
         let appliedTier = -1;
 
 // === [#HEX:F.04.26D.00] START | name: loadTier | lines: 49 ===
-// @calls: [#HEX:F.04.26F.00], [#HEX:F.04.2D7.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15C.00], [#HEX:F.04.26F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.26F.00], [#HEX:F.04.2D7.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15C.00], [#HEX:F.04.26F.00]
         const loadTier = (tierIdx) => {
             if (tierIdx >= tiers.length) return;
             if (tierIdx > 0 && document.documentElement.classList.contains('ebp-authenticated') && !isCinematicFlight) return;
             const tier = tiers[tierIdx];
 
 // === [#HEX:F.04.26F.00] START | name: tryUrl | lines: 41 ===
-// @calls: [#HEX:F.04.26D.00], [#HEX:F.04.2D7.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15C.00], [#HEX:F.04.26D.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.26D.00], [#HEX:F.04.2D7.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15C.00], [#HEX:F.04.26D.00]
             const tryUrl = (urlIdx) => {
                 if (urlIdx >= tier.urls.length) {
                     loadTier(tierIdx + 1);
@@ -36478,7 +36679,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
     // --- METEOR / ÜSTÖKÖS KEZELŐ ---
     class MeteorManager {
 // === [#HEX:F.04.15D.00] START | name: constructor | lines: 6 ===
-// @calls: [#HEX:F.04.15E.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.15E.00] | @calledBy: [#HEX:F.01.0B.00]
         constructor(targetScene, radius) {
             this.scene = targetScene;
             this.radius = radius - 2;
@@ -36488,7 +36689,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.15D.00] END ===
 
 // === [#HEX:F.04.15E.00] START | name: scheduleNext | lines: 7 ===
-// @calls: [#HEX:F.04.15F.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15D.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.15F.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15D.00]
         scheduleNext() {
             const delay = 3500 + Math.random() * 6000;
             setTimeout(() => {
@@ -36499,7 +36700,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.15E.00] END ===
 
 // === [#HEX:F.04.15F.00] START | name: spawn | lines: 35 ===
-// @calls: [#HEX:K.05.27.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15E.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:K.05.27.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15E.00]
         spawn() {
             const authEl = document.getElementById('auth-3d-container');
             if (document.hidden || document.documentElement.classList.contains('ebp-authenticated') || (authEl && authEl.style.display === 'none') || this.activeMeteors.length >= 6) {
@@ -36559,7 +36760,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- DINAMIKUS KIJELZŐ TEXTÚRA (CANVAS) ---
 // === [#HEX:F.04.161.00] START | name: initScreenCanvasTexture | lines: 14 ===
-// @calls: [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00]
     function initScreenCanvasTexture() {
         if (!screenCanvas) return;
         screenTexture = new THREE.CanvasTexture(screenCanvas);
@@ -36578,7 +36779,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- 3D Képernyő Szem-ikon rajzoló ---
 // === [#HEX:F.04.162.00] START | name: drawEyeIconOnCanvas | lines: 31 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.07.14.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.07.14.00]
     function drawEyeIconOnCanvas(context, cx, cy, isVisible) {
         context.save();
         context.fillStyle = isVisible ? 'rgba(255, 221, 0, 0.25)' : 'rgba(0, 255, 204, 0.14)';
@@ -36744,7 +36945,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.07.14.00] END ===
 
 // === [#HEX:F.04.163.00] START | name: drawTerminalTab | lines: 13 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.07.14.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.07.14.00]
     function drawTerminalTab(context, x, y, w, h, text, isActive, fontSize = 24) {
         context.fillStyle = isActive ? 'rgba(0, 255, 204, 0.32)' : 'rgba(0, 255, 204, 0.06)';
         context.fillRect(x, y, w, h);
@@ -36761,7 +36962,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.163.00] END ===
 
 // === [#HEX:F.04.164.00] START | name: drawField | lines: 17 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.07.14.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.07.14.00]
     function drawField(context, x, y, label, value, isActive, cursor, boxHeight = 54, labelSize = 22, valueSize = 34, boxOffset = 6) {
         context.fillStyle = isActive ? '#00ffcc' : 'rgba(0, 255, 204, 0.7)';
         context.font = 'bold ' + labelSize + 'px "Orbitron", "Segoe UI", sans-serif';
@@ -36782,7 +36983,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.164.00] END ===
 
 // === [#HEX:F.04.165.00] START | name: drawActionButton | lines: 13 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.07.14.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.07.14.00]
     function drawActionButton(context, x, y, w, h, text, isDanger = false, fontSize = 36) {
         context.fillStyle = isDanger ? '#661111' : '#004d40';
         context.fillRect(x, y, w, h);
@@ -36800,7 +37001,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // InfoMesh és ScreenMesh Anyag és UV kezelők
 // === [#HEX:F.03.0B.00] START | name: applyInfoMeshMaterial | lines: 131 ===
-// @calls: [#HEX:F.04.36F.00], [#HEX:F.04.370.00], [#HEX:F.04.371.00], [#HEX:F.04.F3.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.168.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.36F.00], [#HEX:F.04.370.00], [#HEX:F.04.371.00], [#HEX:F.04.F3.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.168.00]
     function applyInfoMeshMaterial(mesh) {
         if (!mesh || !mesh.geometry) return;
         try {
@@ -36945,7 +37146,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // Célkereszt ikon generálása FokuszMesh gombra
 // === [#HEX:F.04.166.00] START | name: createCrosshairCanvas | lines: 74 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.03.0C.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.03.0C.00]
     function createCrosshairCanvas() {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
@@ -37023,7 +37224,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.166.00] END ===
 
 // === [#HEX:F.03.0C.00] START | name: applyFokuszMeshMaterial | lines: 61 ===
-// @calls: [#HEX:F.04.166.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.168.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.166.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.168.00]
     function applyFokuszMeshMaterial(mesh) {
         if (!mesh || !mesh.geometry) return;
         try {
@@ -37089,7 +37290,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // Nyelvválasztó Gombok Anyag és Síkbeli UV kezelője
 // === [#HEX:F.03.0D.00] START | name: applyLangMeshMaterial | lines: 132 ===
-// @calls: [#HEX:F.04.36F.00], [#HEX:F.04.370.00], [#HEX:F.04.371.00], [#HEX:F.04.F3.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.168.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.36F.00], [#HEX:F.04.370.00], [#HEX:F.04.371.00], [#HEX:F.04.F3.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.168.00]
     function applyLangMeshMaterial(mesh, lang) {
         if (!mesh || !mesh.geometry) return;
         try {
@@ -37204,7 +37405,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.370.00] END ===
 
 // === [#HEX:F.04.371.00] START | name: loadBtnImg | lines: 15 ===
-// @calls: [#HEX:F.04.370.00], [#HEX:F.04.F3.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.03.0B.00], [#HEX:F.03.0D.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.370.00], [#HEX:F.04.F3.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.03.0B.00], [#HEX:F.03.0D.00]
                 const loadBtnImg = (url, fallbackUrl) => {
                     const img = new Image();
                     img.crossOrigin = 'anonymous';
@@ -37235,7 +37436,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- GLB MODELL BETÖLTÉSE ---
 // === [#HEX:F.04.167.00] START | name: loadDeviceModel | lines: 127 ===
-// @calls: [#HEX:F.03.0B.00], [#HEX:F.03.0C.00], [#HEX:F.03.0D.00], [#HEX:F.04.168.00], [#HEX:F.04.169.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.03.0B.00], [#HEX:F.03.0C.00], [#HEX:F.03.0D.00], [#HEX:F.04.168.00], [#HEX:F.04.169.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00]
     function loadDeviceModel() {
         const gltfLoader = new GLTFLoader();
         var isLocalEnv = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:');
@@ -37249,7 +37450,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
         ];
 
 // === [#HEX:F.04.168.00] START | name: tryLoad | lines: 112 ===
-// @calls: [#HEX:F.03.0B.00], [#HEX:F.03.0C.00], [#HEX:F.03.0D.00], [#HEX:F.04.169.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.03.0B.00], [#HEX:F.03.0C.00], [#HEX:F.03.0D.00], [#HEX:F.04.169.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00]
         function tryLoad(index) {
             if (index >= modelPaths.length) {
                 console.warn('Nem sikerült betölteni a 3D kozmikus kütyüt, vészhelyzeti fallback terminál aktiválása.');
@@ -37369,7 +37570,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.167.00] END ===
 
 // === [#HEX:F.04.169.00] START | name: createFallbackDevice | lines: 19 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.168.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.167.00], [#HEX:F.04.168.00]
     function createFallbackDevice() {
         if (deviceModel) return;
         const group = new THREE.Group();
@@ -37393,7 +37594,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- KÖZVETLEN 3D BILLENTYŰZET & RAYCAST INTERAKCIÓ ---
 // === [#HEX:F.05.21.00] START | name: setupDirectKeyboardAndRaycast | lines: 164 ===
-// @calls: [#HEX:F.04.16C.00], [#HEX:F.04.16D.00], [#HEX:F.04.16E.00], [#HEX:F.04.170.00], [#HEX:F.04.171.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.16C.00], [#HEX:F.04.16D.00], [#HEX:F.04.16E.00], [#HEX:F.04.170.00], [#HEX:F.04.171.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00]
     function setupDirectKeyboardAndRaycast() {
         const raycaster = new THREE.Raycaster();
         const mouse = new THREE.Vector2();
@@ -37561,7 +37762,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.05.21.00] END ===
 
 // === [#HEX:F.05.22.00] START | name: onVisualViewportResize | lines: 9 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00]
     function onVisualViewportResize() {
         if (!renderer || !camera) return;
         const vv = window.visualViewport;
@@ -37574,10 +37775,10 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.05.22.00] END ===
 
 // === [#HEX:F.05.23.00] START | name: setupModalInputSync | lines: 19 ===
-// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.16A.00], [#HEX:F.05.24.00], [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.16A.00], [#HEX:F.05.24.00], [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.15B.00]
     function setupModalInputSync() {
 // === [#HEX:F.04.16A.00] START | name: bindInput | lines: 9 ===
-// @calls: [#HEX:F.05.24.00], [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.05.23.00]
+// @calls: [#HEX:F.05.24.00], [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.05.23.00]
         const bindInput = (id, mode, key) => {
             const el = document.getElementById(id);
             if (!el) return;
@@ -37600,10 +37801,10 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.05.23.00] END ===
 
 // === [#HEX:F.05.24.00] START | name: syncModalInputsFrom3D | lines: 14 ===
-// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.16B.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16A.00], [#HEX:F.04.170.00], [#HEX:F.04.171.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.16B.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16A.00], [#HEX:F.04.170.00], [#HEX:F.04.171.00], [#HEX:F.05.23.00]
     function syncModalInputsFrom3D() {
 // === [#HEX:F.04.16B.00] START | name: setVal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.05.24.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.05.24.00]
         const setVal = (id, val) => {
             const el = document.getElementById(id);
             if (el && el.value !== val) el.value = val || '';
@@ -37621,7 +37822,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.05.24.00] END ===
 
 // === [#HEX:F.04.16C.00] START | name: handleScreenUVClick | lines: 84 ===
-// @calls: [#HEX:F.04.16D.00], [#HEX:F.04.16E.00], [#HEX:F.04.174.00], [#HEX:F.04.22C.00], [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.05.21.00]
+// @calls: [#HEX:F.04.16D.00], [#HEX:F.04.16E.00], [#HEX:F.04.174.00], [#HEX:F.04.22C.00], [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.05.21.00]
     function handleScreenUVClick(uv, clickX, clickY) {
         const pxX = uv.x * 1024;
         const pxY = (1 - uv.y) * 512;
@@ -37709,7 +37910,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.16C.00] END ===
 
 // === [#HEX:F.04.16D.00] START | name: blurVirtualInput | lines: 13 ===
-// @calls: [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16C.00], [#HEX:F.04.178.00], [#HEX:F.04.C8.00], [#HEX:F.05.21.00]
+// @calls: [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16C.00], [#HEX:F.04.178.00], [#HEX:F.05.21.00]
     function blurVirtualInput() {
         if (!virtualInput) return;
         try {
@@ -37726,7 +37927,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.16D.00] END ===
 
 // === [#HEX:F.04.16E.00] START | name: focusVirtualInput | lines: 39 ===
-// @calls: [#HEX:F.04.16F.00], [#HEX:F.04.172.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16C.00], [#HEX:F.04.170.00], [#HEX:F.04.C8.00], [#HEX:F.05.21.00]
+// @calls: [#HEX:F.04.16F.00], [#HEX:F.04.172.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16C.00], [#HEX:F.04.170.00], [#HEX:F.05.21.00]
     function focusVirtualInput(touchX, touchY) {
         if (!virtualInput) return;
         const targetFieldKey = getActiveFieldKey();
@@ -37751,7 +37952,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
         }
 
 // === [#HEX:F.04.16F.00] START | name: doFocus | lines: 11 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16E.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16E.00]
         const doFocus = () => {
             try {
                 virtualInput.focus({ preventScroll: true });
@@ -37772,7 +37973,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.16E.00] END ===
 
 // === [#HEX:F.04.170.00] START | name: handleDirectKeyInput | lines: 56 ===
-// @calls: [#HEX:F.04.15A.00], [#HEX:F.04.16E.00], [#HEX:F.04.172.00], [#HEX:F.04.174.00], [#HEX:F.04.22C.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.05.21.00]
+// @calls: [#HEX:F.04.15A.00], [#HEX:F.04.16E.00], [#HEX:F.04.172.00], [#HEX:F.04.174.00], [#HEX:F.04.22C.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.05.21.00]
     function handleDirectKeyInput(event) {
         if (!event || typeof event.key === 'undefined' || event.key === null) return;
         const key = event.key;
@@ -37832,7 +38033,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.170.00] END ===
 
 // === [#HEX:F.04.171.00] START | name: syncVirtualInput | lines: 8 ===
-// @calls: [#HEX:F.04.172.00], [#HEX:F.05.24.00], [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.05.21.00]
+// @calls: [#HEX:F.04.172.00], [#HEX:F.05.24.00], [#HEX:F.07.14.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.05.21.00]
     function syncVirtualInput(val) {
         let targetFieldKey = getActiveFieldKey();
         if (!targetFieldKey) return;
@@ -37844,7 +38045,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.171.00] END ===
 
 // === [#HEX:F.04.172.00] START | name: getActiveFieldKey | lines: 12 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16E.00], [#HEX:F.04.170.00], [#HEX:F.04.171.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16E.00], [#HEX:F.04.170.00], [#HEX:F.04.171.00]
     function getActiveFieldKey() {
         if (currentMode === 'LOGIN') {
             return (activeFieldIndex === 0) ? 'username' : 'password';
@@ -37901,7 +38102,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.09.08.00] END ===
 
 // === [#HEX:F.04.173.00] START | name: toggle3DInfoMode | lines: 8 ===
-// @calls: [#HEX:F.09.08.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.05.21.00]
+// @calls: [#HEX:F.09.08.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.05.21.00]
     function toggle3DInfoMode() {
         if (currentMode === 'INFO') {
             switchMode(previousMode || 'LOGIN');
@@ -37913,7 +38114,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.173.00] END ===
 
 // === [#HEX:F.04.174.00] START | name: executeCurrentMode | lines: 8 ===
-// @calls: [#HEX:F.01.0C.00], [#HEX:F.01.0D.00], [#HEX:F.01.0E.00], [#HEX:F.06.0A.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.04.16C.00], [#HEX:F.04.170.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.0C.00], [#HEX:F.01.0D.00], [#HEX:F.01.0E.00], [#HEX:F.06.0A.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.04.16C.00], [#HEX:F.04.170.00], [#HEX:F.05.21.00]
     function executeCurrentMode() {
         if (typeof requestLandscapeAndFullscreen === 'function') {
             requestLandscapeAndFullscreen();
@@ -37926,7 +38127,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- NYELVVÁLTÁS KEZELŐ (web_fordito.js szinkron) ---
 // === [#HEX:F.08.06.00] START | name: handleLangSwitch | lines: 16 ===
-// @calls: [#HEX:F.05.25.00], [#HEX:F.07.14.00], [#HEX:F.08.07.00], [#HEX:F.08.0A.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.04.C8.00], [#HEX:F.05.21.00]
+// @calls: [#HEX:F.05.25.00], [#HEX:F.07.14.00], [#HEX:F.08.07.00], [#HEX:F.08.0A.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.05.21.00]
     function handleLangSwitch(lang) {
         window.currentLang = lang;
         if (typeof localStorage !== 'undefined') {
@@ -37946,7 +38147,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.08.06.00] END ===
 
 // === [#HEX:F.05.25.00] START | name: updateActiveLangButtonsInModal | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.05.26.00], [#HEX:F.05.27.00], [#HEX:F.08.06.00]
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.05.26.00], [#HEX:F.05.27.00], [#HEX:F.08.06.00]
     function updateActiveLangButtonsInModal() {
         const lang = window.currentLang || localStorage.getItem('siteLang') || 'hu';
         document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -37958,7 +38159,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- KAMERA GYORSPOZÍCIÓK ---
 // === [#HEX:F.04.175.00] START | name: focusOnScreen | lines: 6 ===
-// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.04.C8.00], [#HEX:F.05.21.00]
+// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.05.21.00]
     function focusOnScreen() {
         if (!controls) return;
         camera.position.set(0, 0.25, 2.2);
@@ -37968,7 +38169,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.175.00] END ===
 
 // === [#HEX:F.02.07.00] START | name: resetCamera | lines: 6 ===
-// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00]
     function resetCamera() {
         if (!controls) return;
         camera.position.set(0, 0.35, 2.6);
@@ -37979,7 +38180,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 
     // --- INFÓ MODAL KEZELŐ ---
 // === [#HEX:F.05.26.00] START | name: toggleInfoModal | lines: 11 ===
-// @calls: [#HEX:F.05.24.00], [#HEX:F.05.25.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.04.22E.00], [#HEX:F.04.C8.00], [#HEX:F.05.28.00]
+// @calls: [#HEX:F.05.24.00], [#HEX:F.05.25.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.04.22E.00], [#HEX:F.05.28.00], [#HEX:F.05.29.00]
     function toggleInfoModal() {
         const modal = document.getElementById('info-modal');
         if (!modal) return;
@@ -37994,7 +38195,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.05.26.00] END ===
 
 // === [#HEX:F.05.27.00] START | name: openInfoModalAuto | lines: 8 ===
-// @calls: [#HEX:F.05.24.00], [#HEX:F.05.25.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.02.00], [#HEX:F.01.0B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.05.24.00], [#HEX:F.05.25.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.02.00], [#HEX:F.01.0B.00]
     function openInfoModalAuto() {
         const modal = document.getElementById('info-modal');
         if (modal) {
@@ -38006,7 +38207,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.05.27.00] END ===
 
 // === [#HEX:F.05.28.00] START | name: onModalBackdropClick | lines: 5 ===
-// @calls: [#HEX:F.05.26.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.05.26.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.1E.00]
     function onModalBackdropClick(e) {
         if (e.target.id === 'info-modal') {
             toggleInfoModal();
@@ -38017,7 +38218,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
     // --- BACKEND MŰVELETEK ---
     // --- ROBUSZTUS BACKEND KOMMUNIKÁCIÓ & JSON ÉRTELMEZŐ ---
 // === [#HEX:F.04.176.00] START | name: parseJsonSafe | lines: 41 ===
-// @calls: [#HEX:F.04.13.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.C8.00], [#HEX:F.06.48.00]
+// @calls: [#HEX:F.04.13.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.06.48.00]
     function parseJsonSafe(text) {
         if (!text) return null;
         try {
@@ -38062,7 +38263,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.176.00] END ===
 
 // === [#HEX:F.06.48.00] START | name: callBackendApi | lines: 29 ===
-// @calls: [#HEX:F.04.176.00], [#HEX:F.04.2C1.00], [#HEX:K.06.0C.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.0C.00], [#HEX:F.01.0D.00], [#HEX:F.01.0E.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.176.00], [#HEX:F.04.2C1.00], [#HEX:K.06.0C.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.0C.00], [#HEX:F.01.0D.00], [#HEX:F.01.0E.00]
     function callBackendApi(action, dataObj, onSuccess, onFailure) {
         const payload = {
             action: action,
@@ -38110,7 +38311,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.22C.00] END ===
 
 // === [#HEX:F.01.0C.00] START | name: executeLogin | lines: 59 ===
-// @calls: [#HEX:B.07.01.00], [#HEX:F.04.15A.00], [#HEX:F.04.178.00], [#HEX:F.04.22C.00], [#HEX:F.04.64.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.174.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.01.00], [#HEX:F.04.15A.00], [#HEX:F.04.178.00], [#HEX:F.04.22C.00], [#HEX:F.04.64.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.174.00]
     function executeLogin() {
         const u = formValues.LOGIN.username.trim();
         const p = formValues.LOGIN.password.trim();
@@ -38173,7 +38374,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.01.0C.00] END ===
 
 // === [#HEX:F.01.0D.00] START | name: executeRegister | lines: 21 ===
-// @calls: [#HEX:B.07.DB.00], [#HEX:F.04.15A.00], [#HEX:F.04.22C.00], [#HEX:F.06.48.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.174.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.DB.00], [#HEX:F.04.15A.00], [#HEX:F.04.22C.00], [#HEX:F.06.48.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.174.00]
     function executeRegister() {
         const em = formValues.REGISTER.email.trim();
         const un = formValues.REGISTER.username.trim();
@@ -38198,7 +38399,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.01.0D.00] END ===
 
 // === [#HEX:F.01.0E.00] START | name: executeDeregister | lines: 22 ===
-// @calls: [#HEX:B.07.E2.00], [#HEX:F.04.15A.00], [#HEX:F.04.22C.00], [#HEX:F.06.48.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.174.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.E2.00], [#HEX:F.04.15A.00], [#HEX:F.04.22C.00], [#HEX:F.06.48.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.174.00]
     function executeDeregister() {
         const un = formValues.DEREGISTER.username.trim();
         const em = formValues.DEREGISTER.email.trim();
@@ -38234,7 +38435,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
     let initialCameraFov = 50;
 
 // === [#HEX:F.04.178.00] START | name: startHyperspaceCinematic | lines: 75 ===
-// @calls: [#HEX:F.04.05.00], [#HEX:F.04.15.00], [#HEX:F.04.16D.00], [#HEX:F.04.B3.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.0C.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.05.00], [#HEX:F.04.15.00], [#HEX:F.04.16D.00], [#HEX:F.04.B3.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.01.0C.00]
     function startHyperspaceCinematic(onComplete) {
         if (typeof preloadAllSubpages === 'function') preloadAllSubpages();
         if (typeof warmup3DHarborAssets === 'function') warmup3DHarborAssets();
@@ -38312,7 +38513,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
     }
 // === [#HEX:F.04.178.00] END ===
 // === [#HEX:F.04.179.00] START | name: reset3DTerminalState | lines: 22 ===
-// @calls: [#HEX:F.04.160.00], [#HEX:F.07.14.00], [#HEX:F.09.08.00] | @calledBy: [#HEX:F.01.0A.00], [#HEX:F.01.0B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.160.00], [#HEX:F.07.14.00], [#HEX:F.09.08.00] | @calledBy: [#HEX:F.01.0A.00], [#HEX:F.01.0B.00]
     function reset3DTerminalState() {
         isCinematicFlight = false;
         if (camera) {
@@ -38355,7 +38556,7 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
     let authAnimFrameId = null;
 
 // === [#HEX:F.04.35B.00] START | name: resumeAuthTerminal3D | lines: 6 ===
-// @calls: [#HEX:F.04.22D.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.02.00], [#HEX:F.01.0B.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.22D.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.02.00], [#HEX:F.01.0B.00]
     function resumeAuthTerminal3D() {
         if (authAnimLoopActive) return;
         authLastFrameTime = 0;
@@ -38516,14 +38717,14 @@ window.runAuthTerminal3DModule = runAuthTerminal3DModule;
 // ==========================================================================
 
 // === [#HEX:F.05.29.00] START | name: initPillarThreeModalAndKeyboardManager | lines: 172 ===
-// @calls: [#HEX:F.04.17D.00], [#HEX:F.04.22E.00], [#HEX:F.05.07.00], [#HEX:F.05.0A.00], [#HEX:F.05.10.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.17D.00], [#HEX:F.04.22E.00], [#HEX:F.05.07.00], [#HEX:F.05.0A.00], [#HEX:F.05.10.00] | @calledBy: none
 (function initPillarThreeModalAndKeyboardManager() {
     var savedScrollY = 0;
     var isScrollLocked = false;
 
     // 1. Háttér Lefagyasztás (Scroll-Lock / Body Freeze)
 // === [#HEX:F.05.2A.00] START | name: checkAndApplyScrollLock | lines: 40 ===
-// @calls: none | @calledBy: [#HEX:F.04.17D.00], [#HEX:F.04.22E.00], [#HEX:F.04.C8.00], [#HEX:F.05.29.00]
+// @calls: none | @calledBy: [#HEX:F.04.17D.00], [#HEX:F.04.22E.00], [#HEX:F.05.29.00]
     function checkAndApplyScrollLock() {
         var modalSelectors = [
             '.gamemode-modal',
@@ -38568,7 +38769,7 @@ window.runAuthTerminal3DModule = runAuthTerminal3DModule;
 
     // 2. Virtuális Billentyűzet és VisualViewport Kezelő
 // === [#HEX:F.05.2B.00] START | name: handleVisualViewportResize | lines: 38 ===
-// @calls: none | @calledBy: [#HEX:F.04.17D.00], [#HEX:F.04.C8.00], [#HEX:F.05.29.00]
+// @calls: none | @calledBy: [#HEX:F.04.17D.00], [#HEX:F.05.29.00]
     function handleVisualViewportResize() {
         if (!window.visualViewport) return;
 
@@ -38611,7 +38812,7 @@ window.runAuthTerminal3DModule = runAuthTerminal3DModule;
 
     // 3. Billentyűzetes ESC Bezárás Kezelő
 // === [#HEX:F.04.22E.00] START | name: handleEscKey | lines: 28 ===
-// @calls: [#HEX:F.05.07.00], [#HEX:F.05.0A.00], [#HEX:F.05.10.00], [#HEX:F.05.12.00], [#HEX:F.05.14.00] | @calledBy: [#HEX:F.04.17D.00], [#HEX:F.04.C8.00], [#HEX:F.05.29.00]
+// @calls: [#HEX:F.05.07.00], [#HEX:F.05.0A.00], [#HEX:F.05.10.00], [#HEX:F.05.12.00], [#HEX:F.05.14.00] | @calledBy: [#HEX:F.04.17D.00], [#HEX:F.05.29.00]
     function handleEscKey(e) {
         if (e.key === 'Escape' || e.keyCode === 27) {
             var openModals = document.querySelectorAll(
@@ -38644,7 +38845,7 @@ window.runAuthTerminal3DModule = runAuthTerminal3DModule;
 
     // 4. Eseménykezelők és Megfigyelők Inicializálása
 // === [#HEX:F.04.17D.00] START | name: setupListeners | lines: 44 ===
-// @calls: [#HEX:F.04.22E.00], [#HEX:F.05.2A.00], [#HEX:F.05.2B.00], [#HEX:T.04.01.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.29.00]
+// @calls: [#HEX:F.04.22E.00], [#HEX:F.05.2A.00], [#HEX:F.05.2B.00], [#HEX:T.04.01.00] | @calledBy: [#HEX:F.05.29.00]
     function setupListeners() {
         // Visual Viewport figyelése
         if (window.visualViewport) {
@@ -38708,7 +38909,7 @@ window.runAuthTerminal3DModule = runAuthTerminal3DModule;
 // ==========================================================================
 
 // === [#HEX:F.01.10.00] START | name: registerPwaServiceWorker | lines: 25 ===
-// @calls: [#HEX:F.01.00.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.01.00.00] | @calledBy: none
 function registerPwaServiceWorker() {
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
@@ -38746,7 +38947,7 @@ window.registerPwaServiceWorker = registerPwaServiceWorker;
 // ==========================================================================
 
 // === [#HEX:F.04.31E.00] START | name: resolveKrystFrontendAppUrl | lines: 13 ===
-// @calls: none | @calledBy: [#HEX:F.04.321.00], [#HEX:F.04.322.00], [#HEX:F.04.323.00], [#HEX:F.04.362.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.321.00], [#HEX:F.04.322.00], [#HEX:F.04.323.00], [#HEX:F.04.362.00], [#HEX:F.05.8D.00]
 function resolveKrystFrontendAppUrl(folderName, extraQuery) {
     var token = localStorage.getItem('session_token') || '';
     var lang = (typeof currentLanguage !== 'undefined' && currentLanguage) ? currentLanguage : (localStorage.getItem('selectedLanguage') || 'hu');
@@ -38764,7 +38965,7 @@ function resolveKrystFrontendAppUrl(folderName, extraQuery) {
 window.resolveKrystFrontendAppUrl = resolveKrystFrontendAppUrl;
 
 // === [#HEX:F.04.320.00] START | name: syncKrystIframeHostContext | lines: 14 ===
-// @calls: [#HEX:B.07.DE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.8D.00], [#HEX:F.05.8F.00], [#HEX:F.05.91.00]
+// @calls: [#HEX:B.07.DE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.05.8D.00], [#HEX:F.05.8F.00], [#HEX:F.05.91.00]
 function syncKrystIframeHostContext(iframeEl, moduleKey) {
     if (!iframeEl || typeof callBackend !== 'function') return;
 // === [#HEX:F.06.6A.00] START | name: callBackend | lines: 11 ===
@@ -38809,7 +39010,7 @@ function openKrystSyncStudioModal(extraQuery) {
 window.openKrystSyncStudioModal = openKrystSyncStudioModal;
 
 // === [#HEX:F.05.8E.00] START | name: closeKrystSyncStudioModal | lines: 11 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.94.00]
+// @calls: none | @calledBy: [#HEX:F.05.94.00]
 function closeKrystSyncStudioModal() {
     var modal = document.getElementById('kryst-sync-studio-modal');
     if (modal) {
@@ -38825,7 +39026,7 @@ function closeKrystSyncStudioModal() {
 window.closeKrystSyncStudioModal = closeKrystSyncStudioModal;
 
 // === [#HEX:F.04.324.00] START | name: toggleKrystModalFullscreen | lines: 20 ===
-// @calls: none | @calledBy: [#HEX:F.04.321.00], [#HEX:F.04.322.00], [#HEX:F.04.323.00], [#HEX:F.04.362.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.321.00], [#HEX:F.04.322.00], [#HEX:F.04.323.00], [#HEX:F.04.362.00], [#HEX:F.05.94.00]
 function toggleKrystModalFullscreen(modalId) {
     var modal = document.getElementById(modalId);
     if (!modal) return;
@@ -38850,7 +39051,7 @@ function toggleKrystModalFullscreen(modalId) {
 window.toggleKrystModalFullscreen = toggleKrystModalFullscreen;
 
 // === [#HEX:F.04.321.00] START | name: openKrystSyncStudioNewTab | lines: 11 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.324.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.94.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.324.00] | @calledBy: [#HEX:F.05.94.00]
 function openKrystSyncStudioNewTab() {
     var iframe = document.getElementById('kryst-sync-studio-iframe');
     var baseUrl = (iframe && iframe.getAttribute('src') && iframe.getAttribute('src') !== 'about:blank')
@@ -38866,7 +39067,7 @@ function openKrystSyncStudioNewTab() {
 window.openKrystSyncStudioNewTab = openKrystSyncStudioNewTab;
 
 // === [#HEX:F.05.8F.00] START | name: openKrystMapWorkshopModal | lines: 18 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: none
 function openKrystMapWorkshopModal(extraQuery) {
     var modal = document.getElementById('kryst-map-workshop-modal');
     var iframe = document.getElementById('kryst-map-workshop-iframe');
@@ -38889,7 +39090,7 @@ function openKrystMapWorkshopModal(extraQuery) {
 window.openKrystMapWorkshopModal = openKrystMapWorkshopModal;
 
 // === [#HEX:F.05.90.00] START | name: closeKrystMapWorkshopModal | lines: 11 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: none
 function closeKrystMapWorkshopModal() {
     var modal = document.getElementById('kryst-map-workshop-modal');
     if (modal) {
@@ -38905,7 +39106,7 @@ function closeKrystMapWorkshopModal() {
 window.closeKrystMapWorkshopModal = closeKrystMapWorkshopModal;
 
 // === [#HEX:F.04.322.00] START | name: openKrystMapWorkshopNewTab | lines: 11 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.324.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.324.00] | @calledBy: none
 function openKrystMapWorkshopNewTab() {
     var iframe = document.getElementById('kryst-map-workshop-iframe');
     var baseUrl = (iframe && iframe.getAttribute('src') && iframe.getAttribute('src') !== 'about:blank')
@@ -38921,7 +39122,7 @@ function openKrystMapWorkshopNewTab() {
 window.openKrystMapWorkshopNewTab = openKrystMapWorkshopNewTab;
 
 // === [#HEX:F.05.91.00] START | name: openKrystBookReaderModal | lines: 26 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.350.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.326.00], [#HEX:F.04.35A.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.350.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.326.00], [#HEX:F.04.35A.00]
 function openKrystBookReaderModal(extraQuery) {
     var modal = document.getElementById('kryst-book-reader-modal');
     var iframe = document.getElementById('kryst-book-reader-iframe');
@@ -38952,7 +39153,7 @@ function openKrystBookReaderModal(extraQuery) {
 window.openKrystBookReaderModal = openKrystBookReaderModal;
 
 // === [#HEX:F.05.92.00] START | name: closeKrystBookReaderModal | lines: 16 ===
-// @calls: none | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.C8.00], [#HEX:F.05.94.00]
+// @calls: none | @calledBy: [#HEX:F.04.353.00], [#HEX:F.05.94.00]
 function closeKrystBookReaderModal() {
     if (window._krystLetLitWatchdog) {
         clearTimeout(window._krystLetLitWatchdog);
@@ -38973,7 +39174,7 @@ function closeKrystBookReaderModal() {
 window.closeKrystBookReaderModal = closeKrystBookReaderModal;
 
 // === [#HEX:F.04.323.00] START | name: openKrystBookReaderNewTab | lines: 11 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.324.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.94.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.324.00] | @calledBy: [#HEX:F.05.94.00]
 function openKrystBookReaderNewTab() {
     var iframe = document.getElementById('kryst-book-reader-iframe');
     var baseUrl = (iframe && iframe.getAttribute('src') && iframe.getAttribute('src') !== 'about:blank')
@@ -38994,7 +39195,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // ==========================================================================
 
 // === [#HEX:F.04.328.00] START | name: initKrystSecretOpfsVault | lines: 1093 ===
-// @calls: [#HEX:F.02.2A.00], [#HEX:F.04.329.00], [#HEX:F.04.32A.00], [#HEX:F.04.32B.00], [#HEX:F.04.32C.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.02.2A.00], [#HEX:F.04.329.00], [#HEX:F.04.32A.00], [#HEX:F.04.32B.00], [#HEX:F.04.32C.00] | @calledBy: none
 (function initKrystSecretOpfsVault() {
     var VAULT_ROOT_SEGMENTS = ['kryst_monk_disk', 'secret_vault'];
     var VAULT_INDEX_KEY = 'kryst_monk_vault_index_v1';
@@ -39005,7 +39206,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
     var textDecoder = typeof TextDecoder !== 'undefined' ? new TextDecoder() : null;
 
 // === [#HEX:F.04.329.00] START | name: encodeUtf8 | lines: 8 ===
-// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.331.00], [#HEX:F.04.332.00], [#HEX:F.04.333.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.331.00], [#HEX:F.04.332.00], [#HEX:F.04.333.00]
     function encodeUtf8(str) {
         var s = String(str || '');
         if (textEncoder) return textEncoder.encode(s);
@@ -39017,7 +39218,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.329.00] END ===
 
 // === [#HEX:F.04.32A.00] START | name: decodeUtf8 | lines: 8 ===
-// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.333.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.333.00]
     function decodeUtf8(uint8) {
         if (!uint8) return '';
         var bytes = uint8 instanceof Uint8Array ? uint8 : new Uint8Array(uint8);
@@ -39029,7 +39230,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.32A.00] END ===
 
 // === [#HEX:F.04.32B.00] START | name: openVaultIdb | lines: 16 ===
-// @calls: [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.32C.00], [#HEX:F.04.32D.00], [#HEX:F.04.32E.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.32C.00], [#HEX:F.04.32D.00], [#HEX:F.04.32E.00]
     function openVaultIdb() {
         return new Promise(function (resolve, reject) {
             if (typeof indexedDB === 'undefined') {
@@ -39049,7 +39250,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.32B.00] END ===
 
 // === [#HEX:F.04.32C.00] START | name: idbPut | lines: 9 ===
-// @calls: [#HEX:F.04.32B.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.335.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.32B.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.335.00]
     async function idbPut(key, uint8Bytes) {
         var db = await openVaultIdb();
         return new Promise(function (resolve, reject) {
@@ -39062,7 +39263,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.32C.00] END ===
 
 // === [#HEX:F.04.32D.00] START | name: idbGet | lines: 13 ===
-// @calls: [#HEX:F.04.32B.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.336.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.32B.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.336.00]
     async function idbGet(key) {
         var db = await openVaultIdb();
         return new Promise(function (resolve, reject) {
@@ -39079,7 +39280,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.32D.00] END ===
 
 // === [#HEX:F.04.32E.00] START | name: idbDeletePrefix | lines: 21 ===
-// @calls: [#HEX:F.04.32B.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.337.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.32B.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.337.00]
     async function idbDeletePrefix(prefix) {
         var db = await openVaultIdb();
         return new Promise(function (resolve) {
@@ -39116,7 +39317,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.32F.00] END ===
 
 // === [#HEX:F.04.330.00] START | name: writeVaultIndex | lines: 5 ===
-// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.33B.00], [#HEX:F.04.33E.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.33B.00], [#HEX:F.04.33E.00]
     function writeVaultIndex(idxObj) {
         try {
             localStorage.setItem(VAULT_INDEX_KEY, JSON.stringify(idxObj || {}));
@@ -39125,7 +39326,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.330.00] END ===
 
 // === [#HEX:F.04.331.00] START | name: deriveKey | lines: 26 ===
-// @calls: [#HEX:F.04.329.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.332.00], [#HEX:F.04.333.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.329.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.332.00], [#HEX:F.04.333.00]
     async function deriveKey(workId) {
         if (!window.crypto || !window.crypto.subtle) {
             return null;
@@ -39191,7 +39392,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.332.00] END ===
 
 // === [#HEX:F.04.333.00] START | name: decryptBytes | lines: 23 ===
-// @calls: [#HEX:F.04.329.00], [#HEX:F.04.32A.00], [#HEX:F.04.331.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.33C.00], [#HEX:F.04.35F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.329.00], [#HEX:F.04.32A.00], [#HEX:F.04.331.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.33C.00], [#HEX:F.04.35F.00], [#HEX:F.09.1A.00]
     async function decryptBytes(workId, packedBytes) {
         if (!packedBytes || packedBytes.length < 13) return '';
         var bytes = packedBytes instanceof Uint8Array ? packedBytes : new Uint8Array(packedBytes);
@@ -39218,7 +39419,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.333.00] END ===
 
 // === [#HEX:F.04.334.00] START | name: getOpfsDirForSegments | lines: 11 ===
-// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.335.00], [#HEX:F.04.336.00], [#HEX:F.04.337.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.335.00], [#HEX:F.04.336.00], [#HEX:F.04.337.00]
     async function getOpfsDirForSegments(segments, createDirs) {
         if (!navigator.storage || typeof navigator.storage.getDirectory !== 'function') {
             return null;
@@ -39264,7 +39465,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.335.00] END ===
 
 // === [#HEX:F.04.336.00] START | name: readEncryptedFile | lines: 24 ===
-// @calls: [#HEX:F.04.32D.00], [#HEX:F.04.334.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.33C.00], [#HEX:F.04.35F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.32D.00], [#HEX:F.04.334.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.33C.00], [#HEX:F.04.35F.00], [#HEX:F.09.1A.00]
     async function readEncryptedFile(relPath) {
         var cleanPath = String(relPath || '').replace(/^[/\\]+/, '');
         var fullKey = VAULT_ROOT_SEGMENTS.join('/') + '/' + cleanPath;
@@ -39292,7 +39493,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.336.00] END ===
 
 // === [#HEX:F.04.337.00] START | name: deleteWorkDirectory | lines: 14 ===
-// @calls: [#HEX:F.04.32E.00], [#HEX:F.04.334.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.33E.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.32E.00], [#HEX:F.04.334.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.33E.00]
     async function deleteWorkDirectory(workId) {
         var cleanId = String(workId || '').trim();
         if (!cleanId) return false;
@@ -39335,7 +39536,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.339.00] END ===
 
 // === [#HEX:F.04.33A.00] START | name: dataUrlToUint8Array | lines: 10 ===
-// @calls: none | @calledBy: [#HEX:F.02.2A.00], [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.02.2A.00], [#HEX:F.04.328.00], [#HEX:F.04.338.00]
     function dataUrlToUint8Array(dataUrl) {
         if (!dataUrl || typeof dataUrl !== 'string') return null;
         var commaIdx = dataUrl.indexOf(',');
@@ -39636,7 +39837,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.33D.00] END ===
 
 // === [#HEX:F.04.33E.00] START | name: deleteWorkPackage | lines: 11 ===
-// @calls: [#HEX:F.04.32F.00], [#HEX:F.04.330.00], [#HEX:F.04.337.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.89.00], [#HEX:F.04.8C.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.32F.00], [#HEX:F.04.330.00], [#HEX:F.04.337.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.89.00], [#HEX:F.04.8C.00]
     async function deleteWorkPackage(workId) {
         var safeId = String(workId || '').trim();
         if (!safeId) return false;
@@ -39651,7 +39852,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.33E.00] END ===
 
 // === [#HEX:F.04.33F.00] START | name: isHeadingLine | lines: 5 ===
-// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.342.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.342.00]
     function isHeadingLine(line) {
         var s = String(line || '').trim();
         if (!s || s.length > 120) return false;
@@ -39660,14 +39861,14 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.33F.00] END ===
 
 // === [#HEX:F.04.340.00] START | name: buildChaptersFromParagraphs | lines: 50 ===
-// @calls: [#HEX:F.04.338.00], [#HEX:F.04.339.00], [#HEX:F.04.341.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.342.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.338.00], [#HEX:F.04.339.00], [#HEX:F.04.341.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.342.00]
     function buildChaptersFromParagraphs(paragraphs, fallbackTitle) {
         var chapters = [];
         var curTitle = fallbackTitle || '1. Fejezet';
         var curHtmlParts = [];
 
 // === [#HEX:F.04.341.00] START | name: flushChapter | lines: 13 ===
-// @calls: [#HEX:F.04.339.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.340.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.339.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.340.00]
         function flushChapter() {
             if (curHtmlParts.length === 0) return;
             var ord = chapters.length + 1;
@@ -39717,7 +39918,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.340.00] END ===
 
 // === [#HEX:F.05.93.00] START | name: capPreviewChaptersForSheets | lines: 24 ===
-// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.342.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.342.00]
     function capPreviewChaptersForSheets(chapters) {
         // Google Sheets cellalimit ~50.000 karakter -> max ~30.000 karakterre szorítjuk az előnézeti fejezeteket
         var MAX_TOTAL_CHARS = 30000;
@@ -39745,7 +39946,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.05.93.00] END ===
 
 // === [#HEX:F.04.342.00] START | name: parseManuscriptFileToHtmlChapters | lines: 160 ===
-// @calls: [#HEX:F.04.338.00], [#HEX:F.04.339.00], [#HEX:F.04.33F.00], [#HEX:F.04.340.00], [#HEX:F.05.93.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.85.00], [#HEX:F.04.C8.00], [#HEX:F.06.26.00]
+// @calls: [#HEX:F.04.338.00], [#HEX:F.04.339.00], [#HEX:F.04.33F.00], [#HEX:F.04.340.00], [#HEX:F.05.93.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.85.00], [#HEX:F.06.26.00]
     async function parseManuscriptFileToHtmlChapters(file, fallbackTitle) {
         if (!file) throw new Error('Nincs megadva kézirat fájl.');
         var filename = String(file.name || 'kezirat.txt');
@@ -39909,7 +40110,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.342.00] END ===
 
 // === [#HEX:F.04.343.00] START | name: makeCoverDataUrlAndThumb | lines: 39 ===
-// @calls: [#HEX:F.04.C3.00], [#HEX:F.04.F3.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.85.00], [#HEX:F.04.A3.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.C3.00], [#HEX:F.04.F3.00], [#HEX:T.04.00.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.85.00], [#HEX:F.04.A3.00], [#HEX:F.06.26.00]
     async function makeCoverDataUrlAndThumb(file) {
         if (!file) return null;
         var rawDataUrl = await new Promise(function (resolve, reject) {
@@ -39952,7 +40153,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.343.00] END ===
 
 // === [#HEX:F.02.2A.00] START | name: buildWatermarkedCoverBytes | lines: 18 ===
-// @calls: [#HEX:F.04.33A.00], [#HEX:F.04.E3.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.345.00], [#HEX:F.04.346.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.33A.00], [#HEX:F.04.E3.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.345.00], [#HEX:F.04.346.00]
     async function buildWatermarkedCoverBytes(coverDataUrl, bookCode) {
         if (!coverDataUrl) return null;
         try {
@@ -39974,7 +40175,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.02.2A.00] END ===
 
 // === [#HEX:F.04.344.00] START | name: buildMarketingBlockHtml | lines: 13 ===
-// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.346.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.346.00]
     function buildMarketingBlockHtml(bookCode) {
         var appUrl = 'https://script.google.com/macros/s/AKfycbzZZV2QQ4fOExg_dv0ddkWVEFgNTCXzYtFhWlOs1Kn5R3wUCHDXV7IpE3Kx3DNT53Npbw/exec';
         var feedbackLink = appUrl + '?page=marketing&bookId=' + encodeURIComponent(bookCode || '');
@@ -40204,7 +40405,6 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
         readVaultIndex: readVaultIndex
     };
 })();
-// === [#HEX:F.04.C8.00] END ===
 
 // === [#HEX:F.05.94.00] START | name: ensureKrystModalExists | lines: 59 ===
 // @calls: [#HEX:F.04.2C1.00], [#HEX:F.04.321.00], [#HEX:F.04.323.00], [#HEX:F.04.324.00], [#HEX:F.04.362.00] | @calledBy: [#HEX:F.04.325.00], [#HEX:F.04.326.00], [#HEX:F.04.35A.00], [#HEX:F.05.95.00]
@@ -40812,7 +41012,7 @@ function saveUserLibraryCatalogSnapshot(data) {
 // === [#HEX:F.04.34F.00] END ===
 
 // === [#HEX:F.04.350.00] START | name: syncUserLibraryToLetLitIframe | lines: 17 ===
-// @calls: [#HEX:F.04.34D.00] | @calledBy: [#HEX:F.04.34F.00], [#HEX:F.04.C8.00], [#HEX:F.05.91.00]
+// @calls: [#HEX:F.04.34D.00] | @calledBy: [#HEX:F.04.34F.00], [#HEX:F.05.91.00]
 function syncUserLibraryToLetLitIframe(iframeEl) {
     if (!iframeEl || !iframeEl.contentWindow) return;
     var catalog = window.currentUserLibraryCatalog || (window.currentUserLibraryData ? buildUserLibraryCatalogPayload(window.currentUserLibraryData, false) : null);

@@ -51,6 +51,7 @@
 
         <p style="color: #f5deb3; font-size: 0.95rem; margin-bottom: 10px;">Válassz a scriptorium állomásai közül:</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px;">
+            <button class="btn" style="background: linear-gradient(135deg, #0f766e, #4c1d95); border: 1px solid #ffd700; color: #fef3c7; font-weight: bold;" onclick="openCartographerCrystalModal()">🧭🎲 Térképmásoló &amp; GM Kaland-Térkép Műhely</button>
             <button class="btn" style="background: linear-gradient(135deg, #065f46, #064e3b); border: 1px solid #34d399; color: #ecfdf5; font-weight: bold;" onclick="openKrystMapWorkshopModal()"><i class="fas fa-compass"></i> 🧭🗺️ Kryst Térkép Műhely</button>
             <button class="btn" style="background-color: #4a2810; border: 1px solid #d4af37;" onclick="openMasolatokBuyModal()"><i class="fas fa-shopping-bag"></i> 📜 Eladó Másolatok</button>
             <button class="btn" style="background-color: #2b3d52; border: 1px solid #d4af37;" onclick="openMasolatokMyCopiesModal()"><i class="fas fa-archive"></i> 📚 Saját Másolataim</button>
@@ -191,6 +192,93 @@
                 </div>
             </div>
             <iframe id="kryst-map-workshop-iframe" src="about:blank" style="flex: 1; width: 100%; height: 100%; border: none; background: #0b1117;" allow="autoplay; fullscreen"></iframe>
+        </div>
+    </div>
+
+    <!-- G. TÉRKÉPMÁSOLÓ, HAJNÓNAPLÓ, 30 KR PNG TEKERCS & GM KALAND-TÉRKÉP MŰHELY MODAL (M-KRYST-5, Script-mentes) -->
+    <div id="masolatok-cartographer-modal" class="gamemode-modal" style="display: none; align-items: center; justify-content: center; z-index: 4460;">
+        <div class="gamemode-modal-content" style="position: relative; text-align: left; max-width: 1040px; width: 96%; max-height: 92vh; overflow-y: auto; background-color: #0e1318; color: #fef3c7; border: 2px solid #ffd700; box-shadow: 0 14px 40px rgba(0,0,0,0.92); border-radius: 8px; padding: 18px;">
+            <button class="btn btn-close" style="position: absolute; top: 10px; right: 10px; padding: 5px 10px; line-height: 1;" onclick="closeCartographerCrystalModal()">✕</button>
+            <h3 style="color: #ffd700; border-bottom: 2px solid #d4af37; padding-bottom: 8px; margin-top: 0; font-family: var(--font-serif); font-size: 1.3em;">
+                🧭🎲 Térképmásoló Műhely – Hajónapló, 30 Kr PNG Tekercs &amp; GM Csapat-Kaland
+            </h3>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                <span id="carto-credit-badge" style="background: #3f2b09; border: 1px solid #f59e0b; padding: 5px 10px; border-radius: 6px; font-weight: bold; color: #fde68a; font-size: 0.88em;">🪙 Kredit: ...</span>
+                <span id="carto-terkepesz-badge" style="background: #0c4a6e; border: 1px solid #38bdf8; padding: 5px 10px; border-radius: 6px; font-weight: bold; color: #bae6fd; font-size: 0.88em;">🗺️ Térképész: ...%</span>
+                <span id="carto-trial-badge" style="background: #78350f; border: 1px solid #fbbf24; padding: 5px 10px; border-radius: 6px; font-weight: bold; color: #fef3c7; font-size: 0.88em;">🔒 Térképész próba szükséges</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;">
+                <!-- 1. Hajónapló-térkép + Térképész próba -->
+                <div style="background: rgba(20,28,36,0.9); border: 1px solid #38bdf8; border-radius: 6px; padding: 12px;">
+                    <h4 style="margin-top: 0; color: #38bdf8; border-bottom: 1px solid #1e293b; padding-bottom: 5px;">⚓ 1. Hajónapló-Térkép (Kalózkreditből)</h4>
+                    <p style="font-size: 0.82em; color: #cbd5e1; margin: 4px 0 8px;">
+                        A Térképmásoló <strong>2500 Kr</strong>-ért elkészíti, vagy sikeres <strong>Térképész próbával 350 Kr</strong>-ért átengedi a Térképgenerátort (plusz extra % Térképész)!
+                    </p>
+                    <label for="carto-ship-select" style="display: block; font-size: 0.82em; color: #fde68a;">Saját / kapitányi hajód:</label>
+                    <select id="carto-ship-select" style="width: 100%; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 8px;"></select>
+
+                    <input type="text" id="carto-log-title" placeholder="Hajónapló-térkép címe (opcionális)" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;">
+                    <input type="text" id="carto-log-waypoints" placeholder="Útpontok (kincs, bánya, let-lelőhely vesszővel)" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;">
+                    <textarea id="carto-log-excerpt" rows="2" placeholder="Hajónapló útleírás kivonata..." style="width: 100%; box-sizing: border-box; padding: 6px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 8px;"></textarea>
+
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <button type="button" class="btn" style="background: #6d28d9; border: 1px solid #c4b5fd;" onclick="attemptCartographerSkillTrial()">🎲 Térképész Próba (350 Kr engedményért)</button>
+                        <button type="button" id="carto-self-gen-btn" class="btn" style="background: #0f766e; border: 1px solid #5eead4;" onclick="createLogbookMapOrder('self_generator')" disabled>🧭 Saját Térképgenerátor (350 Kr + Extra % Térképész)</button>
+                        <button type="button" class="btn" style="background: #92400e; border: 1px solid #fbbf24;" onclick="createLogbookMapOrder('master_service')">📜 Térképmásoló Megbízása (2500 Kr)</button>
+                    </div>
+                </div>
+
+                <!-- 2. 30 Kredites Kódolt PNG Könyv-tekercs -->
+                <div style="background: rgba(20,28,36,0.9); border: 1px solid #d4af37; border-radius: 6px; padding: 12px;">
+                    <h4 style="margin-top: 0; color: #ffd700; border-bottom: 1px solid #1e293b; padding-bottom: 5px;">📜 2. Kódolt PNG Könyv-Tekercs (30 Kredit)</h4>
+                    <p style="font-size: 0.82em; color: #cbd5e1; margin: 4px 0 8px;">
+                        Szabadon másolható és kereskedhető saját ID-s PNG térképtekercs. Csak a térképutaztatás animáció kapcsolódik hozzá, teljes szöveg nélkül!
+                    </p>
+                    <label for="carto-scroll-work-select" style="display: block; font-size: 0.82em; color: #fde68a;">Forrás műved (opcionális):</label>
+                    <select id="carto-scroll-work-select" style="width: 100%; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;"></select>
+                    <input type="text" id="carto-scroll-title" placeholder="Kódolt PNG térképtekercs címe" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;">
+                    <textarea id="carto-scroll-notes" rows="2" placeholder="Megismertető térkép-útvonal és melléklet megjegyzés..." style="width: 100%; box-sizing: border-box; padding: 6px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 8px;"></textarea>
+                    <button type="button" class="btn" style="width: 100%; background: #b45309; border: 1px solid #ffd700;" onclick="issueStandaloneBookPngScroll()">📜 PNG Térképtekercs Kiírása (30 Kredit)</button>
+
+                    <h5 style="margin: 14px 0 4px; color: #6ee7b7;">Saját Térképek &amp; Tekercsek:</h5>
+                    <div id="carto-my-maps-list" style="max-height: 150px; overflow-y: auto; background: rgba(2,6,23,0.7); border: 1px solid #1e293b; border-radius: 4px; padding: 6px; font-size: 0.84em;"></div>
+                </div>
+
+                <!-- 3. Játékmester (GM_) Másolat -> 7-Rétegű Játéktérkép -->
+                <div style="background: rgba(20,28,36,0.9); border: 1px solid #c084fc; border-radius: 6px; padding: 12px;">
+                    <h4 style="margin-top: 0; color: #d8b4fe; border-bottom: 1px solid #1e293b; padding-bottom: 5px;">♟️ 3. Játékmester (GM_) Csapat-Kaland Térkép</h4>
+                    <p style="font-size: 0.82em; color: #cbd5e1; margin: 4px 0 8px;">
+                        Saját másolatod alapján indíts 7-rétegű <code>.kryst.map.json</code> játéktérképet (csapatszerepkörökkel és a 7 minijáték-típussal).
+                    </p>
+                    <label for="carto-gm-copy-select" style="display: block; font-size: 0.82em; color: #fde68a;">Saját másolat / könyv:</label>
+                    <select id="carto-gm-copy-select" style="width: 100%; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;"></select>
+                    <input type="text" id="carto-gm-title" placeholder="Kaland-térkép címe" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;">
+                    <input type="text" id="carto-gm-vehicle" value="Vitorlás brigantin" placeholder="Expedíciós jármű" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;">
+                    <input type="text" id="carto-gm-stations" placeholder="Állomások (vesszővel elválasztva)" style="width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #64748b; background: #fff; color: #000; margin-bottom: 6px;">
+
+                    <div style="font-size: 0.8em; margin-bottom: 6px;">
+                        <strong style="color: #e9d5ff;">Csapatspecialisták:</strong><br>
+                        <label><input type="checkbox" class="carto-gm-spec" value="Navigátor" checked> Navigátor</label>
+                        <label><input type="checkbox" class="carto-gm-spec" value="Zsoldos"> Zsoldos</label>
+                        <label><input type="checkbox" class="carto-gm-spec" value="Gépész"> Gépész</label>
+                        <label><input type="checkbox" class="carto-gm-spec" value="Orvos"> Orvos</label>
+                        <label><input type="checkbox" class="carto-gm-spec" value="Búvár"> Búvár</label>
+                    </div>
+                    <div style="font-size: 0.8em; margin-bottom: 10px;">
+                        <strong style="color: #e9d5ff;">Minijátékok (7 típus):</strong><br>
+                        <label><input type="checkbox" class="carto-gm-mg" value="ügyességi"> ügyességi</label>
+                        <label><input type="checkbox" class="carto-gm-mg" value="logikai"> logikai</label>
+                        <label><input type="checkbox" class="carto-gm-mg" value="kvíz" checked> kvíz</label>
+                        <label><input type="checkbox" class="carto-gm-mg" value="puzzle"> puzzle</label>
+                        <label><input type="checkbox" class="carto-gm-mg" value="szókirakós"> szókirakós</label>
+                        <label><input type="checkbox" class="carto-gm-mg" value="szerencsejáték"> szerencsejáték</label>
+                        <label><input type="checkbox" class="carto-gm-mg" value="útkereső" checked> útkereső</label>
+                    </div>
+                    <button type="button" class="btn" style="width: 100%; background: #6b21a8; border: 1px solid #e9d5ff;" onclick="createGmExpeditionDraftMap()">♟️ 7-Rétegű Játéktérkép &amp; Műhely</button>
+                </div>
+            </div>
         </div>
     </div>
 

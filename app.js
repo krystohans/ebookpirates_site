@@ -16119,6 +16119,276 @@ function closeMasolatokLogExtractModal() {
     if (modal) modal.style.display = 'none';
 }
 // === [#HEX:F.05.89.00] END ===
+
+// === [#HEX:F.04.388.00] START | name: _cartoEsc | lines: 100 ===
+// @calls: [#HEX:B.07.ED.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00], [#HEX:F.05.9C.00] | @calledBy: [#HEX:F.04.389.00], [#HEX:F.06.7E.00]
+function _cartoEsc(val) {
+    return String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// === [#HEX:F.05.9C.00] START | name: openCartographerCrystalModal | lines: 7 ===
+// @calls: [#HEX:F.04.389.00] | @calledBy: [#HEX:F.04.388.00]
+function openCartographerCrystalModal() {
+    var overlay = document.getElementById('masolatok-2d-overlay');
+    if (overlay) overlay.style.display = 'none';
+    var modal = document.getElementById('masolatok-cartographer-modal');
+    if (modal) modal.style.display = 'flex';
+    refreshCartographerCrystalWorkshop();
+}
+// === [#HEX:F.05.9C.00] END ===
+
+// === [#HEX:F.05.9D.00] START | name: closeCartographerCrystalModal | lines: 4 ===
+// @calls: none | @calledBy: [#HEX:F.04.388.00]
+function closeCartographerCrystalModal() {
+    var modal = document.getElementById('masolatok-cartographer-modal');
+    if (modal) modal.style.display = 'none';
+}
+// === [#HEX:F.05.9D.00] END ===
+
+// === [#HEX:F.04.389.00] START | name: refreshCartographerCrystalWorkshop | lines: 83 ===
+// @calls: [#HEX:B.07.ED.00], [#HEX:F.04.1EE.00], [#HEX:F.04.388.00], [#HEX:F.05.8F.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.388.00], [#HEX:F.04.38A.00], [#HEX:F.04.38B.00], [#HEX:F.04.38C.00], [#HEX:F.05.9C.00]
+function refreshCartographerCrystalWorkshop() {
+// === [#HEX:F.06.7E.00] START | name: callBackend | lines: 81 ===
+// @calls: [#HEX:B.07.ED.00], [#HEX:F.04.1EE.00], [#HEX:F.04.388.00], [#HEX:F.05.8F.00] | @calledBy: none
+    callBackend('MAP_getCartographerWorkshopData', [], function (res) {
+        if (!res || !res.success) {
+            uiAlert('Hiba a Térképmásoló betöltésekor: ' + (res && res.error ? res.error : 'Ismeretlen hiba'), 'Másolóműhely');
+            return;
+        }
+        window.currentCartoWorkshopData = res;
+
+        var cBadge = document.getElementById('carto-credit-badge');
+        var sBadge = document.getElementById('carto-terkepesz-badge');
+        var tBadge = document.getElementById('carto-trial-badge');
+        if (cBadge) cBadge.textContent = '🪙 Kredit: ' + (res.kredit || 0) + ' Kr';
+        if (sBadge) sBadge.textContent = '🗺️ Térképész: ' + (res.terkepeszSkill || 0) + '%';
+        if (tBadge) {
+            tBadge.textContent = res.trialPassed ? '🔓 Próba sikeres (350 Kr Generátor aktív)' : '🔒 Térképész próba szükséges (350 Kr-hez)';
+            tBadge.style.background = res.trialPassed ? '#065f46' : '#78350f';
+        }
+
+        var selfBtn = document.getElementById('carto-self-gen-btn');
+        if (selfBtn) selfBtn.disabled = !res.trialPassed;
+
+        var shipSel = document.getElementById('carto-ship-select');
+        if (shipSel) {
+            shipSel.innerHTML = '';
+            var ships = Array.isArray(res.ships) ? res.ships : [];
+            if (ships.length === 0) {
+                shipSel.innerHTML = '<option value="">Nincs saját tulajdonú vagy kapitányi hajód</option>';
+            } else {
+                for (var i = 0; i < ships.length; i++) {
+                    var sh = ships[i];
+                    var opt = document.createElement('option');
+                    opt.value = sh.shipId;
+                    opt.textContent = sh.shipName + ' (' + sh.role + ' • Napló: ' + (sh.logId || sh.shipId) + ')';
+                    shipSel.appendChild(opt);
+                }
+            }
+        }
+
+        var workSel = document.getElementById('carto-scroll-work-select');
+        if (workSel) {
+            workSel.innerHTML = '<option value="">-- Válassz művet (opcionális) --</option>';
+            var works = Array.isArray(res.authorWorks) ? res.authorWorks : [];
+            for (var wi = 0; wi < works.length; wi++) {
+                var w = works[wi];
+                var wOpt = document.createElement('option');
+                wOpt.value = w.workId;
+                wOpt.textContent = w.title + ' [' + w.status + ']';
+                workSel.appendChild(wOpt);
+            }
+        }
+
+        var gmCopySel = document.getElementById('carto-gm-copy-select');
+        if (gmCopySel) {
+            gmCopySel.innerHTML = '<option value="">-- Válassz saját másolatot / könyvet --</option>';
+            var copies = Array.isArray(res.userCopies) ? res.userCopies : [];
+            for (var ci = 0; ci < copies.length; ci++) {
+                var cp = copies[ci];
+                var cOpt = document.createElement('option');
+                cOpt.value = cp.copyCode;
+                cOpt.textContent = cp.title + ' (' + cp.copyCode + ')';
+                gmCopySel.appendChild(cOpt);
+            }
+        }
+
+        var mapsEl = document.getElementById('carto-my-maps-list');
+        if (mapsEl) {
+            var maps = Array.isArray(res.myMaps) ? res.myMaps : [];
+            if (maps.length === 0) {
+                mapsEl.innerHTML = '<p style="color:#94a3b8; font-style:italic; margin:4px 0;">Még nincs létrehozott térképed vagy tekercsed.</p>';
+            } else {
+                var mHtml = '';
+                for (var mi = 0; mi < maps.length; mi++) {
+                    var mp = maps[mi];
+                    mHtml += '<div style="padding:6px; border-bottom:1px solid #334155; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">';
+                    mHtml += '<div><strong>' + _cartoEsc(mp.title) + '</strong> <small style="color:#6ee7b7;">[' + _cartoEsc(mp.mapRoute) + ']</small>' + (mp.isTradable ? ' <span style="color:#ffd700;">♻️ Kereskedhető PNG</span>' : '') + '</div>';
+                    mHtml += '<button type="button" class="btn" style="padding:3px 9px; font-size:0.78em; background:#047857;" onclick="if(typeof openKrystMapWorkshopModal===\'function\') openKrystMapWorkshopModal(\'' + _cartoEsc('?mode=' + encodeURIComponent(mp.mapRoute) + '&artifactId=' + encodeURIComponent(mp.artifactId)) + '\')">🧭 Megnyitás Műhelyben</button>';
+                    mHtml += '</div>';
+                }
+// === [#HEX:F.04.388.00] END ===
+                mapsEl.innerHTML = mHtml;
+            }
+        }
+    });
+// === [#HEX:F.06.7E.00] END ===
+}
+// === [#HEX:F.04.389.00] END ===
+
+// === [#HEX:F.04.38A.00] START | name: attemptCartographerSkillTrial | lines: 18 ===
+// @calls: [#HEX:B.01.1B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.06.6E.00] | @calledBy: none
+function attemptCartographerSkillTrial() {
+    var shipSel = document.getElementById('carto-ship-select');
+    var shipId = shipSel ? shipSel.value : '';
+    if (!shipId) {
+        uiAlert('Hajónapló-térképhez és Térképész próbához saját vagy kapitányi hajóra van szükség!', 'Térképmásoló');
+        return;
+    }
+    showLoading('Térképész képzettségpróba a Térképmásolónál...');
+// === [#HEX:F.06.7F.00] START | name: callBackend | lines: 9 ===
+// @calls: [#HEX:B.01.1B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00] | @calledBy: none
+    callBackend('MAP_attemptCartographerTrial', [shipId], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Ismeretlen hiba'), 'Térképmásoló');
+            return;
+        }
+        uiAlert(res.message || 'Próba lezajlott!', res.passed ? 'Sikeres Próba!' : 'Próba Eredménye');
+        refreshCartographerCrystalWorkshop();
+    });
+// === [#HEX:F.06.7F.00] END ===
+}
+// === [#HEX:F.04.38A.00] END ===
+
+// === [#HEX:F.04.38B.00] START | name: createLogbookMapOrder | lines: 34 ===
+// @calls: [#HEX:B.04.25.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00], [#HEX:F.06.6E.00] | @calledBy: none
+function createLogbookMapOrder(serviceMode) {
+    var shipSel = document.getElementById('carto-ship-select');
+    var titleEl = document.getElementById('carto-log-title');
+    var wpEl = document.getElementById('carto-log-waypoints');
+    var exEl = document.getElementById('carto-log-excerpt');
+    var shipId = shipSel ? shipSel.value : '';
+    if (!shipId) {
+        uiAlert('Válassz egy hajót!', 'Hajónapló-térkép');
+        return;
+    }
+    var cost = (serviceMode === 'master_service') ? 2500 : 350;
+    if (!confirm('Elkészíted a hajónapló-térképet ' + cost + ' Kalózkreditért?')) return;
+
+    var payload = {
+        shipId: shipId,
+        serviceMode: serviceMode,
+        title: titleEl ? titleEl.value.trim() : '',
+        waypoints: wpEl ? wpEl.value.trim() : '',
+        logExcerpt: exEl ? exEl.value.trim() : ''
+    };
+    showLoading('Hajónapló-térkép készítése (' + cost + ' Kr)...');
+// === [#HEX:F.06.80.00] START | name: callBackend | lines: 12 ===
+// @calls: [#HEX:B.04.25.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00] | @calledBy: none
+    callBackend('MAP_createLogbookMap', [payload], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Sikertelen művelet'), 'Hajónapló-térkép');
+            return;
+        }
+        uiAlert(res.message || 'Elkészült a hajónapló-térkép!', 'Hajónapló-térkép');
+        refreshCartographerCrystalWorkshop();
+        if (res.mapWorkshopQuery && typeof openKrystMapWorkshopModal === 'function') {
+            openKrystMapWorkshopModal(res.mapWorkshopQuery);
+        }
+    });
+// === [#HEX:F.06.80.00] END ===
+}
+// === [#HEX:F.04.38B.00] END ===
+
+// === [#HEX:F.05.9E.00] START | name: issueStandaloneBookPngScroll | lines: 30 ===
+// @calls: [#HEX:B.04.26.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.06.6E.00] | @calledBy: none
+function issueStandaloneBookPngScroll() {
+    var workSel = document.getElementById('carto-scroll-work-select');
+    var titleEl = document.getElementById('carto-scroll-title');
+    var notesEl = document.getElementById('carto-scroll-notes');
+    var title = titleEl ? titleEl.value.trim() : '';
+    if (!title && workSel && workSel.value && workSel.options[workSel.selectedIndex]) {
+        title = workSel.options[workSel.selectedIndex].text.split(' [')[0];
+    }
+    if (!title) {
+        uiAlert('Add meg a kódolt PNG könyv-térképtekercs címét!', '30 Kredites Tekercs');
+        return;
+    }
+    if (!confirm('Kiállítasz 30 Kalózkreditért egy szabadon másolható, kereskedhető kódolt PNG térképtekercset (teljes szöveg nélkül, csak térképutaztatás animációval)?')) return;
+
+    var payload = {
+        sourceWorkId: workSel ? workSel.value : '',
+        title: title,
+        routeNotes: notesEl ? notesEl.value.trim() : ''
+    };
+    showLoading('Kódolt PNG térképtekercs kiállítása (30 Kr)...');
+// === [#HEX:F.06.81.00] START | name: callBackend | lines: 9 ===
+// @calls: [#HEX:B.04.26.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00] | @calledBy: none
+    callBackend('MAP_issueBookPngScroll', [payload], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Sikertelen kiállítás'), '30 Kredites Tekercs');
+            return;
+        }
+        uiAlert(res.message || 'PNG tekercs kiállítva!', 'Kész Tekercs');
+        refreshCartographerCrystalWorkshop();
+    });
+// === [#HEX:F.06.81.00] END ===
+}
+// === [#HEX:F.05.9E.00] END ===
+
+// === [#HEX:F.04.38C.00] START | name: createGmExpeditionDraftMap | lines: 39 ===
+// @calls: [#HEX:B.01.1C.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00], [#HEX:F.06.6E.00] | @calledBy: none
+function createGmExpeditionDraftMap() {
+    var copySel = document.getElementById('carto-gm-copy-select');
+    var titleEl = document.getElementById('carto-gm-title');
+    var vehEl = document.getElementById('carto-gm-vehicle');
+    var stEl = document.getElementById('carto-gm-stations');
+    var title = titleEl ? titleEl.value.trim() : '';
+    if (!title) {
+        uiAlert('Add meg a csapat-kaland térkép címét!', 'Játékmester Térkép');
+        return;
+    }
+    var specs = [];
+    var spBoxes = document.querySelectorAll('.carto-gm-spec:checked');
+    for (var si = 0; si < spBoxes.length; si++) specs.push(spBoxes[si].value);
+    var mgs = [];
+    var mgBoxes = document.querySelectorAll('.carto-gm-mg:checked');
+    for (var mi = 0; mi < mgBoxes.length; mi++) mgs.push(mgBoxes[mi].value);
+
+    var payload = {
+        copyCode: copySel ? copySel.value : '',
+        title: title,
+        vehicle: vehEl ? vehEl.value.trim() : 'Vitorlás brigantin',
+        stations: stEl ? stEl.value.trim() : '',
+        specialists: specs,
+        minigames: mgs
+    };
+    showLoading('7-rétegű csapat-kaland térképvázlat létrehozása...');
+// === [#HEX:F.06.82.00] START | name: callBackend | lines: 12 ===
+// @calls: [#HEX:B.01.1C.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00] | @calledBy: none
+    callBackend('MAP_createGmExpeditionMap', [payload], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Sikertelen létrehozás'), 'Játékmester Térkép');
+            return;
+        }
+        uiAlert(res.message || '7-rétegű játéktérkép létrehozva!', 'Játékmester');
+        refreshCartographerCrystalWorkshop();
+        if (res.mapWorkshopQuery && typeof openKrystMapWorkshopModal === 'function') {
+            openKrystMapWorkshopModal(res.mapWorkshopQuery);
+        }
+    });
+// === [#HEX:F.06.82.00] END ===
+}
+// === [#HEX:F.04.38C.00] END ===
 window.closeMasolatokLogExtractModal = closeMasolatokLogExtractModal;
 
 // === [#HEX:F.05.8A.00] START | name: openMasolatokPapatModal | lines: 4 ===
@@ -39756,7 +40026,7 @@ function openKrystSyncStudioNewTab() {
 window.openKrystSyncStudioNewTab = openKrystSyncStudioNewTab;
 
 // === [#HEX:F.05.8F.00] START | name: openKrystMapWorkshopModal | lines: 18 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.386.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.386.00], [#HEX:F.04.388.00], [#HEX:F.04.389.00], [#HEX:F.04.38B.00], [#HEX:F.04.38C.00]
 function openKrystMapWorkshopModal(extraQuery) {
     var modal = document.getElementById('kryst-map-workshop-modal');
     var iframe = document.getElementById('kryst-map-workshop-iframe');

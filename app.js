@@ -39966,6 +39966,218 @@ function openKrystSyncStudioModal(extraQuery) {
     modal.style.display = 'flex';
 }
 // === [#HEX:F.05.8D.00] END ===
+
+// === [#HEX:F.04.38D.00] START | name: _hubEsc | lines: 37 ===
+// @calls: [#HEX:F.04.38E.00], [#HEX:F.05.9F.00], [#HEX:F.08.0C.00] | @calledBy: [#HEX:F.04.38E.00], [#HEX:F.06.83.00]
+function _hubEsc(val) {
+    return String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// === [#HEX:F.08.0C.00] START | name: closeCrystal3DAndTranslationHub | lines: 4 ===
+// @calls: none | @calledBy: [#HEX:F.04.38D.00], [#HEX:F.05.9F.00]
+function closeCrystal3DAndTranslationHub() {
+    var modal = document.getElementById('crystal-3d-translation-hub-modal');
+    if (modal) modal.style.display = 'none';
+}
+// === [#HEX:F.08.0C.00] END ===
+
+// === [#HEX:F.05.9F.00] START | name: _ensureCrystal3DHubModalDom | lines: 23 ===
+// @calls: [#HEX:F.04.38E.00], [#HEX:F.08.0C.00] | @calledBy: [#HEX:F.04.38D.00], [#HEX:F.08.0D.00]
+function _ensureCrystal3DHubModalDom() {
+    var existing = document.getElementById('crystal-3d-translation-hub-modal');
+    if (existing) return existing;
+    var overlay = document.createElement('div');
+    overlay.id = 'crystal-3d-translation-hub-modal';
+    overlay.className = 'gamemode-modal';
+    overlay.style.cssText = 'display:none; align-items:center; justify-content:center; z-index:4600;';
+    overlay.innerHTML = '' +
+        '<div class="gamemode-modal-content" style="position:relative; text-align:left; max-width:1040px; width:96%; max-height:92vh; overflow-y:auto; background:#0b1220; color:#f1f5f9; border:2px solid #5eead4; border-radius:8px; padding:18px; box-shadow:0 14px 40px rgba(0,0,0,0.92);">' +
+        '  <button type="button" class="btn btn-close" style="position:absolute; top:10px; right:10px; padding:5px 10px; line-height:1;" onclick="closeCrystal3DAndTranslationHub()">✕</button>' +
+        '  <h3 style="color:#5eead4; border-bottom:2px solid #d4af37; padding-bottom:8px; margin-top:0; font-family:var(--font-serif); font-size:1.3em;">🎬📦 3D Animációs Stúdió, 5324 Vault (CC BY 4.0) &amp; Eladás-alapú 7 Nyelvű Fordítás</h3>' +
+        '  <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; background:rgba(15,23,42,0.9); border:1px solid #334155; padding:10px; border-radius:6px; margin-bottom:12px;">' +
+        '    <div style="flex:1; min-width:230px;"><label style="font-size:0.8em; color:#94a3b8; display:block;">Krystálykönyv / Munka kiválasztása:</label><select id="c3d-hub-work-select" onchange="loadCrystal3DHubWork(this.value)" style="width:100%; padding:7px; border-radius:4px; border:1px solid #475569; background:#fff; color:#000;"></select></div>' +
+        '    <div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+        '      <button type="button" class="btn" style="background:#312e81; border:1px solid #c084fc;" onclick="window.open(\'tools/animation_director_studio.html\', \'_blank\')">🎭 3D Animációs &amp; Mimika Stúdió</button>' +
+        '      <button type="button" class="btn" style="background:#0f766e; border:1px solid #5eead4;" onclick="window.open(\'http://127.0.0.1:5324/\', \'_blank\')">📦 Meshy + Sketchfab Vault (5324)</button>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div id="c3d-hub-body" style="font-size:0.9em;"><p style="color:#94a3b8;">Adatok betöltése...</p></div>' +
+        '</div>';
+    document.body.appendChild(overlay);
+    return overlay;
+}
+// === [#HEX:F.04.38D.00] END ===
+// === [#HEX:F.05.9F.00] END ===
+
+// === [#HEX:F.08.0D.00] START | name: openCrystal3DAndTranslationHub | lines: 5 ===
+// @calls: [#HEX:F.04.38E.00], [#HEX:F.05.9F.00] | @calledBy: none
+function openCrystal3DAndTranslationHub(workId) {
+    var modal = _ensureCrystal3DHubModalDom();
+    if (modal) modal.style.display = 'flex';
+    loadCrystal3DHubWork(workId || '');
+}
+// === [#HEX:F.08.0D.00] END ===
+
+// === [#HEX:F.04.38E.00] START | name: loadCrystal3DHubWork | lines: 78 ===
+// @calls: [#HEX:B.01.1D.00], [#HEX:F.04.38D.00], [#HEX:F.04.38F.00], [#HEX:F.06.6E.00], [#HEX:F.08.0E.00] | @calledBy: [#HEX:F.04.38D.00], [#HEX:F.04.38F.00], [#HEX:F.05.9F.00], [#HEX:F.06.85.00], [#HEX:F.08.0D.00]
+function loadCrystal3DHubWork(workId) {
+    var bodyEl = document.getElementById('c3d-hub-body');
+    if (bodyEl) bodyEl.innerHTML = '<p style="color:#93c5fd;">Betöltés a szerverről...</p>';
+// === [#HEX:F.06.83.00] START | name: callBackend | lines: 74 ===
+// @calls: [#HEX:B.01.1D.00], [#HEX:F.04.38D.00], [#HEX:F.04.38F.00], [#HEX:F.08.0E.00] | @calledBy: none
+    callBackend('STUDIO_get3DAndTranslationHub', [workId || ''], function (res) {
+        if (!res || !res.success) {
+            if (bodyEl) bodyEl.innerHTML = '<p style="color:#fca5a5;">Hiba: ' + _hubEsc(res && res.error ? res.error : 'Ismeretlen hiba') + '</p>';
+            return;
+        }
+        window.currentCrystal3DHubData = res;
+        var sel = document.getElementById('c3d-hub-work-select');
+        if (sel) {
+            sel.innerHTML = '';
+            var works = Array.isArray(res.works) ? res.works : [];
+            if (works.length === 0) {
+                sel.innerHTML = '<option value="">Nincs még elérhető kéziratod vagy példányod</option>';
+            } else {
+                for (var wi = 0; wi < works.length; wi++) {
+                    var w = works[wi];
+                    var opt = document.createElement('option');
+                    opt.value = w.workId;
+                    opt.textContent = w.title + ' [' + w.entryRoute + ' • ' + w.workId + ']';
+                    if (String(w.workId) === String(res.selectedWorkId)) opt.selected = true;
+                    sel.appendChild(opt);
+                }
+            }
+        }
+
+        var scenes = Array.isArray(res.scenes3d) ? res.scenes3d : [];
+        var missing = Array.isArray(res.missing3d) ? res.missing3d : [];
+        var attached = Array.isArray(res.attached3d) ? res.attached3d : [];
+        var tr = res.translation || {};
+
+        var h = '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px;">';
+        h += '<div style="background:rgba(15,23,42,0.85); border:1px solid #334155; border-radius:6px; padding:12px;">';
+        h += '<h4 style="margin-top:0; color:#c084fc;">🎭 3D Jelenet-Koreográfia (Mozgás &amp; Mimika)</h4>';
+        h += '<textarea id="c3d-scenes-json" rows="7" style="width:100%; box-sizing:border-box; padding:7px; border-radius:4px; border:1px solid #475569; background:#0f172a; color:#e2e8f0; font-family:monospace; font-size:0.82em;">' + _hubEsc(JSON.stringify(scenes, null, 2)) + '</textarea>';
+        if (missing.length > 0) {
+            h += '<div style="margin-top:8px; font-size:0.84em;"><strong style="color:#fcd34d;">Hiányzó CC BY 4.0 kellékek keresőszavai:</strong><ul style="margin:4px 0 0 18px; padding:0;">';
+            for (var mi = 0; mi < missing.length; mi++) {
+                var mItem = missing[mi] || {};
+                h += '<li>' + _hubEsc(mItem.name || '') + ' — <code>' + _hubEsc(mItem.search_query_en || '') + '</code></li>';
+            }
+            h += '</ul></div>';
+        }
+        h += '<label style="display:block; margin-top:8px; font-size:0.82em; color:#5eead4;">Csatolt CC BY 4.0 modellek (soronként: Név | .glb / 5324 ref | Szerző):</label>';
+        var assetLines = [];
+        for (var ai = 0; ai < attached.length; ai++) {
+            var aObj = attached[ai] || {};
+            assetLines.push((aObj.name || '') + ' | ' + (aObj.glb_ref || aObj.url_or_ref || '') + ' | ' + (aObj.author_credit || 'CC BY 4.0'));
+        }
+        h += '<textarea id="c3d-attached-assets" rows="3" placeholder="Arany Iránytű | compass_opt.glb | Meshy CC BY 4.0" style="width:100%; box-sizing:border-box; padding:6px; border-radius:4px; border:1px solid #475569; background:#fff; color:#000; margin-bottom:8px;">' + _hubEsc(assetLines.join('\n')) + '</textarea>';
+        h += '<button type="button" class="btn" style="width:100%; background:#6d28d9; border:1px solid #ddd6fe;" onclick="saveCrystal3DHubPackage()">💾 3D Csomag &amp; ATTRIBUTION_CC_BY.md Mentése (+2% Letmester)</button>';
+        if (res.attributionMd) {
+            h += '<pre style="margin-top:8px; padding:6px; background:#020617; border:1px solid #1e293b; border-radius:4px; font-size:0.78em; white-space:pre-wrap; color:#94a3b8;">' + _hubEsc(res.attributionMd) + '</pre>';
+        }
+        h += '</div>';
+
+        h += '<div style="background:rgba(15,23,42,0.85); border:1px solid #334155; border-radius:6px; padding:12px;">';
+        h += '<h4 style="margin-top:0; color:#ffd700;">🌍 Eladás-alapú 7 Nyelvű Fordítási Sor</h4>';
+        h += '<p style="font-size:0.85em; color:#cbd5e1;">Mért eladások: <strong>' + _hubEsc(tr.salesCount || 0) + '</strong> / küszöb: <strong>' + _hubEsc(tr.threshold || 1) + '</strong></p>';
+        h += '<label style="display:block; font-size:0.8em; color:#94a3b8;">Könyv gyökérkód (rootCode):</label>';
+        h += '<input type="text" id="c3d-tr-rootcode" value="' + _hubEsc(tr.rootCode || res.selectedWorkId || '') + '" style="width:100%; box-sizing:border-box; padding:7px; border-radius:4px; border:1px solid #475569; background:#fff; color:#000; margin-bottom:8px;">';
+        h += '<button type="button" class="btn" style="width:100%; background:#b45309; border:1px solid #ffd700; margin-bottom:10px;" onclick="triggerCrystalSalesTranslationSync()">🌍 Eladás &amp; 7 Nyelvű Fordítási Sor Szinkronizálása</button>';
+        var qRows = Array.isArray(tr.queueRows) ? tr.queueRows : [];
+        h += '<div style="font-size:0.82em; color:#cbd5e1;"><strong>Aktív fordítási rekordok (' + qRows.length + '):</strong>';
+        if (qRows.length === 0) {
+            h += '<p style="color:#94a3b8; font-style:italic;">Még nincs elindított fordítási feladat ehhez a gyökérkódhoz.</p>';
+        } else {
+            h += '<ul style="margin:4px 0 0 18px; padding:0;">';
+            for (var qi = 0; qi < qRows.length; qi++) {
+                h += '<li>' + _hubEsc(qRows[qi].rootCode) + ' — ' + _hubEsc(qRows[qi].language) + ' [' + _hubEsc(qRows[qi].status) + ']</li>';
+            }
+            h += '</ul>';
+        }
+        h += '</div></div></div>';
+        if (bodyEl) bodyEl.innerHTML = h;
+    });
+// === [#HEX:F.06.83.00] END ===
+}
+// === [#HEX:F.04.38E.00] END ===
+
+// === [#HEX:F.04.38F.00] START | name: saveCrystal3DHubPackage | lines: 40 ===
+// @calls: [#HEX:B.01.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.38E.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.38E.00], [#HEX:F.06.83.00]
+function saveCrystal3DHubPackage() {
+    var sel = document.getElementById('c3d-hub-work-select');
+    var wid = sel ? sel.value : '';
+    if (!wid) { uiAlert('Nincs kiválasztott munka!', '3D Hub'); return; }
+    var scenesRaw = document.getElementById('c3d-scenes-json');
+    var parsedScenes = [];
+    try {
+        parsedScenes = scenesRaw && scenesRaw.value.trim() ? JSON.parse(scenesRaw.value) : [];
+    } catch (je) {
+        uiAlert('Érvénytelen 3D jelenet JSON: ' + je.message, '3D Hub');
+        return;
+    }
+    var assetsEl = document.getElementById('c3d-attached-assets');
+    var parsedAssets = [];
+    if (assetsEl && assetsEl.value) {
+        var lines = assetsEl.value.split(/\r?\n/);
+        for (var i = 0; i < lines.length; i++) {
+            var ln = String(lines[i] || '').trim();
+            if (!ln) continue;
+            var p = ln.split('|');
+            parsedAssets.push({
+                name: String(p[0] || '').trim(),
+                glb_ref: String(p[1] || p[0] || '').trim(),
+                author_credit: String(p[2] || 'Meshy / Sketchfab CC BY 4.0').trim(),
+                license: 'CC BY 4.0',
+                source_url: 'http://127.0.0.1:5324/'
+            });
+        }
+    }
+    showLoading('3D animációs csomag és ATTRIBUTION_CC_BY.md mentése...');
+// === [#HEX:F.06.84.00] START | name: callBackend | lines: 1 ===
+// @calls: [#HEX:B.01.1E.00] | @calledBy: none
+    callBackend('STUDIO_save3DChoreographyAndAssets', [wid, { scenes: parsedScenes, attached_3d_assets: parsedAssets }], function (res) {
+// === [#HEX:F.06.84.00] END ===
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Mentési hiba: ' + (res && res.error ? res.error : 'Ismeretlen hiba'), '3D Hub');
+            return;
+        }
+        uiAlert(res.message || '3D csomag elmentve!', '3D Hub');
+        loadCrystal3DHubWork(wid);
+    });
+}
+// === [#HEX:F.04.38F.00] END ===
+
+// === [#HEX:F.08.0E.00] START | name: triggerCrystalSalesTranslationSync | lines: 17 ===
+// @calls: [#HEX:B.01.1F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.38E.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.38E.00], [#HEX:F.06.83.00]
+function triggerCrystalSalesTranslationSync() {
+    var sel = document.getElementById('c3d-hub-work-select');
+    var rootEl = document.getElementById('c3d-tr-rootcode');
+    var wid = sel ? sel.value : '';
+    var rootCode = rootEl ? rootEl.value.trim() : wid;
+    if (!rootCode) { uiAlert('Add meg a gyökérkódot!', 'Fordítás'); return; }
+    showLoading('Eladás-alapú 7 nyelvű fordítási sor ellenőrzése...');
+// === [#HEX:F.06.85.00] START | name: callBackend | lines: 9 ===
+// @calls: [#HEX:B.01.1F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.38E.00] | @calledBy: none
+    callBackend('STUDIO_syncSalesTranslationQueue', [wid, rootCode], function (res) {
+        hideLoading();
+        if (!res || !res.success) {
+            uiAlert('Hiba: ' + (res && res.error ? res.error : 'Ismeretlen hiba'), 'Fordítás');
+            return;
+        }
+        uiAlert(res.message || 'Fordítási sor ellenőrizve!', '7 Nyelvű Fordítás');
+        loadCrystal3DHubWork(wid);
+    });
+// === [#HEX:F.06.85.00] END ===
+}
+// === [#HEX:F.08.0E.00] END ===
 window.openKrystSyncStudioModal = openKrystSyncStudioModal;
 
 // === [#HEX:F.05.8E.00] START | name: closeKrystSyncStudioModal | lines: 11 ===

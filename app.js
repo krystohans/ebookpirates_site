@@ -19345,7 +19345,7 @@ function openMonasteryAnonymusNPC(initialAction) {
         var isIntakeDirect = (initialAction === 'intake_start');
         openUniversalNPC('anonymus', {
             name: 'Anonymus Testvér',
-            role: 'Rendi Írnok (3D)',
+            role: 'Rendi Írnok',
             icon: '<i class=\'fas fa-scroll\'></i>',
             headerColor: '#37474f',
             portrait: 'assets/models/karakterek/AnonymusMonk.jpg',
@@ -21496,7 +21496,7 @@ function getRoleCheckboxesHtml(checkedRolesArray, idPrefix) {
 }
 // === [#HEX:F.04.84.00] END ===
 
-// === [#HEX:F.04.85.00] START | name: submitMonasteryWork | lines: 189 ===
+// === [#HEX:F.04.85.00] START | name: submitMonasteryWork | lines: 185 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:B.07.46.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.342.00] | @calledBy: none
 async function submitMonasteryWork() {
     var title = document.getElementById('monk-upload-title').value;
@@ -21535,16 +21535,16 @@ async function submitMonasteryWork() {
         var q3 = document.getElementById('monk-quiz-q3') ? String(document.getElementById('monk-quiz-q3').value || '').trim() : '';
         var a3 = document.getElementById('monk-quiz-a3') ? String(document.getElementById('monk-quiz-a3').value || '').trim() : '';
 
-        if (!inGenre) { uiAlert('Kérlek, válaszd ki a mű főzsánerét és alzsánerét/formáját a lépcsőzetes listából (vagy töltsd ki 3D Anonymus Testvérrel)!'); return; }
+        if (!inGenre) { uiAlert('Kérlek, válaszd ki a mű főzsánerét és alzsánerét vagy formáját (vagy töltsd ki az adatlapot Anonymus Testvérrel)!'); return; }
         if (!inLang) { uiAlert('Kérlek, válaszd ki a mű nyelvét!'); return; }
         if (!inAuthor) { uiAlert('Kérlek, add meg a szerző nevét!'); return; }
         if (isNaN(inPrice) || inPrice <= 0) { uiAlert('Kérlek, adj meg egy pozitív eladási árat Tálentumban!'); return; }
         if (!q1 || !a1 || !q2 || !a2 || !q3 || !a3) {
-            uiAlert('Kérlek, add meg mind a 3 olvasottsági ellenőrző kvízkérdést és helyes választ!');
+            uiAlert('Kérlek, add meg mind a 3 olvasói ellenőrző kérdést és helyes választ!');
             return;
         }
         if (acceptEl && !acceptEl.checked) {
-            uiAlert('Kérlek, fogadd el a HEX ID iktatási és terjesztési feltételeket!');
+            uiAlert('Kérlek, fogadd el a Kolostor és az eBookPirates kézirat-befogadási és kiadási szabályait!');
             return;
         }
 
@@ -21566,7 +21566,7 @@ async function submitMonasteryWork() {
         };
     }
 
-// === [#HEX:F.06.26.00] START | name: requestPin | lines: 120 ===
+// === [#HEX:F.06.26.00] START | name: requestPin | lines: 116 ===
 // @calls: [#HEX:B.07.46.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.342.00], [#HEX:F.04.343.00] | @calledBy: none
     requestPin(async function (pinCode) {
         document.getElementById('loading-overlay').style.display = 'flex';
@@ -21591,7 +21591,7 @@ async function submitMonasteryWork() {
 
         try {
             if (!window.KrystSecretOpfsVault) {
-                throw new Error('A LET.kryst OPFS Titkos Trézormotor nem inicializálódott.');
+                throw new Error('A helyi kézirattároló jelenleg nem elérhető. Kérlek, frissítsd az oldalt!');
             }
 
             // 1. Kézirat HTML fejezetekre bontása kliensoldalon (Zero-Drive, Zero-Base64)
@@ -21657,11 +21657,7 @@ async function submitMonasteryWork() {
                 function (res) {
                     document.getElementById('loading-overlay').style.display = 'none';
                     if (res.success) {
-                        var okMsg = res.message || 'Sikeres beküldés!';
-                        if (res.basicCode) {
-                            okMsg += '\n\n🔑 Lefoglalt 6 jegyű HEX ID (uj_konyv_bevitel): ' + res.basicCode;
-                        }
-                        uiAlert(okMsg);
+                        uiAlert(res.message || 'A kézirat sikeresen beküldve a Kolostorba!');
                         document.getElementById('monk-upload-title').value = '';
                         fileInput.value = '';
                         if (coverInput) coverInput.value = '';
@@ -21715,7 +21711,7 @@ function setupAgentPolling(hasPending) {
 }
 // === [#HEX:F.04.87.00] END ===
 
-// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 477 ===
+// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 474 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:B.07.47.00], [#HEX:B.07.CE.00], [#HEX:F.04.221.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.221.00], [#HEX:F.04.307.00], [#HEX:F.04.30A.00], [#HEX:F.04.327.00]
 function refreshMonasteryWork(silent) {
     var container = document.getElementById('monastery-work-list');
@@ -21735,7 +21731,7 @@ function refreshMonasteryWork(silent) {
         }
 
         if (typeof window.bindCascadingGenreSelects !== 'function') {
-// === [#HEX:F.04.39B.00] START | name: bindCascadingGenreSelects | lines: 153 ===
+// === [#HEX:F.04.39B.00] START | name: bindCascadingGenreSelects | lines: 154 ===
 // @calls: [#HEX:F.04.39A.00], [#HEX:F.04.39C.00], [#HEX:F.04.39D.00], [#HEX:F.04.39E.00], [#HEX:F.04.89.00] | @calledBy: [#HEX:F.04.327.00], [#HEX:F.04.390.00], [#HEX:F.04.391.00], [#HEX:F.04.396.00], [#HEX:F.04.397.00]
             window.bindCascadingGenreSelects = function (mainSelId, detailSelId, badgeId, initialProductType, initialMainGenre) {
                 var mainSel = document.getElementById(mainSelId);
@@ -21821,9 +21817,9 @@ function refreshMonasteryWork(silent) {
                 var resolved = resolveGenreTarget(initialProductType, initialMainGenre);
 
                 if (mainSel) {
-                    var mHtml = '<option value="">-- 1. Válassz főzsánert (9 kategória) --</option>';
+                    var mHtml = '<option value="">-- 1. Válassz főzsánert --</option>';
                     for (var i = 0; i < tax.length; i++) {
-                        mHtml += '<option value="' + escapeHtml(tax[i].name) + '">' + tax[i].baseHex + ' — ' + escapeHtml(tax[i].displayName || tax[i].name) + '</option>';
+                        mHtml += '<option value="' + escapeHtml(tax[i].name) + '">' + escapeHtml(tax[i].displayName || tax[i].name) + '</option>';
                     }
                     mainSel.innerHTML = mHtml;
                     mainSel.value = resolved.mainName || '';
@@ -21841,14 +21837,14 @@ function refreshMonasteryWork(silent) {
 
                     var dHtml = '';
                     dHtml += '<optgroup label="Alapértelmezett forma (Regény)">';
-                    dHtml += '<option value="' + escapeHtml(mainObj.name) + '">' + mainObj.baseHex + ' — ' + escapeHtml(mainObj.name) + ' (Regény – alapértelmezett)</option>';
+                    dHtml += '<option value="' + escapeHtml(mainObj.name) + '">' + escapeHtml(mainObj.name) + ' (Regény – alapértelmezett)</option>';
                     dHtml += '</optgroup>';
 
                     var subs = mainObj.subgenres || [];
                     if (subs.length > 0) {
-                        dHtml += '<optgroup label="Csatolt alzsánerek (mindig Regény forma)">';
+                        dHtml += '<optgroup label="Csatolt alzsánerek (Regény forma)">';
                         for (var s = 0; s < subs.length; s++) {
-                            dHtml += '<option value="' + escapeHtml(subs[s].name) + '">' + subs[s].hex + ' — ' + escapeHtml(subs[s].name) + '</option>';
+                            dHtml += '<option value="' + escapeHtml(subs[s].name) + '">' + escapeHtml(subs[s].name) + '</option>';
                         }
                         dHtml += '</optgroup>';
                     }
@@ -21857,7 +21853,7 @@ function refreshMonasteryWork(silent) {
                     if (forms.length > 0) {
                         dHtml += '<optgroup label="Főzsáner formák (nem regény)">';
                         for (var f = 0; f < forms.length; f++) {
-                            dHtml += '<option value="' + escapeHtml(forms[f].label) + '">' + forms[f].hex + ' — ' + escapeHtml(forms[f].label) + '</option>';
+                            dHtml += '<option value="' + escapeHtml(forms[f].label) + '">' + escapeHtml(forms[f].label) + '</option>';
                         }
                         dHtml += '</optgroup>';
                     }
@@ -21872,7 +21868,7 @@ function refreshMonasteryWork(silent) {
                 };
 // === [#HEX:F.04.39D.00] END ===
 
-// === [#HEX:F.04.39E.00] START | name: refreshHexBadge | lines: 10 ===
+// === [#HEX:F.04.39E.00] START | name: refreshHexBadge | lines: 11 ===
 // @calls: [#HEX:F.04.39C.00] | @calledBy: [#HEX:F.04.39B.00], [#HEX:F.04.88.00]
                 var refreshHexBadge = function () {
                     if (!badgeEl) return;
@@ -21882,7 +21878,8 @@ function refreshMonasteryWork(silent) {
                     if (detVal.indexOf(' – ') !== -1) {
                         formaText = detVal.split(' – ').pop();
                     }
-                    badgeEl.textContent = '🔑 HEX: ' + (info.hex || '--') + ' | Főzsáner: ' + info.mainName + ' | Forma: ' + formaText;
+                    var detailLabel = (detVal === info.mainName || !detVal) ? 'Alapértelmezett' : detVal;
+                    badgeEl.textContent = 'Besorolás: ' + info.mainName + ' · ' + detailLabel + ' (' + formaText + ')';
                 };
 // === [#HEX:F.04.39E.00] END ===
 
@@ -21902,7 +21899,7 @@ function refreshMonasteryWork(silent) {
 // === [#HEX:F.04.39B.00] END ===
         }
 
-// === [#HEX:F.04.390.00] START | name: ensureMonasteryIntakeDropdowns | lines: 40 ===
+// === [#HEX:F.04.390.00] START | name: ensureMonasteryIntakeDropdowns | lines: 39 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:F.04.391.00], [#HEX:F.04.39A.00], [#HEX:F.04.39B.00] | @calledBy: [#HEX:F.04.396.00], [#HEX:F.04.88.00]
         window.ensureMonasteryIntakeDropdowns = function (onReady) {
             var gSel = document.getElementById('monk-upload-genre');
@@ -21912,7 +21909,7 @@ function refreshMonasteryWork(silent) {
                 authorField.value = (window.currentUser && window.currentUser.kaloznev) ? window.currentUser.kaloznev : (currentUserEmail || '');
             }
 
-// === [#HEX:F.04.391.00] START | name: fillSelects | lines: 17 ===
+// === [#HEX:F.04.391.00] START | name: fillSelects | lines: 16 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:F.04.39A.00], [#HEX:F.04.39B.00], [#HEX:F.04.89.00] | @calledBy: [#HEX:F.04.390.00], [#HEX:F.04.88.00], [#HEX:F.06.87.00]
             var fillSelects = function (dd) {
                 var fb = window.getLocalGenreTaxonomyFallback();
@@ -21923,8 +21920,7 @@ function refreshMonasteryWork(silent) {
                     var prevL = lSel.value;
                     var lHtml = '<option value="">-- Válassz nyelvet --</option>';
                     for (var j = 0; j < langsList.length; j++) {
-                        var lHex = j.toString(16).toUpperCase();
-                        lHtml += '<option value="' + escapeHtml(langsList[j]) + '">' + lHex + ' — ' + escapeHtml(langsList[j]) + '</option>';
+                        lHtml += '<option value="' + escapeHtml(langsList[j]) + '">' + escapeHtml(langsList[j]) + '</option>';
                     }
                     lSel.innerHTML = lHtml;
                     lSel.value = prevL || 'Magyar';
@@ -21957,7 +21953,7 @@ function refreshMonasteryWork(silent) {
     try {
         var uploadDescEl = document.getElementById('upload-description');
         if (uploadDescEl) {
-            uploadDescEl.innerHTML = 'Támogatott formátumok: <b>.docx, .txt, .md, .html, .epub, .kryst, .rtf</b> (helyi AES-256-GCM titkosított HTML fejezetekre bontás az OPFS Monk Lemezre – LET.kryst Szinkron Stúdió).';
+            uploadDescEl.innerHTML = 'Támogatott kéziratfájlok: <b>.docx, .txt, .md, .html, .epub, .kryst, .rtf</b>. A beküldött mű védett másolatként kerül a Kolostorba.';
         }
         var uploadFileEl = document.getElementById('monk-upload-file');
         if (uploadFileEl) {
@@ -22207,10 +22203,7 @@ function refreshMonasteryWork(silent) {
                     '<div>' +
                     '<strong style="font-size:1.1em;">' + work.title + '</strong> ' +
                     '<span style="background:#eee; padding:2px 6px; border-radius:4px; font-size:0.8em;">' + getMonasteryWorkStatusLabel(work.status) + '</span>' +
-                    ((work.intakeBasicCode || work.rootCode)
-                        ? '<span style="background:#3b2310; color:#ffd700; border:1px solid #d4af37; padding:1px 6px; border-radius:4px; font-size:0.75em; margin-left:4px;">🔑 HEX: ' + escapeHtml(String(work.intakeBasicCode || work.rootCode)) + '</span>'
-                        : '') +
-                    '<span style="background:#1e1b4b; color:#c084fc; border:1px solid #7c3aed; padding:1px 6px; border-radius:4px; font-size:0.75em; margin-left:4px;">🔒 OPFS AES-256</span><br>' +
+                    '<span style="background:#1e1b4b; color:#c084fc; border:1px solid #7c3aed; padding:1px 6px; border-radius:4px; font-size:0.75em; margin-left:4px;">🔒 Védett kézirat</span><br>' +
                     '<small>' + t('author_label') + ' ' + work.author + '</small>' +
                     '</div>' +
                     '<div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">' + studioBtn + readerBtn + '</div>' +
@@ -42458,17 +42451,17 @@ function showKrystPublishModal(btnId, workId, workTitle) {
     modal.style.cssText = 'display:flex;align-items:center;justify-content:center;z-index:4800;';
     modal.innerHTML =
         '<div class="gamemode-modal-content" style="max-width:520px;width:92%;background:#1a120b;color:#fdf5e6;border:2px solid #d4af37;border-radius:10px;padding:22px;text-align:left;box-shadow:0 12px 35px rgba(0,0,0,0.9);">' +
-        '<h3 style="margin-top:0;color:#ffd700;border-bottom:1px solid #d4af37;padding-bottom:8px;">💎 Könyvszentelés &amp; Priori Kiadás (LET.kryst OPFS)' + (reservedHex ? ' <span style="font-size:0.78em;background:#3b2310;border:1px solid #d4af37;padding:2px 6px;border-radius:4px;">🔑 HEX: ' + escapeHtml(reservedHex) + '</span>' : '') + '</h3>' +
-        '<p style="font-size:0.88em;color:#e6d5c3;">Az OPFS Monk Lemezen lévő titkosított alapfájlból Google Drive nélkül elkészítjük az <strong>1 db Priori könyvet</strong> (<code>.kryst</code> és <code>.ePub</code> formátumban letölthető) és a <strong>10 db Másolatot</strong> a szerző részére.</p>' +
+        '<h3 style="margin-top:0;color:#ffd700;border-bottom:1px solid #d4af37;padding-bottom:8px;">💎 Könyvszentelés és Priori Kiadás</h3>' +
+        '<p style="font-size:0.88em;color:#e6d5c3;">A véglegesített kéziratból elkészítjük a mű <strong>Priori mesterpéldányát</strong> (<code>.kryst</code> és <code>.ePub</code> formátumban letölthető) és a hozzá tartozó <strong>10 első kiadású másolatot</strong>.</p>' +
         '<div class="form-group" style="margin-bottom:10px;"><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Könyv címe:</label>' +
         '<input type="text" id="kryst-pub-title" value="' + escapeHtml(defaultTitle) + '" style="width:100%;box-sizing:border-box;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></div>' +
         '<div class="form-group" style="margin-bottom:10px;"><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Szerzői név:</label>' +
         '<input type="text" id="kryst-pub-author" value="' + escapeHtml(defaultAuthor) + '" style="width:100%;box-sizing:border-box;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px;">' +
-        '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">1. Főzsáner (9 kategória):</label><select id="kryst-pub-main-genre" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></select></div>' +
-        '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">2. Alzsáner (Regény) / Forma:</label><select id="kryst-pub-genre" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></select></div>' +
+        '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">1. Főzsáner:</label><select id="kryst-pub-main-genre" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></select></div>' +
+        '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">2. Alzsáner / Forma:</label><select id="kryst-pub-genre" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></select></div>' +
         '</div>' +
-        '<div id="kryst-pub-genre-hex" style="font-size:0.8em;color:#ffd700;background:#2b190d;border:1px solid rgba(212,175,55,0.45);border-radius:4px;padding:4px 8px;margin-bottom:10px;">🔑 HEX: --</div>' +
+        '<div id="kryst-pub-genre-hex" style="font-size:0.8em;color:#ffd700;background:#2b190d;border:1px solid rgba(212,175,55,0.45);border-radius:4px;padding:4px 8px;margin-bottom:10px;">Besorolás: --</div>' +
         '<div class="form-group" style="margin-bottom:10px;"><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Nyelv:</label><select id="kryst-pub-lang" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;">' + langOpts + '</select></div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">' +
         '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Ár (Tálentum):</label><input type="number" id="kryst-pub-price" value="' + escapeHtml(String(defaultPrice)) + '" min="1" style="width:100%;box-sizing:border-box;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></div>' +

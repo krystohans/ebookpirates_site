@@ -3,7 +3,7 @@
 // Version: 20261018_v2
 // ==========================================================================
 
-const CACHE_NAME = 'ebp-cache-v20261127_m352';
+const CACHE_NAME = 'ebp-cache-v20261130_m353';
 
 // Előre gyorstárazandó statikus alapfájlok (Core App Shell)
 const PRECACHE_ASSETS = [
@@ -75,34 +75,51 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // D: Fejlesztői környezet (localhost / 127.0.0.1): Mindig friss hálózati kérés (Network First) a gyors Live Server teszteléshez
+    // D: Fejlesztői környezet (localhost / 127.0.0.1): NE fogjuk el a kéréseket (a böngésző közvetlenül kérdezze le!)
     if (url.includes('localhost') || url.includes('127.0.0.1')) {
-        event.respondWith(
-            fetch(request).catch(() => caches.match(request))
-        );
         return;
     }
 
-    // D: Navigációs kérések (HTML oldalak) -> Network First, Offline Fallbackkel
+    // D2: Beágyazott SPA modulok kizárása (standalone Vite/iframe appok ne akadjanak meg a gyökér SW-ben)
+    if (
+        url.includes('/kryst_studio/') ||
+        url.includes('/kryst_bookreader/') ||
+        url.includes('/KrystMapGenerator/') ||
+        url.includes('/kryst_vault/') ||
+        url.includes('/tools/')
+    ) {
+        return;
+    }
+
+    // E: Navigációs kérések (HTML oldalak) -> Network First, garantált nem-üres Offline Fallbackkel
     if (request.mode === 'navigate') {
         event.respondWith(
             fetch(request)
                 .then((networkResponse) => {
-                    return caches.open(CACHE_NAME).then((cache) => {
-                        cache.put(request, networkResponse.clone());
-                        return networkResponse;
-                    });
+                    if (networkResponse && networkResponse.ok) {
+                        const clone = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => {
+                            cache.put(request, clone);
+                        });
+                    }
+                    return networkResponse;
                 })
                 .catch(() => {
                     return caches.match(request).then((cachedResponse) => {
-                        return cachedResponse || caches.match('index.html');
+                        if (cachedResponse) return cachedResponse;
+                        return caches.match('index.html').then((indexFallback) => {
+                            return indexFallback || new Response('Offline – a lap jelenleg nem érhető el.', {
+                                status: 503,
+                                headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+                            });
+                        });
                     });
                 })
         );
         return;
     }
 
-    // E: Statikus eszközök (CSS, JS, Fontok, Képek) -> Stale-While-Revalidate
+    // F: Statikus eszközök (CSS, JS, Fontok, Képek) -> Stale-While-Revalidate (soha ne adjon null/undefined választ)
     event.respondWith(
         caches.match(request).then((cachedResponse) => {
             const fetchPromise = fetch(request)
@@ -115,9 +132,8 @@ self.addEventListener('fetch', (event) => {
                     }
                     return networkResponse;
                 })
-                .catch((fetchErr) => {
-                    // Csendes fallback hálózati kimaradás esetén
-                    return null;
+                .catch(() => {
+                    return cachedResponse || new Response('', { status: 504, statusText: 'Gateway Timeout' });
                 });
 
             // Ha van a memóriában, azonnal visszaadjuk (0 ms), háttérben frissítünk

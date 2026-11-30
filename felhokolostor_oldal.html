@@ -58,6 +58,7 @@
                 <div>
                     <div id="monk-order-rank" style="font-family: 'Pirata One', cursive; font-size: 2.0em; color: #ffd700;">Rendi Testvér</div>
                     <div style="text-transform: uppercase; font-size: 0.8em; color: #ecd9c6; letter-spacing: 1px;">Kolostori Méltóság</div>
+                    <div id="monk-order-roles" style="font-size: 0.8em; color: #d4af37; margin-top: 3px;">Betöltés...</div>
                 </div>
                 <div>
                     <div id="monk-active-works-stat" style="font-family: 'Pirata One', cursive; font-size: 2.0em; color: #7df9ff;">...</div>
@@ -66,17 +67,36 @@
             </div>
         </div>
 
-        <!-- Gyorsgombok a kolostor állomásaihoz -->
-        <p style="color: #e8d8c8; font-size: 0.95rem; margin-bottom: 10px;">Válassz a kolostori állomások közül:</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 15px;">
-            <button class="btn" style="background: linear-gradient(135deg, #0f766e, #312e81); border: 1px solid #5eead4; color: #ccfbf1; font-weight: bold;" onclick="openCrystal3DAndTranslationHub()">🎬📦 3D Animáció, Vault (5324) &amp; Fordítás</button>
-            <button class="btn" style="background: linear-gradient(135deg, #1e3a8a, #4c1d95); border: 1px solid #38bdf8; color: #e0f2fe; font-weight: bold;" onclick="openScriptoriumStudioModal()">✍️🗺️ Szkriptórium (Béta, KJK &amp; Abrigo Kánon)</button>
-            <button class="btn" style="background: linear-gradient(135deg, #4c1d95, #1e1b4b); border: 1px solid #c084fc; color: #f3e8ff; font-weight: bold;" onclick="openKrystSyncStudioModal()"><i class="fas fa-microphone-alt"></i> 🎙️💎 LET.kryst Szinkron Stúdió</button>
-            <button class="btn" style="background-color: #5d3a1a; border: 1px solid var(--color-gold);" onclick="openMonasteryWorkbenchModal()"><i class="fas fa-feather-alt"></i> 📜 Szkriptórium Munkapad</button>
-            <button class="btn" style="background-color: #b38600; border: 1px solid var(--color-gold);" onclick="openQuizBookModal()"><i class="fas fa-book"></i> 📖 Kvízkérdések Könyve</button>
-            <button class="btn" style="background-color: #37474f; border: 1px solid var(--color-gold);" onclick="openMonasteryForumModal()"><i class="fas fa-users"></i> 🏛️ Közös Terem</button>
-            <button class="btn" style="background-color: #4a235a; border: 1px solid var(--color-gold);" onclick="openMonasteryWhisperModal()"><i class="fas fa-comment-dots"></i> 🤫 Suttogó Sarok</button>
-            <button class="btn" style="background-color: #1a4a68; border: 1px solid var(--color-gold);" onclick="confirmFelhokolostorExitToKikoto()"><i class="fas fa-anchor"></i> ⚓ Vissza a Kikötőbe</button>
+        <!-- Gyorsgombok a kolostor állomásaihoz (4 fázis) -->
+        <p style="color: #e8d8c8; font-size: 0.95rem; margin-bottom: 10px;">Kolostori munkafázisok és állomások:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+            <div style="background: rgba(35, 22, 12, 0.72); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 6px; padding: 10px;">
+                <div style="font-size: 0.78rem; text-transform: uppercase; color: #ffd700; letter-spacing: 0.8px; margin-bottom: 6px;">1. Befogadás &amp; HEX ID Iktatás</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px;">
+                    <button class="btn" style="background: linear-gradient(135deg, #5d3a1a, #3b2310); border: 1px solid var(--color-gold); color: #ffd700; font-weight: bold;" onclick="openMonasteryWorkbenchModal()"><i class="fas fa-feather-alt"></i> 📜 Szkriptórium Munkapad</button>
+                    <button class="btn" style="background: linear-gradient(135deg, #2d1e12, #1a120b); border: 1px solid var(--color-gold); color: #fdf5e6; font-weight: bold;" onclick="openMonasteryAnonymusNPC()">🧙‍♂️ 3D Anonymus Kézirat-felvétel</button>
+                </div>
+            </div>
+            <div style="background: rgba(20, 26, 48, 0.72); border: 1px solid rgba(94, 234, 212, 0.4); border-radius: 6px; padding: 10px;">
+                <div style="font-size: 0.78rem; text-transform: uppercase; color: #7df9ff; letter-spacing: 0.8px; margin-bottom: 6px;">2. Krystálykönyv Műhely (1–3. Arc &amp; Kiadás)</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;">
+                    <button class="btn" style="background: linear-gradient(135deg, #0f766e, #312e81); border: 1px solid #5eead4; color: #ccfbf1; font-weight: bold;" onclick="openCrystal3DAndTranslationHub()">🎬📦 3D Animáció, Vault (5324) &amp; Fordítás</button>
+                    <button class="btn" style="background: linear-gradient(135deg, #1e3a8a, #4c1d95); border: 1px solid #38bdf8; color: #e0f2fe; font-weight: bold;" onclick="openScriptoriumStudioModal()">✍️🗺️ Szkriptórium (Béta, KJK &amp; Abrigo Kánon)</button>
+                    <button class="btn" style="background: linear-gradient(135deg, #4c1d95, #1e1b4b); border: 1px solid #c084fc; color: #f3e8ff; font-weight: bold;" onclick="openKrystSyncStudioModal()"><i class="fas fa-microphone-alt"></i> 🎙️💎 LET.kryst Szinkron Stúdió</button>
+                </div>
+            </div>
+            <div style="background: rgba(35, 30, 25, 0.72); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 6px; padding: 10px;">
+                <div style="font-size: 0.78rem; text-transform: uppercase; color: #ecd9c6; letter-spacing: 0.8px; margin-bottom: 6px;">3. Rendi Közösség &amp; Kvíz</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px;">
+                    <button class="btn" style="background-color: #b38600; border: 1px solid var(--color-gold);" onclick="openQuizBookModal()"><i class="fas fa-book"></i> 📖 Kvízkérdések Könyve</button>
+                    <button class="btn" style="background-color: #37474f; border: 1px solid var(--color-gold);" onclick="openMonasteryForumModal()"><i class="fas fa-users"></i> 🏛️ Közös Terem</button>
+                    <button class="btn" style="background-color: #4a235a; border: 1px solid var(--color-gold);" onclick="openMonasteryWhisperModal()"><i class="fas fa-comment-dots"></i> 🤫 Suttogó Sarok</button>
+                </div>
+            </div>
+            <div style="background: rgba(18, 34, 46, 0.72); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; padding: 10px;">
+                <div style="font-size: 0.78rem; text-transform: uppercase; color: #bae6fd; letter-spacing: 0.8px; margin-bottom: 6px;">4. Kilépés &amp; Kikötő</div>
+                <button class="btn" style="width: 100%; background-color: #1a4a68; border: 1px solid var(--color-gold);" onclick="confirmFelhokolostorExitToKikoto()"><i class="fas fa-anchor"></i> ⚓ Vissza a Kikötőbe</button>
+            </div>
         </div>
 
         <div id="personnel-panel" style="display: none; border: 2px solid #8b0000; background-color: #fff5f5; color: #333; padding: 15px; margin-top: 15px; border-radius: 6px;">
@@ -123,7 +143,10 @@
             </div>
 
             <div style="background: rgba(30, 20, 12, 0.7); padding: 15px; border-radius: 6px; margin-bottom: 18px; border: 1px solid rgba(212, 175, 55, 0.4);">
-                <h4 style="margin-top:0; color: #ffd700;" data-lang="monastery_upload_title">📜 Beküldés a Kolostorba (Ár: 10 Tálentum)</h4>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                    <h4 style="margin:0; color: #ffd700;" data-lang="monastery_upload_title">📜 Beküldés a Kolostorba (Ár: 10 Tálentum)</h4>
+                    <button type="button" class="btn" style="background: linear-gradient(135deg, #3b2310, #1a120b); border: 1px solid #ffd700; color: #ffd700; font-size: 0.85em; padding: 6px 10px;" onclick="openMonasteryAnonymusNPC('intake_start')">🧙 Kitöltés 3D Anonymus Testvérrel</button>
+                </div>
                 
                 <div class="form-group" style="margin-bottom: 12px; display: flex; gap: 20px;">
                     <label style="cursor: pointer;">
@@ -159,7 +182,64 @@
                     Támogatott formátumok: <b>.docx, .txt, .md, .html, .epub, .kryst, .rtf</b> (helyi AES-256-GCM titkosított HTML fejezetek az OPFS Monk Lemezre – LET.kryst Szinkron Stúdió).
                 </p>
                 
-                <input type="text" id="monk-upload-title" placeholder="A mű címe" data-lang-placeholder="monastery_upload_title_placeholder" style="width: 100%; box-sizing: border-box; padding: 10px; margin-bottom: 10px; border-radius:4px; border:1px solid #d4af37; background:#fff; color:#000;">
+                <input type="text" id="monk-upload-title" placeholder="A mű címe (HEX ID iktatáshoz kötelező)" data-lang-placeholder="monastery_upload_title_placeholder" style="width: 100%; box-sizing: border-box; padding: 10px; margin-bottom: 10px; border-radius:4px; border:1px solid #d4af37; background:#fff; color:#000;">
+
+                <!-- Részletes 2D Iktató Űrlap (HEX ID & Kvíz adatok új mű esetén) -->
+                <div id="monk-work-meta-fields" style="background: rgba(18, 11, 6, 0.78); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 6px; padding: 10px; margin-bottom: 10px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 8px;">
+                        <div>
+                            <label for="monk-upload-genre" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">Zsáner / Műfaj (64-es kánon) *</label>
+                            <select id="monk-upload-genre" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                                <option value="">Betöltés...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="monk-upload-language" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">Nyelv (15-ös kánon) *</label>
+                            <select id="monk-upload-language" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                                <option value="">Betöltés...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 8px;">
+                        <div>
+                            <label for="monk-upload-author" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">Szerző neve *</label>
+                            <input type="text" id="monk-upload-author" placeholder="Szerző" style="width: 100%; box-sizing: border-box; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                        </div>
+                        <div>
+                            <label for="monk-upload-publisher" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">Kiadó / Szerkesztő</label>
+                            <input type="text" id="monk-upload-publisher" placeholder="Kiadó (opcionális)" style="width: 100%; box-sizing: border-box; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                        </div>
+                        <div>
+                            <label for="monk-upload-isbn" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">ISBN</label>
+                            <input type="text" id="monk-upload-isbn" placeholder="ISBN (opcionális)" style="width: 100%; box-sizing: border-box; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                        </div>
+                        <div>
+                            <label for="monk-upload-price" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">Eladási ár (Tálentum) *</label>
+                            <input type="number" id="monk-upload-price" min="0" step="1" placeholder="pl. 500" style="width: 100%; box-sizing: border-box; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                        </div>
+                    </div>
+                    <details style="background: rgba(34, 22, 12, 0.8); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 4px; padding: 8px; margin-bottom: 8px;">
+                        <summary style="cursor: pointer; color: #ffd700; font-weight: bold; font-size: 0.88em;">📖 3 Ellenőrző Kvízkérdés &amp; Válasz (Csalásgátló / Jutalék-kapu) *</summary>
+                        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
+                            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 6px;">
+                                <input type="text" id="monk-quiz-q1" placeholder="1. kérdés (a műből)" style="padding: 7px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                                <input type="text" id="monk-quiz-a1" placeholder="1. helyes válasz" style="padding: 7px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 6px;">
+                                <input type="text" id="monk-quiz-q2" placeholder="2. kérdés (a műből)" style="padding: 7px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                                <input type="text" id="monk-quiz-a2" placeholder="2. helyes válasz" style="padding: 7px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 6px;">
+                                <input type="text" id="monk-quiz-q3" placeholder="3. kérdés (a műből)" style="padding: 7px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                                <input type="text" id="monk-quiz-a3" placeholder="3. helyes válasz" style="padding: 7px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                            </div>
+                        </div>
+                    </details>
+                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 0.84em; color: #fdf5e6;">
+                        <input type="checkbox" id="monk-upload-acceptance" style="margin-top: 3px; width: 16px; height: 16px;">
+                        <span>Elfogadom az eBookPirates 6-jegyű HEX ID iktatást, az 1+9 másolati terjesztési rendet, a vízjelezést és a kvíz-alapú jutalék-visszaosztást. *</span>
+                    </label>
+                </div>
                 
                 <div class="form-group" style="margin-bottom:10px;">
                     <label for="monk-upload-file" id="upload-file-label" style="display:block; margin-bottom:4px; font-weight:bold; color:#ffd700;" data-lang="monastery_upload_file_label">Kézirat fájl:</label>

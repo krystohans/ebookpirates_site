@@ -21715,7 +21715,7 @@ function setupAgentPolling(hasPending) {
 }
 // === [#HEX:F.04.87.00] END ===
 
-// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 462 ===
+// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 477 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:B.07.47.00], [#HEX:B.07.CE.00], [#HEX:F.04.221.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.221.00], [#HEX:F.04.307.00], [#HEX:F.04.30A.00], [#HEX:F.04.327.00]
 function refreshMonasteryWork(silent) {
     var container = document.getElementById('monastery-work-list');
@@ -22122,10 +22122,17 @@ function refreshMonasteryWork(silent) {
                                 '</div>';
                         } else {
                             if (work.checklist && work.checklist.papat_report) {
-                                topControls = '<div style="margin:5px 0; background:#f4ebf9; border:1px solid #8e44ad; border-radius:5px; padding:10px;">' +
+                                var isPlagWarn = Boolean(work.checklist.papat_report.plagiarism && work.checklist.papat_report.plagiarism.status === 'failed');
+                                var boxBg = isPlagWarn ? '#fff5f5' : '#f4ebf9';
+                                var boxBorder = isPlagWarn ? '#c53030' : '#8e44ad';
+                                var headColor = isPlagWarn ? '#9b2c2c' : '#4a148c';
+                                var headTitle = isPlagWarn
+                                    ? '⚠️ AI Elemzés Kész — Plágium / Átfedés Riasztás (Papát döntésre vár)'
+                                    : '<i class="fas fa-robot"></i> AI Elemzés Kész';
+                                topControls = '<div style="margin:5px 0; background:' + boxBg + '; border:1px solid ' + boxBorder + '; border-radius:5px; padding:10px;">' +
                                     '<div style="text-align:center; margin-bottom:10px;">' +
-                                    '<strong><i class="fas fa-robot"></i> AI Elemzés Kész</strong><br>' +
-                                    '<button class="btn btn-sm" style="background-color:#8e44ad; margin-top:5px; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')"><i class="fas fa-eye"></i> Értékelő Jelentés Olvasása</button>' +
+                                    '<strong style="color:' + headColor + ';">' + headTitle + '</strong><br>' +
+                                    '<button class="btn btn-sm" style="background-color:' + boxBorder + '; color:#fff; margin-top:5px; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')"><i class="fas fa-eye"></i> Értékelő Jelentés Olvasása</button>' +
                                     '</div>' +
                                     '<button class="btn btn-sm" style="background-color:#28a745; width:48%;" onclick="doWorkAction(\'' + work.id + '\', \'approve_submission\')">' + t('monk_approve_button') + '</button> ' +
                                     '<button class="btn btn-sm btn-danger" style="width:48%;" onclick="doWorkAction(\'' + work.id + '\', \'reject_submission\')">' + t('monk_reject_button') + '</button>' +
@@ -22178,6 +22185,14 @@ function refreshMonasteryWork(silent) {
                             '<button id="' + btnId + '" class="btn btn-success" onclick="openPublishWindow(\'' + btnId + '\', \'' + work.id + '\', \'' + work.gdocId + '\', \'' + safeTitleForOnclick + '\', \'' + work.coverId + '\')">' + t('monk_publish_button_papat') + '</button>' +
                             '</div>';
                     }
+                }
+
+                // Ha más státuszban (pl. Folyamatban / Elutasítva) van a mű, de létezik Papát AI jelentés, akkor is maradjon olvasható!
+                if (topControls.indexOf('openPapatReportModal') === -1 && work.checklist && work.checklist.papat_report && (work.isPapat || work.isMyWork)) {
+                    var isPlagWarnExtra = Boolean(work.checklist.papat_report.plagiarism && work.checklist.papat_report.plagiarism.status === 'failed');
+                    topControls = '<div style="margin:5px 0; background:' + (isPlagWarnExtra ? '#fff5f5' : '#f4ebf9') + '; border:1px solid ' + (isPlagWarnExtra ? '#c53030' : '#8e44ad') + '; border-radius:5px; padding:8px; text-align:center;">' +
+                        '<button class="btn btn-sm" style="background-color:' + (isPlagWarnExtra ? '#c53030' : '#8e44ad') + '; color:#fff; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')"><i class="fas fa-eye"></i> Értékelő Jelentés Olvasása' + (isPlagWarnExtra ? ' (Átfedés riasztás)' : '') + '</button>' +
+                        '</div>' + topControls;
                 }
 
                 // KÁRTYA HTML (LET.kryst Stúdió & OPFS Reader gombokkal)

@@ -186,11 +186,17 @@
 
                 <!-- Részletes 2D Iktató Űrlap (HEX ID & Kvíz adatok új mű esetén) -->
                 <div id="monk-work-meta-fields" style="background: rgba(18, 11, 6, 0.78); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 6px; padding: 10px; margin-bottom: 10px;">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 8px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 6px;">
                         <div>
-                            <label for="monk-upload-genre" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">Zsáner / Műfaj (64-es kánon) *</label>
-                            <select id="monk-upload-genre" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                            <label for="monk-upload-main-genre" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">1. Főzsáner (9 kategória) *</label>
+                            <select id="monk-upload-main-genre" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
                                 <option value="">Betöltés...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="monk-upload-genre" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">2. Alzsáner (Regény) vagy Forma *</label>
+                            <select id="monk-upload-genre" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #d4af37; background: #fff; color: #000;">
+                                <option value="">Először válassz főzsánert...</option>
                             </select>
                         </div>
                         <div>
@@ -200,6 +206,7 @@
                             </select>
                         </div>
                     </div>
+                    <div id="monk-upload-genre-hex-badge" style="font-size:0.8em; color:#ffd700; background:rgba(59,35,16,0.75); border:1px solid rgba(212,175,55,0.45); border-radius:4px; padding:5px 8px; margin-bottom:8px;">🔑 HEX: -- | Válassz főzsánert, majd alzsánert (Regény) vagy formát.</div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 8px;">
                         <div>
                             <label for="monk-upload-author" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">Szerző neve *</label>

@@ -19257,8 +19257,8 @@ function mountAnonymus3DPortrait() {
 }
 // === [#HEX:F.04.393.00] END ===
 
-// === [#HEX:F.04.396.00] START | name: openMonasteryIntakeWithDraft | lines: 66 ===
-// @calls: [#HEX:F.04.16B.00], [#HEX:F.04.30A.00], [#HEX:F.04.390.00], [#HEX:F.04.392.00], [#HEX:F.04.397.00] | @calledBy: none
+// === [#HEX:F.04.396.00] START | name: openMonasteryIntakeWithDraft | lines: 70 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.30A.00], [#HEX:F.04.390.00], [#HEX:F.04.392.00] | @calledBy: [#HEX:B.01.07.00]
 window.openMonasteryIntakeWithDraft = function (draft) {
     cleanupAnonymus3DPreview();
     if (typeof closeUniversalNPCModal === 'function') {
@@ -19281,8 +19281,8 @@ window.openMonasteryIntakeWithDraft = function (draft) {
         if (typeof toggleUploadType === 'function') toggleUploadType();
     }
 
-// === [#HEX:F.04.397.00] START | name: applyDraftValues | lines: 37 ===
-// @calls: [#HEX:F.04.16B.00] | @calledBy: [#HEX:F.04.396.00]
+// === [#HEX:F.04.397.00] START | name: applyDraftValues | lines: 41 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.39B.00] | @calledBy: [#HEX:F.04.396.00]
     var applyDraftValues = function () {
         if (!draft || typeof draft !== 'object') return;
 // === [#HEX:F.04.398.00] START | name: setVal | lines: 4 ===
@@ -19293,7 +19293,11 @@ window.openMonasteryIntakeWithDraft = function (draft) {
         };
 // === [#HEX:F.04.398.00] END ===
         setVal('monk-upload-title', draft.title || '');
-        setVal('monk-upload-genre', draft.productType || '');
+        if (typeof window.bindCascadingGenreSelects === 'function') {
+            window.bindCascadingGenreSelects('monk-upload-main-genre', 'monk-upload-genre', 'monk-upload-genre-hex-badge', draft.productType || '', draft.mainGenre || '');
+        } else {
+            setVal('monk-upload-genre', draft.productType || '');
+        }
         setVal('monk-upload-language', draft.language || 'Magyar');
         setVal('monk-upload-author', draft.authorName || '');
         setVal('monk-upload-publisher', draft.publisherName || '');
@@ -21492,8 +21496,8 @@ function getRoleCheckboxesHtml(checkedRolesArray, idPrefix) {
 }
 // === [#HEX:F.04.84.00] END ===
 
-// === [#HEX:F.04.85.00] START | name: submitMonasteryWork | lines: 186 ===
-// @calls: [#HEX:B.07.46.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.342.00], [#HEX:F.04.343.00] | @calledBy: none
+// === [#HEX:F.04.85.00] START | name: submitMonasteryWork | lines: 189 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:B.07.46.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.342.00] | @calledBy: none
 async function submitMonasteryWork() {
     var title = document.getElementById('monk-upload-title').value;
     var fileInput = document.getElementById('monk-upload-file');
@@ -21508,8 +21512,10 @@ async function submitMonasteryWork() {
 
     var intakeMeta = null;
     if (submissionType === 'work') {
+        var mainGenreEl = document.getElementById('monk-upload-main-genre');
         var genreEl = document.getElementById('monk-upload-genre');
         var langEl = document.getElementById('monk-upload-language');
+        var inMainGenre = mainGenreEl ? String(mainGenreEl.value || '').trim() : '';
         var authorEl = document.getElementById('monk-upload-author');
         var publisherEl = document.getElementById('monk-upload-publisher');
         var isbnEl = document.getElementById('monk-upload-isbn');
@@ -21529,7 +21535,7 @@ async function submitMonasteryWork() {
         var q3 = document.getElementById('monk-quiz-q3') ? String(document.getElementById('monk-quiz-q3').value || '').trim() : '';
         var a3 = document.getElementById('monk-quiz-a3') ? String(document.getElementById('monk-quiz-a3').value || '').trim() : '';
 
-        if (!inGenre) { uiAlert('Kérlek, válaszd ki a mű zsánerét a 64 kanonikus kategória közül (vagy töltsd ki 3D Anonymus Testvérrel)!'); return; }
+        if (!inGenre) { uiAlert('Kérlek, válaszd ki a mű főzsánerét és alzsánerét/formáját a lépcsőzetes listából (vagy töltsd ki 3D Anonymus Testvérrel)!'); return; }
         if (!inLang) { uiAlert('Kérlek, válaszd ki a mű nyelvét!'); return; }
         if (!inAuthor) { uiAlert('Kérlek, add meg a szerző nevét!'); return; }
         if (isNaN(inPrice) || inPrice <= 0) { uiAlert('Kérlek, adj meg egy pozitív eladási árat Tálentumban!'); return; }
@@ -21543,6 +21549,7 @@ async function submitMonasteryWork() {
         }
 
         intakeMeta = {
+            mainGenre: inMainGenre,
             productType: inGenre,
             language: inLang,
             authorName: inAuthor,
@@ -21708,8 +21715,8 @@ function setupAgentPolling(hasPending) {
 }
 // === [#HEX:F.04.87.00] END ===
 
-// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 320 ===
-// @calls: [#HEX:B.07.13.00], [#HEX:B.07.47.00], [#HEX:B.07.CE.00], [#HEX:F.04.13.00], [#HEX:F.04.221.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.221.00], [#HEX:F.04.307.00], [#HEX:F.04.30A.00], [#HEX:F.04.327.00]
+// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 462 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:B.07.47.00], [#HEX:B.07.CE.00], [#HEX:F.04.221.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.221.00], [#HEX:F.04.307.00], [#HEX:F.04.30A.00], [#HEX:F.04.327.00]
 function refreshMonasteryWork(silent) {
     var container = document.getElementById('monastery-work-list');
     if (!silent) {
@@ -21718,8 +21725,185 @@ function refreshMonasteryWork(silent) {
 
     // Közös 64 zsáner + 15 nyelv legördülő populáló helper (2D munkapad & draft előtöltés)
     if (typeof window.ensureMonasteryIntakeDropdowns !== 'function') {
-// === [#HEX:F.04.390.00] START | name: ensureMonasteryIntakeDropdowns | lines: 60 ===
-// @calls: [#HEX:B.07.13.00], [#HEX:F.04.13.00], [#HEX:F.04.391.00], [#HEX:F.04.89.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.396.00], [#HEX:F.04.88.00]
+        if (typeof window.getLocalGenreTaxonomyFallback !== 'function') {
+// === [#HEX:F.04.39A.00] START | name: getLocalGenreTaxonomyFallback | lines: 3 ===
+// @calls: none | @calledBy: [#HEX:F.04.327.00], [#HEX:F.04.390.00], [#HEX:F.04.391.00], [#HEX:F.04.39B.00], [#HEX:F.04.88.00]
+            window.getLocalGenreTaxonomyFallback = function () {
+                return {"taxonomy": [{"index": 0, "name": "Kaland", "displayName": "Kaland", "baseDec": 0, "baseHex": "00", "defaultForm": "Regény", "subgenres": [{"name": "Kalózkaland / Tengeri kaland", "hex": "01", "dec": 1, "form": "Regény"}, {"name": "Kalandmese", "hex": "02", "dec": 2, "form": "Regény"}, {"name": "Túlélőkaland (Survival)", "hex": "03", "dec": 3, "form": "Regény"}, {"name": "Expedíciós / Felfedező kaland", "hex": "04", "dec": 4, "form": "Regény"}, {"name": "Köpeny és kard (Swashbuckler)", "hex": "05", "dec": 5, "form": "Regény"}, {"name": "Kincskereső kaland", "hex": "06", "dec": 6, "form": "Regény"}, {"name": "Western / Határvidéki kaland", "hex": "07", "dec": 7, "form": "Regény"}, {"name": "Akciókaland", "hex": "08", "dec": 8, "form": "Regény"}, {"name": "Kaland-játék-kockázat (KJK)", "hex": "09", "dec": 9, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Kaland – Napló", "hex": "15", "dec": 21}, {"form": "Képregény", "label": "Kaland – Képregény", "hex": "16", "dec": 22}, {"form": "Antológia", "label": "Kaland – Antológia", "hex": "17", "dec": 23}, {"form": "Líra", "label": "Kaland – Líra", "hex": "18", "dec": 24}, {"form": "Dráma", "label": "Kaland – Dráma", "hex": "19", "dec": 25}, {"form": "Esszé", "label": "Kaland – Esszé", "hex": "1A", "dec": 26}]}, {"index": 1, "name": "Romantikus", "displayName": "Romantikus", "baseDec": 27, "baseHex": "1B", "defaultForm": "Regény", "subgenres": [{"name": "Klasszikus romantika", "hex": "1C", "dec": 28, "form": "Regény"}, {"name": "Történelmi romantika", "hex": "1D", "dec": 29, "form": "Regény"}, {"name": "Kortárs romantika", "hex": "1E", "dec": 30, "form": "Regény"}, {"name": "Erotikus romantika", "hex": "1F", "dec": 31, "form": "Regény"}, {"name": "Paranormális romantika", "hex": "20", "dec": 32, "form": "Regény"}, {"name": "Romantikus vígjáték (Rom-com)", "hex": "21", "dec": 33, "form": "Regény"}, {"name": "Young adult romantika", "hex": "22", "dec": 34, "form": "Regény"}, {"name": "Romantikus mese", "hex": "23", "dec": 35, "form": "Regény"}, {"name": "Romantasy (Fantasy-romantika)", "hex": "24", "dec": 36, "form": "Regény"}, {"name": "Gótikus romantika", "hex": "25", "dec": 37, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Romantikus – Napló", "hex": "30", "dec": 48}, {"form": "Képregény", "label": "Romantikus – Képregény", "hex": "31", "dec": 49}, {"form": "Antológia", "label": "Romantikus – Antológia", "hex": "32", "dec": 50}, {"form": "Líra", "label": "Romantikus – Líra", "hex": "33", "dec": 51}, {"form": "Dráma", "label": "Romantikus – Dráma", "hex": "34", "dec": 52}, {"form": "Esszé", "label": "Romantikus – Esszé", "hex": "35", "dec": 53}]}, {"index": 2, "name": "Thriller", "displayName": "Thriller", "baseDec": 54, "baseHex": "36", "defaultForm": "Regény", "subgenres": [{"name": "Pszichothriller", "hex": "37", "dec": 55, "form": "Regény"}, {"name": "Misztikus thriller", "hex": "38", "dec": 56, "form": "Regény"}, {"name": "Kémregény / Kémthriller", "hex": "39", "dec": 57, "form": "Regény"}, {"name": "Politikai thriller", "hex": "3A", "dec": 58, "form": "Regény"}, {"name": "Technothriller", "hex": "3B", "dec": 59, "form": "Regény"}, {"name": "Jogi thriller (Courtroom drama)", "hex": "3C", "dec": 60, "form": "Regény"}, {"name": "Orvosi thriller", "hex": "3D", "dec": 61, "form": "Regény"}, {"name": "Akcióthriller", "hex": "3E", "dec": 62, "form": "Regény"}, {"name": "Összeesküvés-thriller", "hex": "3F", "dec": 63, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Thriller – Napló", "hex": "4B", "dec": 75}, {"form": "Képregény", "label": "Thriller – Képregény", "hex": "4C", "dec": 76}, {"form": "Antológia", "label": "Thriller – Antológia", "hex": "4D", "dec": 77}, {"form": "Líra", "label": "Thriller – Líra", "hex": "4E", "dec": 78}, {"form": "Dráma", "label": "Thriller – Dráma", "hex": "4F", "dec": 79}, {"form": "Esszé", "label": "Thriller – Esszé", "hex": "50", "dec": 80}]}, {"index": 3, "name": "Horror", "displayName": "Horror", "baseDec": 81, "baseHex": "51", "defaultForm": "Regény", "subgenres": [{"name": "Gótikus horror", "hex": "52", "dec": 82, "form": "Regény"}, {"name": "Pszichológiai horror", "hex": "53", "dec": 83, "form": "Regény"}, {"name": "Természetfeletti / Kísértethorror", "hex": "54", "dec": 84, "form": "Regény"}, {"name": "Kozmikus horror", "hex": "55", "dec": 85, "form": "Regény"}, {"name": "Testhorror (Body horror)", "hex": "56", "dec": 86, "form": "Regény"}, {"name": "Folk horror (Népi rémtörténet)", "hex": "57", "dec": 87, "form": "Regény"}, {"name": "Sötét mese / Rémmese", "hex": "58", "dec": 88, "form": "Regény"}, {"name": "Túlélőhorror / Slasher", "hex": "59", "dec": 89, "form": "Regény"}, {"name": "Weird fiction", "hex": "5A", "dec": 90, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Horror – Napló", "hex": "66", "dec": 102}, {"form": "Képregény", "label": "Horror – Képregény", "hex": "67", "dec": 103}, {"form": "Antológia", "label": "Horror – Antológia", "hex": "68", "dec": 104}, {"form": "Líra", "label": "Horror – Líra", "hex": "69", "dec": 105}, {"form": "Dráma", "label": "Horror – Dráma", "hex": "6A", "dec": 106}, {"form": "Esszé", "label": "Horror – Esszé", "hex": "6B", "dec": 107}]}, {"index": 4, "name": "Fantasy", "displayName": "Fantasy", "baseDec": 108, "baseHex": "6C", "defaultForm": "Regény", "subgenres": [{"name": "High fantasy (Epikus fantasy)", "hex": "6D", "dec": 109, "form": "Regény"}, {"name": "Low fantasy", "hex": "6E", "dec": 110, "form": "Regény"}, {"name": "Urban fantasy (Városi fantasy)", "hex": "6F", "dec": 111, "form": "Regény"}, {"name": "Dark fantasy (Sötét fantasy)", "hex": "70", "dec": 112, "form": "Regény"}, {"name": "Tündérmese / Mese", "hex": "71", "dec": 113, "form": "Regény"}, {"name": "Mitológiai / Legendafantasy", "hex": "72", "dec": 114, "form": "Regény"}, {"name": "Kard és varázslat (Sword & Sorcery)", "hex": "73", "dec": 115, "form": "Regény"}, {"name": "Portálfantasy / Isekai", "hex": "74", "dec": 116, "form": "Regény"}, {"name": "Gaslamp / Steampunk fantasy", "hex": "75", "dec": 117, "form": "Regény"}, {"name": "LitRPG / Progression fantasy", "hex": "76", "dec": 118, "form": "Regény"}, {"name": "Grimdark fantasy", "hex": "77", "dec": 119, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Fantasy – Napló", "hex": "81", "dec": 129}, {"form": "Képregény", "label": "Fantasy – Képregény", "hex": "82", "dec": 130}, {"form": "Antológia", "label": "Fantasy – Antológia", "hex": "83", "dec": 131}, {"form": "Líra", "label": "Fantasy – Líra", "hex": "84", "dec": 132}, {"form": "Dráma", "label": "Fantasy – Dráma", "hex": "85", "dec": 133}, {"form": "Esszé", "label": "Fantasy – Esszé", "hex": "86", "dec": 134}]}, {"index": 5, "name": "Sci-fi", "displayName": "Sci-fi", "baseDec": 135, "baseHex": "87", "defaultForm": "Regény", "subgenres": [{"name": "Hard sci-fi", "hex": "88", "dec": 136, "form": "Regény"}, {"name": "Soft sci-fi", "hex": "89", "dec": 137, "form": "Regény"}, {"name": "Cyberpunk", "hex": "8A", "dec": 138, "form": "Regény"}, {"name": "Steampunk", "hex": "8B", "dec": 139, "form": "Regény"}, {"name": "Space opera (Űropera)", "hex": "8C", "dec": 140, "form": "Regény"}, {"name": "Disztópia", "hex": "8D", "dec": 141, "form": "Regény"}, {"name": "Utópia", "hex": "8E", "dec": 142, "form": "Regény"}, {"name": "Alternatív történelem", "hex": "8F", "dec": 143, "form": "Regény"}, {"name": "Apokaliptikus", "hex": "90", "dec": 144, "form": "Regény"}, {"name": "Posztapokaliptikus", "hex": "91", "dec": 145, "form": "Regény"}, {"name": "Időutazásos sci-fi", "hex": "92", "dec": 146, "form": "Regény"}, {"name": "Katonai sci-fi (Military sci-fi)", "hex": "93", "dec": 147, "form": "Regény"}, {"name": "Sci-fi mese / Űrmese", "hex": "94", "dec": 148, "form": "Regény"}, {"name": "Solarpunk / Biopunk", "hex": "95", "dec": 149, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Sci-fi – Napló", "hex": "9C", "dec": 156}, {"form": "Képregény", "label": "Sci-fi – Képregény", "hex": "9D", "dec": 157}, {"form": "Antológia", "label": "Sci-fi – Antológia", "hex": "9E", "dec": 158}, {"form": "Líra", "label": "Sci-fi – Líra", "hex": "9F", "dec": 159}, {"form": "Dráma", "label": "Sci-fi – Dráma", "hex": "A0", "dec": 160}, {"form": "Esszé", "label": "Sci-fi – Esszé", "hex": "A1", "dec": 161}]}, {"index": 6, "name": "Krimi", "displayName": "Krimi", "baseDec": 162, "baseHex": "A2", "defaultForm": "Regény", "subgenres": [{"name": "Detektívregény (Klasszikus)", "hex": "A3", "dec": 163, "form": "Regény"}, {"name": "Noir / Hardboiled krimi", "hex": "A4", "dec": 164, "form": "Regény"}, {"name": "Rendőrségi krimi", "hex": "A5", "dec": 165, "form": "Regény"}, {"name": "Bűnügyi regény", "hex": "A6", "dec": 166, "form": "Regény"}, {"name": "Cozy krimi (Könnyed krimi)", "hex": "A7", "dec": 167, "form": "Regény"}, {"name": "Történelmi krimi", "hex": "A8", "dec": 168, "form": "Regény"}, {"name": "Skandináv krimi (Nordic noir)", "hex": "A9", "dec": 169, "form": "Regény"}, {"name": "Rablós / Heist krimi", "hex": "AA", "dec": 170, "form": "Regény"}, {"name": "Gyermekkrimi / Mesekrimi", "hex": "AB", "dec": 171, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Krimi – Napló", "hex": "B7", "dec": 183}, {"form": "Képregény", "label": "Krimi – Képregény", "hex": "B8", "dec": 184}, {"form": "Antológia", "label": "Krimi – Antológia", "hex": "B9", "dec": 185}, {"form": "Líra", "label": "Krimi – Líra", "hex": "BA", "dec": 186}, {"form": "Dráma", "label": "Krimi – Dráma", "hex": "BB", "dec": 187}, {"form": "Esszé", "label": "Krimi – Esszé", "hex": "BC", "dec": 188}]}, {"index": 7, "name": "Történelmi", "displayName": "Történelmi", "baseDec": 189, "baseHex": "BD", "defaultForm": "Regény", "subgenres": [{"name": "Ókori történelmi", "hex": "BE", "dec": 190, "form": "Regény"}, {"name": "Középkori történelmi", "hex": "BF", "dec": 191, "form": "Regény"}, {"name": "Újkori / Felfedezések kora", "hex": "C0", "dec": 192, "form": "Regény"}, {"name": "Háborús / Katonai történelmi", "hex": "C1", "dec": 193, "form": "Regény"}, {"name": "Családtörténet / Krónika", "hex": "C2", "dec": 194, "form": "Regény"}, {"name": "Életrajzi történelmi", "hex": "C3", "dec": 195, "form": "Regény"}, {"name": "Történelmi kaland", "hex": "C4", "dec": 196, "form": "Regény"}, {"name": "Történelmi mese / Monda", "hex": "C5", "dec": 197, "form": "Regény"}, {"name": "Politikai történelmi", "hex": "C6", "dec": 198, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Történelmi – Napló", "hex": "D2", "dec": 210}, {"form": "Képregény", "label": "Történelmi – Képregény", "hex": "D3", "dec": 211}, {"form": "Antológia", "label": "Történelmi – Antológia", "hex": "D4", "dec": 212}, {"form": "Líra", "label": "Történelmi – Líra", "hex": "D5", "dec": 213}, {"form": "Dráma", "label": "Történelmi – Dráma", "hex": "D6", "dec": 214}, {"form": "Esszé", "label": "Történelmi – Esszé", "hex": "D7", "dec": 215}]}, {"index": 8, "name": "Slice-of-life", "displayName": "Slice-of-life (Fejlődéstörténet / korosztályi)", "baseDec": 216, "baseHex": "D8", "defaultForm": "Regény", "subgenres": [{"name": "Gyermekmese", "hex": "D9", "dec": 217, "form": "Regény"}, {"name": "Ifjúsági regény", "hex": "DA", "dec": 218, "form": "Regény"}, {"name": "Young adult (YA)", "hex": "DB", "dec": 219, "form": "Regény"}, {"name": "Coming-of-age (Felnövéstörténet)", "hex": "DC", "dec": 220, "form": "Regény"}, {"name": "Társadalmi regény", "hex": "DD", "dec": 221, "form": "Regény"}, {"name": "Filozófiai / Egzisztencialista regény", "hex": "DE", "dec": 222, "form": "Regény"}, {"name": "Szatíra / Paródia / Humor", "hex": "DF", "dec": 223, "form": "Regény"}, {"name": "Életrajz / Autobiográfia", "hex": "E0", "dec": 224, "form": "Regény"}, {"name": "Vallási / Spirituális irodalom", "hex": "E1", "dec": 225, "form": "Regény"}, {"name": "Feminista / Identitásirodalom", "hex": "E2", "dec": 226, "form": "Regény"}, {"name": "Posztmodern / Kortárs szépirodalom", "hex": "E3", "dec": 227, "form": "Regény"}, {"name": "Családregény / Hétköznapi életkép", "hex": "E4", "dec": 228, "form": "Regény"}], "forms": [{"form": "Napló", "label": "Slice-of-life – Napló", "hex": "ED", "dec": 237}, {"form": "Képregény", "label": "Slice-of-life – Képregény", "hex": "EE", "dec": 238}, {"form": "Antológia", "label": "Slice-of-life – Antológia", "hex": "EF", "dec": 239}, {"form": "Líra", "label": "Slice-of-life – Líra", "hex": "F0", "dec": 240}, {"form": "Dráma", "label": "Slice-of-life – Dráma", "hex": "F1", "dec": 241}, {"form": "Esszé", "label": "Slice-of-life – Esszé", "hex": "F2", "dec": 242}]}], "forms": ["Napló", "Képregény", "Antológia", "Líra", "Dráma", "Esszé"], "languages": ["Angol", "Kínai", "Hindi", "Spanyol", "Arab", "Francia", "Bengáli", "Orosz", "Portugál", "Indonéz/Maláj", "Urdu", "Német", "Japán", "Lengyel", "Magyar"], "legacyAliases": {"Regény": "D8", "Novella": "EF", "Vers": "F0", "Dráma": "F1", "Esszé": "F2", "Életrajz": "E0", "Autobiográfia": "E0", "Napló": "ED", "Levélregény": "ED", "Mese": "71", "Ballada": "F0", "Elbeszélés": "EF", "Szatíra": "DF", "Pamflet": "F2", "Paródia": "DF", "Allegória": "DE", "Eposz": "D5", "Prózavers": "F0", "Monológ": "F1", "Dialógus": "F1", "High fantasy": "6D", "Urban fantasy": "6F", "Dark fantasy": "70", "Science fiction": "87", "Space opera": "8C", "Dystópia": "8D", "Utopia": "8E", "Detektívregény": "A3", "Noir": "A4", "Kémregény": "39", "Courtroom drama": "3C", "Romantikus vígjáték": "21", "Filozófiai regény": "DE", "Egzisztencialista regény": "DE", "Politikai regény": "C6", "Vallási irodalom": "E1", "Feminista irodalom": "E2", "Posztmodern irodalom": "E3", "Coming-of-age (felnövéstörténet)": "DC", "Képregény / Graphic novel": "16"}, "flatGenres": ["Kaland", "Kalózkaland / Tengeri kaland", "Kalandmese", "Túlélőkaland (Survival)", "Expedíciós / Felfedező kaland", "Köpeny és kard (Swashbuckler)", "Kincskereső kaland", "Western / Határvidéki kaland", "Akciókaland", "Kaland-játék-kockázat (KJK)", "Kaland – Napló", "Kaland – Képregény", "Kaland – Antológia", "Kaland – Líra", "Kaland – Dráma", "Kaland – Esszé", "Romantikus", "Klasszikus romantika", "Történelmi romantika", "Kortárs romantika", "Erotikus romantika", "Paranormális romantika", "Romantikus vígjáték (Rom-com)", "Young adult romantika", "Romantikus mese", "Romantasy (Fantasy-romantika)", "Gótikus romantika", "Romantikus – Napló", "Romantikus – Képregény", "Romantikus – Antológia", "Romantikus – Líra", "Romantikus – Dráma", "Romantikus – Esszé", "Thriller", "Pszichothriller", "Misztikus thriller", "Kémregény / Kémthriller", "Politikai thriller", "Technothriller", "Jogi thriller (Courtroom drama)", "Orvosi thriller", "Akcióthriller", "Összeesküvés-thriller", "Thriller – Napló", "Thriller – Képregény", "Thriller – Antológia", "Thriller – Líra", "Thriller – Dráma", "Thriller – Esszé", "Horror", "Gótikus horror", "Pszichológiai horror", "Természetfeletti / Kísértethorror", "Kozmikus horror", "Testhorror (Body horror)", "Folk horror (Népi rémtörténet)", "Sötét mese / Rémmese", "Túlélőhorror / Slasher", "Weird fiction", "Horror – Napló", "Horror – Képregény", "Horror – Antológia", "Horror – Líra", "Horror – Dráma", "Horror – Esszé", "Fantasy", "High fantasy (Epikus fantasy)", "Low fantasy", "Urban fantasy (Városi fantasy)", "Dark fantasy (Sötét fantasy)", "Tündérmese / Mese", "Mitológiai / Legendafantasy", "Kard és varázslat (Sword & Sorcery)", "Portálfantasy / Isekai", "Gaslamp / Steampunk fantasy", "LitRPG / Progression fantasy", "Grimdark fantasy", "Fantasy – Napló", "Fantasy – Képregény", "Fantasy – Antológia", "Fantasy – Líra", "Fantasy – Dráma", "Fantasy – Esszé", "Sci-fi", "Hard sci-fi", "Soft sci-fi", "Cyberpunk", "Steampunk", "Space opera (Űropera)", "Disztópia", "Utópia", "Alternatív történelem", "Apokaliptikus", "Posztapokaliptikus", "Időutazásos sci-fi", "Katonai sci-fi (Military sci-fi)", "Sci-fi mese / Űrmese", "Solarpunk / Biopunk", "Sci-fi – Napló", "Sci-fi – Képregény", "Sci-fi – Antológia", "Sci-fi – Líra", "Sci-fi – Dráma", "Sci-fi – Esszé", "Krimi", "Detektívregény (Klasszikus)", "Noir / Hardboiled krimi", "Rendőrségi krimi", "Bűnügyi regény", "Cozy krimi (Könnyed krimi)", "Történelmi krimi", "Skandináv krimi (Nordic noir)", "Rablós / Heist krimi", "Gyermekkrimi / Mesekrimi", "Krimi – Napló", "Krimi – Képregény", "Krimi – Antológia", "Krimi – Líra", "Krimi – Dráma", "Krimi – Esszé", "Történelmi", "Ókori történelmi", "Középkori történelmi", "Újkori / Felfedezések kora", "Háborús / Katonai történelmi", "Családtörténet / Krónika", "Életrajzi történelmi", "Történelmi kaland", "Történelmi mese / Monda", "Politikai történelmi", "Történelmi – Napló", "Történelmi – Képregény", "Történelmi – Antológia", "Történelmi – Líra", "Történelmi – Dráma", "Történelmi – Esszé", "Slice-of-life", "Gyermekmese", "Ifjúsági regény", "Young adult (YA)", "Coming-of-age (Felnövéstörténet)", "Társadalmi regény", "Filozófiai / Egzisztencialista regény", "Szatíra / Paródia / Humor", "Életrajz / Autobiográfia", "Vallási / Spirituális irodalom", "Feminista / Identitásirodalom", "Posztmodern / Kortárs szépirodalom", "Családregény / Hétköznapi életkép", "Slice-of-life – Napló", "Slice-of-life – Képregény", "Slice-of-life – Antológia", "Slice-of-life – Líra", "Slice-of-life – Dráma", "Slice-of-life – Esszé"], "codeMap": {"Kaland": "00", "Kalózkaland / Tengeri kaland": "01", "Kalandmese": "02", "Túlélőkaland (Survival)": "03", "Expedíciós / Felfedező kaland": "04", "Köpeny és kard (Swashbuckler)": "05", "Kincskereső kaland": "06", "Western / Határvidéki kaland": "07", "Akciókaland": "08", "Kaland-játék-kockázat (KJK)": "09", "Kaland – Napló": "15", "Kaland – Képregény": "16", "Kaland – Antológia": "17", "Kaland – Líra": "18", "Kaland – Dráma": "19", "Kaland – Esszé": "1A", "Romantikus": "1B", "Klasszikus romantika": "1C", "Történelmi romantika": "1D", "Kortárs romantika": "1E", "Erotikus romantika": "1F", "Paranormális romantika": "20", "Romantikus vígjáték (Rom-com)": "21", "Young adult romantika": "22", "Romantikus mese": "23", "Romantasy (Fantasy-romantika)": "24", "Gótikus romantika": "25", "Romantikus – Napló": "30", "Romantikus – Képregény": "31", "Romantikus – Antológia": "32", "Romantikus – Líra": "33", "Romantikus – Dráma": "34", "Romantikus – Esszé": "35", "Thriller": "36", "Pszichothriller": "37", "Misztikus thriller": "38", "Kémregény / Kémthriller": "39", "Politikai thriller": "3A", "Technothriller": "3B", "Jogi thriller (Courtroom drama)": "3C", "Orvosi thriller": "3D", "Akcióthriller": "3E", "Összeesküvés-thriller": "3F", "Thriller – Napló": "4B", "Thriller – Képregény": "4C", "Thriller – Antológia": "4D", "Thriller – Líra": "4E", "Thriller – Dráma": "4F", "Thriller – Esszé": "50", "Horror": "51", "Gótikus horror": "52", "Pszichológiai horror": "53", "Természetfeletti / Kísértethorror": "54", "Kozmikus horror": "55", "Testhorror (Body horror)": "56", "Folk horror (Népi rémtörténet)": "57", "Sötét mese / Rémmese": "58", "Túlélőhorror / Slasher": "59", "Weird fiction": "5A", "Horror – Napló": "66", "Horror – Képregény": "67", "Horror – Antológia": "68", "Horror – Líra": "69", "Horror – Dráma": "6A", "Horror – Esszé": "6B", "Fantasy": "6C", "High fantasy (Epikus fantasy)": "6D", "Low fantasy": "6E", "Urban fantasy (Városi fantasy)": "6F", "Dark fantasy (Sötét fantasy)": "70", "Tündérmese / Mese": "71", "Mitológiai / Legendafantasy": "72", "Kard és varázslat (Sword & Sorcery)": "73", "Portálfantasy / Isekai": "74", "Gaslamp / Steampunk fantasy": "75", "LitRPG / Progression fantasy": "76", "Grimdark fantasy": "77", "Fantasy – Napló": "81", "Fantasy – Képregény": "82", "Fantasy – Antológia": "83", "Fantasy – Líra": "84", "Fantasy – Dráma": "85", "Fantasy – Esszé": "86", "Sci-fi": "87", "Hard sci-fi": "88", "Soft sci-fi": "89", "Cyberpunk": "8A", "Steampunk": "8B", "Space opera (Űropera)": "8C", "Disztópia": "8D", "Utópia": "8E", "Alternatív történelem": "8F", "Apokaliptikus": "90", "Posztapokaliptikus": "91", "Időutazásos sci-fi": "92", "Katonai sci-fi (Military sci-fi)": "93", "Sci-fi mese / Űrmese": "94", "Solarpunk / Biopunk": "95", "Sci-fi – Napló": "9C", "Sci-fi – Képregény": "9D", "Sci-fi – Antológia": "9E", "Sci-fi – Líra": "9F", "Sci-fi – Dráma": "A0", "Sci-fi – Esszé": "A1", "Krimi": "A2", "Detektívregény (Klasszikus)": "A3", "Noir / Hardboiled krimi": "A4", "Rendőrségi krimi": "A5", "Bűnügyi regény": "A6", "Cozy krimi (Könnyed krimi)": "A7", "Történelmi krimi": "A8", "Skandináv krimi (Nordic noir)": "A9", "Rablós / Heist krimi": "AA", "Gyermekkrimi / Mesekrimi": "AB", "Krimi – Napló": "B7", "Krimi – Képregény": "B8", "Krimi – Antológia": "B9", "Krimi – Líra": "BA", "Krimi – Dráma": "BB", "Krimi – Esszé": "BC", "Történelmi": "BD", "Ókori történelmi": "BE", "Középkori történelmi": "BF", "Újkori / Felfedezések kora": "C0", "Háborús / Katonai történelmi": "C1", "Családtörténet / Krónika": "C2", "Életrajzi történelmi": "C3", "Történelmi kaland": "C4", "Történelmi mese / Monda": "C5", "Politikai történelmi": "C6", "Történelmi – Napló": "D2", "Történelmi – Képregény": "D3", "Történelmi – Antológia": "D4", "Történelmi – Líra": "D5", "Történelmi – Dráma": "D6", "Történelmi – Esszé": "D7", "Slice-of-life": "D8", "Gyermekmese": "D9", "Ifjúsági regény": "DA", "Young adult (YA)": "DB", "Coming-of-age (Felnövéstörténet)": "DC", "Társadalmi regény": "DD", "Filozófiai / Egzisztencialista regény": "DE", "Szatíra / Paródia / Humor": "DF", "Életrajz / Autobiográfia": "E0", "Vallási / Spirituális irodalom": "E1", "Feminista / Identitásirodalom": "E2", "Posztmodern / Kortárs szépirodalom": "E3", "Családregény / Hétköznapi életkép": "E4", "Slice-of-life – Napló": "ED", "Slice-of-life – Képregény": "EE", "Slice-of-life – Antológia": "EF", "Slice-of-life – Líra": "F0", "Slice-of-life – Dráma": "F1", "Slice-of-life – Esszé": "F2"}, "reverseMap": {"00": "Kaland", "01": "Kalózkaland / Tengeri kaland", "02": "Kalandmese", "03": "Túlélőkaland (Survival)", "04": "Expedíciós / Felfedező kaland", "05": "Köpeny és kard (Swashbuckler)", "06": "Kincskereső kaland", "07": "Western / Határvidéki kaland", "08": "Akciókaland", "09": "Kaland-játék-kockázat (KJK)", "15": "Kaland – Napló", "16": "Kaland – Képregény", "17": "Kaland – Antológia", "18": "Kaland – Líra", "19": "Kaland – Dráma", "1A": "Kaland – Esszé", "1B": "Romantikus", "1C": "Klasszikus romantika", "1D": "Történelmi romantika", "1E": "Kortárs romantika", "1F": "Erotikus romantika", "20": "Paranormális romantika", "21": "Romantikus vígjáték (Rom-com)", "22": "Young adult romantika", "23": "Romantikus mese", "24": "Romantasy (Fantasy-romantika)", "25": "Gótikus romantika", "30": "Romantikus – Napló", "31": "Romantikus – Képregény", "32": "Romantikus – Antológia", "33": "Romantikus – Líra", "34": "Romantikus – Dráma", "35": "Romantikus – Esszé", "36": "Thriller", "37": "Pszichothriller", "38": "Misztikus thriller", "39": "Kémregény / Kémthriller", "3A": "Politikai thriller", "3B": "Technothriller", "3C": "Jogi thriller (Courtroom drama)", "3D": "Orvosi thriller", "3E": "Akcióthriller", "3F": "Összeesküvés-thriller", "4B": "Thriller – Napló", "4C": "Thriller – Képregény", "4D": "Thriller – Antológia", "4E": "Thriller – Líra", "4F": "Thriller – Dráma", "50": "Thriller – Esszé", "51": "Horror", "52": "Gótikus horror", "53": "Pszichológiai horror", "54": "Természetfeletti / Kísértethorror", "55": "Kozmikus horror", "56": "Testhorror (Body horror)", "57": "Folk horror (Népi rémtörténet)", "58": "Sötét mese / Rémmese", "59": "Túlélőhorror / Slasher", "5A": "Weird fiction", "66": "Horror – Napló", "67": "Horror – Képregény", "68": "Horror – Antológia", "69": "Horror – Líra", "6A": "Horror – Dráma", "6B": "Horror – Esszé", "6C": "Fantasy", "6D": "High fantasy (Epikus fantasy)", "6E": "Low fantasy", "6F": "Urban fantasy (Városi fantasy)", "70": "Dark fantasy (Sötét fantasy)", "71": "Tündérmese / Mese", "72": "Mitológiai / Legendafantasy", "73": "Kard és varázslat (Sword & Sorcery)", "74": "Portálfantasy / Isekai", "75": "Gaslamp / Steampunk fantasy", "76": "LitRPG / Progression fantasy", "77": "Grimdark fantasy", "81": "Fantasy – Napló", "82": "Fantasy – Képregény", "83": "Fantasy – Antológia", "84": "Fantasy – Líra", "85": "Fantasy – Dráma", "86": "Fantasy – Esszé", "87": "Sci-fi", "88": "Hard sci-fi", "89": "Soft sci-fi", "8A": "Cyberpunk", "8B": "Steampunk", "8C": "Space opera (Űropera)", "8D": "Disztópia", "8E": "Utópia", "8F": "Alternatív történelem", "90": "Apokaliptikus", "91": "Posztapokaliptikus", "92": "Időutazásos sci-fi", "93": "Katonai sci-fi (Military sci-fi)", "94": "Sci-fi mese / Űrmese", "95": "Solarpunk / Biopunk", "9C": "Sci-fi – Napló", "9D": "Sci-fi – Képregény", "9E": "Sci-fi – Antológia", "9F": "Sci-fi – Líra", "A0": "Sci-fi – Dráma", "A1": "Sci-fi – Esszé", "A2": "Krimi", "A3": "Detektívregény (Klasszikus)", "A4": "Noir / Hardboiled krimi", "A5": "Rendőrségi krimi", "A6": "Bűnügyi regény", "A7": "Cozy krimi (Könnyed krimi)", "A8": "Történelmi krimi", "A9": "Skandináv krimi (Nordic noir)", "AA": "Rablós / Heist krimi", "AB": "Gyermekkrimi / Mesekrimi", "B7": "Krimi – Napló", "B8": "Krimi – Képregény", "B9": "Krimi – Antológia", "BA": "Krimi – Líra", "BB": "Krimi – Dráma", "BC": "Krimi – Esszé", "BD": "Történelmi", "BE": "Ókori történelmi", "BF": "Középkori történelmi", "C0": "Újkori / Felfedezések kora", "C1": "Háborús / Katonai történelmi", "C2": "Családtörténet / Krónika", "C3": "Életrajzi történelmi", "C4": "Történelmi kaland", "C5": "Történelmi mese / Monda", "C6": "Politikai történelmi", "D2": "Történelmi – Napló", "D3": "Történelmi – Képregény", "D4": "Történelmi – Antológia", "D5": "Történelmi – Líra", "D6": "Történelmi – Dráma", "D7": "Történelmi – Esszé", "D8": "Slice-of-life", "D9": "Gyermekmese", "DA": "Ifjúsági regény", "DB": "Young adult (YA)", "DC": "Coming-of-age (Felnövéstörténet)", "DD": "Társadalmi regény", "DE": "Filozófiai / Egzisztencialista regény", "DF": "Szatíra / Paródia / Humor", "E0": "Életrajz / Autobiográfia", "E1": "Vallási / Spirituális irodalom", "E2": "Feminista / Identitásirodalom", "E3": "Posztmodern / Kortárs szépirodalom", "E4": "Családregény / Hétköznapi életkép", "ED": "Slice-of-life – Napló", "EE": "Slice-of-life – Képregény", "EF": "Slice-of-life – Antológia", "F0": "Slice-of-life – Líra", "F1": "Slice-of-life – Dráma", "F2": "Slice-of-life – Esszé"}};
+            };
+// === [#HEX:F.04.39A.00] END ===
+        }
+
+        if (typeof window.bindCascadingGenreSelects !== 'function') {
+// === [#HEX:F.04.39B.00] START | name: bindCascadingGenreSelects | lines: 153 ===
+// @calls: [#HEX:F.04.39A.00], [#HEX:F.04.39C.00], [#HEX:F.04.39D.00], [#HEX:F.04.39E.00], [#HEX:F.04.89.00] | @calledBy: [#HEX:F.04.327.00], [#HEX:F.04.390.00], [#HEX:F.04.391.00], [#HEX:F.04.396.00], [#HEX:F.04.397.00]
+            window.bindCascadingGenreSelects = function (mainSelId, detailSelId, badgeId, initialProductType, initialMainGenre) {
+                var mainSel = document.getElementById(mainSelId);
+                var detailSel = document.getElementById(detailSelId);
+                var badgeEl = badgeId ? document.getElementById(badgeId) : null;
+                if (!detailSel) return;
+
+                var fb = window.getLocalGenreTaxonomyFallback();
+                var cache = (window._ebpDropdownCache && Array.isArray(window._ebpDropdownCache.taxonomy)) ? window._ebpDropdownCache : fb;
+                var tax = Array.isArray(cache.taxonomy) ? cache.taxonomy : fb.taxonomy;
+                var codeMap = cache.codeMap || fb.codeMap || {};
+                var reverseMap = cache.reverseMap || fb.reverseMap || {};
+                var legacyAliases = cache.legacyAliases || fb.legacyAliases || {};
+
+// === [#HEX:F.04.39C.00] START | name: resolveGenreTarget | lines: 64 ===
+// @calls: none | @calledBy: [#HEX:F.04.39B.00], [#HEX:F.04.39E.00], [#HEX:F.04.88.00]
+                var resolveGenreTarget = function (rawVal, hintMain) {
+                    var res = { mainName: tax[0] ? tax[0].name : 'Kaland', detailVal: '', hex: '' };
+                    if (hintMain) {
+                        for (var hm = 0; hm < tax.length; hm++) {
+                            if (tax[hm].name === hintMain || tax[hm].displayName === hintMain) {
+                                res.mainName = tax[hm].name;
+                                break;
+                            }
+                        }
+                    }
+                    var raw = String(rawVal || '').trim();
+                    if (!raw) {
+                        for (var dm = 0; dm < tax.length; dm++) {
+                            if (tax[dm].name === res.mainName) {
+                                res.detailVal = tax[dm].name;
+                                res.hex = tax[dm].baseHex;
+                                break;
+                            }
+                        }
+                        return res;
+                    }
+                    var hx = codeMap[raw] || '';
+                    if (!hx && reverseMap[raw.toUpperCase()]) hx = raw.toUpperCase();
+                    if (!hx && legacyAliases[raw]) hx = legacyAliases[raw];
+                    if (!hx) {
+                        var lowRaw = raw.toLowerCase();
+                        for (var k in codeMap) {
+                            if (Object.prototype.hasOwnProperty.call(codeMap, k) && String(k).toLowerCase() === lowRaw) {
+                                hx = codeMap[k];
+                                break;
+                            }
+                        }
+                        if (!hx) {
+                            for (var lk in legacyAliases) {
+                                if (Object.prototype.hasOwnProperty.call(legacyAliases, lk) && String(lk).toLowerCase() === lowRaw) {
+                                    hx = legacyAliases[lk];
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    var canonicalName = (hx && reverseMap[hx]) ? reverseMap[hx] : raw;
+                    for (var mi = 0; mi < tax.length; mi++) {
+                        var mObj = tax[mi];
+                        if (mObj.name === canonicalName) {
+                            return { mainName: mObj.name, detailVal: mObj.name, hex: mObj.baseHex };
+                        }
+                        var subs = mObj.subgenres || [];
+                        for (var si = 0; si < subs.length; si++) {
+                            if (subs[si].name === canonicalName) {
+                                return { mainName: mObj.name, detailVal: subs[si].name, hex: subs[si].hex };
+                            }
+                        }
+                        var forms = mObj.forms || [];
+                        for (var fi = 0; fi < forms.length; fi++) {
+                            if (forms[fi].label === canonicalName) {
+                                return { mainName: mObj.name, detailVal: forms[fi].label, hex: forms[fi].hex };
+                            }
+                        }
+                    }
+                    res.detailVal = canonicalName;
+                    res.hex = hx || '00';
+                    return res;
+                };
+// === [#HEX:F.04.39C.00] END ===
+
+                var resolved = resolveGenreTarget(initialProductType, initialMainGenre);
+
+                if (mainSel) {
+                    var mHtml = '<option value="">-- 1. Válassz főzsánert (9 kategória) --</option>';
+                    for (var i = 0; i < tax.length; i++) {
+                        mHtml += '<option value="' + escapeHtml(tax[i].name) + '">' + tax[i].baseHex + ' — ' + escapeHtml(tax[i].displayName || tax[i].name) + '</option>';
+                    }
+                    mainSel.innerHTML = mHtml;
+                    mainSel.value = resolved.mainName || '';
+                }
+
+// === [#HEX:F.04.39D.00] START | name: populateDetailForMain | lines: 39 ===
+// @calls: [#HEX:F.04.89.00] | @calledBy: [#HEX:F.04.39B.00], [#HEX:F.04.88.00]
+                var populateDetailForMain = function (chosenMain, preferredDetail) {
+                    var mainObj = null;
+                    for (var i = 0; i < tax.length; i++) {
+                        if (tax[i].name === chosenMain) { mainObj = tax[i]; break; }
+                    }
+                    if (!mainObj && tax.length > 0) mainObj = tax[0];
+                    if (!mainObj) return;
+
+                    var dHtml = '';
+                    dHtml += '<optgroup label="Alapértelmezett forma (Regény)">';
+                    dHtml += '<option value="' + escapeHtml(mainObj.name) + '">' + mainObj.baseHex + ' — ' + escapeHtml(mainObj.name) + ' (Regény – alapértelmezett)</option>';
+                    dHtml += '</optgroup>';
+
+                    var subs = mainObj.subgenres || [];
+                    if (subs.length > 0) {
+                        dHtml += '<optgroup label="Csatolt alzsánerek (mindig Regény forma)">';
+                        for (var s = 0; s < subs.length; s++) {
+                            dHtml += '<option value="' + escapeHtml(subs[s].name) + '">' + subs[s].hex + ' — ' + escapeHtml(subs[s].name) + '</option>';
+                        }
+                        dHtml += '</optgroup>';
+                    }
+
+                    var forms = mainObj.forms || [];
+                    if (forms.length > 0) {
+                        dHtml += '<optgroup label="Főzsáner formák (nem regény)">';
+                        for (var f = 0; f < forms.length; f++) {
+                            dHtml += '<option value="' + escapeHtml(forms[f].label) + '">' + forms[f].hex + ' — ' + escapeHtml(forms[f].label) + '</option>';
+                        }
+                        dHtml += '</optgroup>';
+                    }
+
+                    detailSel.innerHTML = dHtml;
+                    if (preferredDetail) {
+                        detailSel.value = preferredDetail;
+                        if (detailSel.value !== preferredDetail) detailSel.value = mainObj.name;
+                    } else {
+                        detailSel.value = mainObj.name;
+                    }
+                };
+// === [#HEX:F.04.39D.00] END ===
+
+// === [#HEX:F.04.39E.00] START | name: refreshHexBadge | lines: 10 ===
+// @calls: [#HEX:F.04.39C.00] | @calledBy: [#HEX:F.04.39B.00], [#HEX:F.04.88.00]
+                var refreshHexBadge = function () {
+                    if (!badgeEl) return;
+                    var detVal = detailSel.value || (mainSel ? mainSel.value : '') || '';
+                    var info = resolveGenreTarget(detVal, mainSel ? mainSel.value : '');
+                    var formaText = 'Regény';
+                    if (detVal.indexOf(' – ') !== -1) {
+                        formaText = detVal.split(' – ').pop();
+                    }
+                    badgeEl.textContent = '🔑 HEX: ' + (info.hex || '--') + ' | Főzsáner: ' + info.mainName + ' | Forma: ' + formaText;
+                };
+// === [#HEX:F.04.39E.00] END ===
+
+                populateDetailForMain(mainSel ? (mainSel.value || resolved.mainName) : resolved.mainName, resolved.detailVal);
+                refreshHexBadge();
+
+                if (mainSel) {
+                    mainSel.onchange = function () {
+                        populateDetailForMain(mainSel.value, mainSel.value);
+                        refreshHexBadge();
+                    };
+                }
+                detailSel.onchange = function () {
+                    refreshHexBadge();
+                };
+            };
+// === [#HEX:F.04.39B.00] END ===
+        }
+
+// === [#HEX:F.04.390.00] START | name: ensureMonasteryIntakeDropdowns | lines: 40 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:F.04.391.00], [#HEX:F.04.39A.00], [#HEX:F.04.39B.00] | @calledBy: [#HEX:F.04.396.00], [#HEX:F.04.88.00]
         window.ensureMonasteryIntakeDropdowns = function (onReady) {
             var gSel = document.getElementById('monk-upload-genre');
             var lSel = document.getElementById('monk-upload-language');
@@ -21728,33 +21912,13 @@ function refreshMonasteryWork(silent) {
                 authorField.value = (window.currentUser && window.currentUser.kaloznev) ? window.currentUser.kaloznev : (currentUserEmail || '');
             }
 
-// === [#HEX:F.04.391.00] START | name: fillSelects | lines: 37 ===
-// @calls: [#HEX:F.04.13.00], [#HEX:F.04.89.00] | @calledBy: [#HEX:F.04.390.00], [#HEX:F.04.88.00], [#HEX:F.06.86.00]
+// === [#HEX:F.04.391.00] START | name: fillSelects | lines: 17 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:F.04.39A.00], [#HEX:F.04.39B.00], [#HEX:F.04.89.00] | @calledBy: [#HEX:F.04.390.00], [#HEX:F.04.88.00], [#HEX:F.06.87.00]
             var fillSelects = function (dd) {
-                var genresList = (dd && Array.isArray(dd.genres) && dd.genres.length > 0) ? dd.genres : ["Regény", "Novella", "Vers", "Dráma", "Esszé", "Életrajz", "Autobiográfia", "Napló", "Levélregény", "Mese", "Ballada", "Elbeszélés", "Szatíra", "Pamflet", "Paródia", "Allegória", "Eposz", "Prózavers", "Monológ", "Dialógus", "Fantasy", "High fantasy", "Low fantasy", "Urban fantasy", "Dark fantasy", "Science fiction", "Hard sci-fi", "Soft sci-fi", "Cyberpunk", "Steampunk", "Space opera", "Dystópia", "Utopia", "Alternatív történelem", "Apokaliptikus", "Posztapokaliptikus", "Weird fiction", "Detektívregény", "Noir", "Rendőrségi krimi", "Pszichothriller", "Kémregény", "Bűnügyi regény", "Courtroom drama", "Misztikus thriller", "Klasszikus romantika", "Történelmi romantika", "Kortárs romantika", "Erotikus romantika", "Paranormális romantika", "Romantikus vígjáték", "Young adult romantika", "Társadalmi regény", "Filozófiai regény", "Egzisztencialista regény", "Politikai regény", "Vallási irodalom", "Feminista irodalom", "Posztmodern irodalom", "Gyermekmese", "Ifjúsági regény", "Young adult (YA)", "Coming-of-age (felnövéstörténet)", "Képregény / Graphic novel"];
-                var langsList = (dd && Array.isArray(dd.languages) && dd.languages.length > 0) ? dd.languages : ["Angol", "Kínai", "Hindi", "Spanyol", "Arab", "Francia", "Bengáli", "Orosz", "Portugál", "Indonéz/Maláj", "Urdu", "Német", "Japán", "Lengyel", "Magyar"];
-                if (gSel) {
-                    var prevG = gSel.value;
-                    var gHtml = '<option value="">-- Válassz zsánert (64 kategória) --</option>';
-                    var groups = [
-                        { label: 'Klasszikus & Irodalmi Műfajok (00–4C)', start: 0, end: 20 },
-                        { label: 'Fantasztikum & Sci-Fi (50–90)', start: 20, end: 37 },
-                        { label: 'Krimi & Thriller (94–B0)', start: 37, end: 45 },
-                        { label: 'Romantika (B4–CC)', start: 45, end: 52 },
-                        { label: 'Tematikus, Ifjúsági & Képregény (D0–FC)', start: 52, end: genresList.length }
-                    ];
-                    groups.forEach(function (grp) {
-                        gHtml += '<optgroup label="' + escapeHtml(grp.label) + '">';
-                        for (var i = grp.start; i < grp.end && i < genresList.length; i++) {
-                            var gHex = (i * 4).toString(16).toUpperCase();
-                            if (gHex.length < 2) gHex = '0' + gHex;
-                            gHtml += '<option value="' + escapeHtml(genresList[i]) + '">' + gHex + ' — ' + escapeHtml(genresList[i]) + '</option>';
-                        }
-                        gHtml += '</optgroup>';
-                    });
-                    gSel.innerHTML = gHtml;
-                    if (prevG) gSel.value = prevG;
-                }
+                var fb = window.getLocalGenreTaxonomyFallback();
+                var langsList = (dd && Array.isArray(dd.languages) && dd.languages.length > 0) ? dd.languages : fb.languages;
+                var prevG = gSel ? gSel.value : '';
+                window.bindCascadingGenreSelects('monk-upload-main-genre', 'monk-upload-genre', 'monk-upload-genre-hex-badge', prevG, '');
                 if (lSel) {
                     var prevL = lSel.value;
                     var lHtml = '<option value="">-- Válassz nyelvet --</option>';
@@ -21765,24 +21929,24 @@ function refreshMonasteryWork(silent) {
                     lSel.innerHTML = lHtml;
                     lSel.value = prevL || 'Magyar';
                 }
-                if (typeof onReady === 'function') onReady(dd);
+                if (typeof onReady === 'function') onReady(dd || fb);
             };
 // === [#HEX:F.04.391.00] END ===
 
-            if (window._ebpDropdownCache && Array.isArray(window._ebpDropdownCache.genres)) {
+            if (window._ebpDropdownCache && Array.isArray(window._ebpDropdownCache.taxonomy)) {
                 fillSelects(window._ebpDropdownCache);
             } else {
                 fillSelects(null);
                 if (typeof callBackend === 'function') {
-// === [#HEX:F.06.86.00] START | name: callBackend | lines: 6 ===
+// === [#HEX:F.06.87.00] START | name: callBackend | lines: 6 ===
 // @calls: [#HEX:B.07.13.00], [#HEX:F.04.391.00] | @calledBy: none
                     callBackend('getDropdownData', [], function (ddRes) {
-                        if (ddRes && Array.isArray(ddRes.genres)) {
+                        if (ddRes && Array.isArray(ddRes.taxonomy)) {
                             window._ebpDropdownCache = ddRes;
                             fillSelects(ddRes);
                         }
                     }, function () {});
-// === [#HEX:F.06.86.00] END ===
+// === [#HEX:F.06.87.00] END ===
                 }
             }
         };
@@ -22078,7 +22242,7 @@ function refreshMonasteryWork(silent) {
 }
 
 // === [#HEX:F.04.89.00] START | name: escapeHtml | lines: 576 ===
-// @calls: [#HEX:B.04.15.00], [#HEX:B.06.1F.00], [#HEX:B.07.48.00], [#HEX:B.07.5F.00], [#HEX:B.07.69.00] | @calledBy: [#HEX:F.04.327.00], [#HEX:F.04.357.00], [#HEX:F.04.390.00], [#HEX:F.04.391.00], [#HEX:F.04.88.00]
+// @calls: [#HEX:B.04.15.00], [#HEX:B.06.1F.00], [#HEX:B.07.48.00], [#HEX:B.07.5F.00], [#HEX:B.07.69.00] | @calledBy: [#HEX:F.04.327.00], [#HEX:F.04.357.00], [#HEX:F.04.390.00], [#HEX:F.04.391.00], [#HEX:F.04.39B.00]
 function escapeHtml(text) {
     if (!text) return '';
     return text.toString()
@@ -23459,7 +23623,7 @@ function finalizeResignation(leaveGame) {
     // SPA / dinamikus oldalbetöltéskor (loadPage('uj_konyv_bevitel')) kívülről is meghívható inicializáló
     window.handleFormSubmit = handleFormSubmit;
 // === [#HEX:F.04.399.00] START | name: initializeUploadForm | lines: 20 ===
-// @calls: [#HEX:B.07.06.00], [#HEX:B.07.13.00], [#HEX:F.04.A9.00], [#HEX:F.04.B0.00], [#HEX:F.04.B1.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:B.07.06.00], [#HEX:B.07.13.00], [#HEX:F.04.A9.00], [#HEX:F.04.B0.00], [#HEX:F.04.B1.00] | @calledBy: [#HEX:B.12.F1.00], [#HEX:F.04.17F.00], [#HEX:F.04.FC.00]
     window.initializeUploadForm = function () {
         var form = document.getElementById('bookForm');
         if (!form) return;
@@ -23520,7 +23684,7 @@ function finalizeResignation(leaveGame) {
 // === [#HEX:F.04.AA.00] END ===
 
     // --- KÖZÖS FÁJLFELDOLGOZÓ ÉS FELTÖLTŐ (Core Logic) ---
-// === [#HEX:F.04.AB.00] START | name: processFilesAndFinalize | lines: 1285 ===
+// === [#HEX:F.04.AB.00] START | name: processFilesAndFinalize | lines: 1293 ===
 // @calls: [#HEX:B.04.16.00], [#HEX:B.07.10.00], [#HEX:B.07.1F.00], [#HEX:B.07.21.00], [#HEX:B.07.60.00] | @calledBy: [#HEX:F.04.A9.00], [#HEX:F.04.AA.00]
     async function processFilesAndFinalize(formObject, basicCode, rowNumber, gdocId, logId, userEmail) {
         try {
@@ -23729,22 +23893,30 @@ function finalizeResignation(leaveGame) {
 // === [#HEX:F.04.B0.00] END ===
 
     // --- Backend Handler Callbackek ---
-// === [#HEX:F.04.B1.00] START | name: populateDropdowns | lines: 20 ===
-// @calls: none | @calledBy: [#HEX:F.04.399.00], [#HEX:F.04.AB.00]
+// === [#HEX:F.04.B1.00] START | name: populateDropdowns | lines: 28 ===
+// @calls: [#HEX:F.04.39B.00] | @calledBy: [#HEX:F.04.399.00], [#HEX:F.04.AB.00]
     function populateDropdowns(data) {
+        if (data && Array.isArray(data.taxonomy)) {
+            window._ebpDropdownCache = data;
+        }
         var genreSelect = document.getElementById('productType');
         var languageSelect = document.getElementById('language');
         if (!genreSelect || !languageSelect) return;
 
-        genreSelect.innerHTML = '<option value="">' + t('select_option') + '</option>';
+        if (typeof window.bindCascadingGenreSelects === 'function' && document.getElementById('productMainGenre')) {
+            window.bindCascadingGenreSelects('productMainGenre', 'productType', 'productTypeHexPreview', window.prefillProductType || '');
+        } else {
+            genreSelect.innerHTML = '<option value="">' + t('select_option') + '</option>';
+            if (data && data.genres) data.genres.forEach(function (g) {
+                var o = document.createElement('option');
+                o.value = g; o.textContent = g;
+                if (window.prefillProductType && g.toLowerCase() === window.prefillProductType.toLowerCase()) o.selected = true;
+                genreSelect.appendChild(o);
+            });
+        }
+
         languageSelect.innerHTML = '<option value="">' + t('select_option') + '</option>';
-        if (data && data.genres) data.genres.forEach(g => {
-            var o = document.createElement('option');
-            o.value = g; o.textContent = g;
-            if (window.prefillProductType && g.toLowerCase() === window.prefillProductType.toLowerCase()) o.selected = true;
-            genreSelect.appendChild(o);
-        });
-        if (data && data.languages) data.languages.forEach(l => {
+        if (data && data.languages) data.languages.forEach(function (l) {
             var o = document.createElement('option');
             o.value = l; o.textContent = l;
             if (window.prefillLanguage && l.toLowerCase() === window.prefillLanguage.toLowerCase()) o.selected = true;
@@ -42235,8 +42407,8 @@ function openMonasteryWorkInKrystReader(workId, isTrashItem) {
 // === [#HEX:F.04.326.00] END ===
 window.openMonasteryWorkInKrystReader = openMonasteryWorkInKrystReader;
 
-// === [#HEX:F.04.327.00] START | name: showKrystPublishModal | lines: 139 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.33C.00], [#HEX:F.04.88.00] | @calledBy: [#HEX:F.04.89.00], [#HEX:F.04.8D.00]
+// === [#HEX:F.04.327.00] START | name: showKrystPublishModal | lines: 144 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.33C.00] | @calledBy: [#HEX:F.04.89.00], [#HEX:F.04.8D.00]
 function showKrystPublishModal(btnId, workId, workTitle) {
     var existing = document.getElementById('kryst-publish-modal');
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
@@ -42248,21 +42420,17 @@ function showKrystPublishModal(btnId, workId, workTitle) {
     var defaultTitle = workTitle || workMeta.title || 'Névtelen Mű';
     var defaultAuthor = intakeMeta.authorName || workMeta.author || kVault.authorName || (window.currentUser && window.currentUser.kaloznev) || currentUserEmail || 'Kalóz Szerző';
     var defaultLang = intakeMeta.language || kVault.language || 'Magyar';
-    var defaultGenre = intakeMeta.productType || kVault.genre || 'Regény';
+    var defaultGenre = intakeMeta.productType || kVault.genre || 'Slice-of-life';
+    var defaultMainGenre = intakeMeta.mainGenre || '';
     var defaultPrice = parseFloat(intakeMeta.price) || 10;
     var defaultPublisher = intakeMeta.publisherName || 'Felhőkolostor LET.kryst Kiadó';
     var defaultIsbn = intakeMeta.isbn || '';
     var defaultQuizData = Array.isArray(intakeMeta.quizData) ? intakeMeta.quizData : [];
 
-    var cachedDd = (window._ebpDropdownCache && Array.isArray(window._ebpDropdownCache.genres)) ? window._ebpDropdownCache : null;
-    var genres = cachedDd ? cachedDd.genres : ["Regény", "Novella", "Vers", "Dráma", "Esszé", "Életrajz", "Autobiográfia", "Napló", "Levélregény", "Mese", "Ballada", "Elbeszélés", "Szatíra", "Pamflet", "Paródia", "Allegória", "Eposz", "Prózavers", "Monológ", "Dialógus", "Fantasy", "High fantasy", "Low fantasy", "Urban fantasy", "Dark fantasy", "Science fiction", "Hard sci-fi", "Soft sci-fi", "Cyberpunk", "Steampunk", "Space opera", "Dystópia", "Utopia", "Alternatív történelem", "Apokaliptikus", "Posztapokaliptikus", "Weird fiction", "Detektívregény", "Noir", "Rendőrségi krimi", "Pszichothriller", "Kémregény", "Bűnügyi regény", "Courtroom drama", "Misztikus thriller", "Klasszikus romantika", "Történelmi romantika", "Kortárs romantika", "Erotikus romantika", "Paranormális romantika", "Romantikus vígjáték", "Young adult romantika", "Társadalmi regény", "Filozófiai regény", "Egzisztencialista regény", "Politikai regény", "Vallási irodalom", "Feminista irodalom", "Posztmodern irodalom", "Gyermekmese", "Ifjúsági regény", "Young adult (YA)", "Coming-of-age (felnövéstörténet)", "Képregény / Graphic novel"];
-    var langs = (cachedDd && Array.isArray(cachedDd.languages)) ? cachedDd.languages : ["Angol", "Kínai", "Hindi", "Spanyol", "Arab", "Francia", "Bengáli", "Orosz", "Portugál", "Indonéz/Maláj", "Urdu", "Német", "Japán", "Lengyel", "Magyar"];
+    var fbTax = (typeof window.getLocalGenreTaxonomyFallback === 'function') ? window.getLocalGenreTaxonomyFallback() : { languages: ["Angol", "Kínai", "Hindi", "Spanyol", "Arab", "Francia", "Bengáli", "Orosz", "Portugál", "Indonéz/Maláj", "Urdu", "Német", "Japán", "Lengyel", "Magyar"] };
+    var cachedDd = (window._ebpDropdownCache && Array.isArray(window._ebpDropdownCache.taxonomy)) ? window._ebpDropdownCache : fbTax;
+    var langs = (cachedDd && Array.isArray(cachedDd.languages)) ? cachedDd.languages : fbTax.languages;
 
-    var genreOpts = '';
-    for (var gi = 0; gi < genres.length; gi++) {
-        var gSel = (genres[gi] === defaultGenre) ? ' selected' : '';
-        genreOpts += '<option value="' + escapeHtml(genres[gi]) + '"' + gSel + '>' + escapeHtml(genres[gi]) + '</option>';
-    }
     var langOpts = '';
     for (var li = 0; li < langs.length; li++) {
         var lSel = (langs[li] === defaultLang) ? ' selected' : '';
@@ -42281,10 +42449,12 @@ function showKrystPublishModal(btnId, workId, workTitle) {
         '<input type="text" id="kryst-pub-title" value="' + escapeHtml(defaultTitle) + '" style="width:100%;box-sizing:border-box;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></div>' +
         '<div class="form-group" style="margin-bottom:10px;"><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Szerzői név:</label>' +
         '<input type="text" id="kryst-pub-author" value="' + escapeHtml(defaultAuthor) + '" style="width:100%;box-sizing:border-box;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></div>' +
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">' +
-        '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Műfaj:</label><select id="kryst-pub-genre" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;">' + genreOpts + '</select></div>' +
-        '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Nyelv:</label><select id="kryst-pub-lang" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;">' + langOpts + '</select></div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px;">' +
+        '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">1. Főzsáner (9 kategória):</label><select id="kryst-pub-main-genre" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></select></div>' +
+        '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">2. Alzsáner (Regény) / Forma:</label><select id="kryst-pub-genre" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></select></div>' +
         '</div>' +
+        '<div id="kryst-pub-genre-hex" style="font-size:0.8em;color:#ffd700;background:#2b190d;border:1px solid rgba(212,175,55,0.45);border-radius:4px;padding:4px 8px;margin-bottom:10px;">🔑 HEX: --</div>' +
+        '<div class="form-group" style="margin-bottom:10px;"><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Nyelv:</label><select id="kryst-pub-lang" style="width:100%;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;">' + langOpts + '</select></div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">' +
         '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Ár (Tálentum):</label><input type="number" id="kryst-pub-price" value="' + escapeHtml(String(defaultPrice)) + '" min="1" style="width:100%;box-sizing:border-box;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></div>' +
         '<div><label style="display:block;color:#ffd700;font-weight:bold;margin-bottom:3px;">Kiadó:</label><input type="text" id="kryst-pub-publisher" value="' + escapeHtml(defaultPublisher) + '" style="width:100%;box-sizing:border-box;padding:8px;border-radius:4px;border:1px solid #d4af37;background:#fff;color:#000;"></div>' +
@@ -42297,6 +42467,10 @@ function showKrystPublishModal(btnId, workId, workTitle) {
 
     document.body.appendChild(modal);
 
+    if (typeof window.bindCascadingGenreSelects === 'function') {
+        window.bindCascadingGenreSelects('kryst-pub-main-genre', 'kryst-pub-genre', 'kryst-pub-genre-hex', defaultGenre, defaultMainGenre);
+    }
+
     document.getElementById('kryst-pub-cancel-btn').onclick = function () {
         if (modal && modal.parentNode) modal.parentNode.removeChild(modal);
     };
@@ -42304,7 +42478,9 @@ function showKrystPublishModal(btnId, workId, workTitle) {
     document.getElementById('kryst-pub-confirm-btn').onclick = async function () {
         var pubTitle = (document.getElementById('kryst-pub-title').value || '').trim() || defaultTitle;
         var pubAuthor = (document.getElementById('kryst-pub-author').value || '').trim() || defaultAuthor;
-        var pubGenre = document.getElementById('kryst-pub-genre').value || 'Regény';
+        var pubMainEl = document.getElementById('kryst-pub-main-genre');
+        var pubMainGenre = pubMainEl ? (pubMainEl.value || '') : '';
+        var pubGenre = document.getElementById('kryst-pub-genre').value || pubMainGenre || 'Slice-of-life';
         var pubLang = document.getElementById('kryst-pub-lang').value || 'Magyar';
         var pubPrice = parseFloat(document.getElementById('kryst-pub-price').value) || 10;
         var pubPublisher = (document.getElementById('kryst-pub-publisher').value || '').trim() || 'Felhőkolostor LET.kryst Kiadó';
@@ -42320,6 +42496,7 @@ function showKrystPublishModal(btnId, workId, workTitle) {
             var publishExtra = {
                 title: pubTitle,
                 authorName: pubAuthor,
+                mainGenre: pubMainGenre,
                 productType: pubGenre,
                 language: pubLang,
                 price: pubPrice,

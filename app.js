@@ -659,7 +659,7 @@ var clockworkEngine = (function () {
 
     return {
 // === [#HEX:F.04.13.00] START | name: start | lines: 16 ===
-// @calls: [#HEX:F.04.11.00], [#HEX:F.04.22D.00] | @calledBy: [#HEX:A.01.00.00], [#HEX:A.01.09.00], [#HEX:A.04.17.00], [#HEX:A.05.01.00], [#HEX:A.05.23.00]
+// @calls: [#HEX:F.04.11.00], [#HEX:F.04.22D.00] | @calledBy: [#HEX:A.01.00.00], [#HEX:A.01.09.00], [#HEX:A.01.10.00], [#HEX:A.01.15.00], [#HEX:A.04.17.00]
         start: function (container) {
             var c = container || document.getElementById('clockwork-canvas-container');
             if (c) {
@@ -1102,7 +1102,7 @@ var HexEngine = (function () {
             },
 // === [#HEX:F.04.1E.00] END ===
 // === [#HEX:F.04.1F.00] START | name: clear | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.372.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: none | @calledBy: [#HEX:A.05.05.00], [#HEX:A.05.06.00], [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.372.00]
             clear: function () {
                 _cache = {};
             }
@@ -21711,7 +21711,7 @@ function setupAgentPolling(hasPending) {
 }
 // === [#HEX:F.04.87.00] END ===
 
-// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 483 ===
+// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 485 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:B.07.47.00], [#HEX:B.07.CE.00], [#HEX:F.04.221.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.221.00], [#HEX:F.04.307.00], [#HEX:F.04.30A.00], [#HEX:F.04.327.00]
 function refreshMonasteryWork(silent) {
     var container = document.getElementById('monastery-work-list');
@@ -22063,6 +22063,7 @@ function refreshMonasteryWork(silent) {
             var html = worksList.length === 0 ? '<p>' + t('monk_work_none') + '</p>' : '';
             window.currentMonasteryWorks = worksList;
             window.currentMonasteryTrashItems = trashList;
+            window.availableHierarchyScopes = Array.isArray(res.availableHierarchyScopes) ? res.availableHierarchyScopes : [];
 
             // Aszinkron OPFS Monk Lemez szinkronizáció a látható és elutasított munkákra
             if (window.KrystSecretOpfsVault) {
@@ -22184,19 +22185,20 @@ function refreshMonasteryWork(silent) {
                     }
                 }
 
-                // Véglegesített státuszban opcionális utómunka-terv belépő (kizárólag kérésre: Térkép / Szinkron / 3D)
+                var canReadPapatReport = Boolean(work.isPapat || work.isMyWork || work.isSelectedEditor || (Array.isArray(work.userRoles) && work.userRoles.length > 0));
+                // Véglegesített státuszban kötelező gráf-térkép, hierarchia és opcionális Szinkron / 3D belépő
                 if (String(work.status || '').indexOf('Véglegesítésre vár') !== -1 && (work.isPapat || work.isMyWork)) {
                     topControls = '<div style="margin:5px 0; background:#eef2ff; border:1px solid #6366f1; border-radius:5px; padding:8px; text-align:center;">' +
-                        '<button class="btn btn-sm" style="background-color:#4f46e5; color:#fff; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')">✨ Opcionális Krystálykönyv-terv (Térkép / Szinkron / 3D)</button>' +
-                        '<small style="display:block; margin-top:4px; color:#4338ca;">Csak igény esetén — a véglegesített szövegből készíthető el</small>' +
+                        '<button class="btn btn-sm" style="background-color:#4f46e5; color:#fff; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')">✨ Gráf-Térkép, Hierarchia &amp; Opcionális Szinkron / 3D</button>' +
+                        '<small style="display:block; margin-top:4px; color:#4338ca;">A gráf-térkép kötelezően elkészült; a Szinkron és 3D opcionális</small>' +
                         '</div>' + topControls;
                 }
 
-                // Ha más státuszban (pl. Folyamatban / Elutasítva) van a mű, de létezik Papát AI jelentés, akkor is maradjon olvasható!
-                if (topControls.indexOf('openPapatReportModal') === -1 && work.checklist && work.checklist.papat_report && (work.isPapat || work.isMyWork)) {
-                    var isPlagWarnExtra = Boolean(work.checklist.papat_report.plagiarism && work.checklist.papat_report.plagiarism.status === 'failed');
+                // Ha más státuszban (pl. Folyamatban / Elutasítva) vagy szerkesztő Monknál van a mű, és létezik jelentés vagy kohéziós memória, maradjon olvasható!
+                if (topControls.indexOf('openPapatReportModal') === -1 && work.checklist && (work.checklist.papat_report || work.checklist.parent_continuity_context) && canReadPapatReport) {
+                    var isPlagWarnExtra = Boolean(work.checklist.papat_report && work.checklist.papat_report.plagiarism && work.checklist.papat_report.plagiarism.status === 'failed');
                     topControls = '<div style="margin:5px 0; background:' + (isPlagWarnExtra ? '#fff5f5' : '#f4ebf9') + '; border:1px solid ' + (isPlagWarnExtra ? '#c53030' : '#8e44ad') + '; border-radius:5px; padding:8px; text-align:center;">' +
-                        '<button class="btn btn-sm" style="background-color:' + (isPlagWarnExtra ? '#c53030' : '#8e44ad') + '; color:#fff; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')"><i class="fas fa-eye"></i> Értékelő Jelentés Olvasása' + (isPlagWarnExtra ? ' (Átfedés riasztás)' : '') + '</button>' +
+                        '<button class="btn btn-sm" style="background-color:' + (isPlagWarnExtra ? '#c53030' : '#8e44ad') + '; color:#fff; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')"><i class="fas fa-eye"></i> Értékelő Jelentés &amp; Kohéziós Memória Olvasása' + (isPlagWarnExtra ? ' (Átfedés riasztás)' : '') + '</button>' +
                         '</div>' + topControls;
                 }
 
@@ -22987,9 +22989,42 @@ function resignTask(workId, taskKey) {
 }
 // === [#HEX:F.04.94.00] END ===
 
-// === [#HEX:F.04.221.00] START | name: doWorkAction | lines: 22 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2C1.00], [#HEX:F.04.88.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.372.00], [#HEX:F.04.88.00], [#HEX:F.04.89.00], [#HEX:F.04.93.00], [#HEX:F.04.94.00]
-function doWorkAction(workId, action, param1, param2) {
+if (typeof window._collectLocalKrystMapRegistryCatalog !== 'function') {
+// === [#HEX:F.01.2C.00] START | name: _collectLocalKrystMapRegistryCatalog | lines: 27 ===
+// @calls: [#HEX:K.06.14.00] | @calledBy: [#HEX:F.04.221.00], [#HEX:F.04.3A1.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F6.00]
+    window._collectLocalKrystMapRegistryCatalog = function () {
+        var out = [];
+        try {
+            var keys = ['kryst_abrigo_world_registry_v3', 'kryst_abrigo_fictional_maps_v3'];
+            for (var ki = 0; ki < keys.length; ki++) {
+                var raw = localStorage.getItem(keys[ki]);
+                if (!raw) continue;
+                var arr = JSON.parse(raw);
+                if (!Array.isArray(arr)) continue;
+                for (var ai = 0; ai < arr.length && out.length < 80; ai++) {
+                    var e = arr[ai];
+                    if (!e || typeof e !== 'object') continue;
+                    out.push({
+                        mapId: e.mapId || '',
+                        registrationNumber: e.registrationNumber || '',
+                        parentRegistrationNumber: e.parentRegistrationNumber || '',
+                        title: e.title || '',
+                        timeline: e.timeline || '',
+                        regionId: e.regionId || '',
+                        hierarchyLevel: e.hierarchyLevel || 2,
+                        associatedKrystBookId: (e.datasetSnapshot && e.datasetSnapshot.canonicalWorldGate && e.datasetSnapshot.canonicalWorldGate.associatedKrystBookId) || ''
+                    });
+                }
+            }
+        } catch (eCat) {}
+        return out;
+    };
+// === [#HEX:F.01.2C.00] END ===
+}
+
+// === [#HEX:F.04.221.00] START | name: doWorkAction | lines: 36 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.01.2C.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2C1.00], [#HEX:F.04.3A0.00] | @calledBy: [#HEX:F.04.372.00], [#HEX:F.04.88.00], [#HEX:F.04.89.00], [#HEX:F.04.93.00], [#HEX:F.04.94.00]
+async function doWorkAction(workId, action, param1, param2) {
     var extraData = param1;
     if (action === 'select_monk') {
         extraData = { taskKey: param1, monkEmail: param2 };
@@ -22998,15 +23033,29 @@ function doWorkAction(workId, action, param1, param2) {
     var loading = document.getElementById('loading-overlay');
     if (loading) loading.style.display = 'flex';
 
+    if (action === 'send_for_approval') {
+        if (typeof showLoading === 'function') showLoading('Véglegesítés és a kötelező gráf-térkép elkészítése (Papát AI)...');
+        var collected = {};
+        try {
+            if (typeof _collectFullManuscriptForPapat === 'function') {
+                collected = await _collectFullManuscriptForPapat(workId);
+            }
+        } catch (eCol) { collected = {}; }
+        collected.registryCatalog = window._collectLocalKrystMapRegistryCatalog();
+        extraData = collected;
+    }
+
     callBackend('manageWorkStatus', [workId, action, extraData],
         function (res) {
             if (loading) loading.style.display = 'none';
+            if (typeof hideLoading === 'function') hideLoading();
             var title = res.success ? t('success_title') : t('notice_title');
             uiAlert(res.message || res.error, title);
             refreshMonasteryWork();
         },
         function (err) {
             if (loading) loading.style.display = 'none';
+            if (typeof hideLoading === 'function') hideLoading();
             uiAlert(t('server_call_error_prefix') + err.message, t('system_error_title'));
         }
     );
@@ -25032,7 +25081,7 @@ function displayInReader(htmlContent) {
 // === [#HEX:F.07.0B.00] END ===
 
 // 1. HAJÓNAPLÓ OLVASÓ (Biztos módszer: getLogEntry + Kliens oldali HTML)
-// === [#HEX:F.04.C8.00] START | name: openLogReader | lines: 3619 ===
+// === [#HEX:F.04.C8.00] START | name: openLogReader | lines: 3644 ===
 // @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
 function openLogReader(logId) {
     if (!logId) return;
@@ -25105,7 +25154,7 @@ function openLogReader(logId) {
 }
 
 // 2. MÁSOLAT OLVASÓ (A TE LOGIKÁDDAL!)
-// === [#HEX:F.04.C9.00] START | name: openReaderFor | lines: 3816 ===
+// === [#HEX:F.04.C9.00] START | name: openReaderFor | lines: 4037 ===
 // @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00]
 function openReaderFor(copyCode) {
     document.getElementById('loading-overlay').style.display = 'flex';
@@ -28522,7 +28571,7 @@ function _decodeHtmlForPapatPlain(rawHtml) {
 // === [#HEX:F.04.39F.00] END ===
 
 // === [#HEX:F.04.3A0.00] START | name: _collectFullManuscriptForPapat | lines: 61 ===
-// @calls: [#HEX:F.04.33C.00], [#HEX:F.04.39F.00] | @calledBy: [#HEX:F.04.3A1.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F6.00]
+// @calls: [#HEX:F.04.33C.00], [#HEX:F.04.39F.00] | @calledBy: [#HEX:F.04.221.00], [#HEX:F.04.3A1.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F6.00]
 async function _collectFullManuscriptForPapat(workId) {
     var MAX_CHARS = 3000000;
     var foundWork = Array.isArray(window.currentMonasteryWorks)
@@ -28586,8 +28635,8 @@ async function _collectFullManuscriptForPapat(workId) {
 }
 // === [#HEX:F.04.3A0.00] END ===
 
-// === [#HEX:F.04.F6.00] START | name: triggerAgentAnalysis | lines: 53 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3A0.00], [#HEX:F.04.3A2.00], [#HEX:F.04.88.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// === [#HEX:F.04.F6.00] START | name: triggerAgentAnalysis | lines: 56 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.01.2C.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3A0.00], [#HEX:F.04.3A2.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 async function triggerAgentAnalysis(workId) {
     if (!confirm('Biztosan elindítod a Papát AI befogadó értékelését (Gemini Neon, teljes kézirat alapján)?')) return;
 
@@ -28596,6 +28645,9 @@ async function triggerAgentAnalysis(workId) {
     if (typeof showLoading === 'function') showLoading('Teljes kézirat beolvasása és Papát AI elemzés...');
 
     var textPayload = await _collectFullManuscriptForPapat(workId);
+    if (typeof window._collectLocalKrystMapRegistryCatalog === 'function') {
+        textPayload.registryCatalog = window._collectLocalKrystMapRegistryCatalog();
+    }
     var fullOriginalText = String((textPayload && textPayload.fullText) || '');
     var fullOriginalLen = fullOriginalText.length;
     var resumePass = 0;
@@ -28646,15 +28698,15 @@ async function triggerAgentAnalysis(workId) {
 }
 // === [#HEX:F.04.F6.00] END ===
 
-// === [#HEX:F.04.3A1.00] START | name: triggerPostEditCrystalPlan | lines: 48 ===
-// @calls: [#HEX:A.02.06.00], [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3A0.00], [#HEX:F.04.88.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// === [#HEX:F.04.3A1.00] START | name: triggerPostEditCrystalPlan | lines: 52 ===
+// @calls: [#HEX:A.02.06.00], [#HEX:B.07.48.00], [#HEX:F.01.2C.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3A0.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 window.triggerPostEditCrystalPlan = async function (workId) {
     var wantGraph = Boolean(document.getElementById('papat-opt-event-graph') && document.getElementById('papat-opt-event-graph').checked);
     var wantVoice = Boolean(document.getElementById('papat-opt-voice-sync') && document.getElementById('papat-opt-voice-sync').checked);
     var want3d = Boolean(document.getElementById('papat-opt-scene-3d') && document.getElementById('papat-opt-scene-3d').checked);
 
     if (!wantGraph && !wantVoice && !want3d) {
-        uiAlert("Kérlek, jelölj be legalább egy opcionális elemet (Eseménygráf / Térkép, Szinkronterv vagy 3D jelenetpromptok)!", "Választás szükséges");
+        uiAlert("Kérlek, jelölj be legalább egy opcionális modult (Szinkronterv, 3D jelenetpromptok vagy Gráf-térkép újragenerálás)!", "Választás szükséges");
         return;
     }
 
@@ -28663,6 +28715,9 @@ window.triggerPostEditCrystalPlan = async function (workId) {
     if (typeof showLoading === 'function') showLoading('Véglegesített kézirat olvasása és Krystálykönyv-terv generálása (Neon)...');
 
     var textPayload = await _collectFullManuscriptForPapat(workId);
+    if (typeof window._collectLocalKrystMapRegistryCatalog === 'function') {
+        textPayload.registryCatalog = window._collectLocalKrystMapRegistryCatalog();
+    }
     textPayload.requestedModules = {
         event_graph: wantGraph,
         voice_sync: wantVoice,
@@ -28681,6 +28736,7 @@ window.triggerPostEditCrystalPlan = async function (workId) {
                     if (res.crystal_production_plan) fw.checklist.crystal_production_plan = res.crystal_production_plan;
                     if (res.crystal_journey_state) fw.checklist.crystal_journey_state = res.crystal_journey_state;
                     if (res.papat_report) fw.checklist.papat_report = res.papat_report;
+                    if (res.hierarchy_registration) fw.checklist.hierarchy_registration = res.hierarchy_registration;
                 }
                 uiAlert(res.message || "Az opcionális Krystálykönyv-terv elkészült!", "Kész");
                 if (typeof openPapatReportModal === 'function') openPapatReportModal(workId);
@@ -28699,8 +28755,8 @@ window.triggerPostEditCrystalPlan = async function (workId) {
 // === [#HEX:F.04.3A1.00] END ===
 
 // --- PAPÁT REPORT MEGJELENÍTŐ LOGIKA ---
-// === [#HEX:F.05.11.00] START | name: openPapatReportModal | lines: 132 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.1F.00], [#HEX:F.04.221.00], [#HEX:F.04.372.00], [#HEX:F.05.12.00] | @calledBy: [#HEX:F.04.3A1.00], [#HEX:F.04.88.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// === [#HEX:F.05.11.00] START | name: openPapatReportModal | lines: 150 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.1F.00], [#HEX:F.04.221.00], [#HEX:F.04.372.00], [#HEX:F.05.12.00] | @calledBy: [#HEX:F.04.3A1.00], [#HEX:F.04.3A4.00], [#HEX:F.04.88.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function openPapatReportModal(workId) {
     if (!window.currentMonasteryWorks) {
         uiAlert("Hiba: Nem találhatóak a művek a memóriában. Frissítsd a listát!", "Rendszerhiba");
@@ -28730,7 +28786,7 @@ function openPapatReportModal(workId) {
         feedback: ''
     };
 
-// === [#HEX:F.04.372.00] START | name: _esc | lines: 101 ===
+// === [#HEX:F.04.372.00] START | name: _esc | lines: 119 ===
 // @calls: [#HEX:F.04.1F.00], [#HEX:F.04.221.00], [#HEX:F.05.12.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.11.00]
     var _esc = function (val) {
         return String(val === undefined || val === null ? '' : val)
@@ -28766,17 +28822,35 @@ function openPapatReportModal(workId) {
     }
     html += "<hr>";
 
-    // FÁJL-ALAPÚ PLÁGIUMSZŰRÉS (tiszta / figyelmeztetés / elbukott)
+    // FÁJL-ALAPÚ PLÁGIUMSZŰRÉS ÉS KANONIKUS VISSZAUTALÁS (4-állapotú)
     var plagStatus = (report.plagiarism && report.plagiarism.status) ? String(report.plagiarism.status) : 'clear';
-    var plagColor = (plagStatus === 'failed') ? '#dc2626' : ((plagStatus === 'warning') ? '#d97706' : '#16a34a');
-    var plagBg = (plagStatus === 'failed') ? '#ffe6e6' : ((plagStatus === 'warning') ? '#fffbeb' : '#e6ffe6');
+    var plagColor = (plagStatus === 'failed') ? '#dc2626'
+        : ((plagStatus === 'canonical_reference') ? '#4f46e5'
+        : ((plagStatus === 'warning') ? '#d97706' : '#16a34a'));
+    var plagBg = (plagStatus === 'failed') ? '#ffe6e6'
+        : ((plagStatus === 'canonical_reference') ? '#eef2ff'
+        : ((plagStatus === 'warning') ? '#fffbeb' : '#e6ffe6'));
     var plagText = (plagStatus === 'failed')
         ? ("VIGYÁZAT: Részleges vagy teljes ÖNPLÁGIUM/MÁSOLAT! (" + _esc(report.plagiarism.score_percent) + "%)")
-        : ((plagStatus === 'warning') ? "FIGYELMEZTETÉS: Lehetséges külső egyezés gyanúja!" : "Tiszta (Nincs Belső Plágium)");
+        : ((plagStatus === 'canonical_reference')
+            ? ("📖 Kanonikus Visszautalás / Sorozat-Idézés (Nem plágium — " + _esc(report.plagiarism.score_percent) + "%)")
+            : ((plagStatus === 'warning') ? "FIGYELMEZTETÉS: Lehetséges külső egyezés gyanúja!" : "Tiszta (Nincs Belső Plágium)"));
     html += "<div style='margin-bottom: 15px; padding: 10px; border: 1px solid " + plagColor + "; background-color: " + plagBg + "; border-radius: 5px;'>";
     html += "<strong><i class='fas fa-search'></i> Fájl-alapú Plágiumszűrés:</strong> <span style='color: " + plagColor + "; font-weight: bold;'>" + plagText + "</span>";
     if (report.plagiarism && report.plagiarism.message) {
         html += "<br><small>" + _esc(report.plagiarism.message) + "</small>";
+    }
+    var canonRefs = (report.plagiarism && Array.isArray(report.plagiarism.canonical_references)) ? report.plagiarism.canonical_references : [];
+    if (canonRefs.length > 0) {
+        html += "<ul style='margin:6px 0 0 18px; padding:0; font-size:0.84em; color:#312e81;'>";
+        for (var cri = 0; cri < canonRefs.length; cri++) {
+            var cref = canonRefs[cri] || {};
+            var ancTxt = (Array.isArray(cref.shared_anchors) && cref.shared_anchors.length > 0)
+                ? (" | Közös horgonyok: <em>" + _esc(cref.shared_anchors.join(', ')) + "</em>")
+                : "";
+            html += "<li><strong>" + _esc(cref.matched_title || 'Rokon mű') + "</strong> (" + _esc(cref.overlap_percent || 0) + "% átfedés, " + _esc(cref.relation_type || 'sorozat') + ")" + ancTxt + "</li>";
+        }
+        html += "</ul>";
     }
     html += "</div>";
 
@@ -28906,6 +28980,42 @@ function openPapatReportModal(workId) {
         html += "</div></details>";
     }
 
+    var canEditAuthorPapat = Boolean(foundWork.isPapat || foundWork.isMyWork);
+    var parentCtx = (foundWork.checklist && foundWork.checklist.parent_continuity_context && typeof foundWork.checklist.parent_continuity_context === 'object')
+        ? foundWork.checklist.parent_continuity_context
+        : ((report.parent_continuity_context && typeof report.parent_continuity_context === 'object') ? report.parent_continuity_context : null);
+    if (parentCtx && parentCtx.continuity_memory) {
+        var pcm = parentCtx.continuity_memory;
+        var pMembers = Array.isArray(parentCtx.member_works) ? parentCtx.member_works : [];
+        html += "<details open style='margin-top:14px; padding:10px 12px; border:1px solid #0ea5e9; border-radius:8px; background:#f0f9ff; color:#0c4a6e; font-size:0.88em;'>";
+        html += "<summary style='cursor:pointer; font-weight:bold; color:#0369a1;'>🌐 Szülő Világ / Sorozat Kohéziós Memória (" + _esc(parentCtx.scope_label || parentCtx.scope_key || 'Kapcsolt univerzum') + ")</summary>";
+        html += "<div style='margin-top:8px;'>";
+        if (pMembers.length > 0) {
+            var mNames = [];
+            for (var pmi = 0; pmi < pMembers.length; pmi++) {
+                if (pMembers[pmi] && pMembers[pmi].title) mNames.push(pMembers[pmi].title);
+            }
+            if (mNames.length > 0) {
+                html += "<p style='margin:0 0 6px 0;'><strong>Kapcsolt művek (" + mNames.length + "):</strong> " + _esc(mNames.join(' • ')) + "</p>";
+            }
+        }
+        if (pcm.cumulative_summary) {
+            html += "<p style='margin:0 0 6px 0;'><strong>Világ-/Sorozat-összefoglaló:</strong> " + _esc(pcm.cumulative_summary) + "</p>";
+        }
+        if (Array.isArray(pcm.canon_anchors) && pcm.canon_anchors.length > 0) {
+            html += "<p style='margin:0 0 6px 0;'><strong>Közös kánonhorgonyok:</strong> " + _esc(pcm.canon_anchors.join(', ')) + "</p>";
+        }
+        if (Array.isArray(pcm.logic_threads) && pcm.logic_threads.length > 0) {
+            html += "<div style='margin-bottom:4px;'><strong>Áthozott logikai szálak:</strong><ul style='margin:3px 0 0 18px; padding:0;'>";
+            for (var plt = 0; plt < pcm.logic_threads.length; plt++) {
+                var plto = pcm.logic_threads[plt] || {};
+                html += "<li><strong>" + _esc(plto.topic || '') + "</strong> (" + _esc(plto.state || 'aktiv') + "): " + _esc(plto.detail || '') + "</li>";
+            }
+            html += "</ul></div>";
+        }
+        html += "</div></details>";
+    }
+
     var journey = (foundWork.checklist && foundWork.checklist.crystal_journey_state && typeof foundWork.checklist.crystal_journey_state === 'object')
         ? foundWork.checklist.crystal_journey_state
         : {};
@@ -28915,26 +29025,78 @@ function openPapatReportModal(workId) {
     var prodPlan = (foundWork.checklist && foundWork.checklist.crystal_production_plan && typeof foundWork.checklist.crystal_production_plan === 'object')
         ? foundWork.checklist.crystal_production_plan
         : null;
+    var hierReg = (foundWork.checklist && foundWork.checklist.hierarchy_registration && typeof foundWork.checklist.hierarchy_registration === 'object')
+        ? foundWork.checklist.hierarchy_registration
+        : null;
     var hasPostEditPlan = Boolean(prodPlan || report.post_edit_plan_generated === true);
 
     if (!isFinalized) {
         html += "<div style='margin-top:16px; padding:12px 14px; border:1px dashed #6366f1; border-radius:8px; background:#eef2ff; color:#1e1b4b; font-size:0.9em;'>";
         html += "<strong>ℹ️ Külön munkakör a szerkesztés véglegesítése után:</strong><br>";
-        html += "Az eseménygráf / térkép, a 3-szintű szinkronterv és a 3D jelenetpromptok a szövegszerkesztés lezárása után, csakis külön kérésre készíthetők el, hogy a szerkesztés közben még változó szöveghez ne készüljön felesleges munka.";
-        if (foundWork.status === 'Elbírálás alatt' && (foundWork.isPapat || foundWork.isMyWork)) {
+        html += "A szövegszerkesztés véglegesítése (<em>Véglegesítésre vár</em>) után a mű <strong>gráf-térképe kötelezően elkészül</strong> (Papát AI 1. Különleges Képesség), míg a 3-szintű szinkronterv és a 3D jelenetpromptok továbbra is csak külön kérésre készülnek.";
+        if (foundWork.status === 'Elbírálás alatt' && canEditAuthorPapat) {
             html += "<div style='margin-top:10px;'><button type='button' class='btn btn-sm' style='background:#5b21b6; color:#fff;' onclick=\"closePapatReportModal(); triggerAgentAnalysis('" + _esc(workId) + "')\">🔄 Teljes mű újraelemzése (Neon)</button></div>";
         }
         html += "</div>";
     } else {
         html += "<div style='margin-top:16px; padding:14px; border:1px solid #8e44ad; border-radius:8px; background:#f8f4fc; color:#222;'>";
-        html += "<h4 style='margin-top:0; color:#5b21b6;'>💎 Véglegesítés utáni opcionális Krystálykönyv-terv (Csak igény esetén)</h4>";
-        html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #c4b5fd; border-radius:6px;'>";
-        html += "<p style='margin:0 0 8px 0; font-size:0.88em; color:#374151;'>Válaszd ki, mely produkciós terveket generálja le a Papát AI (Gemini Neon) a véglegesített szövegből:</p>";
-        html += "<label style='display:block; margin-bottom:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-opt-event-graph'> 🗺️ Eseménygráf és térképalap</label>";
-        html += "<label style='display:block; margin-bottom:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-opt-voice-sync'> 🎙️ 3-szintű szinkronterv &amp; szereplőhang-kiosztás</label>";
-        html += "<label style='display:block; margin-bottom:8px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-opt-scene-3d'> 🎬 3D jelenetpromptok &amp; kellékkereső kulcsszavak</label>";
-        html += "<button type='button' class='btn btn-sm' style='background:#4f46e5; color:#fff;' onclick=\"window.triggerPostEditCrystalPlan('" + _esc(workId) + "')\">✨ Kijelölt utómunka-elemek legenerálása (Neon)</button>";
+        html += "<h4 style='margin-top:0; color:#5b21b6;'>💎 Véglegesítés utáni Kötelező Gráf-Térkép &amp; Opcionális Krystálykönyv-terv</h4>";
+
+        // Térkép-Hierarchia & Beágyazás Besorolás Panel
+        var hScopeType = (hierReg && hierReg.scope_type) ? String(hierReg.scope_type) : 'standalone';
+        var hScopeLabel = (hierReg && hierReg.scope_label) ? String(hierReg.scope_label) : 'Önálló mű (besorolásra vár)';
+        var hNeedsClass = Boolean(!hierReg || hierReg.needs_user_classification === true);
+        var hParentReg = (hierReg && hierReg.parent_registration_number) ? String(hierReg.parent_registration_number) : '';
+        var hRegNum = (hierReg && hierReg.registration_number) ? String(hierReg.registration_number) : '';
+        var hierBadgeBg = hNeedsClass ? '#fef3c7' : '#dcfce7';
+        var hierBadgeBorder = hNeedsClass ? '#d97706' : '#16a34a';
+        html += "<div style='margin-bottom:12px; padding:10px; background:" + hierBadgeBg + "; border:1px solid " + hierBadgeBorder + "; border-radius:6px; font-size:0.88em;'>";
+        html += "<strong>🧭 Térkép-Hierarchia &amp; Beágyazási Besorolás:</strong> <span>" + _esc(hScopeLabel) + "</span>";
+        if (hRegNum) html += " &bull; <code>" + _esc(hRegNum) + "</code>";
+        if (hParentReg) html += " &bull; Szülő: <code>" + _esc(hParentReg) + "</code>";
+        if (canEditAuthorPapat) {
+            var scopesArr = Array.isArray(window.availableHierarchyScopes) ? window.availableHierarchyScopes : [];
+            html += "<div style='margin-top:8px; padding-top:8px; border-top:1px dashed " + hierBadgeBorder + "; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px;'>";
+            html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Besorolás típusa:</label>";
+            html += "<select id='papat-hier-scope-type' style='width:100%; padding:5px; border:1px solid #94a3b8; border-radius:4px;' onchange=\"window.onPapatHierTypeChange && window.onPapatHierTypeChange()\">";
+            html += "<option value='world'" + (hScopeType === 'world' ? " selected" : "") + ">Abrigó Kánon Világ (REG-0000-ABRIGO)</option>";
+            if (scopesArr.length > 0) {
+                html += "<option value='existing'>Meglévő Sorozat / Antológia kiválasztása</option>";
+            }
+            html += "<option value='series'" + (hScopeType === 'series' ? " selected" : "") + ">Sorozat / Többkötetes mű</option>";
+            html += "<option value='anthology'" + (hScopeType === 'anthology' ? " selected" : "") + ">Antológia / Novelláskötet</option>";
+            html += "<option value='standalone'" + (hScopeType === 'standalone' ? " selected" : "") + ">Önálló mű (nincs szülő világ/sorozat)</option>";
+            html += "</select></div>";
+            if (scopesArr.length > 0) {
+                html += "<div id='papat-hier-existing-wrap' style='display:none;'><label style='display:block; font-size:0.82em; font-weight:bold;'>Meglévő szülő:</label>";
+                html += "<select id='papat-hier-existing-scope' style='width:100%; padding:5px; border:1px solid #94a3b8; border-radius:4px;'>";
+                for (var sci = 0; sci < scopesArr.length; sci++) {
+                    var scOpt = scopesArr[sci] || {};
+                    html += "<option value='" + _esc(scOpt.scope_key || '') + "' data-type='" + _esc(scOpt.scope_type || 'series') + "' data-label='" + _esc(scOpt.scope_label || '') + "' data-parent='" + _esc(scOpt.parent_registration_number || '') + "'>" + _esc(scOpt.scope_label || scOpt.scope_key) + " (" + _esc(scOpt.member_count || 0) + " mű)</option>";
+                }
+                html += "</select></div>";
+            }
+            html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Világ / Sorozat neve:</label>";
+            html += "<input type='text' id='papat-hier-label' value='" + _esc(hNeedsClass ? '' : hScopeLabel) + "' placeholder='pl. Vérhold Krónikák' style='width:100%; padding:5px; border:1px solid #94a3b8; border-radius:4px;'></div>";
+            html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Szülő reg. szám (opcionális):</label>";
+            html += "<input type='text' id='papat-hier-parent-reg' value='" + _esc(hParentReg) + "' placeholder='pl. REG-0000-ABRIGO' style='width:100%; padding:5px; border:1px solid #94a3b8; border-radius:4px;'></div>";
+            html += "</div>";
+            html += "<div style='display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;'>";
+            html += "<button type='button' class='btn btn-sm' style='background:#0284c7; color:#fff;' onclick=\"window.saveWorkHierarchyClassification('" + _esc(workId) + "')\">💾 Besorolás &amp; Kohézió Mentése</button>";
+            html += "<button type='button' class='btn btn-sm' style='background:#0f766e; color:#fff;' onclick=\"window.openEventGraphInMapGenerator('" + _esc(workId) + "')\">🗺️ Megnyitás a Térképgenerátorban (Térkép Regisztrálása)</button>";
+            html += "</div>";
+        }
         html += "</div>";
+
+        if (canEditAuthorPapat) {
+            html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #c4b5fd; border-radius:6px;'>";
+            html += "<p style='margin:0 0 8px 0; font-size:0.88em; color:#374151;'><strong>Opcionális kiegészítő tervek</strong> (a gráf-térkép már kötelezően elkészült; a Szinkron és a 3D csak igény esetén indul):</p>";
+            html += "<label style='display:block; margin-bottom:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-opt-voice-sync'> 🎙️ 3-szintű szinkronterv &amp; szereplőhang-kiosztás (opcionális)</label>";
+            html += "<label style='display:block; margin-bottom:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-opt-scene-3d'> 🎬 3D jelenetpromptok &amp; kellékkereső kulcsszavak (opcionális)</label>";
+            html += "<label style='display:block; margin-bottom:8px; cursor:pointer; font-size:0.86em; color:#4b5563;'><input type='checkbox' id='papat-opt-event-graph'> 🔄 Kötelező gráf-térkép újragenerálása (ha változott a szöveg)</label>";
+            html += "<button type='button' class='btn btn-sm' style='background:#4f46e5; color:#fff;' onclick=\"window.triggerPostEditCrystalPlan('" + _esc(workId) + "')\">✨ Kijelölt utómunka-elemek legenerálása (Neon)</button>";
+            html += "</div>";
+        }
 
         if (hasPostEditPlan) {
             var planSrc = prodPlan || report;
@@ -28943,7 +29105,7 @@ function openPapatReportModal(workId) {
             var evNodes = Array.isArray(evGraph.nodes) ? evGraph.nodes : [];
             if (reqMods.event_graph || evNodes.length > 0) {
                 html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #d8b4fe; border-radius:6px;'>";
-                html += "<strong>🗺️ Eseménygráf-térkép</strong> <small style='color:#6b7280;'>(Biom: " + _esc(evGraph.biome_theme || 'tengeri_steampunk') + ")</small>";
+                html += "<strong>🗺️ Kötelező Gráf-Térkép (Papát AI 1. Különleges Képesség)</strong> <small style='color:#6b7280;'>(Biom: " + _esc(evGraph.biome_theme || 'tengeri_steampunk') + ")</small>";
                 if (evNodes.length > 0) {
                     html += "<div style='display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0;'>";
                     for (var ni = 0; ni < evNodes.length; ni++) {
@@ -28955,10 +29117,12 @@ function openPapatReportModal(workId) {
                     }
                     html += "</div>";
                 }
-                var advChecked = journey.wants_playable_adventure ? " checked" : "";
-                var pngChecked = journey.wants_standalone_png_scroll ? " checked" : "";
-                html += "<label style='display:block; margin-top:6px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-playable-adventure'" + advChecked + "> 🎲 Végigjátszható kalandmodult kérek a történet térképére (Játékmester)</label>";
-                html += "<label style='display:block; margin-top:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-png-scroll'" + pngChecked + "> 📜 Külön kereskedhető 30 Kalózkredites kódolt PNG térképtekercset is kérek</label>";
+                if (canEditAuthorPapat) {
+                    var advChecked = journey.wants_playable_adventure ? " checked" : "";
+                    var pngChecked = journey.wants_standalone_png_scroll ? " checked" : "";
+                    html += "<label style='display:block; margin-top:6px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-playable-adventure'" + advChecked + "> 🎲 Végigjátszható kalandmodult kérek a történet térképére (Játékmester)</label>";
+                    html += "<label style='display:block; margin-top:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-png-scroll'" + pngChecked + "> 📜 Külön kereskedhető 30 Kalózkredites kódolt PNG térképtekercset is kérek</label>";
+                }
                 html += "</div>";
             }
 
@@ -29042,8 +29206,8 @@ function openPapatReportModal(workId) {
                 html += "</div>";
             }
         }
-        if (hasPostEditPlan) {
-            // 5. Akciógombok (csak véglegesítés + legenerált opcionális terv esetén)
+        if (hasPostEditPlan && canEditAuthorPapat) {
+            // 5. Akciógombok (csak véglegesítés + jogosult szerző/Papát esetén)
             html += "<div style='display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;'>";
             html += "<button type='button' id='papat-save-crystal-choices-btn' class='btn' style='background:#6d28d9; border:1px solid #ddd6fe; color:#fff;'>💾 Szerzői beállítások mentése</button>";
             html += "<button type='button' id='papat-open-kryst-studio-btn' class='btn' style='background:#1e1b4b; border:1px solid #c084fc; color:#f3e8ff;'>🎙️💎 Megnyitás a LET.kryst Stúdióban</button>";
@@ -29110,6 +29274,124 @@ function openPapatReportModal(workId) {
             }
         };
     }
+// === [#HEX:F.04.3A3.00] START | name: onPapatHierTypeChange | lines: 12 ===
+// @calls: none | @calledBy: [#HEX:F.04.C9.00]
+    window.onPapatHierTypeChange = function () {
+        var sel = document.getElementById('papat-hier-scope-type');
+        var exWrap = document.getElementById('papat-hier-existing-wrap');
+        var lblEl = document.getElementById('papat-hier-label');
+        var parEl = document.getElementById('papat-hier-parent-reg');
+        if (!sel) return;
+        if (exWrap) exWrap.style.display = (sel.value === 'existing') ? 'block' : 'none';
+        if (sel.value === 'world') {
+            if (lblEl && !lblEl.value.trim()) lblEl.value = 'Abrigó Kánon Világ';
+            if (parEl && !parEl.value.trim()) parEl.value = 'REG-0000-ABRIGO';
+        }
+    };
+// === [#HEX:F.04.3A3.00] END ===
+
+// === [#HEX:F.04.3A4.00] START | name: saveWorkHierarchyClassification | lines: 38 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.05.11.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C9.00]
+    window.saveWorkHierarchyClassification = function (targetWorkId) {
+        var selEl = document.getElementById('papat-hier-scope-type');
+        var exSelEl = document.getElementById('papat-hier-existing-scope');
+        var lblEl = document.getElementById('papat-hier-label');
+        var parEl = document.getElementById('papat-hier-parent-reg');
+        if (!selEl) return;
+
+        var modeVal = selEl.value;
+        var payload = {
+            scope_type: modeVal,
+            scope_label: lblEl ? lblEl.value.trim() : '',
+            scope_key: '',
+            parent_registration_number: parEl ? parEl.value.trim() : '',
+            classification_source: 'user_input'
+        };
+        if (modeVal === 'existing' && exSelEl && exSelEl.selectedIndex >= 0) {
+            var opt = exSelEl.options[exSelEl.selectedIndex];
+            payload.scope_key = opt.value || '';
+            payload.scope_type = opt.getAttribute('data-type') || 'series';
+            payload.scope_label = opt.getAttribute('data-label') || payload.scope_label;
+            payload.parent_registration_number = opt.getAttribute('data-parent') || payload.parent_registration_number;
+        }
+        if (typeof showLoading === 'function') showLoading('Térkép-hierarchia és kohéziós memória mentése...');
+// === [#HEX:F.06.86.00] START | name: callBackend | lines: 14 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.05.11.00] | @calledBy: none
+        callBackend('manageWorkStatus', [targetWorkId, 'save_map_hierarchy_classification', payload], function (res) {
+            if (typeof hideLoading === 'function') hideLoading();
+            if (res && res.success) {
+                if (foundWork && foundWork.checklist) {
+                    foundWork.checklist.hierarchy_registration = res.hierarchy_registration;
+                    if (res.parent_continuity_context) foundWork.checklist.parent_continuity_context = res.parent_continuity_context;
+                }
+                uiAlert(res.message || 'Besorolás elmentve!', 'Siker');
+                if (typeof openPapatReportModal === 'function') openPapatReportModal(targetWorkId);
+                if (typeof refreshMonasteryWork === 'function') refreshMonasteryWork(true);
+            } else {
+                uiAlert((res && res.error) || 'Nem sikerült elmenteni a besorolást.', 'Hiba');
+            }
+        });
+// === [#HEX:F.06.86.00] END ===
+    };
+// === [#HEX:F.04.3A4.00] END ===
+
+// === [#HEX:F.04.3A5.00] START | name: openEventGraphInMapGenerator | lines: 27 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.31E.00] | @calledBy: [#HEX:F.04.C9.00]
+    window.openEventGraphInMapGenerator = function (targetWorkId) {
+        var fw = Array.isArray(window.currentMonasteryWorks)
+            ? window.currentMonasteryWorks.find(function (w) { return w && w.id === targetWorkId; })
+            : foundWork;
+        var ck = (fw && fw.checklist) ? fw.checklist : {};
+        var graph = (ck.crystal_production_plan && ck.crystal_production_plan.story_event_graph)
+            ? ck.crystal_production_plan.story_event_graph
+            : ((ck.papat_report && ck.papat_report.story_event_graph) ? ck.papat_report.story_event_graph : null);
+        if (!graph || !Array.isArray(graph.nodes) || graph.nodes.length === 0) {
+            uiAlert('Ehhez a műhöz még nincs gráf-térkép adat.', 'Figyelem');
+            return;
+        }
+        try {
+            localStorage.setItem('kryst_pending_papat_graph_' + targetWorkId, JSON.stringify({
+                workId: targetWorkId,
+                title: fw ? fw.title : '',
+                author: fw ? fw.author : '',
+                story_event_graph: graph,
+                hierarchy_registration: ck.hierarchy_registration || null
+            }));
+        } catch (eLs) {}
+        if (typeof resolveKrystFrontendAppUrl === 'function') {
+            window.open(resolveKrystFrontendAppUrl('KrystMapGenerator', 'importEventGraphWorkId=' + encodeURIComponent(targetWorkId)), '_blank');
+        } else {
+            window.open('./KrystMapGenerator/index.html?importEventGraphWorkId=' + encodeURIComponent(targetWorkId), '_blank');
+        }
+    };
+// === [#HEX:F.04.3A5.00] END ===
+
+    if (!window._ebpKrystMapRegListenerAdded) {
+        window._ebpKrystMapRegListenerAdded = true;
+        window.addEventListener('message', function (ev) {
+            if (!ev || !ev.data || ev.data.type !== 'KRYST_MAP_REGISTERED' || !ev.data.payload) return;
+            var ack = ev.data.payload;
+            if (!ack.workId) return;
+            var isWorld = (ack.timeline === 'present_canonical');
+            callBackend('manageWorkStatus', [ack.workId, 'save_map_hierarchy_classification', {
+                scope_type: isWorld ? 'world' : 'series',
+                scope_key: isWorld ? 'world:abrigo' : '',
+                scope_label: isWorld ? 'Abrigó Kánon Világ' : (ack.bookUniverseRef || ack.title || ''),
+                parent_registration_number: ack.parentRegistrationNumber || '',
+                registration_number: ack.registrationNumber || '',
+                map_id: ack.mapId || '',
+                timeline: ack.timeline || 'fictional_alternate',
+                region_id: ack.regionId || 'kryst_univerzum',
+                hierarchy_level: ack.hierarchyLevel || 2,
+                classification_source: 'kryst_map_registry'
+            }], function (res) {
+                if (res && res.success && typeof refreshMonasteryWork === 'function') {
+                    refreshMonasteryWork(true);
+                }
+            });
+        });
+    }
+
     var modal = document.getElementById('papat-report-modal');
     if (modal) modal.style.display = 'flex';
 }

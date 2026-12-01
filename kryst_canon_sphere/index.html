@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Művek Univerzuma — Kristálygömb</title>
+    <script type="module" crossorigin src="./bundles/index-RkWLUSNf.js"></script>
+    <link rel="stylesheet" crossorigin href="./bundles/index-Dh5iT35Q.css">
+  </head>
+  <body>
+    <div id="canon-sphere-root" class="sphere-app">
+      <!-- FELSŐ VEZÉRLŐSÁV -->
+      <header class="sphere-topbar">
+        <div class="topbar-left">
+          <button id="btn-top-back" class="cs-btn cs-btn-back" style="display: none;" title="Visszalépés egy szinttel">
+            ⬅️ Visszalépés
+          </button>
+          <div id="breadcrumbs" class="breadcrumbs"></div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="filter-group" role="group" aria-label="Szűrők">
+            <button class="cs-pill active" data-filter="all">🌌 Mind</button>
+            <button class="cs-pill" data-filter="missing">🔒 Hiányzó művek</button>
+            <button class="cs-pill" data-filter="anomalies">⚠️ Anomáliák</button>
+            <button class="cs-pill" data-filter="collections">📚 Gyűjtemények</button>
+          </div>
+          <input id="search-input" type="search" class="cs-input" placeholder="🔍 Keresés zsáner, világ, mű, horgony..." />
+        </div>
+
+        <div class="topbar-right">
+          <span class="readonly-badge" title="A Kristálygömb kizárólag olvasásra és elemzésre szolgál. Szerkesztés csak a Térképgenerátorban, LET.kryst és Animációs Stúdióban.">🔒 Csak olvasható</span>
+          <button id="btn-reset-cam" class="cs-btn" title="Kamera alaphelyzetbe">🧭 Alapnézet</button>
+          <button id="btn-refresh" class="cs-btn" title="Univerzum adatok frissítése">🔄 Frissítés</button>
+        </div>
+      </header>
+
+      <!-- AI MÉLYELEMZŐ SÁV -->
+      <div class="ai-query-bar">
+        <span class="ai-tag">🔮 Univer Orákulum (AI Mélyelemző)</span>
+        <input id="ai-query-input" type="text" class="cs-input ai-input" placeholder="Kérdezz időrendről, logikai kapcsolatról, anomáliáról vagy könyvtáradból hiányzó kötetekről..." />
+        <button id="btn-ai-ask" class="cs-btn cs-btn-primary">✨ Mélyelemzés</button>
+      </div>
+
+      <!-- FŐ TARTALOM: 3D GÖMB + JOBB OLDALI ANIMÁLT KONZOL -->
+      <main class="sphere-workspace">
+        <section class="sphere-stage">
+          <div class="level-banner">
+            <strong id="level-title">0. Szint — Főzsánerek &amp; Alzsánerek Univerzuma</strong>
+            <span id="level-subtitle">Adatok betöltése...</span>
+          </div>
+
+          <div id="webgl-container" class="webgl-container"></div>
+          <div id="labels-layer" class="labels-layer"></div>
+
+          <!-- LEBEGŐ HOVER TOOLTIP -->
+          <div id="hover-tooltip" class="hover-tooltip" style="display: none;"></div>
+
+          <!-- NÓDUSZ KATTINTÁSRA KINYÍLÓ LEGÖRDÜLŐ BELSŐ ELEMLISTA -->
+          <div id="node-dropdown-menu" class="node-dropdown-menu" style="display: none;">
+            <div class="nd-header">
+              <div>
+                <div id="nd-title" class="nd-title"></div>
+                <div id="nd-subtitle" class="nd-subtitle"></div>
+              </div>
+              <button id="nd-close" class="nd-close" title="Lista bezárása">✕</button>
+            </div>
+            <div class="nd-actions" id="nd-drill-row"></div>
+            <div id="nd-items-list" class="nd-items-list"></div>
+          </div>
+
+          <!-- ALSÓ JELMAGYARÁZAT ÉS STATISZTIKA -->
+          <div class="sphere-legend">
+            <span><i class="dot" style="background:#facc15"></i> Általános/Mktg</span>
+            <span><i class="dot" style="background:#9333ea"></i> Kaland</span>
+            <span><i class="dot" style="background:#e81cff"></i> Romantikus</span>
+            <span><i class="dot" style="background:#111827; border:1px solid #cbd5e1"></i> Thriller</span>
+            <span><i class="dot" style="background:#dc2626"></i> Horror</span>
+            <span><i class="dot" style="background:#4ade80"></i> Fantasy</span>
+            <span><i class="dot" style="background:#06b6d4"></i> Sci-fi</span>
+            <span><i class="dot" style="background:#9ca3af"></i> Krimi</span>
+            <span><i class="dot" style="background:#92400e"></i> Történelmi</span>
+            <span><i class="dot" style="background:#166534"></i> Slice-of-life</span>
+            <span><i class="dot" style="background:#10b981"></i> Gyűrű: Megvan | ⚠️ Piros: Anomália</span>
+            <span id="zenith-hint" style="display: none;">✨ Zenit fénypont (fent) = Visszalépés</span>
+          </div>
+          <div id="stats-badge" class="stats-badge"></div>
+        </section>
+
+        <!-- OLDALSÓ ANIMÁLT MÉLYELEMZŐ KONZOL -->
+        <aside id="inspector-console" class="inspector-console">
+          <div class="console-header">
+            <button id="btn-console-back" class="cs-btn cs-btn-back" style="display: none;">⬅️ Vissza</button>
+            <div class="console-title-wrap">
+              <span class="console-kicker">MÉLYELEMZŐ KONZOL (READ-ONLY)</span>
+              <h2 id="console-heading">Művek Univerzuma</h2>
+            </div>
+            <button id="btn-console-toggle" class="cs-btn cs-btn-icon" title="Konzol elrejtése / nyitása">❯</button>
+          </div>
+          <div id="console-body" class="console-body">
+            <p class="console-empty">
+              Válassz egy csomópontot vagy összekötő fényszálat a Kristálygömbben, vagy tegyél fel kérdést fenn az Univer Orákulumnak!
+            </p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+  </body>
+</html>

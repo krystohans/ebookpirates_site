@@ -659,7 +659,7 @@ var clockworkEngine = (function () {
 
     return {
 // === [#HEX:F.04.13.00] START | name: start | lines: 16 ===
-// @calls: [#HEX:F.04.11.00], [#HEX:F.04.22D.00] | @calledBy: [#HEX:A.01.00.00], [#HEX:A.01.04.00], [#HEX:A.04.17.00], [#HEX:A.05.01.00], [#HEX:A.05.23.00]
+// @calls: [#HEX:F.04.11.00], [#HEX:F.04.22D.00] | @calledBy: [#HEX:A.01.00.00], [#HEX:A.01.09.00], [#HEX:A.04.17.00], [#HEX:A.05.01.00], [#HEX:A.05.23.00]
         start: function (container) {
             var c = container || document.getElementById('clockwork-canvas-container');
             if (c) {
@@ -1102,7 +1102,7 @@ var HexEngine = (function () {
             },
 // === [#HEX:F.04.1E.00] END ===
 // === [#HEX:F.04.1F.00] START | name: clear | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.FA.00], [#HEX:F.0C.16.00], [#HEX:F.0C.1F.00]
+// @calls: none | @calledBy: [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.372.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
             clear: function () {
                 _cache = {};
             }
@@ -1795,7 +1795,7 @@ window.installAuthHandlerFallbacks = installAuthHandlerFallbacks;
 installAuthHandlerFallbacks();
 
 // === [#HEX:F.01.01.00] START | name: checkSession | lines: 114 ===
-// @calls: [#HEX:B.06.02.00], [#HEX:F.01.02.00], [#HEX:F.01.0A.00], [#HEX:F.04.00.00], [#HEX:F.04.35B.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.F3.00]
+// @calls: [#HEX:B.06.02.00], [#HEX:F.01.02.00], [#HEX:F.01.0A.00], [#HEX:F.04.00.00], [#HEX:F.04.35B.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F3.00]
 function checkSession() {
     if (isSessionChecked) return;
     const token = localStorage.getItem('ebookPiratesToken') || sessionStorage.getItem('ebookPiratesToken');
@@ -3386,7 +3386,7 @@ function runTutorialScript() {
 // === [#HEX:F.04.38.00] END ===
 
 // === [#HEX:F.04.39.00] START | name: tryLaunchUnity | lines: 26 ===
-// @calls: [#HEX:F.04.33.00], [#HEX:F.04.38.00], [#HEX:F.08.00.00] | @calledBy: [#HEX:F.04.31.00], [#HEX:F.04.3A.00], [#HEX:F.04.C8.00], [#HEX:F.04.F5.00]
+// @calls: [#HEX:F.04.33.00], [#HEX:F.04.38.00], [#HEX:F.08.00.00] | @calledBy: [#HEX:F.04.31.00], [#HEX:F.04.3A.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F5.00]
     function tryLaunchUnity(flow, autoStart) {
         ensureUnityUiElements();
 
@@ -5728,7 +5728,7 @@ function runTaverna3DModule(THREE, OrbitControls, GLTFLoader) {
         camPos: new THREE.Vector3(-0.6, 2.2, 4.8),
         lookAt: new THREE.Vector3(-0.6, 1.6, 7.95),
 // === [#HEX:F.04.70.00] START | name: action | lines: 8 ===
-// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:B.01.00.00], [#HEX:B.01.03.00], [#HEX:B.01.05.00], [#HEX:B.01.07.00], [#HEX:B.02.0B.00]
+// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:B.01.00.00], [#HEX:B.01.03.00], [#HEX:B.01.05.00], [#HEX:B.01.07.00], [#HEX:B.01.26.00]
         action: function () {
             var modal = document.getElementById('taverna-kikoto-confirm-modal');
             if (modal) {
@@ -19258,7 +19258,7 @@ function mountAnonymus3DPortrait() {
 // === [#HEX:F.04.393.00] END ===
 
 // === [#HEX:F.04.396.00] START | name: openMonasteryIntakeWithDraft | lines: 70 ===
-// @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.30A.00], [#HEX:F.04.390.00], [#HEX:F.04.392.00] | @calledBy: [#HEX:B.01.07.00]
+// @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.30A.00], [#HEX:F.04.390.00], [#HEX:F.04.392.00] | @calledBy: [#HEX:B.01.07.00], [#HEX:B.01.26.00], [#HEX:B.04.0B.00]
 window.openMonasteryIntakeWithDraft = function (draft) {
     cleanupAnonymus3DPreview();
     if (typeof closeUniversalNPCModal === 'function') {
@@ -19433,7 +19433,7 @@ function executeFelhokolostorExitToKikoto() {
 window.executeFelhokolostorExitToKikoto = executeFelhokolostorExitToKikoto;
 
 // === [#HEX:F.04.30A.00] START | name: openMonasteryWorkbenchModal | lines: 5 ===
-// @calls: [#HEX:F.04.88.00] | @calledBy: [#HEX:B.01.07.00], [#HEX:F.04.2D5.00], [#HEX:F.04.308.00], [#HEX:F.04.396.00], [#HEX:F.04.82.00]
+// @calls: [#HEX:F.04.88.00] | @calledBy: [#HEX:B.01.07.00], [#HEX:B.01.26.00], [#HEX:B.04.0B.00], [#HEX:F.04.2D5.00], [#HEX:F.04.308.00]
 function openMonasteryWorkbenchModal() {
     var modal = document.getElementById('monastery-workbench-modal');
     if (modal) modal.style.display = 'flex';
@@ -21384,7 +21384,7 @@ window.runFelhokolostor3DModule = runFelhokolostor3DModule;
 
 // Fülváltó logika
 // === [#HEX:F.04.82.00] START | name: openMonasteryTab | lines: 39 ===
-// @calls: [#HEX:F.04.30A.00], [#HEX:F.04.30B.00], [#HEX:F.04.30C.00], [#HEX:F.04.88.00], [#HEX:F.04.96.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.EF.00]
+// @calls: [#HEX:F.04.30A.00], [#HEX:F.04.30B.00], [#HEX:F.04.30C.00], [#HEX:F.04.88.00], [#HEX:F.04.96.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.EF.00]
 function openMonasteryTab(evt, tabName) {
     if (tabName === 'Munkapad') {
         openMonasteryWorkbenchModal();
@@ -21711,7 +21711,7 @@ function setupAgentPolling(hasPending) {
 }
 // === [#HEX:F.04.87.00] END ===
 
-// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 474 ===
+// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 483 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:B.07.47.00], [#HEX:B.07.CE.00], [#HEX:F.04.221.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.221.00], [#HEX:F.04.307.00], [#HEX:F.04.30A.00], [#HEX:F.04.327.00]
 function refreshMonasteryWork(silent) {
     var container = document.getElementById('monastery-work-list');
@@ -22129,6 +22129,7 @@ function refreshMonasteryWork(silent) {
                                     '<div style="text-align:center; margin-bottom:10px;">' +
                                     '<strong style="color:' + headColor + ';">' + headTitle + '</strong><br>' +
                                     '<button class="btn btn-sm" style="background-color:' + boxBorder + '; color:#fff; margin-top:5px; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')"><i class="fas fa-eye"></i> Értékelő Jelentés Olvasása</button>' +
+                                    '<button class="btn btn-sm" style="background-color:#5b21b6; color:#fff; margin-top:5px; width:100%;" onclick="triggerAgentAnalysis(\'' + work.id + '\')"><i class="fas fa-sync-alt"></i> 🔄 Újraelemzés (Teljes szöveg)</button>' +
                                     '</div>' +
                                     '<button class="btn btn-sm" style="background-color:#28a745; width:48%;" onclick="doWorkAction(\'' + work.id + '\', \'approve_submission\')">' + t('monk_approve_button') + '</button> ' +
                                     '<button class="btn btn-sm btn-danger" style="width:48%;" onclick="doWorkAction(\'' + work.id + '\', \'reject_submission\')">' + t('monk_reject_button') + '</button>' +
@@ -22181,6 +22182,14 @@ function refreshMonasteryWork(silent) {
                             '<button id="' + btnId + '" class="btn btn-success" onclick="openPublishWindow(\'' + btnId + '\', \'' + work.id + '\', \'' + work.gdocId + '\', \'' + safeTitleForOnclick + '\', \'' + work.coverId + '\')">' + t('monk_publish_button_papat') + '</button>' +
                             '</div>';
                     }
+                }
+
+                // Véglegesített státuszban opcionális utómunka-terv belépő (kizárólag kérésre: Térkép / Szinkron / 3D)
+                if (String(work.status || '').indexOf('Véglegesítésre vár') !== -1 && (work.isPapat || work.isMyWork)) {
+                    topControls = '<div style="margin:5px 0; background:#eef2ff; border:1px solid #6366f1; border-radius:5px; padding:8px; text-align:center;">' +
+                        '<button class="btn btn-sm" style="background-color:#4f46e5; color:#fff; width:100%;" onclick="openPapatReportModal(\'' + work.id + '\')">✨ Opcionális Krystálykönyv-terv (Térkép / Szinkron / 3D)</button>' +
+                        '<small style="display:block; margin-top:4px; color:#4338ca;">Csak igény esetén — a véglegesített szövegből készíthető el</small>' +
+                        '</div>' + topControls;
                 }
 
                 // Ha más státuszban (pl. Folyamatban / Elutasítva) van a mű, de létezik Papát AI jelentés, akkor is maradjon olvasható!
@@ -22404,7 +22413,7 @@ function openQuizBookModal() {
 // === [#HEX:F.05.08.00] END ===
 
 // === [#HEX:F.05.09.00] START | name: openQuizBookModalDirect | lines: 26 ===
-// @calls: none | @calledBy: [#HEX:B.01.03.00], [#HEX:B.01.07.00], [#HEX:B.07.2D.00], [#HEX:F.04.89.00], [#HEX:F.05.08.00]
+// @calls: none | @calledBy: [#HEX:B.01.03.00], [#HEX:B.04.0B.00], [#HEX:B.07.2D.00], [#HEX:F.04.89.00], [#HEX:F.05.08.00]
 function openQuizBookModalDirect() {
     var npcModal = document.getElementById('universal-npc-modal');
     if (npcModal) npcModal.style.display = 'none';
@@ -22434,7 +22443,7 @@ function openQuizBookModalDirect() {
 // === [#HEX:F.05.09.00] END ===
 
 // === [#HEX:F.04.8B.00] START | name: closeUniversalNPCChat | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:B.01.07.00], [#HEX:F.04.89.00]
+// @calls: none | @calledBy: [#HEX:B.01.07.00], [#HEX:B.01.26.00], [#HEX:B.04.0B.00], [#HEX:F.04.89.00]
 function closeUniversalNPCChat() {
     var modal = document.getElementById('universal-npc-modal');
     if (modal) modal.style.display = 'none';
@@ -22979,7 +22988,7 @@ function resignTask(workId, taskKey) {
 // === [#HEX:F.04.94.00] END ===
 
 // === [#HEX:F.04.221.00] START | name: doWorkAction | lines: 22 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2C1.00], [#HEX:F.04.88.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.89.00], [#HEX:F.04.93.00], [#HEX:F.04.94.00], [#HEX:F.04.9B.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2C1.00], [#HEX:F.04.88.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.372.00], [#HEX:F.04.88.00], [#HEX:F.04.89.00], [#HEX:F.04.93.00], [#HEX:F.04.94.00]
 function doWorkAction(workId, action, param1, param2) {
     var extraData = param1;
     if (action === 'select_monk') {
@@ -24232,7 +24241,7 @@ function disableContextMenuOnElement(elementId) {
  * Elindítja a térképmásolási folyamatot.
  */
 // === [#HEX:F.04.C1.00] START | name: initiateMapCopy | lines: 26 ===
-// @calls: [#HEX:B.04.16.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C8.00], [#HEX:F.04.CC.00]
+// @calls: [#HEX:B.04.16.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.CC.00]
 function initiateMapCopy(mapSheetRowIndex, mapName) {
     const pinCodeInput = document.getElementById('copy-map-pin');
     const pinCode = pinCodeInput ? pinCodeInput.value : null;
@@ -24975,7 +24984,7 @@ function handleMapApproval(rowIndex, action) {
 
 // SEGÉDFÜGGVÉNY: Megjelenítés (VÉDELEMMEL ÉS SCROLL JAVÍTÁSSAL)
 // === [#HEX:F.07.0B.00] START | name: displayInReader | lines: 44 ===
-// @calls: none | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C8.00], [#HEX:F.05.0C.00]
+// @calls: none | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.0C.00]
 function displayInReader(htmlContent) {
     var modal = document.getElementById('reader-modal');
     var readerContent = document.getElementById('reader-content-display');
@@ -25023,8 +25032,8 @@ function displayInReader(htmlContent) {
 // === [#HEX:F.07.0B.00] END ===
 
 // 1. HAJÓNAPLÓ OLVASÓ (Biztos módszer: getLogEntry + Kliens oldali HTML)
-// === [#HEX:F.04.C8.00] START | name: openLogReader | lines: 3588 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00], [#HEX:B.02.08.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
+// === [#HEX:F.04.C8.00] START | name: openLogReader | lines: 3619 ===
+// @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
 function openLogReader(logId) {
     if (!logId) return;
     console.log(`Napló olvasásának indítása: ${logId}`);
@@ -25096,10 +25105,9 @@ function openLogReader(logId) {
 }
 
 // 2. MÁSOLAT OLVASÓ (A TE LOGIKÁDDAL!)
-// === [#HEX:F.04.C9.00] START | name: openReaderFor | lines: 1 ===
-// @calls: none | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00]
+// === [#HEX:F.04.C9.00] START | name: openReaderFor | lines: 3816 ===
+// @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00]
 function openReaderFor(copyCode) {
-// === [#HEX:F.04.C9.00] END ===
     document.getElementById('loading-overlay').style.display = 'flex';
 
     callBackend('getAllChapterContents', [copyCode],
@@ -25186,7 +25194,7 @@ function openReaderFor(copyCode) {
 
 // 3. TEKERCS OLVASÓ (Ugyanazzal a logikával)
 // === [#HEX:F.05.0C.00] START | name: openReaderForScroll | lines: 47 ===
-// @calls: [#HEX:B.07.37.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00], [#HEX:F.07.0B.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.37.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00], [#HEX:F.07.0B.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function openReaderForScroll(tekercsToken) {
     document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -25241,14 +25249,14 @@ function openReaderForScroll(tekercsToken) {
 // =====================================
 
 // === [#HEX:F.04.CA.00] START | name: initializeTekercsmesterPage | lines: 81 ===
-// @calls: [#HEX:B.02.09.00], [#HEX:B.04.12.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2CD.00], [#HEX:F.04.CB.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.CB.00], [#HEX:F.04.FC.00], [#HEX:F.05.0D.00]
+// @calls: [#HEX:B.02.09.00], [#HEX:B.04.12.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2CD.00], [#HEX:F.04.CB.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.CB.00], [#HEX:F.04.FC.00]
 function initializeTekercsmesterPage(preloadedData) {
     var loader = document.getElementById('sajat-tekercs-lista-loader');
     var sajatListaDiv = document.getElementById('sajat-tekercs-lista');
     var eladoLista = document.getElementById('elado-tekercs-lista');
 
 // === [#HEX:F.04.2CD.00] START | name: applyTekercsData | lines: 28 ===
-// @calls: [#HEX:F.04.CB.00], [#HEX:F.05.0D.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.CA.00]
+// @calls: [#HEX:F.04.CB.00], [#HEX:F.05.0D.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.CA.00]
     function applyTekercsData(data) {
         if (loader) loader.style.display = 'none';
 
@@ -25329,7 +25337,7 @@ function initializeTekercsmesterPage(preloadedData) {
 // === [#HEX:F.04.CA.00] END ===
 
 // === [#HEX:F.04.CB.00] START | name: setupTekercsButtons | lines: 86 ===
-// @calls: [#HEX:B.02.07.00], [#HEX:B.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.04.C6.00], [#HEX:F.04.CA.00] | @calledBy: [#HEX:F.04.2CD.00], [#HEX:F.04.C8.00], [#HEX:F.04.CA.00]
+// @calls: [#HEX:B.02.07.00], [#HEX:B.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.04.C6.00], [#HEX:F.04.CA.00] | @calledBy: [#HEX:F.04.2CD.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.CA.00]
 function setupTekercsButtons(currentHartya) {
     var hartyaCountSpan = document.getElementById('hartya-count');
     // .closest() helyett biztonságosabb parentNode bejárást is használhatnánk, de a modern böngészők ismerik
@@ -25419,7 +25427,7 @@ function setupTekercsButtons(currentHartya) {
 // === [#HEX:F.04.CB.00] END ===
 
 // === [#HEX:F.05.0D.00] START | name: renderMyScrollList | lines: 77 ===
-// @calls: [#HEX:B.02.08.00], [#HEX:B.04.0A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.C6.00], [#HEX:F.04.CA.00] | @calledBy: [#HEX:F.04.2CD.00], [#HEX:F.04.C8.00], [#HEX:F.04.CA.00]
+// @calls: [#HEX:B.02.08.00], [#HEX:B.04.0A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.C6.00], [#HEX:F.04.CA.00] | @calledBy: [#HEX:F.04.2CD.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.CA.00]
 function renderMyScrollList(myTekercs, container) {
     container.innerHTML = '';
     if (myTekercs && myTekercs.length > 0) {
@@ -25508,7 +25516,7 @@ function renderMyScrollList(myTekercs, container) {
  * JAVÍTVA: callBackend hívásokból kivéve a currentUserEmail.
  */
 // === [#HEX:F.04.CC.00] START | name: initializeMasolatokAndCopyMapPage | lines: 267 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.FC.00]
 function initializeMasolatokAndCopyMapPage(data) {
     var myCopiesLoader = document.getElementById('sajat-masolat-lista-loader');
     var myCopiesContainer = document.getElementById('sajat-masolat-lista-content');
@@ -25782,7 +25790,7 @@ function initializeMasolatokAndCopyMapPage(data) {
  * Betölti a kiválasztott hajónaplót kivonatolás céljából
  */
 // === [#HEX:F.04.CD.00] START | name: loadLogForExtraction | lines: 120 ===
-// @calls: [#HEX:B.07.1F.00], [#HEX:F.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.1F.00], [#HEX:F.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function loadLogForExtraction() {
     var select = document.getElementById('log-extract-select');
     var modalDiv = document.getElementById('log-extract-modal');
@@ -25909,7 +25917,7 @@ function loadLogForExtraction() {
  * Papát feltölti a GDoc naplómásolatot.
  */
 // === [#HEX:F.04.CE.00] START | name: submitPapatLogUpload | lines: 37 ===
-// @calls: [#HEX:B.04.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.04.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function submitPapatLogUpload() {
     var gdocUrl = document.getElementById('papat-log-gdoc').value.trim();
     var copyName = document.getElementById('papat-log-name').value.trim();
@@ -25953,7 +25961,7 @@ function submitPapatLogUpload() {
  * Végrehajtja a kiválasztott bejegyzések kivonatolását és a kifizetést
  */
 // === [#HEX:F.04.CF.00] START | name: executeLogExtraction | lines: 51 ===
-// @calls: [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.39.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.39.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function executeLogExtraction() {
     var select = document.getElementById('log-extract-select');
     var checkboxes = document.querySelectorAll('.log-extract-checkbox:checked');
@@ -26015,7 +26023,7 @@ function executeLogExtraction() {
  * @param {string} contentId A könyv forrásának azonosítója (Mappa ID az O oszlopból).
  */
 // === [#HEX:F.04.D0.00] START | name: startClientSideDownloadProcess | lines: 169 ===
-// @calls: [#HEX:B.07.34.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33C.00], [#HEX:F.04.33D.00], [#HEX:F.04.345.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.34.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33C.00], [#HEX:F.04.33D.00], [#HEX:F.04.345.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 async function startClientSideDownloadProcess(contentId, bookTitle, requestedFormat) {
     var statusOverlay = document.getElementById('loading-overlay');
     var allDownloadButtons = Array.prototype.slice.call(document.querySelectorAll('.download-btn'));
@@ -26198,7 +26206,7 @@ async function startClientSideDownloadProcess(contentId, bookTitle, requestedFor
  * @returns {Promise<Blob>} A kész, végleges ePub fájl.
  */
 // === [#HEX:F.04.D1.00] START | name: processEpubFile | lines: 112 ===
-// @calls: [#HEX:F.04.E2.00], [#HEX:F.04.E4.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.D0.00]
+// @calls: [#HEX:F.04.E2.00], [#HEX:F.04.E4.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D0.00]
 async function processEpubFile(epubBlob, newCoverBlob, bookCode, newCoverFilename) {
     var zip = new JSZip();
     var loadedZip = await zip.loadAsync(epubBlob);
@@ -26322,7 +26330,7 @@ var currentMarketingFolderId = null;
 
 // URL Paraméterek ellenőrzése
 // === [#HEX:F.04.D2.00] START | name: checkUrlParametersForMarketing | lines: 32 ===
-// @calls: [#HEX:F.01.0F.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.F3.00]
+// @calls: [#HEX:F.01.0F.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F3.00]
 function checkUrlParametersForMarketing() {
     try {
         // 1. Szabványos URL paraméter olvasás (Böngésző független)
@@ -26359,7 +26367,7 @@ function checkUrlParametersForMarketing() {
 
 // Betölti a kérdőívet
 // === [#HEX:F.04.D3.00] START | name: loadMarketingView | lines: 74 ===
-// @calls: [#HEX:B.07.6B.00], [#HEX:F.01.0F.00], [#HEX:F.04.31B.00], [#HEX:F.04.D7.00], [#HEX:F.04.D8.00] | @calledBy: [#HEX:F.04.64.00], [#HEX:F.04.B3.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.6B.00], [#HEX:F.01.0F.00], [#HEX:F.04.31B.00], [#HEX:F.04.D7.00], [#HEX:F.04.D8.00] | @calledBy: [#HEX:F.04.64.00], [#HEX:F.04.B3.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function loadMarketingView(bookId, folderId) {
     console.log(">>> loadMarketingView MEGHÍVVA: " + bookId);
 
@@ -26446,7 +26454,7 @@ function loadMarketingView(bookId, folderId) {
 // === [#HEX:F.04.D3.00] END ===
 
 // === [#HEX:F.04.D7.00] START | name: returnToPort | lines: 11 ===
-// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.D3.00], [#HEX:F.04.D4.00], [#HEX:F.04.D5.00], [#HEX:F.04.D6.00]
+// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D3.00], [#HEX:F.04.D4.00], [#HEX:F.04.D5.00]
 function returnToPort() {
     document.getElementById('marketing-view').style.display = 'none';
     document.getElementById('app-view').style.display = 'flex';
@@ -26465,7 +26473,7 @@ function returnToPort() {
  * Kétlépcsős folyamat: Ellenőrzés -> Értékelés
  */
 // === [#HEX:F.04.D8.00] START | name: renderMarketingQuestions | lines: 152 ===
-// @calls: [#HEX:F.01.05.00], [#HEX:F.04.31B.00], [#HEX:F.04.D7.00], [#HEX:F.05.01.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.D3.00]
+// @calls: [#HEX:F.01.05.00], [#HEX:F.04.31B.00], [#HEX:F.04.D7.00], [#HEX:F.05.01.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D3.00]
 function renderMarketingQuestions(config, isOwner, bookId, folderId) {
     console.log(">>> RENDER START. Kapott kérdések:", config.questions);
 
@@ -26627,7 +26635,7 @@ function renderMarketingQuestions(config, isOwner, bookId, folderId) {
  * Válaszok összegyűjtése és beküldése.
  */
 // === [#HEX:F.04.DA.00] START | name: submitMarketingForm | lines: 85 ===
-// @calls: [#HEX:B.04.18.00], [#HEX:F.04.31B.00], [#HEX:F.04.D7.00], [#HEX:F.05.01.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.04.18.00], [#HEX:F.04.31B.00], [#HEX:F.04.D7.00], [#HEX:F.05.01.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function submitMarketingForm() {
     var form = document.getElementById('marketing-form');
     var formData = new FormData(form);
@@ -26727,7 +26735,7 @@ let currentDashFolderId = null;
 
 // Fülváltó a Dashboardon belül
 // === [#HEX:F.04.120.00] START | name: openDashboardTab | lines: 10 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function openDashboardTab(evt, tabName) {
     var tabs = document.querySelectorAll('#author-dashboard-modal .tab-content');
     for (var i = 0; i < tabs.length; i++) { tabs[i].style.display = 'none'; }
@@ -26747,7 +26755,7 @@ function openDashboardTab(evt, tabName) {
  * @param {string} title - A könyv címe (fejléchez).
  */
 // === [#HEX:F.01.05.00] START | name: openAuthorDashboard | lines: 19 ===
-// @calls: [#HEX:B.06.18.00], [#HEX:F.04.DD.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.D8.00], [#HEX:F.04.EF.00]
+// @calls: [#HEX:B.06.18.00], [#HEX:F.04.DD.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D8.00], [#HEX:F.04.EF.00]
 function openAuthorDashboard(bookId, folderId, title) {
     currentDashBookId = bookId;
     currentDashFolderId = folderId;
@@ -26775,7 +26783,7 @@ function openAuthorDashboard(bookId, folderId, title) {
  * 2. Kirajzolja a Statisztikákat az Eredmények fülön.
  */
 // === [#HEX:F.04.DD.00] START | name: renderDashboardStats | lines: 120 ===
-// @calls: none | @calledBy: [#HEX:F.01.05.00], [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.01.05.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function renderDashboardStats(response) {
     const loadingEl = document.getElementById('dashboard-loading');
     const contentEl = document.getElementById('dashboard-content');
@@ -26902,7 +26910,7 @@ function renderDashboardStats(response) {
  * Összeszedi a 3 Verify mezőt és elküldi a szervernek mentésre.
  */
 // === [#HEX:F.04.DE.00] START | name: submitVerificationQuiz | lines: 44 ===
-// @calls: [#HEX:B.07.6D.00], [#HEX:F.05.01.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.6D.00], [#HEX:F.05.01.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function submitVerificationQuiz() {
     var questionsToSave = [];
 
@@ -26950,7 +26958,7 @@ function submitVerificationQuiz() {
 // === [#HEX:F.04.DE.00] END ===
 
 // === [#HEX:F.04.DF.00] START | name: submitNewQuestion | lines: 35 ===
-// @calls: [#HEX:B.07.6C.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.89.00], [#HEX:F.04.C8.00], [#HEX:F.05.0B.00], [#HEX:F.06.2A.00]
+// @calls: [#HEX:B.07.6C.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.89.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.0B.00], [#HEX:F.06.2A.00]
 function submitNewQuestion() {
     var text = document.getElementById('nq-text').value;
     var type = document.getElementById('nq-type').value;
@@ -26993,7 +27001,7 @@ function submitNewQuestion() {
 // =============
 
 // === [#HEX:F.04.E0.00] START | name: initializeKincsekPage | lines: 125 ===
-// @calls: [#HEX:B.07.68.00], [#HEX:B.07.A8.00], [#HEX:F.04.E1.00], [#HEX:F.06.6E.00], [#HEX:F.06.70.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00]
+// @calls: [#HEX:B.07.68.00], [#HEX:B.07.A8.00], [#HEX:F.04.E1.00], [#HEX:F.06.6E.00], [#HEX:F.06.70.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00]
 function initializeKincsekPage(response) {
     if (!response || !response.success) {
         var errorMessage = response ? response.error : t('unknown_server_error');
@@ -27122,7 +27130,7 @@ function initializeKincsekPage(response) {
 // === [#HEX:F.04.E0.00] END ===
 
 // === [#HEX:F.04.E1.00] START | name: handleMercenaryAction | lines: 22 ===
-// @calls: [#HEX:B.07.A9.00], [#HEX:B.07.AA.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.E0.00]
+// @calls: [#HEX:B.07.A9.00], [#HEX:B.07.AA.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.E0.00]
 function handleMercenaryAction(actionType, targetEmail) {
     if (!confirm("Biztosan " + (actionType === 'extend' ? "meghosszabbítod" : "elküldöd") + " ezt a zsoldost?")) {
         return;
@@ -27154,7 +27162,7 @@ function handleMercenaryAction(actionType, targetEmail) {
 
 // Relatív és valós útvonal összefűzése
 // === [#HEX:F.04.E2.00] START | name: resolvePath | lines: 17 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.D1.00]
+// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D1.00]
 function resolvePath(basePath, relativePath) {
     var baseParts = basePath.split('/');
     var relativeParts = relativePath.split('/');
@@ -27282,7 +27290,7 @@ if (togglePassword && passwordInput) {
 var MIN_LOG_RANK = 'Fregattkapitány';
 
 // === [#HEX:F.05.0E.00] START | name: checkRankAndOpenLogModal | lines: 41 ===
-// @calls: [#HEX:B.07.24.00], [#HEX:B.07.67.00], [#HEX:F.04.1EE.00], [#HEX:F.05.0F.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.24.00], [#HEX:B.07.67.00], [#HEX:F.04.1EE.00], [#HEX:F.05.0F.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function checkRankAndOpenLogModal() {
     console.log("Rang ellenőrzése és napló ID lekérése a naplóíráshoz...");
     document.getElementById('loading-overlay').style.display = 'flex';
@@ -27327,7 +27335,7 @@ function checkRankAndOpenLogModal() {
 // === [#HEX:F.05.0E.00] END ===
 
 // === [#HEX:F.05.0F.00] START | name: openLogEntryModal | lines: 143 ===
-// @calls: [#HEX:B.07.21.00], [#HEX:B.07.24.00], [#HEX:F.04.1EE.00], [#HEX:F.04.E5.00], [#HEX:F.04.E6.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.0E.00]
+// @calls: [#HEX:B.07.21.00], [#HEX:B.07.24.00], [#HEX:F.04.1EE.00], [#HEX:F.04.E5.00], [#HEX:F.04.E6.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.0E.00]
 function openLogEntryModal(entryId, logIdForContext) {
     if (typeof entryId === 'undefined') entryId = 'last';
 
@@ -27474,7 +27482,7 @@ function openLogEntryModal(entryId, logIdForContext) {
 // === [#HEX:F.05.0F.00] END ===
 
 // === [#HEX:F.05.10.00] START | name: closeLogEntryModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.C8.00], [#HEX:F.04.E6.00], [#HEX:F.05.0F.00], [#HEX:F.05.29.00]
+// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.E6.00], [#HEX:F.05.0F.00]
 function closeLogEntryModal() {
     var modal = document.getElementById('log-entry-modal');
     if (modal) modal.style.display = 'none';
@@ -27482,7 +27490,7 @@ function closeLogEntryModal() {
 // === [#HEX:F.05.10.00] END ===
 
 // === [#HEX:F.04.E5.00] START | name: getGeoLocation | lines: 24 ===
-// @calls: [#HEX:F.04.1EE.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.0F.00]
+// @calls: [#HEX:F.04.1EE.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.0F.00]
 function getGeoLocation(silentMode) {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
@@ -27511,7 +27519,7 @@ function getGeoLocation(silentMode) {
 
 // Async maradhat, mert a képfeldolgozáshoz kell
 // === [#HEX:F.04.E6.00] START | name: submitLogEntry | lines: 79 ===
-// @calls: [#HEX:B.07.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.C3.00], [#HEX:F.04.F3.00], [#HEX:F.05.10.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.0F.00]
+// @calls: [#HEX:B.07.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.C3.00], [#HEX:F.04.F3.00], [#HEX:F.05.10.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.0F.00]
 async function submitLogEntry() {
     var form = document.getElementById('log-entry-form');
     var statusDiv = document.getElementById('log-entry-status');
@@ -27594,7 +27602,7 @@ async function submitLogEntry() {
 // === [#HEX:F.04.E6.00] END ===
 
 // === [#HEX:F.04.12B.00] START | name: toggleLogSplash | lines: 6 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function toggleLogSplash() {
     var splashText = document.getElementById('log-entry-splash-text');
     if (splashText) {
@@ -27604,7 +27612,7 @@ function toggleLogSplash() {
 // === [#HEX:F.04.12B.00] END ===
 
 // === [#HEX:F.04.E8.00] START | name: showLogPublishingSection | lines: 65 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function showLogPublishingSection(logId, gdocId) {
     var section = document.getElementById('log-publish-section');
     if (!section) {
@@ -27676,7 +27684,7 @@ function showLogPublishingSection(logId, gdocId) {
 
 // === HANGVEZÉRLŐ SEGÉDFÜGGVÉNY PORTRÉ VIDEÓKHOZ ===
 // === [#HEX:F.07.0C.00] START | name: toggleVideoAudio | lines: 18 ===
-// @calls: [#HEX:F.07.18.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00], [#HEX:F.04.E9.00], [#HEX:F.05.13.00], [#HEX:F.05.1E.00]
+// @calls: [#HEX:F.07.18.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.E9.00], [#HEX:F.05.13.00]
 function toggleVideoAudio(videoId, btnId) {
     var video = document.getElementById(videoId);
     var btn = document.getElementById(btnId);
@@ -27987,7 +27995,7 @@ function addBubbleToUniversal(sender, text, type) {
 // === [#HEX:F.04.EB.00] END ===
 
 // === [#HEX:F.04.130.00] START | name: adjustColorBrightness | lines: 9 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00]
+// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function adjustColorBrightness(col, amt) {
     if (col[0] !== "#") return col;
     var num = parseInt(col.slice(1), 16);
@@ -28177,7 +28185,7 @@ function handleUniversalResponse(response) {
 
 // === UNIVERZÁLIS GOMBKEZELŐ ===
 // === [#HEX:F.04.EF.00] START | name: handleNPCButtonAction | lines: 104 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.01.05.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.ED.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.01.05.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.04.2C1.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.ED.00]
 function handleNPCButtonAction(btn) {
     console.log("Gomb megnyomva:", btn);
 
@@ -28288,7 +28296,7 @@ function handleNPCButtonAction(btn) {
 // === [#HEX:F.04.EF.00] END ===
 
 // === [#HEX:F.04.F0.00] START | name: triggerUniversalServerAction | lines: 25 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.EF.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.EF.00]
 function triggerUniversalServerAction(actionType, extraData) {
     var npcId = document.getElementById('current-npc-id').value;
     var chatArea = document.getElementById('universal-chat-area');
@@ -28317,7 +28325,7 @@ function triggerUniversalServerAction(actionType, extraData) {
 // === [#HEX:F.04.F0.00] END ===
 
 // === [#HEX:F.04.F1.00] START | name: triggerNPCPayment | lines: 11 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function triggerNPCPayment(amount) {
     var npcId = document.getElementById('current-npc-id').value;
     addBubbleToUniversal(t('chat_you_label'), t('payment_sent_prefix') + amount + ' ' + t('credit_short') + t('payment_sent_suffix'), "outgoing");
@@ -28435,7 +28443,7 @@ window.onload = function () {
 
 // Segédfüggvény a harmonikához (KÍVÜL HAGYJUK, hogy globális legyen)
 // === [#HEX:F.04.F4.00] START | name: toggleAccordionPanel | lines: 9 ===
-// @calls: none | @calledBy: [#HEX:F.04.2C.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00], [#HEX:F.04.F3.00]
+// @calls: none | @calledBy: [#HEX:F.04.2C.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function toggleAccordionPanel() {
     this.classList.toggle("active");
     var panel = this.nextElementSibling;
@@ -28452,7 +28460,7 @@ function toggleAccordionPanel() {
  * Ezt a 'tutorial_oldal.html'-en lévő "Ugrás a mentett álláshoz" gomb hívja.
  */
 // === [#HEX:F.04.F5.00] START | name: jumpToSavedState | lines: 41 ===
-// @calls: [#HEX:B.06.04.00], [#HEX:F.04.1EE.00], [#HEX:F.04.39.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.06.04.00], [#HEX:F.04.1EE.00], [#HEX:F.04.39.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function jumpToSavedState() {
     console.log("Kísérlet a mentett játékállás betöltésére...");
     document.getElementById('loading-overlay').style.display = 'flex';
@@ -28496,35 +28504,203 @@ function jumpToSavedState() {
 }
 // === [#HEX:F.04.F5.00] END ===
 
-// === [#HEX:F.04.F6.00] START | name: triggerAgentAnalysis | lines: 22 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C8.00]
-function triggerAgentAnalysis(workId) {
-    if (!confirm('Biztosan átadod ezt a kéziratot a Papát AI asszisztensnek elemzésre? A háttérfolyamat perceket is igénybe vehet.')) return;
+// === [#HEX:F.04.39F.00] START | name: _decodeHtmlForPapatPlain | lines: 13 ===
+// @calls: none | @calledBy: [#HEX:F.04.3A0.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+function _decodeHtmlForPapatPlain(rawHtml) {
+    if (!rawHtml) return '';
+    return String(rawHtml)
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/&#39;/gi, "'")
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+// === [#HEX:F.04.39F.00] END ===
+
+// === [#HEX:F.04.3A0.00] START | name: _collectFullManuscriptForPapat | lines: 61 ===
+// @calls: [#HEX:F.04.33C.00], [#HEX:F.04.39F.00] | @calledBy: [#HEX:F.04.3A1.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F6.00]
+async function _collectFullManuscriptForPapat(workId) {
+    var MAX_CHARS = 3000000;
+    var foundWork = Array.isArray(window.currentMonasteryWorks)
+        ? window.currentMonasteryWorks.find(function (w) { return w && w.id === workId; })
+        : null;
+    var parts = [];
+    var chaptersCount = 0;
+    var textSource = 'preview_only';
+
+    try {
+        if (window.KrystSecretOpfsVault && typeof window.KrystSecretOpfsVault.loadWorkPackage === 'function') {
+            var localPkg = await window.KrystSecretOpfsVault.loadWorkPackage(workId);
+            if (localPkg && Array.isArray(localPkg.chapters) && localPkg.chapters.length > 0) {
+                chaptersCount = localPkg.chapters.length;
+                for (var ci = 0; ci < localPkg.chapters.length; ci++) {
+                    var ch = localPkg.chapters[ci];
+                    if (!ch) continue;
+                    var chTitle = String(ch.title || ((ci + 1) + '. Fejezet')).trim();
+                    var plain = ch.html ? _decodeHtmlForPapatPlain(ch.html) : _decodeHtmlForPapatPlain(ch.plainText || ch.text || '');
+                    if (plain) parts.push(chTitle + '\n' + plain);
+                }
+                if (parts.length > 0) {
+                    var joinedOpfs = parts.join('\n\n').trim();
+                    textSource = (joinedOpfs.indexOf('[...A teljes tartalom az OPFS Monk Lemezen található...]') !== -1)
+                        ? 'preview_only'
+                        : 'opfs_full';
+                    if (joinedOpfs.length > MAX_CHARS) joinedOpfs = joinedOpfs.slice(0, MAX_CHARS);
+                    return { fullText: joinedOpfs, fullTextChars: joinedOpfs.length, chaptersCount: chaptersCount, textSource: textSource };
+                }
+            } else if (localPkg && localPkg.bodyHtml) {
+                var bodyPlain = _decodeHtmlForPapatPlain(localPkg.bodyHtml);
+                if (bodyPlain) {
+                    if (bodyPlain.length > MAX_CHARS) bodyPlain = bodyPlain.slice(0, MAX_CHARS);
+                    return { fullText: bodyPlain, fullTextChars: bodyPlain.length, chaptersCount: 1, textSource: 'opfs_full' };
+                }
+            }
+        }
+    } catch (opfsErr) {
+        console.warn('[Papát AI] Helyi OPFS kézirat-olvasási fallback:', opfsErr);
+    }
+
+    var srvCh = (foundWork && foundWork.checklist && foundWork.checklist._krystVault && Array.isArray(foundWork.checklist._krystVault.previewChapters))
+        ? foundWork.checklist._krystVault.previewChapters
+        : ((foundWork && foundWork.krystVault && Array.isArray(foundWork.krystVault.previewChapters)) ? foundWork.krystVault.previewChapters : []);
+    if (srvCh.length > 0) {
+        chaptersCount = srvCh.length;
+        for (var si = 0; si < srvCh.length; si++) {
+            var sc = srvCh[si];
+            if (!sc) continue;
+            var scTitle = String(sc.title || ((si + 1) + '. Fejezet')).trim();
+            var scPlain = sc.html ? _decodeHtmlForPapatPlain(sc.html) : _decodeHtmlForPapatPlain(sc.plainText || sc.text || '');
+            if (scPlain) parts.push(scTitle + '\n' + scPlain);
+        }
+        var joinedSrv = parts.join('\n\n').trim();
+        textSource = (joinedSrv.indexOf('[...A teljes tartalom az OPFS Monk Lemezen található...]') !== -1) ? 'preview_only' : 'vault_chapters';
+        if (joinedSrv.length > MAX_CHARS) joinedSrv = joinedSrv.slice(0, MAX_CHARS);
+        return { fullText: joinedSrv, fullTextChars: joinedSrv.length, chaptersCount: chaptersCount, textSource: textSource };
+    }
+
+    return { fullText: '', fullTextChars: 0, chaptersCount: 0, textSource: 'server_fallback' };
+}
+// === [#HEX:F.04.3A0.00] END ===
+
+// === [#HEX:F.04.F6.00] START | name: triggerAgentAnalysis | lines: 53 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3A0.00], [#HEX:F.04.3A2.00], [#HEX:F.04.88.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+async function triggerAgentAnalysis(workId) {
+    if (!confirm('Biztosan elindítod a Papát AI befogadó értékelését (Gemini Neon, teljes kézirat alapján)?')) return;
 
     var loading = document.getElementById('loading-overlay');
     if (loading) loading.style.display = 'flex';
+    if (typeof showLoading === 'function') showLoading('Teljes kézirat beolvasása és Papát AI elemzés...');
 
-    callBackend('manageWorkStatus', [workId, 'agent_analysis_start', null],
-        function (res) {
-            if (loading) loading.style.display = 'none';
-            if (res && res.success === false) {
-                uiAlert(res.error || 'Nem sikerült elindítani az elemzést.', 'Hiba');
-            } else {
-                uiAlert((res && res.message) || 'Az elemzés elindult. Nemsokára jelentkezik az Agent egy értékeléssel.', 'Siker');
+    var textPayload = await _collectFullManuscriptForPapat(workId);
+    var fullOriginalText = String((textPayload && textPayload.fullText) || '');
+    var fullOriginalLen = fullOriginalText.length;
+    var resumePass = 0;
+    var MAX_RESUME_PASSES = 12;
+
+// === [#HEX:F.04.3A2.00] START | name: _dispatchAnalysisPass | lines: 37 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F6.00]
+    var _dispatchAnalysisPass = function (passPayload) {
+        callBackend('manageWorkStatus', [workId, 'agent_analysis_start', passPayload],
+            function (res) {
+                if (res && res.partialContinuitySaved === true && res.nextChunkOffset > 0 && resumePass < MAX_RESUME_PASSES) {
+                    resumePass++;
+                    var doneChunks = parseInt(res.processedChunks, 10) || resumePass;
+                    var estTotal = parseInt(res.totalChunks, 10) || (doneChunks + 1);
+                    if (typeof showLoading === 'function') {
+                        showLoading('Többrészletes folytonossági elemzés (' + doneChunks + '/' + estTotal + ' szakasz kész, folytatás a kapcsolófülekkel...)');
+                    }
+                    var remSlice = fullOriginalText.slice(res.nextChunkOffset);
+                    _dispatchAnalysisPass({
+                        fullText: remSlice,
+                        isRemainingSlice: true,
+                        resumeFromCheckpoint: true,
+                        totalChars: fullOriginalLen,
+                        chaptersCount: textPayload.chaptersCount || 0,
+                        textSource: textPayload.textSource || 'opfs_full'
+                    });
+                    return;
+                }
+                if (loading) loading.style.display = 'none';
+                if (typeof hideLoading === 'function') hideLoading();
+                if (res && res.success === false) {
+                    uiAlert(res.error || 'Nem sikerült elindítani az elemzést.', 'Hiba');
+                } else {
+                    uiAlert((res && res.message) || 'Az elemzés elindult. Nemsokára jelentkezik az Agent egy értékeléssel.', 'Siker');
+                }
+                refreshMonasteryWork();
+            },
+            function (err) {
+                if (loading) loading.style.display = 'none';
+                if (typeof hideLoading === 'function') hideLoading();
+                uiAlert("Hiba a szerverhívásban: " + err.message, "Rendszerhiba");
             }
-            refreshMonasteryWork();
-        },
-        function (err) {
-            if (loading) loading.style.display = 'none';
-            uiAlert("Hiba a szerverhívásban: " + err.message, "Rendszerhiba");
-        }
-    );
+        );
+    };
+// === [#HEX:F.04.3A2.00] END ===
+
+    _dispatchAnalysisPass(textPayload);
 }
 // === [#HEX:F.04.F6.00] END ===
 
+// === [#HEX:F.04.3A1.00] START | name: triggerPostEditCrystalPlan | lines: 48 ===
+// @calls: [#HEX:A.02.06.00], [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3A0.00], [#HEX:F.04.88.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+window.triggerPostEditCrystalPlan = async function (workId) {
+    var wantGraph = Boolean(document.getElementById('papat-opt-event-graph') && document.getElementById('papat-opt-event-graph').checked);
+    var wantVoice = Boolean(document.getElementById('papat-opt-voice-sync') && document.getElementById('papat-opt-voice-sync').checked);
+    var want3d = Boolean(document.getElementById('papat-opt-scene-3d') && document.getElementById('papat-opt-scene-3d').checked);
+
+    if (!wantGraph && !wantVoice && !want3d) {
+        uiAlert("Kérlek, jelölj be legalább egy opcionális elemet (Eseménygráf / Térkép, Szinkronterv vagy 3D jelenetpromptok)!", "Választás szükséges");
+        return;
+    }
+
+    var loading = document.getElementById('loading-overlay');
+    if (loading) loading.style.display = 'flex';
+    if (typeof showLoading === 'function') showLoading('Véglegesített kézirat olvasása és Krystálykönyv-terv generálása (Neon)...');
+
+    var textPayload = await _collectFullManuscriptForPapat(workId);
+    textPayload.requestedModules = {
+        event_graph: wantGraph,
+        voice_sync: wantVoice,
+        scene_3d: want3d
+    };
+
+    callBackend('manageWorkStatus', [workId, 'generate_post_edit_crystal_plan', textPayload],
+        function (res) {
+            if (loading) loading.style.display = 'none';
+            if (typeof hideLoading === 'function') hideLoading();
+            if (res && res.success) {
+                var fw = Array.isArray(window.currentMonasteryWorks)
+                    ? window.currentMonasteryWorks.find(function (w) { return w && w.id === workId; })
+                    : null;
+                if (fw && fw.checklist) {
+                    if (res.crystal_production_plan) fw.checklist.crystal_production_plan = res.crystal_production_plan;
+                    if (res.crystal_journey_state) fw.checklist.crystal_journey_state = res.crystal_journey_state;
+                    if (res.papat_report) fw.checklist.papat_report = res.papat_report;
+                }
+                uiAlert(res.message || "Az opcionális Krystálykönyv-terv elkészült!", "Kész");
+                if (typeof openPapatReportModal === 'function') openPapatReportModal(workId);
+                if (typeof refreshMonasteryWork === 'function') refreshMonasteryWork();
+            } else {
+                uiAlert((res && res.error) || "Nem sikerült legenerálni az utómunka-tervet.", "Hiba");
+            }
+        },
+        function (err) {
+            if (loading) loading.style.display = 'none';
+            if (typeof hideLoading === 'function') hideLoading();
+            uiAlert("Hiba a szerverhívásban: " + err.message, "Rendszerhiba");
+        }
+    );
+};
+// === [#HEX:F.04.3A1.00] END ===
+
 // --- PAPÁT REPORT MEGJELENÍTŐ LOGIKA ---
-// === [#HEX:F.05.11.00] START | name: openPapatReportModal | lines: 199 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.372.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C8.00]
+// === [#HEX:F.05.11.00] START | name: openPapatReportModal | lines: 132 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.1F.00], [#HEX:F.04.221.00], [#HEX:F.04.372.00], [#HEX:F.05.12.00] | @calledBy: [#HEX:F.04.3A1.00], [#HEX:F.04.88.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function openPapatReportModal(workId) {
     if (!window.currentMonasteryWorks) {
         uiAlert("Hiba: Nem találhatóak a művek a memóriában. Frissítsd a listát!", "Rendszerhiba");
@@ -28532,33 +28708,79 @@ function openPapatReportModal(workId) {
     }
 
     var foundWork = window.currentMonasteryWorks.find(function (w) { return w.id === workId; });
-    if (!foundWork || !foundWork.checklist || !foundWork.checklist.papat_report) {
+    if (!foundWork || !foundWork.checklist) {
         uiAlert("Ehhez a kézirathoz nem található Papát AI jelentés!", "Hiba");
         return;
     }
 
-    var report = foundWork.checklist.papat_report;
-    var html = "";
+    var aclReadyCheck = Boolean(foundWork.checklist._krystAcl && foundWork.checklist._krystAcl.status === 'READY_FOR_AUTHOR_APPROVAL');
+    var isFinalized = (String(foundWork.status || '').indexOf('Véglegesítésre vár') !== -1) || aclReadyCheck;
 
-    html += "<p><strong>Mű címe:</strong> " + foundWork.title + "</p>";
-    html += "<p><strong>Kiállítás Dátuma:</strong> " + (report.timestamp || 'N/A') + "</p>";
+    if (!foundWork.checklist.papat_report && !isFinalized) {
+        uiAlert("Ehhez a kézirathoz nem található Papát AI jelentés!", "Hiba");
+        return;
+    }
+
+    var report = foundWork.checklist.papat_report || {
+        timestamp: 'N/A',
+        plagiarism: { status: 'clear', score_percent: 0, message: 'Még nem futott befogadó AI elemzés.' },
+        cohesion_score: 0,
+        hook_score: 0,
+        summary: 'A befogadó szerkesztői elemzés adatai nem érhetők el.',
+        feedback: ''
+    };
+
+// === [#HEX:F.04.372.00] START | name: _esc | lines: 101 ===
+// @calls: [#HEX:F.04.1F.00], [#HEX:F.04.221.00], [#HEX:F.05.12.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.11.00]
+    var _esc = function (val) {
+        return String(val === undefined || val === null ? '' : val)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    };
+
+    var html = "";
+    html += "<p><strong>Mű címe:</strong> " + _esc(foundWork.title) + "</p>";
+    html += "<p><strong>Kiállítás Dátuma:</strong> " + _esc(report.timestamp || 'N/A') + "</p>";
+
+    var analyzedChars = parseInt(report.analyzed_chars, 10) || 0;
+    var textSource = String(report.text_source || '');
+    var modelUsed = String(report.model_used || 'gemini-4-neon');
+    if (analyzedChars > 0 || report.model_used) {
+        var isPreviewOnly = (textSource === 'preview_only');
+        var srcBadgeBg = isPreviewOnly ? '#fef3c7' : '#dcfce7';
+        var srcBadgeBorder = isPreviewOnly ? '#d97706' : '#16a34a';
+        var srcBadgeColor = isPreviewOnly ? '#92400e' : '#166534';
+        var srcHuman = isPreviewOnly ? 'Csak előnézeti részlet' : 'Teljes kézirat';
+        html += "<div style='margin:8px 0 12px 0; padding:8px 10px; border:1px solid " + srcBadgeBorder + "; background:" + srcBadgeBg + "; color:" + srcBadgeColor + "; border-radius:5px; font-size:0.86em;'>";
+        var modeTagHtml = (report.analysis_mode === 'chunked_continuity')
+            ? (" &bull; <span style='color:#4338ca; font-weight:bold;'>🧵 Többrészletes folytonossági elemzés (" + _esc(report.chunks_processed || 1) + " szakasz, kapcsolófülekkel)</span>")
+            : "";
+        html += "<strong>🤖 AI motor:</strong> <code>" + _esc(modelUsed) + "</code> &bull; <strong>Elemzett terjedelem:</strong> " + analyzedChars.toLocaleString('hu-HU') + " karakter (" + _esc(srcHuman) + ")" + modeTagHtml;
+        if (isPreviewOnly) {
+            html += "<br><small>⚠️ Ez az elemzés csak az előnézeti részletből készült. Nyisd meg vagy mentsd el a kéziratot a helyi tárolódban, majd futtasd a Teljes szövegű újraelemzést!</small>";
+        }
+        html += "</div>";
+    }
     html += "<hr>";
 
-    // BELSŐ PLÁGIUM
-    var plagColor = "green";
-    var plagText = "Tiszta (Nincs Belső Plágium)";
-    if (report.plagiarism && report.plagiarism.status === "failed") {
-        plagColor = "red";
-        plagText = "VIGYÁZAT: Részleges vagy teljes ÖNPLÁGIUM/MÁSOLAT! (" + report.plagiarism.score_percent + "%)";
-    }
-    html += "<div style='margin-bottom: 15px; padding: 10px; border: 1px solid " + plagColor + "; background-color: " + (plagColor === 'red' ? '#ffe6e6' : '#e6ffe6') + "; border-radius: 5px;'>";
+    // FÁJL-ALAPÚ PLÁGIUMSZŰRÉS (tiszta / figyelmeztetés / elbukott)
+    var plagStatus = (report.plagiarism && report.plagiarism.status) ? String(report.plagiarism.status) : 'clear';
+    var plagColor = (plagStatus === 'failed') ? '#dc2626' : ((plagStatus === 'warning') ? '#d97706' : '#16a34a');
+    var plagBg = (plagStatus === 'failed') ? '#ffe6e6' : ((plagStatus === 'warning') ? '#fffbeb' : '#e6ffe6');
+    var plagText = (plagStatus === 'failed')
+        ? ("VIGYÁZAT: Részleges vagy teljes ÖNPLÁGIUM/MÁSOLAT! (" + _esc(report.plagiarism.score_percent) + "%)")
+        : ((plagStatus === 'warning') ? "FIGYELMEZTETÉS: Lehetséges külső egyezés gyanúja!" : "Tiszta (Nincs Belső Plágium)");
+    html += "<div style='margin-bottom: 15px; padding: 10px; border: 1px solid " + plagColor + "; background-color: " + plagBg + "; border-radius: 5px;'>";
     html += "<strong><i class='fas fa-search'></i> Fájl-alapú Plágiumszűrés:</strong> <span style='color: " + plagColor + "; font-weight: bold;'>" + plagText + "</span>";
     if (report.plagiarism && report.plagiarism.message) {
-        html += "<br><small>" + report.plagiarism.message + "</small>";
+        html += "<br><small>" + _esc(report.plagiarism.message) + "</small>";
     }
     html += "</div>";
 
-    // PONTOZÓ SÁVOK (Kohézió)
+    // PONTOZÓ SÁVOK (Logikai Kohézió és Stílus)
     var coheScore = report.cohesion_score || 0;
     var coheColor = coheScore > 75 ? '#28a745' : (coheScore > 50 ? '#f39c12' : '#dc3545');
     html += "<div style='margin-bottom: 10px;'>";
@@ -28567,7 +28789,7 @@ function openPapatReportModal(workId) {
     html += "  <div style='height: 100%; width: " + coheScore + "%; background-color: " + coheColor + ";'></div>";
     html += "</div></div>";
 
-    // PONTOZÓ SÁVOK (Felütés/Hook)
+    // PONTOZÓ SÁVOK (Felütés)
     var hookScore = report.hook_score || 0;
     var hookColor = hookScore > 75 ? '#28a745' : (hookScore > 50 ? '#f39c12' : '#dc3545');
     html += "<div style='margin-bottom: 15px;'>";
@@ -28584,21 +28806,105 @@ function openPapatReportModal(workId) {
     }
 
     html += "<h4>📝 Összefoglaló:</h4>";
-    html += "<p style='font-style: italic; border-left: 3px solid #8e44ad; padding-left: 10px; color: #555;'>" + (report.summary || 'Nincs összefoglaló.') + "</p>";
-
-// === [#HEX:F.04.372.00] START | name: _esc | lines: 136 ===
-// @calls: none | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.05.11.00]
-    var _esc = function (val) {
-        return String(val === undefined || val === null ? '' : val)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    };
+    html += "<p style='font-style: italic; border-left: 3px solid #8e44ad; padding-left: 10px; color: #555;'>" + _esc(report.summary || 'Nincs összefoglaló.') + "</p>";
 
     html += "<h4>⚖️ Kritikai Visszajelzés:</h4>";
     html += "<p>" + _esc(report.feedback || 'Nincs visszajelzés.') + "</p>";
+
+    // 1. FÁZIS: SZERKESZTŐI JAVASLATOK ÉS KIJELÖLT MONK-MUNKÁK
+    var taskLabelMap = { szerkesztes: 'Szerkesztés', lelektoralas: 'Lektorálás', korrektura: 'Korrektúra', fulszoveg: 'Fülszöveg írás' };
+    var recTasks = Array.isArray(report.recommended_monk_tasks) ? report.recommended_monk_tasks : [];
+    var editorialList = Array.isArray(report.editorial_suggestions) ? report.editorial_suggestions : [];
+    if (recTasks.length > 0 || editorialList.length > 0) {
+        html += "<div style='margin-top:14px; padding:12px; border:1px solid #a855f7; border-radius:8px; background:#faf5ff; color:#1f2937;'>";
+        html += "<h4 style='margin-top:0; color:#6b21a8;'>✍️ Szerkesztői javaslatok &amp; Kijelölt szerkesztői Monk-munkák</h4>";
+        if (recTasks.length > 0) {
+            html += "<div style='display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; margin-bottom:10px;'>";
+            for (var rti = 0; rti < recTasks.length; rti++) {
+                var rt = recTasks[rti] || {};
+                var rtKey = String(rt.task_key || '');
+                var rtCardBorder = rt.recommended ? '#7c3aed' : '#cbd5e1';
+                var rtBadgeBg = rt.recommended ? '#7c3aed' : '#64748b';
+                var rtTaskObj = (foundWork.checklist && foundWork.checklist[rtKey]) ? foundWork.checklist[rtKey] : null;
+                html += "<div style='padding:8px; background:#fff; border:1px solid " + rtCardBorder + "; border-radius:6px; font-size:0.85em;'>";
+                html += "<strong>" + _esc(rt.label || taskLabelMap[rtKey] || rtKey) + "</strong> ";
+                html += "<span style='display:inline-block; padding:1px 6px; border-radius:4px; background:" + rtBadgeBg + "; color:#fff; font-size:0.78em;'>" + (rt.recommended ? 'Javasolt' : 'Opcionális') + " (" + _esc(rt.priority || 'közepes') + ")</span>";
+                if (rt.reason) html += "<div style='margin-top:4px; color:#4b5563;'>" + _esc(rt.reason) + "</div>";
+                if (foundWork.status === 'Folyamatban' && rtTaskObj && rtTaskObj.status === 'inaktív' && (foundWork.isPapat || foundWork.isMyWork)) {
+                    html += "<button type='button' class='btn btn-sm' style='margin-top:6px; background:#0284c7; color:#fff; padding:3px 8px; font-size:0.82em;' onclick=\"closePapatReportModal(); doWorkAction('" + _esc(workId) + "', 'activate_task', '" + _esc(rtKey) + "')\">📌 Munkakör megnyitása</button>";
+                }
+// === [#HEX:F.04.372.00] END ===
+                html += "</div>";
+            }
+// === [#HEX:F.05.11.00] END ===
+            html += "</div>";
+        }
+// === [#HEX:F.04.C8.00] END ===
+        if (editorialList.length > 0) {
+            html += "<div><strong>Konkrét szövegrész-javaslatok (" + editorialList.length + "):</strong><ul style='margin:6px 0 0 18px; padding:0;'>";
+            for (var ei = 0; ei < editorialList.length; ei++) {
+                var sug = editorialList[ei] || {};
+                var prioColor = (sug.priority === 'magas') ? '#dc2626' : ((sug.priority === 'alacsony') ? '#059669' : '#d97706');
+                var monkTag = sug.monk_task ? ("[" + _esc(taskLabelMap[sug.monk_task] || sug.monk_task) + "] ") : "";
+                html += "<li style='margin-bottom:5px;'><span style='display:inline-block; padding:1px 6px; border-radius:4px; background:" + prioColor + "; color:#fff; font-size:0.78em; margin-right:5px;'>" + _esc(sug.priority || 'közepes') + "</span>";
+                html += "<span style='color:#6b21a8; font-weight:bold;'>" + monkTag + "</span><strong>" + _esc(sug.section || '') + "</strong> (" + _esc(sug.category || 'stílus') + "): " + _esc(sug.issue || '') + " &rarr; <em>" + _esc(sug.suggestion || '') + "</em></li>";
+            }
+            html += "</ul></div>";
+        }
+        html += "</div>";
+    }
+
+    var contMem = (report.continuity_memory && typeof report.continuity_memory === 'object') ? report.continuity_memory : null;
+    var hasContData = Boolean(contMem && (
+        contMem.cumulative_summary ||
+        (Array.isArray(contMem.logic_threads) && contMem.logic_threads.length > 0) ||
+        (Array.isArray(contMem.open_questions) && contMem.open_questions.length > 0) ||
+        (Array.isArray(contMem.unresolved_plotlines) && contMem.unresolved_plotlines.length > 0) ||
+        (Array.isArray(contMem.canon_anchors) && contMem.canon_anchors.length > 0)
+    ));
+    if (hasContData) {
+        var openByDef = (report.analysis_mode === 'chunked_continuity') ? ' open' : '';
+        html += "<details" + openByDef + " style='margin-top:14px; padding:10px 12px; border:1px solid #6366f1; border-radius:8px; background:#f5f7ff; color:#1e1b4b; font-size:0.88em;'>";
+        html += "<summary style='cursor:pointer; font-weight:bold; color:#3730a3;'>🧵 Papát AI Folytonossági Kapcsolófülek (Összefoglaló, logikai szálak, nyitott kérdések, cselekményszálak)</summary>";
+        html += "<div style='margin-top:8px;'>";
+        if (contMem.cumulative_summary) {
+            html += "<p style='margin:0 0 8px 0;'><strong>Folyamatos összefoglaló:</strong> " + _esc(contMem.cumulative_summary) + "</p>";
+        }
+        if (Array.isArray(contMem.logic_threads) && contMem.logic_threads.length > 0) {
+            html += "<div style='margin-bottom:8px;'><strong>Logikai szálak (" + contMem.logic_threads.length + "):</strong><ul style='margin:4px 0 0 18px; padding:0;'>";
+            for (var lti = 0; lti < contMem.logic_threads.length; lti++) {
+                var lt = contMem.logic_threads[lti] || {};
+                var ltState = String(lt.state || 'aktiv');
+                var ltBg = (ltState === 'ellentmondas_gyanu') ? '#dc2626' : ((ltState === 'lezart') ? '#16a34a' : '#2563eb');
+                html += "<li style='margin-bottom:3px;'><span style='display:inline-block; padding:1px 6px; border-radius:4px; background:" + ltBg + "; color:#fff; font-size:0.78em; margin-right:5px;'>" + _esc(ltState) + "</span><strong>" + _esc(lt.topic || '') + ":</strong> " + _esc(lt.detail || '') + "</li>";
+            }
+            html += "</ul></div>";
+        }
+        if (Array.isArray(contMem.unresolved_plotlines) && contMem.unresolved_plotlines.length > 0) {
+            html += "<div style='margin-bottom:8px;'><strong>Nyitva maradt cselekményszálak (" + contMem.unresolved_plotlines.length + "):</strong><ul style='margin:4px 0 0 18px; padding:0;'>";
+            for (var pli = 0; pli < contMem.unresolved_plotlines.length; pli++) {
+                var pl = contMem.unresolved_plotlines[pli] || {};
+                var charsTxt = (Array.isArray(pl.characters) && pl.characters.length > 0) ? (" (" + _esc(pl.characters.join(', ')) + ")") : "";
+                html += "<li style='margin-bottom:3px;'><strong>" + _esc(pl.title || '') + "</strong>" + charsTxt + ": " + _esc(pl.last_known_state || '') + "</li>";
+            }
+            html += "</ul></div>";
+        }
+        if (Array.isArray(contMem.open_questions) && contMem.open_questions.length > 0) {
+            html += "<div style='margin-bottom:8px;'><strong>Felmerült nyitott kérdések (" + contMem.open_questions.length + "):</strong><ul style='margin:4px 0 0 18px; padding:0;'>";
+            for (var oqi = 0; oqi < contMem.open_questions.length; oqi++) {
+                html += "<li>" + _esc(contMem.open_questions[oqi]) + "</li>";
+            }
+            html += "</ul></div>";
+        }
+        if (Array.isArray(contMem.canon_anchors) && contMem.canon_anchors.length > 0) {
+            html += "<div style='margin-bottom:4px;'><strong>Kánonhorgonyok (világ- és szabálytények):</strong><ul style='margin:4px 0 0 18px; padding:0;'>";
+            for (var cai = 0; cai < contMem.canon_anchors.length; cai++) {
+                html += "<li>" + _esc(contMem.canon_anchors[cai]) + "</li>";
+            }
+            html += "</ul></div>";
+        }
+        html += "</div></details>";
+    }
 
     var journey = (foundWork.checklist && foundWork.checklist.crystal_journey_state && typeof foundWork.checklist.crystal_journey_state === 'object')
         ? foundWork.checklist.crystal_journey_state
@@ -28606,137 +28912,150 @@ function openPapatReportModal(workId) {
     var overrides = (journey.author_overrides && typeof journey.author_overrides === 'object')
         ? journey.author_overrides
         : {};
+    var prodPlan = (foundWork.checklist && foundWork.checklist.crystal_production_plan && typeof foundWork.checklist.crystal_production_plan === 'object')
+        ? foundWork.checklist.crystal_production_plan
+        : null;
+    var hasPostEditPlan = Boolean(prodPlan || report.post_edit_plan_generated === true);
 
-    html += "<div style='margin-top:16px; padding:14px; border:1px solid #8e44ad; border-radius:8px; background:#f8f4fc; color:#222;'>";
-    html += "<h4 style='margin-top:0; color:#5b21b6;'>💎 Krystálykönyv Útja — Papát AI Szerkesztés, Eseménygráf &amp; 3-Szintű Szinkron</h4>";
-
-    // 1. Szerkesztői javaslatok
-    var editorialList = Array.isArray(report.editorial_suggestions) ? report.editorial_suggestions : [];
-    if (editorialList.length > 0) {
-        html += "<div style='margin-bottom:12px;'><strong>✍️ Szerkesztői javaslatok (" + editorialList.length + "):</strong><ul style='margin:6px 0 0 18px; padding:0;'>";
-        for (var ei = 0; ei < editorialList.length; ei++) {
-            var sug = editorialList[ei] || {};
-            var prioColor = (sug.priority === 'magas') ? '#dc2626' : ((sug.priority === 'alacsony') ? '#059669' : '#d97706');
-            html += "<li style='margin-bottom:5px;'><span style='display:inline-block; padding:1px 6px; border-radius:4px; background:" + prioColor + "; color:#fff; font-size:0.78em; margin-right:5px;'>" + _esc(sug.priority || 'közepes') + "</span>";
-            html += "<strong>" + _esc(sug.section || '') + "</strong> (" + _esc(sug.category || 'stílus') + "): " + _esc(sug.issue || '') + " &rarr; <em>" + _esc(sug.suggestion || '') + "</em></li>";
-        }
-        html += "</ul></div>";
-    }
-
-    // 2. Eseménygráf-térkép & Kaland / PNG Tekercs kapcsolók
-    var evGraph = (report.story_event_graph && typeof report.story_event_graph === 'object') ? report.story_event_graph : {};
-    var evNodes = Array.isArray(evGraph.nodes) ? evGraph.nodes : (Array.isArray(journey.locations) ? journey.locations : []);
-    html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #d8b4fe; border-radius:6px;'>";
-    html += "<strong>🗺️ Eseménygráf-térkép</strong> <small style='color:#6b7280;'>(Biom: " + _esc(evGraph.biome_theme || 'tengeri_steampunk') + ")</small>";
-    if (evNodes.length > 0) {
-        html += "<div style='display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0;'>";
-        for (var ni = 0; ni < evNodes.length; ni++) {
-            var nd = evNodes[ni] || {};
-            var ord = nd.order || (ni + 1);
-            var choiceTag = nd.is_choice_point ? " <span title='Választópont'>🎲</span>" : "";
-            html += "<span style='padding:4px 8px; background:#ede9fe; border:1px solid #a78bfa; border-radius:12px; font-size:0.85em;'>" + _esc(ord) + ". " + _esc(nd.name || nd.id || 'Helyszín') + choiceTag + "</span>";
-            if (ni < evNodes.length - 1) html += "<span style='color:#7c3aed; font-weight:bold;'>&rarr;</span>";
+    if (!isFinalized) {
+        html += "<div style='margin-top:16px; padding:12px 14px; border:1px dashed #6366f1; border-radius:8px; background:#eef2ff; color:#1e1b4b; font-size:0.9em;'>";
+        html += "<strong>ℹ️ Külön munkakör a szerkesztés véglegesítése után:</strong><br>";
+        html += "Az eseménygráf / térkép, a 3-szintű szinkronterv és a 3D jelenetpromptok a szövegszerkesztés lezárása után, csakis külön kérésre készíthetők el, hogy a szerkesztés közben még változó szöveghez ne készüljön felesleges munka.";
+        if (foundWork.status === 'Elbírálás alatt' && (foundWork.isPapat || foundWork.isMyWork)) {
+            html += "<div style='margin-top:10px;'><button type='button' class='btn btn-sm' style='background:#5b21b6; color:#fff;' onclick=\"closePapatReportModal(); triggerAgentAnalysis('" + _esc(workId) + "')\">🔄 Teljes mű újraelemzése (Neon)</button></div>";
         }
         html += "</div>";
     } else {
-        html += "<p style='margin:6px 0; font-size:0.85em; color:#6b7280;'>Még nincs kinyert helyszíngráf (az AI elemzés vagy a Térképgenerátor állítja elő).</p>";
-    }
-    var advChecked = journey.wants_playable_adventure ? " checked" : "";
-    var pngChecked = journey.wants_standalone_png_scroll ? " checked" : "";
-    html += "<label style='display:block; margin-top:6px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-playable-adventure'" + advChecked + "> 🎲 Végigjátszható kalandmodult kérek a történet térképére (Játékmester)</label>";
-    html += "<label style='display:block; margin-top:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-png-scroll'" + pngChecked + "> 📜 Külön kereskedhető 30 Kalózkredites kódolt PNG térképtekercset is kérek</label>";
-    html += "</div>";
-
-    // 3. 3-Szintű Szinkron & Szerzői Hangválasztó
-    var voicePlan = (report.voice_sync_plan && typeof report.voice_sync_plan === 'object') ? report.voice_sync_plan : {};
-    var activeVoiceLevel = parseInt(journey.voice_level || voicePlan.recommended_level || 2, 10) || 2;
-    var activeNarratorVoice = overrides.narrator_voice || 'berta';
-    html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #c4b5fd; border-radius:6px;'>";
-    html += "<strong>🎙️ 3-Szintű Szinkron &amp; Szerzői Hangválasztó</strong>";
-    if (voicePlan.rationale) html += "<br><small style='color:#4b5563;'>AI javaslat: " + _esc(voicePlan.rationale) + "</small>";
-    html += "<div style='display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; margin-top:8px;'>";
-    html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Szinkronszint:</label>";
-    html += "<select id='papat-choice-voice-level' style='width:100%; padding:6px; border:1px solid #a78bfa; border-radius:4px;'>";
-    html += "<option value='1'" + (activeVoiceLevel === 1 ? " selected" : "") + ">1. szint — Egyhangos felolvasás (egyetlen mesélő)</option>";
-    html += "<option value='2'" + (activeVoiceLevel === 2 ? " selected" : "") + ">2. szint — Szereplőnkénti hangok (nem/kor/habitus + szerzői módosítás)</option>";
-    html += "<option value='3'" + (activeVoiceLevel === 3 ? " selected" : "") + ">3. szint — Teljes hangjáték (szereplőhangok + zene &amp; SFX)</option>";
-    html += "</select></div>";
-    html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Alapértelmezett Mesélő / Elbeszélő hang:</label>";
-    html += "<select id='papat-choice-narrator-voice' style='width:100%; padding:6px; border:1px solid #a78bfa; border-radius:4px;'>";
-    html += "<option value='berta'" + (activeNarratorVoice === 'berta' ? " selected" : "") + ">Berta (Női meleg mesélői hang)</option>";
-    html += "<option value='imre'" + (activeNarratorVoice === 'imre' ? " selected" : "") + ">Imre (Férfi mély elbeszélői hang)</option>";
-    html += "<option value='omnivoice_custom'" + (activeNarratorVoice === 'omnivoice_custom' ? " selected" : "") + ">OmniVoice / Saját tervezett hang</option>";
-    html += "</select></div></div>";
-
-    var charSheet = Array.isArray(report.character_voice_sheet) && report.character_voice_sheet.length > 0
-        ? report.character_voice_sheet
-        : (Array.isArray(journey.characters) && journey.characters.length > 0 ? journey.characters : [{ id: 'narrator', displayName: 'Mesélő', role: 'NARRATOR', gender: 'female', ageGroup: 'young_adult', temperament: 'nyugodt', voiceMapping: { hu: activeNarratorVoice } }]);
-    var charOverrides = (overrides.character_voice_overrides && typeof overrides.character_voice_overrides === 'object') ? overrides.character_voice_overrides : {};
-    var voiceOptions = [
-        { v: 'berta', l: 'Berta (HU női)' },
-        { v: 'imre', l: 'Imre (HU férfi)' },
-        { v: 'omnivoice_custom', l: 'OmniVoice / Saját hang' },
-        { v: 'bryce', l: 'Bryce (EN)' },
-        { v: 'thorsten', l: 'Thorsten (DE)' },
-        { v: 'davefx', l: 'Davefx (ES)' },
-        { v: 'tom', l: 'Tom (FR)' }
-    ];
-    html += "<div style='margin-top:10px; overflow-x:auto;'><table style='width:100%; border-collapse:collapse; font-size:0.84em;'>";
-    html += "<thead><tr style='background:#ede9fe; text-align:left;'><th style='padding:5px;'>Szereplő</th><th style='padding:5px;'>Szerep / Habitus</th><th style='padding:5px;'>Választott hang</th></tr></thead><tbody>";
-    for (var ci = 0; ci < charSheet.length; ci++) {
-        var ch = charSheet[ci] || {};
-        var chId = String(ch.id || ('char_' + ci));
-        var curVoice = charOverrides[chId] || ch.author_selected_voice || (ch.voiceMapping && ch.voiceMapping.hu) || (ch.gender === 'female' ? 'berta' : 'imre');
-        html += "<tr style='border-top:1px solid #e5e7eb;'><td style='padding:5px;'><strong>" + _esc(ch.displayName || chId) + "</strong></td>";
-        html += "<td style='padding:5px;'>" + _esc(ch.role || 'SUPPORTING') + " &bull; " + _esc(ch.gender || '-') + " / " + _esc(ch.ageGroup || '-') + " &bull; <em>" + _esc(ch.temperament || '') + "</em></td>";
-        html += "<td style='padding:5px;'><select class='papat-char-voice-select' data-char-id='" + _esc(chId) + "' style='padding:4px; border:1px solid #cbd5e1; border-radius:4px;'>";
-        for (var vi = 0; vi < voiceOptions.length; vi++) {
-            var vo = voiceOptions[vi];
-            html += "<option value='" + _esc(vo.v) + "'" + (curVoice === vo.v ? " selected" : "") + ">" + _esc(vo.l) + "</option>";
-        }
-        html += "</select></td></tr>";
-    }
-    html += "</tbody></table></div></div>";
-
-    // 4. 3D Jelenetpromptok & Hiányzó 3D Modellek
-    var scenes3d = Array.isArray(report.scene_3d_prompts) ? report.scene_3d_prompts : [];
-    var missing3d = Array.isArray(report.missing_3d_assets) ? report.missing_3d_assets : [];
-    if (scenes3d.length > 0 || missing3d.length > 0) {
+        html += "<div style='margin-top:16px; padding:14px; border:1px solid #8e44ad; border-radius:8px; background:#f8f4fc; color:#222;'>";
+        html += "<h4 style='margin-top:0; color:#5b21b6;'>💎 Véglegesítés utáni opcionális Krystálykönyv-terv (Csak igény esetén)</h4>";
         html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #c4b5fd; border-radius:6px;'>";
-        html += "<strong>🎬 3D Jelenetpromptok &amp; Hiányzó CC BY 4.0 Modellek</strong>";
-        if (scenes3d.length > 0) {
-            html += "<div style='display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-top:6px;'>";
-            for (var si = 0; si < scenes3d.length; si++) {
-                var sc = scenes3d[si] || {};
-                html += "<div style='padding:7px; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:5px; font-size:0.82em;'>";
-                html += "<strong>" + _esc(sc.title || sc.promptId || 'Jelenet') + "</strong><br>";
-                html += "Helyszín: <code>" + _esc(sc.environment || '') + "</code> | Kamera: <code>" + _esc(sc.camera_shot || '') + "</code><br>";
-                html += "Mozgás: " + _esc(sc.motion || '') + " | Mimika: " + _esc(sc.mimic || '') + "</div>";
+        html += "<p style='margin:0 0 8px 0; font-size:0.88em; color:#374151;'>Válaszd ki, mely produkciós terveket generálja le a Papát AI (Gemini Neon) a véglegesített szövegből:</p>";
+        html += "<label style='display:block; margin-bottom:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-opt-event-graph'> 🗺️ Eseménygráf és térképalap</label>";
+        html += "<label style='display:block; margin-bottom:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-opt-voice-sync'> 🎙️ 3-szintű szinkronterv &amp; szereplőhang-kiosztás</label>";
+        html += "<label style='display:block; margin-bottom:8px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-opt-scene-3d'> 🎬 3D jelenetpromptok &amp; kellékkereső kulcsszavak</label>";
+        html += "<button type='button' class='btn btn-sm' style='background:#4f46e5; color:#fff;' onclick=\"window.triggerPostEditCrystalPlan('" + _esc(workId) + "')\">✨ Kijelölt utómunka-elemek legenerálása (Neon)</button>";
+        html += "</div>";
+
+        if (hasPostEditPlan) {
+            var planSrc = prodPlan || report;
+            var reqMods = (planSrc.requested_modules && typeof planSrc.requested_modules === 'object') ? planSrc.requested_modules : (report.post_edit_requested_modules || {});
+            var evGraph = (planSrc.story_event_graph && typeof planSrc.story_event_graph === 'object') ? planSrc.story_event_graph : {};
+            var evNodes = Array.isArray(evGraph.nodes) ? evGraph.nodes : [];
+            if (reqMods.event_graph || evNodes.length > 0) {
+                html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #d8b4fe; border-radius:6px;'>";
+                html += "<strong>🗺️ Eseménygráf-térkép</strong> <small style='color:#6b7280;'>(Biom: " + _esc(evGraph.biome_theme || 'tengeri_steampunk') + ")</small>";
+                if (evNodes.length > 0) {
+                    html += "<div style='display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0;'>";
+                    for (var ni = 0; ni < evNodes.length; ni++) {
+                        var nd = evNodes[ni] || {};
+                        var ord = nd.order || (ni + 1);
+                        var choiceTag = nd.is_choice_point ? " <span title='Választópont'>🎲</span>" : "";
+                        html += "<span style='padding:4px 8px; background:#ede9fe; border:1px solid #a78bfa; border-radius:12px; font-size:0.85em;'>" + _esc(ord) + ". " + _esc(nd.name || nd.id || 'Helyszín') + choiceTag + "</span>";
+                        if (ni < evNodes.length - 1) html += "<span style='color:#7c3aed; font-weight:bold;'>&rarr;</span>";
+                    }
+                    html += "</div>";
+                }
+                var advChecked = journey.wants_playable_adventure ? " checked" : "";
+                var pngChecked = journey.wants_standalone_png_scroll ? " checked" : "";
+                html += "<label style='display:block; margin-top:6px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-playable-adventure'" + advChecked + "> 🎲 Végigjátszható kalandmodult kérek a történet térképére (Játékmester)</label>";
+                html += "<label style='display:block; margin-top:4px; cursor:pointer; font-size:0.9em;'><input type='checkbox' id='papat-choice-png-scroll'" + pngChecked + "> 📜 Külön kereskedhető 30 Kalózkredites kódolt PNG térképtekercset is kérek</label>";
+                html += "</div>";
             }
+
+            var voicePlan = (planSrc.voice_sync_plan && typeof planSrc.voice_sync_plan === 'object') ? planSrc.voice_sync_plan : null;
+            var charSheet = Array.isArray(planSrc.character_voice_sheet) ? planSrc.character_voice_sheet : [];
+            if (reqMods.voice_sync || voicePlan || charSheet.length > 0) {
+                var vpSafe = voicePlan || {};
+                var activeVoiceLevel = parseInt(journey.voice_level || vpSafe.recommended_level || 2, 10) || 2;
+                var activeNarratorVoice = overrides.narrator_voice || 'berta';
+                html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #c4b5fd; border-radius:6px;'>";
+                html += "<strong>🎙️ 3-Szintű Szinkron &amp; Szerzői Hangválasztó</strong>";
+                if (vpSafe.rationale) html += "<br><small style='color:#4b5563;'>AI javaslat: " + _esc(vpSafe.rationale) + "</small>";
+                html += "<div style='display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; margin-top:8px;'>";
+                html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Szinkronszint:</label>";
+                html += "<select id='papat-choice-voice-level' style='width:100%; padding:6px; border:1px solid #a78bfa; border-radius:4px;'>";
+                html += "<option value='1'" + (activeVoiceLevel === 1 ? " selected" : "") + ">1. szint — Egyhangos felolvasás (egyetlen mesélő)</option>";
+                html += "<option value='2'" + (activeVoiceLevel === 2 ? " selected" : "") + ">2. szint — Szereplőnkénti hangok (nem/kor/habitus + szerzői módosítás)</option>";
+                html += "<option value='3'" + (activeVoiceLevel === 3 ? " selected" : "") + ">3. szint — Teljes hangjáték (szereplőhangok + zene &amp; SFX)</option>";
+                html += "</select></div>";
+                html += "<div><label style='display:block; font-size:0.82em; font-weight:bold;'>Alapértelmezett Mesélő / Elbeszélő hang:</label>";
+                html += "<select id='papat-choice-narrator-voice' style='width:100%; padding:6px; border:1px solid #a78bfa; border-radius:4px;'>";
+                html += "<option value='berta'" + (activeNarratorVoice === 'berta' ? " selected" : "") + ">Berta (Női meleg mesélői hang)</option>";
+                html += "<option value='imre'" + (activeNarratorVoice === 'imre' ? " selected" : "") + ">Imre (Férfi mély elbeszélői hang)</option>";
+                html += "<option value='omnivoice_custom'" + (activeNarratorVoice === 'omnivoice_custom' ? " selected" : "") + ">OmniVoice / Saját tervezett hang</option>";
+                html += "</select></div></div>";
+
+                var effChars = charSheet.length > 0 ? charSheet : [{ id: 'narrator', displayName: 'Mesélő', role: 'NARRATOR', gender: 'female', ageGroup: 'young_adult', temperament: 'nyugodt', voiceMapping: { hu: activeNarratorVoice } }];
+                var charOverrides = (overrides.character_voice_overrides && typeof overrides.character_voice_overrides === 'object') ? overrides.character_voice_overrides : {};
+                var voiceOptions = [
+                    { v: 'berta', l: 'Berta (HU női)' },
+                    { v: 'imre', l: 'Imre (HU férfi)' },
+                    { v: 'omnivoice_custom', l: 'OmniVoice / Saját hang' },
+                    { v: 'bryce', l: 'Bryce (EN)' },
+                    { v: 'thorsten', l: 'Thorsten (DE)' },
+                    { v: 'davefx', l: 'Davefx (ES)' },
+                    { v: 'tom', l: 'Tom (FR)' }
+                ];
+                html += "<div style='margin-top:10px; overflow-x:auto;'><table style='width:100%; border-collapse:collapse; font-size:0.84em;'>";
+                html += "<thead><tr style='background:#ede9fe; text-align:left;'><th style='padding:5px;'>Szereplő</th><th style='padding:5px;'>Szerep / Habitus</th><th style='padding:5px;'>Választott hang</th></tr></thead><tbody>";
+                for (var ci = 0; ci < effChars.length; ci++) {
+                    var ch = effChars[ci] || {};
+                    var chId = String(ch.id || ('char_' + ci));
+                    var curVoice = charOverrides[chId] || ch.author_selected_voice || (ch.voiceMapping && ch.voiceMapping.hu) || (ch.gender === 'female' ? 'berta' : 'imre');
+                    html += "<tr style='border-top:1px solid #e5e7eb;'><td style='padding:5px;'><strong>" + _esc(ch.displayName || chId) + "</strong></td>";
+                    html += "<td style='padding:5px;'>" + _esc(ch.role || 'SUPPORTING') + " &bull; " + _esc(ch.gender || '-') + " / " + _esc(ch.ageGroup || '-') + " &bull; <em>" + _esc(ch.temperament || '') + "</em></td>";
+                    html += "<td style='padding:5px;'><select class='papat-char-voice-select' data-char-id='" + _esc(chId) + "' style='padding:4px; border:1px solid #cbd5e1; border-radius:4px;'>";
+                    for (var vi = 0; vi < voiceOptions.length; vi++) {
+                        var vo = voiceOptions[vi];
+                        html += "<option value='" + _esc(vo.v) + "'" + (curVoice === vo.v ? " selected" : "") + ">" + _esc(vo.l) + "</option>";
+                    }
+                    html += "</select></td></tr>";
+                }
+                html += "</tbody></table></div></div>";
+            }
+
+            var scenes3d = Array.isArray(planSrc.scene_3d_prompts) ? planSrc.scene_3d_prompts : [];
+            var missing3d = Array.isArray(planSrc.missing_3d_assets) ? planSrc.missing_3d_assets : [];
+            if (reqMods.scene_3d || scenes3d.length > 0 || missing3d.length > 0) {
+                html += "<div style='margin-bottom:12px; padding:10px; background:#fff; border:1px solid #c4b5fd; border-radius:6px;'>";
+                html += "<strong>🎬 3D Jelenetpromptok &amp; Hiányzó CC BY 4.0 Modellek</strong>";
+                if (scenes3d.length > 0) {
+                    html += "<div style='display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-top:6px;'>";
+                    for (var si = 0; si < scenes3d.length; si++) {
+                        var sc = scenes3d[si] || {};
+                        html += "<div style='padding:7px; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:5px; font-size:0.82em;'>";
+                        html += "<strong>" + _esc(sc.title || sc.promptId || 'Jelenet') + "</strong><br>";
+                        html += "Helyszín: <code>" + _esc(sc.environment || '') + "</code> | Kamera: <code>" + _esc(sc.camera_shot || '') + "</code><br>";
+                        html += "Mozgás: " + _esc(sc.motion || '') + " | Mimika: " + _esc(sc.mimic || '') + "</div>";
+                    }
+                    html += "</div>";
+                }
+                if (missing3d.length > 0) {
+                    html += "<div style='margin-top:8px; font-size:0.85em;'><strong>Hiányzó 3D kellékek (Meshy + Sketchfab CC BY 4.0):</strong><ul style='margin:4px 0 6px 18px; padding:0;'>";
+                    for (var mi = 0; mi < missing3d.length; mi++) {
+                        var ma = missing3d[mi] || {};
+                        html += "<li>" + _esc(ma.name || '') + " (" + _esc(ma.category || 'prop') + ") — keresőszó: <code>" + _esc(ma.search_query_en || '') + "</code></li>";
+                    }
+                    html += "</ul>";
+                    html += "<button type='button' class='btn' style='background:#0f766e; border:1px solid #14b8a6; color:#fff; padding:6px 10px; font-size:0.85em;' onclick=\"window.open('http://127.0.0.1:5324/', '_blank')\">📦 3D Modell Kereső Stúdió megnyitása (5324)</button></div>";
+                }
+                html += "</div>";
+            }
+        }
+        if (hasPostEditPlan) {
+            // 5. Akciógombok (csak véglegesítés + legenerált opcionális terv esetén)
+            html += "<div style='display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;'>";
+            html += "<button type='button' id='papat-save-crystal-choices-btn' class='btn' style='background:#6d28d9; border:1px solid #ddd6fe; color:#fff;'>💾 Szerzői beállítások mentése</button>";
+            html += "<button type='button' id='papat-open-kryst-studio-btn' class='btn' style='background:#1e1b4b; border:1px solid #c084fc; color:#f3e8ff;'>🎙️💎 Megnyitás a LET.kryst Stúdióban</button>";
             html += "</div>";
         }
-        if (missing3d.length > 0) {
-            html += "<div style='margin-top:8px; font-size:0.85em;'><strong>Hiányzó 3D kellékek (Meshy + Sketchfab CC BY 4.0):</strong><ul style='margin:4px 0 6px 18px; padding:0;'>";
-            for (var mi = 0; mi < missing3d.length; mi++) {
-                var ma = missing3d[mi] || {};
-                html += "<li>" + _esc(ma.name || '') + " (" + _esc(ma.category || 'prop') + ") — keresőszó: <code>" + _esc(ma.search_query_en || '') + "</code></li>";
-            }
-            html += "</ul>";
-            html += "<button type='button' class='btn' style='background:#0f766e; border:1px solid #14b8a6; color:#fff; padding:6px 10px; font-size:0.85em;' onclick=\"window.open('http://127.0.0.1:5324/', '_blank')\">📦 3D Modell Kereső Stúdió megnyitása (5324)</button></div>";
-        }
-// === [#HEX:F.04.372.00] END ===
         html += "</div>";
     }
-// === [#HEX:F.05.11.00] END ===
 
-    // 5. Akciógombok
-    html += "<div style='display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;'>";
-    html += "<button type='button' id='papat-save-crystal-choices-btn' class='btn' style='background:#6d28d9; border:1px solid #ddd6fe; color:#fff;'>💾 Szerzői beállítások mentése</button>";
-    html += "<button type='button' id='papat-open-kryst-studio-btn' class='btn' style='background:#1e1b4b; border:1px solid #c084fc; color:#f3e8ff;'>🎙️💎 Megnyitás a LET.kryst Stúdióban</button>";
-    html += "</div></div>";
+    // (5. Akciógombok a véglegesítés utáni szekcióban renderelődnek)
 
 // === [#HEX:F.04.373.00] START | name: savePapatCrystalChoices | lines: 32 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C9.00]
     window.savePapatCrystalChoices = function (targetWorkId) {
         var voiceLvlEl = document.getElementById('papat-choice-voice-level');
         var narratorEl = document.getElementById('papat-choice-narrator-voice');
@@ -28794,10 +29113,10 @@ function openPapatReportModal(workId) {
     var modal = document.getElementById('papat-report-modal');
     if (modal) modal.style.display = 'flex';
 }
-// === [#HEX:F.04.C8.00] END ===
+// === [#HEX:F.04.C9.00] END ===
 
 // === [#HEX:F.05.12.00] START | name: closePapatReportModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.05.29.00]
+// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.372.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.11.00]
 function closePapatReportModal() {
     var modal = document.getElementById('papat-report-modal');
     if (modal) modal.style.display = 'none';
@@ -29329,7 +29648,7 @@ function removeRole(shipId, roleToClear, specificEmail) {
 // =========================================================================
 
 // === [#HEX:F.05.13.00] START | name: openHarbormasterModal | lines: 117 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.100.00], [#HEX:F.04.101.00], [#HEX:F.04.105.00], [#HEX:F.04.108.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13B.00], [#HEX:F.04.C8.00], [#HEX:F.04.E9.00], [#HEX:F.05.97.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.100.00], [#HEX:F.04.101.00], [#HEX:F.04.105.00], [#HEX:F.04.108.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13B.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.E9.00]
 function openHarbormasterModal() {
     var modal = document.getElementById('harbormaster-modal');
     if (!modal) return;
@@ -33560,7 +33879,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.1A.00] END ===
 
 // === [#HEX:F.04.13C.00] START | name: sendUniversalMessage | lines: 55 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
     window.sendUniversalMessage = function () {
         var input = document.getElementById('universal-chat-input');
         if (!input) return;
@@ -33619,7 +33938,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.13C.00] END ===
 
 // === [#HEX:F.04.13D.00] START | name: addBubbleToUniversal | lines: 59 ===
-// @calls: [#HEX:F.04.13.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13C.00], [#HEX:F.04.13E.00], [#HEX:F.04.C8.00], [#HEX:F.04.CC.00]
+// @calls: [#HEX:F.04.13.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13C.00], [#HEX:F.04.13E.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
     window.addBubbleToUniversal = function (sender, text, type) {
         var chatArea = document.getElementById('universal-chat-area');
         if (!chatArea) return;
@@ -33682,7 +34001,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.13D.00] END ===
 
 // === [#HEX:F.04.13E.00] START | name: handleUniversalResponse | lines: 6 ===
-// @calls: [#HEX:F.04.13D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13C.00], [#HEX:F.04.303.00], [#HEX:F.04.C8.00], [#HEX:F.04.CC.00]
+// @calls: [#HEX:F.04.13D.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13C.00], [#HEX:F.04.303.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
     window.handleUniversalResponse = function (response) {
         if (!response) return;
         var text = typeof response === 'string' ? response : (response.text || response.message || JSON.stringify(response));
@@ -40573,7 +40892,7 @@ function syncKrystIframeHostContext(iframeEl, moduleKey) {
 window.syncKrystIframeHostContext = syncKrystIframeHostContext;
 
 // === [#HEX:F.05.8D.00] START | name: openKrystSyncStudioModal | lines: 18 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.325.00], [#HEX:F.04.374.00], [#HEX:F.04.37A.00], [#HEX:F.04.385.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.325.00], [#HEX:F.04.374.00], [#HEX:F.04.37A.00], [#HEX:F.04.385.00], [#HEX:F.04.C9.00]
 function openKrystSyncStudioModal(extraQuery) {
     var modal = document.getElementById('kryst-sync-studio-modal');
     var iframe = document.getElementById('kryst-sync-studio-iframe');
@@ -41990,7 +42309,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.344.00] END ===
 
 // === [#HEX:F.04.345.00] START | name: compilePrioriBookToKrystBlob | lines: 69 ===
-// @calls: [#HEX:F.02.2A.00], [#HEX:F.04.338.00], [#HEX:F.04.339.00], [#HEX:F.04.E4.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.C8.00], [#HEX:F.04.D0.00]
+// @calls: [#HEX:F.02.2A.00], [#HEX:F.04.338.00], [#HEX:F.04.339.00], [#HEX:F.04.E4.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D0.00]
     async function compilePrioriBookToKrystBlob(bookMeta, chapters, coverDataUrl, bookCode) {
         if (typeof JSZip === 'undefined') throw new Error('JSZip nem érhető el a .kryst exportáláshoz.');
         var zip = new JSZip();
@@ -42063,7 +42382,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // === [#HEX:F.04.345.00] END ===
 
 // === [#HEX:F.04.346.00] START | name: compilePrioriBookToEpubBlob | lines: 117 ===
-// @calls: [#HEX:F.02.2A.00], [#HEX:F.04.338.00], [#HEX:F.04.344.00], [#HEX:F.04.E4.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.C8.00], [#HEX:F.04.D0.00]
+// @calls: [#HEX:F.02.2A.00], [#HEX:F.04.338.00], [#HEX:F.04.344.00], [#HEX:F.04.E4.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.338.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D0.00]
     async function compilePrioriBookToEpubBlob(bookMeta, chapters, coverDataUrl, bookCode) {
         if (typeof JSZip === 'undefined') throw new Error('JSZip nem érhető el az .ePub exportáláshoz.');
         var zip = new JSZip();
@@ -43739,7 +44058,7 @@ function syncKincsekVaultToIframe(iframeEl, snapshot, source) {
 // === [#HEX:F.04.361.00] END ===
 
 // === [#HEX:F.06.70.00] START | name: prefetchKincsekVaultData | lines: 79 ===
-// @calls: [#HEX:B.07.EC.00], [#HEX:F.04.35E.00], [#HEX:F.04.35F.00], [#HEX:F.04.360.00], [#HEX:F.04.361.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.E0.00], [#HEX:F.05.95.00]
+// @calls: [#HEX:B.07.EC.00], [#HEX:F.04.35E.00], [#HEX:F.04.35F.00], [#HEX:F.04.360.00], [#HEX:F.04.361.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.E0.00], [#HEX:F.05.95.00]
 function prefetchKincsekVaultData(forceCloud) {
     var vaultIframe = document.getElementById('kryst-vault-iframe');
     if (!forceCloud) {

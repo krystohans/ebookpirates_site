@@ -3,7 +3,7 @@
 // Version: 20261018_v2
 // ==========================================================================
 
-const CACHE_NAME = 'ebp-cache-v20261201_m358';
+const CACHE_NAME = 'ebp-cache-v20261201_m359';
 
 // Előre gyorstárazandó statikus alapfájlok (Core App Shell)
 const PRECACHE_ASSETS = [

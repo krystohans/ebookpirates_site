@@ -4349,8 +4349,8 @@ function initTaverna3DScene() {
 // === [#HEX:F.02.01.00] END ===
 window.initTaverna3DScene = initTaverna3DScene;
 
-// === [#HEX:F.04.30D.00] START | name: createInteriorCameraController | lines: 204 ===
-// @calls: [#HEX:F.04.160.00], [#HEX:F.04.2D0.00], [#HEX:F.04.2D1.00], [#HEX:F.04.2D3.00], [#HEX:F.04.2D4.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.233.00], [#HEX:F.04.266.00], [#HEX:F.04.281.00], [#HEX:F.04.282.00]
+// === [#HEX:F.04.30D.00] START | name: createInteriorCameraController | lines: 372 ===
+// @calls: [#HEX:F.02.35.00], [#HEX:F.04.160.00], [#HEX:F.04.2D0.00], [#HEX:F.04.2D1.00], [#HEX:F.04.2D3.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.233.00], [#HEX:F.04.266.00], [#HEX:F.04.281.00], [#HEX:F.04.282.00]
 function createInteriorCameraController(config) {
     if (!config || !config.camera || !config.controls) return null;
 
@@ -4369,16 +4369,91 @@ function createInteriorCameraController(config) {
 // === [#HEX:F.04.2CF.00] END ===
     var onMoveCallback = typeof config.onMove === 'function' ? config.onMove : null;
 
+    // Fókuszpontos körbejárás kikapcsolása: FPS szabad saját tengelyes kamera
+    controls.enableRotate = false;
+    controls.enablePan = false;
+    controls.enableZoom = false;
+    controls.enableDamping = false;
+    controls.minDistance = 0.05;
+    controls.maxDistance = 500;
+    controls.minPolarAngle = 0.05;
+    controls.maxPolarAngle = Math.PI - 0.05;
+
+    var domElement = config.domElement || controls.domElement || null;
+    var rotSpeed = typeof config.rotateSpeed === 'number' ? config.rotateSpeed : 1.85;
+    var lookSensitivity = typeof config.lookSensitivity === 'number' ? config.lookSensitivity : 0.0042;
+    var wheelStepScale = typeof config.wheelStepScale === 'number' ? config.wheelStepScale : 0.004;
+    var minPitch = typeof config.minPitch === 'number' ? config.minPitch : -Math.PI * 0.42;
+    var maxPitch = typeof config.maxPitch === 'number' ? config.maxPitch : Math.PI * 0.42;
+    var LOOK_DIST = 1.0;
+
+    var yaw = 0;
+    var pitch = 0;
+    var wasGliding = false;
+    var isLeftMouseDown = false;
+    var dragStarted = false;
+    var activePointerId = null;
+    var downPointerX = 0;
+    var downPointerY = 0;
+    var lastPointerX = 0;
+    var lastPointerY = 0;
+    var pendingDragYaw = 0;
+    var pendingDragPitch = 0;
+    var pendingWheelMove = 0;
+
     var keysPressed = {
         forward: false,
         backward: false,
         left: false,
         right: false,
-        lift: false
+        lift: false,
+        shift: false
     };
 
+    var forwardVec = new THREE.Vector3();
+    var rightVec = new THREE.Vector3();
+    var moveDir = new THREE.Vector3();
+    var moveStep = new THREE.Vector3();
+    var lookDir = new THREE.Vector3();
+    var lastLookDir = new THREE.Vector3();
+    var tempDir = new THREE.Vector3();
+
+// === [#HEX:F.02.35.00] START | name: syncOrientationFromCamera | lines: 9 ===
+// @calls: none | @calledBy: [#HEX:F.04.2D6.00], [#HEX:F.04.30D.00]
+    function syncOrientationFromCamera() {
+        tempDir.copy(controls.target).sub(camera.position);
+        if (tempDir.lengthSq() < 0.00001) {
+            camera.getWorldDirection(tempDir);
+        }
+        tempDir.normalize();
+        pitch = Math.max(minPitch, Math.min(maxPitch, Math.asin(Math.max(-1, Math.min(1, tempDir.y)))));
+        yaw = Math.atan2(-tempDir.x, -tempDir.z);
+    }
+// === [#HEX:F.02.35.00] END ===
+
+// === [#HEX:F.04.3AD.00] START | name: applyLookTarget | lines: 14 ===
+// @calls: none | @calledBy: [#HEX:F.04.2D6.00], [#HEX:F.04.30D.00]
+    function applyLookTarget() {
+        var cosP = Math.cos(pitch);
+        lookDir.set(
+            -Math.sin(yaw) * cosP,
+            Math.sin(pitch),
+            -Math.cos(yaw) * cosP
+        ).normalize();
+        controls.target.set(
+            camera.position.x + lookDir.x * LOOK_DIST,
+            camera.position.y + lookDir.y * LOOK_DIST,
+            camera.position.z + lookDir.z * LOOK_DIST
+        );
+        lastLookDir.copy(lookDir);
+    }
+// === [#HEX:F.04.3AD.00] END ===
+
+    syncOrientationFromCamera();
+    applyLookTarget();
+
 // === [#HEX:F.04.2D0.00] START | name: isInputActive | lines: 8 ===
-// @calls: none | @calledBy: [#HEX:F.04.2D1.00], [#HEX:F.04.30D.00]
+// @calls: none | @calledBy: [#HEX:F.04.2D1.00], [#HEX:F.04.30D.00], [#HEX:F.04.3AE.00], [#HEX:F.04.3B1.00]
     function isInputActive() {
         var el = document.activeElement;
         if (!el) return false;
@@ -4397,9 +4472,15 @@ function createInteriorCameraController(config) {
     }
 // === [#HEX:F.05.5D.00] END ===
 
-// === [#HEX:F.04.2D1.00] START | name: handleKeyDown | lines: 28 ===
+// === [#HEX:F.04.2D1.00] START | name: handleKeyDown | lines: 34 ===
 // @calls: [#HEX:F.04.2D0.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.04.2D7.00], [#HEX:F.04.30D.00]
     function handleKeyDown(e) {
+        if (e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+            keysPressed.shift = true;
+        }
+        if (typeof e.shiftKey === 'boolean') {
+            keysPressed.shift = e.shiftKey;
+        }
         if (isInputActive() || isModalOpen()) return;
 
         var key = e.key;
@@ -4429,9 +4510,15 @@ function createInteriorCameraController(config) {
     }
 // === [#HEX:F.04.2D1.00] END ===
 
-// === [#HEX:F.04.2D3.00] START | name: handleKeyUp | lines: 16 ===
+// === [#HEX:F.04.2D3.00] START | name: handleKeyUp | lines: 22 ===
 // @calls: none | @calledBy: [#HEX:F.04.2D7.00], [#HEX:F.04.30D.00]
     function handleKeyUp(e) {
+        if (e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+            keysPressed.shift = false;
+        }
+        if (typeof e.shiftKey === 'boolean') {
+            keysPressed.shift = e.shiftKey;
+        }
         var key = e.key;
         var code = e.code;
 
@@ -4449,7 +4536,7 @@ function createInteriorCameraController(config) {
     }
 // === [#HEX:F.04.2D3.00] END ===
 
-// === [#HEX:F.04.2D4.00] START | name: handleWindowBlur | lines: 7 ===
+// === [#HEX:F.04.2D4.00] START | name: handleWindowBlur | lines: 14 ===
 // @calls: none | @calledBy: [#HEX:F.04.2D7.00], [#HEX:F.04.30D.00]
     function handleWindowBlur() {
         keysPressed.forward = false;
@@ -4457,62 +4544,156 @@ function createInteriorCameraController(config) {
         keysPressed.left = false;
         keysPressed.right = false;
         keysPressed.lift = false;
+        keysPressed.shift = false;
+        isLeftMouseDown = false;
+        dragStarted = false;
+        activePointerId = null;
+        pendingDragYaw = 0;
+        pendingDragPitch = 0;
+        pendingWheelMove = 0;
     }
 // === [#HEX:F.04.2D4.00] END ===
+
+// === [#HEX:F.04.3AE.00] START | name: handlePointerDown | lines: 8 ===
+// @calls: [#HEX:F.04.2D0.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.04.2D7.00], [#HEX:F.04.30D.00]
+    function handlePointerDown(e) {
+        if (e.button !== 0 || isGlidingFn() || isInputActive() || isModalOpen()) return;
+        isLeftMouseDown = true;
+        dragStarted = false;
+        activePointerId = e.pointerId;
+        downPointerX = lastPointerX = e.clientX;
+        downPointerY = lastPointerY = e.clientY;
+    }
+// === [#HEX:F.04.3AE.00] END ===
+
+// === [#HEX:F.04.3AF.00] START | name: handlePointerMove | lines: 24 ===
+// @calls: none | @calledBy: [#HEX:F.04.2D7.00], [#HEX:F.04.30D.00]
+    function handlePointerMove(e) {
+        if (!isLeftMouseDown || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        if (e.pointerType === 'mouse' && (e.buttons & 1) === 0) {
+            isLeftMouseDown = false;
+            dragStarted = false;
+            activePointerId = null;
+            return;
+        }
+        if (!dragStarted) {
+            if (Math.hypot(e.clientX - downPointerX, e.clientY - downPointerY) >= 3) {
+                dragStarted = true;
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+            } else {
+                return;
+            }
+        }
+        var dx = e.clientX - lastPointerX;
+        var dy = e.clientY - lastPointerY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        pendingDragYaw -= dx * lookSensitivity;
+        pendingDragPitch -= dy * lookSensitivity;
+    }
+// === [#HEX:F.04.3AF.00] END ===
+
+// === [#HEX:F.04.3B0.00] START | name: handlePointerUp | lines: 7 ===
+// @calls: none | @calledBy: [#HEX:F.04.2D7.00], [#HEX:F.04.30D.00]
+    function handlePointerUp(e) {
+        if (activePointerId === null || e.pointerId === activePointerId) {
+            isLeftMouseDown = false;
+            dragStarted = false;
+            activePointerId = null;
+        }
+    }
+// === [#HEX:F.04.3B0.00] END ===
+
+// === [#HEX:F.04.3B1.00] START | name: handleWheel | lines: 6 ===
+// @calls: [#HEX:F.04.2D0.00], [#HEX:F.05.5D.00] | @calledBy: [#HEX:F.04.2D7.00], [#HEX:F.04.30D.00]
+    function handleWheel(e) {
+        if (isGlidingFn() || isInputActive() || isModalOpen()) return;
+        if (e.preventDefault) e.preventDefault();
+        var clampedDelta = Math.max(-120, Math.min(120, -e.deltaY));
+        pendingWheelMove += clampedDelta * wheelStepScale;
+    }
+// === [#HEX:F.04.3B1.00] END ===
 
     window.addEventListener('keydown', handleKeyDown, { passive: false });
     window.addEventListener('keyup', handleKeyUp, { passive: true });
     window.addEventListener('blur', handleWindowBlur);
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp, { passive: true });
+    window.addEventListener('pointercancel', handlePointerUp, { passive: true });
+    if (domElement) {
+        domElement.addEventListener('pointerdown', handlePointerDown, { passive: true });
+        domElement.addEventListener('wheel', handleWheel, { passive: false });
+    }
 
-    var forwardVec = new THREE.Vector3();
-    var rightVec = new THREE.Vector3();
-    var moveDir = new THREE.Vector3();
-    var moveStep = new THREE.Vector3();
-
-// === [#HEX:F.04.2D6.00] START | name: update | lines: 89 ===
-// @calls: none | @calledBy: none
+// === [#HEX:F.04.2D6.00] START | name: update | lines: 111 ===
+// @calls: [#HEX:F.02.35.00], [#HEX:F.04.3AD.00] | @calledBy: none
     function update(delta) {
-        if (isGlidingFn()) return;
-        if (!delta || delta <= 0 || delta > 0.1) delta = 0.016;
-
-        // 1. Horizontális Forgatás (A / Balra nyíl = Balra fordulás, D / Jobbra nyíl = Jobbra fordulás)
-        var rotSpeed = typeof config.rotateSpeed === 'number' ? config.rotateSpeed : 1.85;
-        var rotAngle = 0;
-        if (keysPressed.left) rotAngle += rotSpeed * delta;
-        if (keysPressed.right) rotAngle -= rotSpeed * delta;
-
-        if (rotAngle !== 0) {
-            // A tekintet és célpont elforgatása a kamera pozíciója körül az Y tengely mentén
-            var camOffset = controls.target.clone().sub(camera.position);
-            var prevY = camOffset.y;
-            camOffset.y = 0;
-            if (camOffset.lengthSq() < 0.0001) camOffset.set(0, 0, -1);
-            camOffset.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotAngle);
-            camOffset.y = prevY;
-            controls.target.copy(camera.position).add(camOffset);
+        if (isGlidingFn()) {
+            wasGliding = true;
+            isLeftMouseDown = false;
+            dragStarted = false;
+            activePointerId = null;
+            pendingDragYaw = 0;
+            pendingDragPitch = 0;
+            pendingWheelMove = 0;
+            return;
+        }
+        if (wasGliding) {
+            wasGliding = false;
+            syncOrientationFromCamera();
+            applyLookTarget();
         }
 
-        // 1.2. Horizontális Menetelés Előre / Hátra (W / Felfelé nyíl, S / Lefelé nyíl)
-        var hasMove = keysPressed.forward || keysPressed.backward;
+        tempDir.copy(controls.target).sub(camera.position);
+        if (tempDir.lengthSq() > 0.0001) {
+            tempDir.normalize();
+            if (tempDir.dot(lastLookDir) < 0.999) {
+                syncOrientationFromCamera();
+            }
+        }
+
+        if (!delta || delta <= 0 || delta > 0.1) delta = 0.016;
+
+        // 1. Saját tengely körüli forgatás: bal egérgomb húzás, bal egérgomb + A/D, vagy Shift + A/D
+        var isRotateMode = keysPressed.shift || isLeftMouseDown;
+        var rotAngle = 0;
+        if (isRotateMode) {
+            if (keysPressed.left) rotAngle += rotSpeed * delta;
+            if (keysPressed.right) rotAngle -= rotSpeed * delta;
+        }
+        var totalYawDelta = rotAngle + pendingDragYaw;
+        var totalPitchDelta = pendingDragPitch;
+        pendingDragYaw = 0;
+        pendingDragPitch = 0;
+
+        if (totalYawDelta !== 0 || totalPitchDelta !== 0) {
+            yaw += totalYawDelta;
+            pitch = Math.max(minPitch, Math.min(maxPitch, pitch + totalPitchDelta));
+        }
+
+        // 1.2. Horizontális mozgás: W/S előre-hátra, A/D (nyilak) oldalirányú svenkelés, görgő előre-hátra
+        forwardVec.set(-Math.sin(yaw), 0, -Math.cos(yaw)).normalize();
+        rightVec.set(Math.cos(yaw), 0, -Math.sin(yaw)).normalize();
+
+        moveDir.set(0, 0, 0);
+        if (keysPressed.forward) moveDir.add(forwardVec);
+        if (keysPressed.backward) moveDir.sub(forwardVec);
+        if (!isRotateMode) {
+            if (keysPressed.right) moveDir.add(rightVec);
+            if (keysPressed.left) moveDir.sub(rightVec);
+        }
+
+        var hasMove = moveDir.lengthSq() > 0.0001;
         if (hasMove) {
-            camera.getWorldDirection(forwardVec);
-            forwardVec.y = 0;
-            if (forwardVec.lengthSq() > 0.0001) {
-                forwardVec.normalize();
-            } else {
-                forwardVec.set(0, 0, -1);
-            }
-
-            moveDir.set(0, 0, 0);
-            if (keysPressed.forward) moveDir.add(forwardVec);
-            if (keysPressed.backward) moveDir.sub(forwardVec);
-
-            if (moveDir.lengthSq() > 0.0001) {
-                moveDir.normalize();
-                moveStep.copy(moveDir).multiplyScalar(moveSpeed * delta);
-                camera.position.add(moveStep);
-                controls.target.add(moveStep);
-            }
+            moveDir.normalize();
+            moveStep.copy(moveDir).multiplyScalar(moveSpeed * delta);
+            camera.position.add(moveStep);
+        }
+        if (pendingWheelMove !== 0) {
+            camera.position.addScaledVector(forwardVec, pendingWheelMove);
+            hasMove = true;
+            pendingWheelMove = 0;
         }
 
         // 2. Vertikális mozgás: Automatikus lépcsőkövetés, Space emelés és padlóra süllyedés
@@ -4524,7 +4705,6 @@ function createInteriorCameraController(config) {
                 var liftStep = Math.min(maxHeight - camera.position.y, liftSpeed * delta);
                 if (liftStep > 0) {
                     camera.position.y += liftStep;
-                    controls.target.y += liftStep;
                 }
             }
         } else {
@@ -4533,41 +4713,47 @@ function createInteriorCameraController(config) {
                 var climbStep = Math.min(effectiveMinHeight - camera.position.y, fallSpeed * delta * 1.6);
                 if (climbStep > 0) {
                     camera.position.y += climbStep;
-                    controls.target.y += climbStep;
                 }
             } else if (camera.position.y > effectiveMinHeight) {
                 // Gravitációs süllyedés lefelé lépcsőzéskor vagy Space felengedése után
                 var fallStep = Math.min(camera.position.y - effectiveMinHeight, fallSpeed * delta);
                 if (fallStep > 0) {
                     camera.position.y -= fallStep;
-                    controls.target.y -= fallStep;
                 }
             }
         }
-        // 3. Opcionális doboz határolás
+
+        // 3. Opcionális doboz határolás (kizárólag camera.position X/Z)
         if (bounds) {
             if (typeof bounds.minX === 'number' && typeof bounds.maxX === 'number') {
                 camera.position.x = Math.max(bounds.minX, Math.min(bounds.maxX, camera.position.x));
-                controls.target.x = Math.max(bounds.minX, Math.min(bounds.maxX, controls.target.x));
             }
             if (typeof bounds.minZ === 'number' && typeof bounds.maxZ === 'number') {
                 camera.position.z = Math.max(bounds.minZ, Math.min(bounds.maxZ, camera.position.z));
-                controls.target.z = Math.max(bounds.minZ, Math.min(bounds.maxZ, controls.target.z));
             }
         }
 
-        if (typeof onMoveCallback === 'function' && (hasMove || rotAngle !== 0 || keysPressed.lift || camera.position.y > minHeight)) {
+        applyLookTarget();
+
+        if (typeof onMoveCallback === 'function' && (hasMove || totalYawDelta !== 0 || totalPitchDelta !== 0 || keysPressed.lift || camera.position.y > minHeight)) {
             onMoveCallback();
         }
     }
 // === [#HEX:F.04.2D6.00] END ===
 
-// === [#HEX:F.04.2D7.00] START | name: dispose | lines: 6 ===
-// @calls: [#HEX:F.04.2D1.00], [#HEX:F.04.2D3.00], [#HEX:F.04.2D4.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.02.0F.00], [#HEX:F.04.155.00], [#HEX:F.04.15C.00], [#HEX:F.04.160.00]
+// === [#HEX:F.04.2D7.00] START | name: dispose | lines: 13 ===
+// @calls: [#HEX:F.04.2D1.00], [#HEX:F.04.2D3.00], [#HEX:F.04.2D4.00], [#HEX:F.04.3AE.00], [#HEX:F.04.3AF.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.02.0F.00], [#HEX:F.04.155.00], [#HEX:F.04.15C.00], [#HEX:F.04.160.00]
     function dispose() {
         window.removeEventListener('keydown', handleKeyDown);
         window.removeEventListener('keyup', handleKeyUp);
         window.removeEventListener('blur', handleWindowBlur);
+        window.removeEventListener('pointermove', handlePointerMove);
+        window.removeEventListener('pointerup', handlePointerUp);
+        window.removeEventListener('pointercancel', handlePointerUp);
+        if (domElement) {
+            domElement.removeEventListener('pointerdown', handlePointerDown);
+            domElement.removeEventListener('wheel', handleWheel);
+        }
         handleWindowBlur();
     }
 // === [#HEX:F.04.2D7.00] END ===
@@ -8855,7 +9041,7 @@ function closeAllSzentelyModals() {
 }
 // === [#HEX:F.05.43.00] END ===
 
-// === [#HEX:F.04.374.00] START | name: _sanctuaryEsc | lines: 4907 ===
+// === [#HEX:F.04.374.00] START | name: _sanctuaryEsc | lines: 4887 ===
 // @calls: [#HEX:B.01.03.00], [#HEX:B.02.11.00], [#HEX:B.05.3E.00], [#HEX:B.05.3F.00], [#HEX:B.05.40.00] | @calledBy: [#HEX:F.04.375.00], [#HEX:F.04.376.00], [#HEX:F.04.377.00]
 function _sanctuaryEsc(val) {
     return String(val === undefined || val === null ? '' : val)
@@ -9331,7 +9517,7 @@ window.initKonyvszentely3DScene = initKonyvszentely3DScene;
 // ONLY pop-up speech bubbles on hover (no permanent 3D sprites),
 // keeping the monumental gate arch exit at Z = 7.8
 
-// === [#HEX:F.04.233.00] START | name: runKonyvszentely3DModule | lines: 1045 ===
+// === [#HEX:F.04.233.00] START | name: runKonyvszentely3DModule | lines: 1033 ===
 // @calls: [#HEX:F.01.1D.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.17.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.12.00], [#HEX:F.04.374.00]
 function runKonyvszentely3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('konyvszentely-webgl-canvas-container');
@@ -9443,30 +9629,17 @@ function runKonyvszentely3DModule(THREE, OrbitControls, GLTFLoader) {
 
     var hullRaycaster = new THREE.Raycaster();
 
-// === [#HEX:F.02.15.00] START | name: updateCameraSphereCollision | lines: 50 ===
+// === [#HEX:F.02.15.00] START | name: updateCameraSphereCollision | lines: 38 ===
 // @calls: none | @calledBy: none
     function updateCameraSphereCollision() {
         if (!innerColliderMesh) return;
+        var lookDelta = controls.target.clone().sub(camera.position);
 
-        // 1. Célpont (target) pásztázás (pan) elleni védelme: a fókuszpont nem tud kimenni a falakon túlra
-        var t = controls.target;
-        t.y = Math.max(0.5, Math.min(4.2, t.y));
-        t.z = Math.max(-13.0, Math.min(6.5, t.z));
-        if (t.z < -9.0) {
-            t.x = Math.max(-6.2, Math.min(6.2, t.x));
-        } else if (t.z <= 3.0) {
-            t.x = Math.max(-10.2, Math.min(10.2, t.x));
-        } else if (t.z <= 6.0) {
-            t.x = Math.max(-7.8, Math.min(7.8, t.x));
-        } else {
-            t.x = Math.max(-2.6, Math.min(2.6, t.x));
-        }
-
-        // 2. A gömb primitív felveszi a kamera pozícióját a pásztázás / zoom / forgatás után
+        // 2. A gömb primitív felveszi a kamera pozícióját a mozgás / forgatás után
         cameraColliderSphere.position.copy(camera.position);
 
         // 3. Ütköztetés a 736 durva síkkal fedett belső felülettel (0.03 ms sebesség!)
-        var rayOrigin = controls.target.clone();
+        var rayOrigin = defaultLookAt.clone();
         var toSphere = cameraColliderSphere.position.clone().sub(rayOrigin);
         var desiredDist = toSphere.length();
 
@@ -9494,6 +9667,7 @@ function runKonyvszentely3DModule(THREE, OrbitControls, GLTFLoader) {
 
         // 5. A kamera a gömb primitív közepében marad, abból nem tud kimozdulni!
         camera.position.copy(cameraColliderSphere.position);
+        controls.target.copy(camera.position).add(lookDelta);
     }
 // === [#HEX:F.02.15.00] END ===
 
@@ -10746,7 +10920,7 @@ function initHajomuhely3DScene() {
 // === [#HEX:F.02.21.00] END ===
 window.initHajomuhely3DScene = initHajomuhely3DScene;
 
-// === [#HEX:F.04.266.00] START | name: runHajomuhely3DModule | lines: 1052 ===
+// === [#HEX:F.04.266.00] START | name: runHajomuhely3DModule | lines: 1048 ===
 // @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.17.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.21.00], [#HEX:F.04.374.00]
 function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('hajomuhely-webgl-canvas-container');
@@ -10861,22 +11035,17 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
     var hullRaycaster = new THREE.Raycaster();
     var isExitPromptOpen = false;
 
-// === [#HEX:F.02.17.00] START | name: updateCameraSphereCollision | lines: 46 ===
+// === [#HEX:F.02.17.00] START | name: updateCameraSphereCollision | lines: 42 ===
 // @calls: [#HEX:F.04.2EC.00], [#HEX:F.05.59.00] | @calledBy: [#HEX:F.02.14.00], [#HEX:F.04.233.00], [#HEX:F.04.24A.00], [#HEX:F.04.260.00], [#HEX:F.04.266.00]
     function updateCameraSphereCollision() {
         if (!innerColliderMesh) return;
-
-        // 1. Célpont pásztázás határai (fókusz a műhely magterében marad)
-        var t = controls.target;
-        t.x = Math.max(-2.8, Math.min(2.8, t.x));
-        t.y = Math.max(0.7, Math.min(2.6, t.y));
-        t.z = Math.max(-3.0, Math.min(2.5, t.z));
+        var lookDelta = controls.target.clone().sub(camera.position);
 
         // 2. Gömb felveszi a kamera pozícióját
         cameraColliderSphere.position.copy(camera.position);
 
         // 3. Ütköztetés a nyitott homlokzatú hull hálóval (0.02 ms)
-        var rayOrigin = controls.target.clone();
+        var rayOrigin = defaultLookAt.clone();
         var toSphere = cameraColliderSphere.position.clone().sub(rayOrigin);
         var desiredDist = toSphere.length();
 
@@ -10902,6 +11071,7 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
 
         // 5. A kamera a gömb középpontjában marad
         camera.position.copy(cameraColliderSphere.position);
+        controls.target.copy(camera.position).add(lookDelta);
 
         // 6. KILÉPÉS DETEKTÁLÁSA: Ha a kamera túlságosan eltávolodott vagy kikerült a műhely fókuszából (Z >= 9.6)
         if (sp.z >= 9.6 && !isExitPromptOpen && !isGliding) {
@@ -12030,7 +12200,7 @@ function initPiac3DScene() {
 // === [#HEX:F.04.280.00] END ===
 window.initPiac3DScene = initPiac3DScene;
 
-// === [#HEX:F.04.281.00] START | name: runPiac3DModule | lines: 734 ===
+// === [#HEX:F.04.281.00] START | name: runPiac3DModule | lines: 730 ===
 // @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.13.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.280.00], [#HEX:F.04.374.00]
 function runPiac3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('piac-webgl-canvas-container');
@@ -12133,22 +12303,17 @@ function runPiac3DModule(THREE, OrbitControls, GLTFLoader) {
     var hullRaycaster = new THREE.Raycaster();
     var isExitPromptOpen = false;
 
-// === [#HEX:F.02.13.00] START | name: updatePiacCameraCollision | lines: 46 ===
+// === [#HEX:F.02.13.00] START | name: updatePiacCameraCollision | lines: 42 ===
 // @calls: [#HEX:F.04.2EC.00], [#HEX:F.05.61.00] | @calledBy: [#HEX:F.04.281.00], [#HEX:F.04.374.00]
     function updatePiacCameraCollision() {
         if (!innerColliderMesh) return;
-
-        // 1. Célpont pásztázás határai
-        var t = controls.target;
-        t.x = Math.max(-3.5, Math.min(3.5, t.x));
-        t.y = Math.max(0.6, Math.min(2.8, t.y));
-        t.z = Math.max(-4.0, Math.min(3.2, t.z));
+        var lookDelta = controls.target.clone().sub(camera.position);
 
         // 2. Gömb felveszi a kamera pozícióját
         cameraColliderSphere.position.copy(camera.position);
 
         // 3. Ütköztetés a hull hálóval
-        var rayOrigin = controls.target.clone();
+        var rayOrigin = defaultLookAt.clone();
         var toSphere = cameraColliderSphere.position.clone().sub(rayOrigin);
         var desiredDist = toSphere.length();
 
@@ -12174,6 +12339,7 @@ function runPiac3DModule(THREE, OrbitControls, GLTFLoader) {
 
         // 5. A kamera a gömb középpontjában marad
         camera.position.copy(cameraColliderSphere.position);
+        controls.target.copy(camera.position).add(lookDelta);
 
         // 6. KILÉPÉS DETEKTÁLÁSA: Ha a kamera túlságosan eltávolodott dél felé a Piactér irányában (Z >= 9.2)
         if (sp.z >= 9.2 && !isExitPromptOpen && !isGliding) {
@@ -14532,7 +14698,7 @@ function initBank3DScene() {
 // === [#HEX:F.02.1B.00] END ===
 window.initBank3DScene = initBank3DScene;
 
-// === [#HEX:F.04.295.00] START | name: runBank3DModule | lines: 1364 ===
+// === [#HEX:F.04.295.00] START | name: runBank3DModule | lines: 1360 ===
 // @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.1C.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.1B.00]
 function runBank3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('bank-webgl-canvas-container');
@@ -15039,22 +15205,17 @@ function runBank3DModule(THREE, OrbitControls, GLTFLoader) {
     var hullRaycaster = new THREE.Raycaster();
     var isExitPromptOpen = false;
 
-// === [#HEX:F.02.1C.00] START | name: updateBankCameraCollision | lines: 46 ===
+// === [#HEX:F.02.1C.00] START | name: updateBankCameraCollision | lines: 42 ===
 // @calls: [#HEX:F.04.2EC.00], [#HEX:F.05.65.00] | @calledBy: [#HEX:F.04.295.00]
     function updateBankCameraCollision() {
         if (!innerColliderMesh) return;
-
-        // Célpont határai (a nyitott belső teremben marad, nem léphet a fal mögé)
-        var t = controls.target;
-        t.x = Math.max(-3.2, Math.min(3.2, t.x));
-        t.y = Math.max(0.6, Math.min(2.8, t.y));
-        t.z = Math.max(-2.8, Math.min(1.8, t.z));
+        var lookDelta = controls.target.clone().sub(camera.position);
 
         // Gömb követi a kamerát
         cameraColliderSphere.position.copy(camera.position);
 
-        // Sugárkövetés a célpontból a gömb felé
-        var rayOrigin = controls.target.clone();
+        // Sugárkövetés a terem középpontjából a gömb felé
+        var rayOrigin = defaultLookAt.clone();
         var toSphere = cameraColliderSphere.position.clone().sub(rayOrigin);
         var desiredDist = toSphere.length();
 
@@ -15080,6 +15241,7 @@ function runBank3DModule(THREE, OrbitControls, GLTFLoader) {
         sp.z = Math.max(-3.55, Math.min(5.5, sp.z));
 
         camera.position.copy(cameraColliderSphere.position);
+        controls.target.copy(camera.position).add(lookDelta);
 
         // KILÉPÉS DETEKTÁLÁSA: Ha a kamera túlságosan távolodik a déli kijárat felé (Z >= 4.8)
         if (sp.z >= 4.8 && !isExitPromptOpen && !isGliding) {
@@ -16509,7 +16671,7 @@ function initMasolatok3DScene() {
 // === [#HEX:F.04.296.00] END ===
 window.initMasolatok3DScene = initMasolatok3DScene;
 
-// === [#HEX:F.04.282.00] START | name: runMasolatok3DModule | lines: 1071 ===
+// === [#HEX:F.04.282.00] START | name: runMasolatok3DModule | lines: 1067 ===
 // @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.1D.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.04.296.00]
 function runMasolatok3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('masolatok-webgl-canvas-container');
@@ -16890,22 +17052,17 @@ function runMasolatok3DModule(THREE, OrbitControls, GLTFLoader) {
     var hullRaycaster = new THREE.Raycaster();
     var isExitPromptOpen = false;
 
-// === [#HEX:F.02.1D.00] START | name: updateMasolatokCameraCollision | lines: 41 ===
+// === [#HEX:F.02.1D.00] START | name: updateMasolatokCameraCollision | lines: 37 ===
 // @calls: none | @calledBy: [#HEX:F.04.282.00]
     function updateMasolatokCameraCollision() {
         if (!innerColliderMesh) return;
-
-        // Célpont pásztázás határai (nem léphet a fal mögé sehol sem)
-        var t = controls.target;
-        t.x = Math.max(-2.8, Math.min(2.8, t.x));
-        t.y = Math.max(0.5, Math.min(2.2, t.y));
-        t.z = Math.max(-2.6, Math.min(1.2, t.z));
+        var lookDelta = controls.target.clone().sub(camera.position);
 
         // Gömb követi a kamerát
         cameraColliderSphere.position.copy(camera.position);
 
-        // Sugárkövetés a célpontból a gömb felé
-        var rayOrigin = controls.target.clone();
+        // Sugárkövetés a terem középpontjából a gömb felé
+        var rayOrigin = new THREE.Vector3(0, 1.4, -0.8);
         var toSphere = cameraColliderSphere.position.clone().sub(rayOrigin);
         var desiredDist = toSphere.length();
 
@@ -16931,6 +17088,7 @@ function runMasolatok3DModule(THREE, OrbitControls, GLTFLoader) {
         sp.z = Math.max(-3.35, Math.min(1.95, sp.z));
 
         camera.position.copy(cameraColliderSphere.position);
+        controls.target.copy(camera.position).add(lookDelta);
         // Automatikus hátrálásos kilépés törölve: a felhasználó kizárólag kattintásra léphet ki!
     }
 // === [#HEX:F.02.1D.00] END ===
@@ -17904,7 +18062,7 @@ function initTekercsmester3DScene() {
 // === [#HEX:F.02.24.00] END ===
 window.initTekercsmester3DScene = initTekercsmester3DScene;
 
-// === [#HEX:F.04.2B6.00] START | name: runTekercsmester3DModule | lines: 1040 ===
+// === [#HEX:F.04.2B6.00] START | name: runTekercsmester3DModule | lines: 1036 ===
 // @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.25.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.24.00]
 function runTekercsmester3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('tekercsmester-webgl-canvas-container');
@@ -18285,22 +18443,17 @@ function runTekercsmester3DModule(THREE, OrbitControls, GLTFLoader) {
     var hullRaycaster = new THREE.Raycaster();
     var isExitPromptOpen = false;
 
-// === [#HEX:F.02.25.00] START | name: updateTekercsmesterCameraCollision | lines: 40 ===
+// === [#HEX:F.02.25.00] START | name: updateTekercsmesterCameraCollision | lines: 36 ===
 // @calls: none | @calledBy: [#HEX:F.04.2B6.00]
     function updateTekercsmesterCameraCollision() {
         if (!innerColliderMesh) return;
-
-        // Célpont pásztázás határai (nem léphet a fal mögé sehol sem)
-        var t = controls.target;
-        t.x = Math.max(-2.8, Math.min(2.8, t.x));
-        t.y = Math.max(0.5, Math.min(2.2, t.y));
-        t.z = Math.max(-2.6, Math.min(1.2, t.z));
+        var lookDelta = controls.target.clone().sub(camera.position);
 
         // Gömb követi a kamerát
         cameraColliderSphere.position.copy(camera.position);
 
-        // Sugárkövetés a célpontból a gömb felé
-        var rayOrigin = controls.target.clone();
+        // Sugárkövetés a terem középpontjából a gömb felé
+        var rayOrigin = new THREE.Vector3(0, 1.4, -0.8);
         var toSphere = cameraColliderSphere.position.clone().sub(rayOrigin);
         var desiredDist = toSphere.length();
 
@@ -18326,6 +18479,7 @@ function runTekercsmester3DModule(THREE, OrbitControls, GLTFLoader) {
         sp.z = Math.max(-3.35, Math.min(1.95, sp.z));
 
         camera.position.copy(cameraColliderSphere.position);
+        controls.target.copy(camera.position).add(lookDelta);
     }
 // === [#HEX:F.02.25.00] END ===
 
@@ -20522,7 +20676,7 @@ function runFelhokolostor3DModule(THREE, OrbitControls, GLTFLoader) {
     scene.add(cameraColliderSphere);
 
 // === [#HEX:F.04.2DA.00] START | name: clampTargetToInterior | lines: 9 ===
-// @calls: none | @calledBy: [#HEX:F.02.2D.00], [#HEX:F.04.308.00]
+// @calls: none | @calledBy: [#HEX:F.04.308.00]
     function clampTargetToInterior(target) {
         target.y = Math.max(0.5, Math.min(10.5, target.y));
         target.z = Math.max(-155.0, Math.min(30.5, target.z));
@@ -20560,10 +20714,10 @@ function runFelhokolostor3DModule(THREE, OrbitControls, GLTFLoader) {
     ];
 
 // === [#HEX:F.02.2D.00] START | name: resolveCameraCollisions | lines: 27 ===
-// @calls: [#HEX:F.02.2C.00], [#HEX:F.04.2DA.00] | @calledBy: [#HEX:F.04.2E4.00], [#HEX:F.04.308.00]
+// @calls: [#HEX:F.02.2C.00] | @calledBy: [#HEX:F.04.2E4.00], [#HEX:F.04.308.00]
     function resolveCameraCollisions() {
+        var lookDelta = controls.target.clone().sub(camera.position);
         clampCameraToInterior(camera.position);
-        clampTargetToInterior(controls.target);
 
         if (felhokolostorWallColliders && felhokolostorWallColliders.length > 0) {
             var camPos = camera.position;
@@ -20581,11 +20735,11 @@ function runFelhokolostor3DModule(THREE, OrbitControls, GLTFLoader) {
                         var hit = hits[0];
                         var pushDist = pushRadius - hit.distance;
                         camPos.addScaledVector(collisionDirs[i], -pushDist);
-                        controls.target.addScaledVector(collisionDirs[i], -pushDist);
                     }
                 }
             }
         }
+        controls.target.copy(camera.position).add(lookDelta);
         cameraColliderSphere.position.copy(camera.position);
     }
 // === [#HEX:F.02.2D.00] END ===

@@ -3672,7 +3672,7 @@ function showSystemModal(title, message, iconClass, buttons) {
 
 // 2. HELYETTESÍTŐ: alert() helyett -> uiAlert()
 // === [#HEX:F.04.1EE.00] START | name: uiAlert | lines: 8 ===
-// @calls: [#HEX:F.05.01.00] | @calledBy: [#HEX:F.01.08.00], [#HEX:F.02.0F.00], [#HEX:F.03.01.00], [#HEX:F.04.112.00], [#HEX:F.04.121.00]
+// @calls: [#HEX:F.05.01.00] | @calledBy: [#HEX:F.01.08.00], [#HEX:F.01.2D.00], [#HEX:F.02.0F.00], [#HEX:F.03.01.00], [#HEX:F.04.112.00]
 function uiAlert(message, title = t('modal_notice_title')) {
     showSystemModal(
         title,
@@ -19257,7 +19257,7 @@ function mountAnonymus3DPortrait() {
 }
 // === [#HEX:F.04.393.00] END ===
 
-// === [#HEX:F.04.396.00] START | name: openMonasteryIntakeWithDraft | lines: 70 ===
+// === [#HEX:F.04.396.00] START | name: openMonasteryIntakeWithDraft | lines: 103 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.30A.00], [#HEX:F.04.390.00], [#HEX:F.04.392.00] | @calledBy: [#HEX:B.01.07.00], [#HEX:B.01.26.00], [#HEX:B.04.0B.00]
 window.openMonasteryIntakeWithDraft = function (draft) {
     cleanupAnonymus3DPreview();
@@ -19281,8 +19281,8 @@ window.openMonasteryIntakeWithDraft = function (draft) {
         if (typeof toggleUploadType === 'function') toggleUploadType();
     }
 
-// === [#HEX:F.04.397.00] START | name: applyDraftValues | lines: 41 ===
-// @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.39B.00] | @calledBy: [#HEX:F.04.396.00]
+// === [#HEX:F.04.397.00] START | name: applyDraftValues | lines: 74 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.39B.00], [#HEX:F.04.3A9.00] | @calledBy: [#HEX:F.04.396.00]
     var applyDraftValues = function () {
         if (!draft || typeof draft !== 'object') return;
 // === [#HEX:F.04.398.00] START | name: setVal | lines: 4 ===
@@ -19292,6 +19292,39 @@ window.openMonasteryIntakeWithDraft = function (draft) {
             if (el && val !== undefined && val !== null) el.value = val;
         };
 // === [#HEX:F.04.398.00] END ===
+        if (typeof window._syncMonasteryWorldDropdown === 'function') {
+            window._syncMonasteryWorldDropdown();
+        }
+        var wHier = (draft.worldHierarchy && typeof draft.worldHierarchy === 'object') ? draft.worldHierarchy : null;
+        var wSelectEl = document.getElementById('monk-upload-world-scope');
+        var wNewInputEl = document.getElementById('monk-upload-world-new-name');
+        if (wSelectEl) {
+            if (wHier && wHier.mode === 'new' && wHier.worldScopeLabel) {
+                wSelectEl.value = 'NEW_WORLD';
+                if (wNewInputEl) { wNewInputEl.style.display = 'block'; wNewInputEl.value = wHier.worldScopeLabel; }
+            } else if (wHier && wHier.worldSlug && wHier.mode !== 'standalone') {
+                var expectedOptVal = 'WORLD:' + wHier.worldSlug + '|' + (wHier.worldScopeLabel || wHier.worldSlug);
+                var hasOpt = false;
+                for (var oi = 0; oi < wSelectEl.options.length; oi++) {
+                    if (wSelectEl.options[oi].value === expectedOptVal || wSelectEl.options[oi].value.indexOf('WORLD:' + wHier.worldSlug + '|') === 0) {
+                        expectedOptVal = wSelectEl.options[oi].value;
+                        hasOpt = true;
+                        break;
+                    }
+                }
+                if (!hasOpt) {
+                    var newOpt = document.createElement('option');
+                    newOpt.value = expectedOptVal;
+                    newOpt.textContent = '🌐 ' + (wHier.worldScopeLabel || wHier.worldSlug);
+                    wSelectEl.appendChild(newOpt);
+                }
+                wSelectEl.value = expectedOptVal;
+                if (wNewInputEl) { wNewInputEl.style.display = 'none'; wNewInputEl.value = ''; }
+            } else {
+                wSelectEl.value = '';
+                if (wNewInputEl) { wNewInputEl.style.display = 'none'; wNewInputEl.value = ''; }
+            }
+        }
         setVal('monk-upload-title', draft.title || '');
         if (typeof window.bindCascadingGenreSelects === 'function') {
             window.bindCascadingGenreSelects('monk-upload-main-genre', 'monk-upload-genre', 'monk-upload-genre-hex-badge', draft.productType || '', draft.mainGenre || '');
@@ -21496,7 +21529,7 @@ function getRoleCheckboxesHtml(checkedRolesArray, idPrefix) {
 }
 // === [#HEX:F.04.84.00] END ===
 
-// === [#HEX:F.04.85.00] START | name: submitMonasteryWork | lines: 185 ===
+// === [#HEX:F.04.85.00] START | name: submitMonasteryWork | lines: 215 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:B.07.46.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.342.00] | @calledBy: none
 async function submitMonasteryWork() {
     var title = document.getElementById('monk-upload-title').value;
@@ -21548,6 +21581,34 @@ async function submitMonasteryWork() {
             return;
         }
 
+        var worldSelectEl = document.getElementById('monk-upload-world-scope');
+        var worldNewEl = document.getElementById('monk-upload-world-new-name');
+        var rawWorldSel = worldSelectEl ? String(worldSelectEl.value || '').trim() : '';
+        var worldHierarchyMeta = { mode: 'standalone', scope_type: 'standalone', worldSlug: '', worldScopeKey: '', worldScopeLabel: '' };
+// === [#HEX:F.04.3A8.00] START | name: _slugWFront | lines: 4 ===
+// @calls: none | @calledBy: [#HEX:F.04.85.00]
+        var _slugWFront = function (txt) {
+            var s = String(txt || '').toLowerCase().replace(/[áàâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[íìîï]/g, 'i').replace(/[óöőòô]/g, 'o').replace(/[úüűùû]/g, 'u').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+            return (s.indexOf('abrigo') !== -1) ? 'abrigo' : s;
+        };
+// === [#HEX:F.04.3A8.00] END ===
+        if (rawWorldSel === 'NEW_WORLD') {
+            var newWorldNameVal = worldNewEl ? String(worldNewEl.value || '').trim() : '';
+            if (!newWorldNameVal) {
+                uiAlert('Kérlek, add meg az új világ vagy sorozat nevét (vagy válassz meglévő/önálló besorolást)!');
+                return;
+            }
+            var nSlug = _slugWFront(newWorldNameVal) || ('vilag_' + Date.now());
+            worldHierarchyMeta = { mode: 'new', scope_type: 'world', worldSlug: nSlug, worldScopeKey: 'world:' + nSlug, worldScopeLabel: newWorldNameVal };
+        } else if (rawWorldSel.indexOf('WORLD:') === 0) {
+            var wParts = rawWorldSel.substring(6).split('|');
+            var eSlug = _slugWFront(wParts[0] || wParts[1] || '');
+            var eLabel = String(wParts[1] || wParts[0] || '').trim();
+            if (eSlug) {
+                worldHierarchyMeta = { mode: 'existing', scope_type: 'world', worldSlug: eSlug, worldScopeKey: 'world:' + eSlug, worldScopeLabel: eLabel || eSlug };
+            }
+        }
+
         intakeMeta = {
             mainGenre: inMainGenre,
             productType: inGenre,
@@ -21562,11 +21623,12 @@ async function submitMonasteryWork() {
                 { question: q3, answer: a3 }
             ],
             acceptance: true,
+            worldHierarchy: worldHierarchyMeta,
             sourceOrigin: window._monkIntakeSourceOrigin || '2d_detailed'
         };
     }
 
-// === [#HEX:F.06.26.00] START | name: requestPin | lines: 116 ===
+// === [#HEX:F.06.26.00] START | name: requestPin | lines: 120 ===
 // @calls: [#HEX:B.07.46.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.342.00], [#HEX:F.04.343.00] | @calledBy: none
     requestPin(async function (pinCode) {
         document.getElementById('loading-overlay').style.display = 'flex';
@@ -21668,6 +21730,10 @@ async function submitMonasteryWork() {
                             });
                             var accReset = document.getElementById('monk-upload-acceptance');
                             if (accReset) accReset.checked = false;
+                            var wsReset = document.getElementById('monk-upload-world-scope');
+                            if (wsReset) wsReset.value = '';
+                            var wnReset = document.getElementById('monk-upload-world-new-name');
+                            if (wnReset) { wnReset.value = ''; wnReset.style.display = 'none'; }
                             window._monkIntakeSourceOrigin = '2d_detailed';
                         }
                         refreshMonasteryWork();
@@ -21711,8 +21777,8 @@ function setupAgentPolling(hasPending) {
 }
 // === [#HEX:F.04.87.00] END ===
 
-// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 485 ===
-// @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:B.07.47.00], [#HEX:B.07.CE.00], [#HEX:F.04.221.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.221.00], [#HEX:F.04.307.00], [#HEX:F.04.30A.00], [#HEX:F.04.327.00]
+// === [#HEX:F.04.88.00] START | name: refreshMonasteryWork | lines: 575 ===
+// @calls: [#HEX:A.06.10.08], [#HEX:B.07.13.00], [#HEX:B.07.47.00], [#HEX:B.07.CE.00], [#HEX:F.01.2D.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.221.00], [#HEX:F.04.307.00], [#HEX:F.04.30A.00], [#HEX:F.04.327.00]
 function refreshMonasteryWork(silent) {
     var container = document.getElementById('monastery-work-list');
     if (!silent) {
@@ -22064,6 +22130,42 @@ function refreshMonasteryWork(silent) {
             window.currentMonasteryWorks = worksList;
             window.currentMonasteryTrashItems = trashList;
             window.availableHierarchyScopes = Array.isArray(res.availableHierarchyScopes) ? res.availableHierarchyScopes : [];
+            window.availableCollectionPools = Array.isArray(res.availableCollectionPools) ? res.availableCollectionPools : [];
+            if (typeof window._syncMonasteryWorldDropdown !== 'function') {
+// === [#HEX:F.04.3A9.00] START | name: _syncMonasteryWorldDropdown | lines: 29 ===
+// @calls: [#HEX:F.04.89.00] | @calledBy: [#HEX:F.04.396.00], [#HEX:F.04.397.00], [#HEX:F.04.88.00]
+                window._syncMonasteryWorldDropdown = function () {
+                    var selEl = document.getElementById('monk-upload-world-scope');
+                    var newInEl = document.getElementById('monk-upload-world-new-name');
+                    if (!selEl) return;
+                    if (!selEl.dataset.worldBound) {
+                        selEl.dataset.worldBound = '1';
+                        selEl.addEventListener('change', function () {
+                            if (newInEl) newInEl.style.display = (selEl.value === 'NEW_WORLD') ? 'block' : 'none';
+                        });
+                    }
+                    var prevVal = selEl.value || '';
+                    var scopes = Array.isArray(window.availableHierarchyScopes) ? window.availableHierarchyScopes : [];
+                    var seenKeys = { 'world:abrigo': true };
+                    var htmlOpts = '<option value="">Önálló mű (nincs meglévő világ / sorozat)</option>' +
+                        '<option value="WORLD:abrigo|Abrigó Kánon Világ">🌍 Abrigó Kánon Világ (fő univerzum)</option>' +
+                        '<option value="NEW_WORLD">✨ Új világ / sorozat létrehozása...</option>';
+                    for (var si = 0; si < scopes.length; si++) {
+                        var sc = scopes[si] || {};
+                        var sk = String(sc.scope_key || '');
+                        var slLabel = String(sc.scope_label || sk || '').trim();
+                        if (!sk || !slLabel || seenKeys[sk]) continue;
+                        if (String(sc.scope_type || '') !== 'world' && sk.indexOf('world:') !== 0) continue;
+                        seenKeys[sk] = true;
+                        var slugVal = sk.replace(/^world:/, '');
+                        htmlOpts += '<option value="WORLD:' + escapeHtml(slugVal) + '|' + escapeHtml(slLabel) + '">🌐 ' + escapeHtml(slLabel) + (sc.member_count ? (' (' + sc.member_count + ' mű)') : '') + '</option>';
+                    }
+                    selEl.innerHTML = htmlOpts;
+                    if (prevVal) selEl.value = prevVal;
+                };
+// === [#HEX:F.04.3A9.00] END ===
+            }
+            window._syncMonasteryWorldDropdown();
 
             // Aszinkron OPFS Monk Lemez szinkronizáció a látható és elutasított munkákra
             if (window.KrystSecretOpfsVault) {
@@ -22209,6 +22311,61 @@ function refreshMonasteryWork(silent) {
                     : '<button class="btn btn-sm btn-secondary" onclick="openMonasteryWorkInKrystStudio(\'' + safeWorkId + '\', \'readonly\')">👁️ Olvasás (LET.kryst)</button>';
                 var readerBtn = '<button class="btn btn-sm" style="background:#8b6938; color:#fff; margin-left:6px;" onclick="openMonasteryWorkInKrystReader(\'' + safeWorkId + '\')">📖 Olvasó</button>';
 
+                var poolProgressHtml = '';
+                if (String(work.status || '').indexOf('Gyűjteményben várakozik') !== -1) {
+                    var cpInfo = (work.checklist && work.checklist.collection_pool) ? work.checklist.collection_pool : {};
+                    var memInfo = (work.checklist && work.checklist.collection_pool_membership) ? work.checklist.collection_pool_membership : {};
+                    var activePoolMode = String(cpInfo.pool_mode || memInfo.pool_mode || 'genre_only');
+                    var poolsArr = Array.isArray(window.availableCollectionPools) ? window.availableCollectionPools : [];
+                    var genreKeyLook = String(cpInfo.genre_pool_key || ((activePoolMode !== 'world_only') ? (memInfo.pool_key || '') : ''));
+                    var worldKeyLook = String(cpInfo.world_pool_key || memInfo.world_pool_key || '');
+                    var matchingGenrePool = (activePoolMode !== 'world_only') ? poolsArr.find(function (p) {
+                        return p && p.pool_scope !== 'world' && ((genreKeyLook && p.pool_key === genreKeyLook) || (memInfo.main_genre && p.main_genre === memInfo.main_genre));
+                    }) : null;
+                    var matchingWorldPool = (activePoolMode !== 'genre_only' && worldKeyLook) ? poolsArr.find(function (p) {
+                        return p && p.pool_key === worldKeyLook;
+                    }) : null;
+                    var modeBadgeTxt = activePoolMode === 'first_ready'
+                        ? '⚡ Kettős mód (amelyik hamarabb összegyűlik)'
+                        : (activePoolMode === 'world_only' ? '🌐 Világ-gyűjtemény (vegyes zsánerek/formák)' : '📖 Zsáner-gyűjtemény');
+                    var barsHtml = '';
+                    if (activePoolMode !== 'world_only') {
+                        var gSnapFallback = cpInfo.genre_pool_progress || {};
+                        var pCnt = matchingGenrePool ? (matchingGenrePool.item_count || 0) : (gSnapFallback.item_count || 1);
+                        var pMinW = matchingGenrePool ? (matchingGenrePool.min_works || 9) : (gSnapFallback.min_works || 9);
+                        var pChr = matchingGenrePool ? (matchingGenrePool.total_chars || 0) : (gSnapFallback.total_chars || memInfo.char_count || 0);
+                        var pMinC = matchingGenrePool ? (matchingGenrePool.min_chars || 200000) : (gSnapFallback.min_chars || 200000);
+                        var pPct = Math.min(100, Math.round((pChr / Math.max(1, pMinC)) * 100));
+                        barsHtml += '<div style="margin-top:4px;"><strong>📖 Zsáner (' + escapeHtml(memInfo.main_genre || gSnapFallback.main_genre || 'Főzsáner') + '):</strong> ' + pCnt + '/' + pMinW + ' mű &bull; ' + pChr.toLocaleString('hu-HU') + ' / ' + pMinC.toLocaleString('hu-HU') + ' kar. (' + pPct + '%)' +
+                            '<div style="width:100%; height:7px; background:#fef08a; border-radius:4px; overflow:hidden; margin:3px 0 4px 0;"><div style="height:100%; width:' + pPct + '%; background:#ca8a04;"></div></div></div>';
+                    }
+                    if (activePoolMode !== 'genre_only') {
+                        var wSnapFallback = cpInfo.world_pool_progress || {};
+                        var wCnt = matchingWorldPool ? (matchingWorldPool.item_count || 0) : (wSnapFallback.item_count || 1);
+                        var wMinW = matchingWorldPool ? (matchingWorldPool.min_works || 9) : (wSnapFallback.min_works || 9);
+                        var wChr = matchingWorldPool ? (matchingWorldPool.total_chars || 0) : (wSnapFallback.total_chars || memInfo.char_count || 0);
+                        var wMinC = matchingWorldPool ? (matchingWorldPool.min_chars || 200000) : (wSnapFallback.min_chars || 200000);
+                        var wPct = Math.min(100, Math.round((wChr / Math.max(1, wMinC)) * 100));
+                        var wLblCard = String((matchingWorldPool && matchingWorldPool.world_label) || cpInfo.world_label || memInfo.world_label || 'Világ');
+                        barsHtml += '<div style="margin-top:4px;"><strong>🌐 Világ (' + escapeHtml(wLblCard) + '):</strong> ' + wCnt + '/' + wMinW + ' mű &bull; ' + wChr.toLocaleString('hu-HU') + ' / ' + wMinC.toLocaleString('hu-HU') + ' kar. (' + wPct + '%)' +
+                            '<div style="width:100%; height:7px; background:#bae6fd; border-radius:4px; overflow:hidden; margin:3px 0 4px 0;"><div style="height:100%; width:' + wPct + '%; background:#0284c7;"></div></div></div>';
+                    }
+                    poolProgressHtml = '<div style="margin:6px 0; padding:8px 10px; background:#fefce8; border:1px solid #eab308; border-radius:6px; font-size:0.85em; color:#713f12;">' +
+                        '<div><span style="background:#fef08a; border:1px solid #d97706; border-radius:4px; padding:1px 6px; font-size:0.88em; font-weight:bold;">' + modeBadgeTxt + '</span></div>' +
+                        barsHtml +
+                        ((work.isMyWork || work.isPapat) ? '<button class="btn btn-sm" style="margin-top:4px; background:#b45309; color:#fff;" onclick="window.postCoauthorSearchCall && window.postCoauthorSearchCall(\'' + String(work.id || '').replace(/'/g, "\\'") + '\', \'' + activePoolMode + '\')">📣 Szerzőtárs-kereső felhívás (Fórum)</button>' : '') +
+                        '</div>';
+                }
+                var collectionBundleHtml = '';
+                if (work.checklist && work.checklist.collection_bundle) {
+                    var cb = work.checklist.collection_bundle;
+                    var cbScopeTag = (cb.bundle_scope === 'world' && cb.world_label) ? (' [🌐 Világ: ' + escapeHtml(cb.world_label) + ']') : '';
+                    collectionBundleHtml = '<div style="margin:6px 0; padding:8px 10px; background:#f5f3ff; border:1px solid #8b5cf6; border-radius:6px; font-size:0.85em; color:#4c1d95;">' +
+                        '<strong>📚 Összeállt ' + (cb.bundle_scope === 'world' ? 'Világ-Gyűjtemény' : 'Antológia / Verseskötet') + cbScopeTag + ' (' + (cb.member_count || 0) + ' mű, ' + ((cb.total_chars || 0).toLocaleString('hu-HU')) + ' kar.)</strong> — Külön belső címoldal-borítókkal és választható fő borítóval! ' +
+                        '<button class="btn btn-sm" style="margin-left:6px; background:#6d28d9; color:#fff;" onclick="openPapatReportModal(\'' + String(work.id || '').replace(/'/g, "\\'") + '\')">🖼️ Belső Borítók &amp; Fő Borító Választása</button>' +
+                        '</div>';
+                }
+
                 html += '<div class="work-card">' +
                     '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:10px;">' +
                     '<div>' +
@@ -22219,6 +22376,8 @@ function refreshMonasteryWork(silent) {
                     '</div>' +
                     '<div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">' + studioBtn + readerBtn + '</div>' +
                     '</div>' +
+                    poolProgressHtml +
+                    collectionBundleHtml +
                     topControls +
                     '<div style="margin-top:10px;">' +
                     renderDetailedChecklist(work, res.availableMonks, currentUserEmail) +
@@ -25154,7 +25313,7 @@ function openLogReader(logId) {
 }
 
 // 2. MÁSOLAT OLVASÓ (A TE LOGIKÁDDAL!)
-// === [#HEX:F.04.C9.00] START | name: openReaderFor | lines: 4037 ===
+// === [#HEX:F.04.C9.00] START | name: openReaderFor | lines: 4220 ===
 // @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00]
 function openReaderFor(copyCode) {
     document.getElementById('loading-overlay').style.display = 'flex';
@@ -28571,7 +28730,7 @@ function _decodeHtmlForPapatPlain(rawHtml) {
 // === [#HEX:F.04.39F.00] END ===
 
 // === [#HEX:F.04.3A0.00] START | name: _collectFullManuscriptForPapat | lines: 61 ===
-// @calls: [#HEX:F.04.33C.00], [#HEX:F.04.39F.00] | @calledBy: [#HEX:F.04.221.00], [#HEX:F.04.3A1.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F6.00]
+// @calls: [#HEX:F.04.33C.00], [#HEX:F.04.39F.00] | @calledBy: [#HEX:F.04.221.00], [#HEX:F.04.3A1.00], [#HEX:F.04.3A6.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 async function _collectFullManuscriptForPapat(workId) {
     var MAX_CHARS = 3000000;
     var foundWork = Array.isArray(window.currentMonasteryWorks)
@@ -28756,7 +28915,7 @@ window.triggerPostEditCrystalPlan = async function (workId) {
 
 // --- PAPÁT REPORT MEGJELENÍTŐ LOGIKA ---
 // === [#HEX:F.05.11.00] START | name: openPapatReportModal | lines: 150 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.1F.00], [#HEX:F.04.221.00], [#HEX:F.04.372.00], [#HEX:F.05.12.00] | @calledBy: [#HEX:F.04.3A1.00], [#HEX:F.04.3A4.00], [#HEX:F.04.88.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.1F.00], [#HEX:F.04.221.00], [#HEX:F.04.372.00], [#HEX:F.05.12.00] | @calledBy: [#HEX:F.04.3A1.00], [#HEX:F.04.3A4.00], [#HEX:F.04.3A7.00], [#HEX:F.04.88.00], [#HEX:F.04.C8.00]
 function openPapatReportModal(workId) {
     if (!window.currentMonasteryWorks) {
         uiAlert("Hiba: Nem találhatóak a művek a memóriában. Frissítsd a listát!", "Rendszerhiba");
@@ -28981,6 +29140,105 @@ function openPapatReportModal(workId) {
     }
 
     var canEditAuthorPapat = Boolean(foundWork.isPapat || foundWork.isMyWork);
+    var lenPol = (report.length_policy && typeof report.length_policy === 'object')
+        ? report.length_policy
+        : ((foundWork.checklist && foundWork.checklist.length_policy && typeof foundWork.checklist.length_policy === 'object') ? foundWork.checklist.length_policy : null);
+    if (lenPol) {
+        var lpStatus = String(lenPol.status || 'meets_standalone_minimum');
+        var lpIsOk = (lpStatus === 'meets_standalone_minimum');
+        var lpBg = lpIsOk ? '#ecfdf5' : '#fffbeb';
+        var lpBorder = lpIsOk ? '#10b981' : '#f59e0b';
+        var lpColor = lpIsOk ? '#065f46' : '#92400e';
+        var lpSnap = (lenPol.genre_pool_snapshot && typeof lenPol.genre_pool_snapshot === 'object') ? lenPol.genre_pool_snapshot : ((lenPol.pool_snapshot && typeof lenPol.pool_snapshot === 'object') ? lenPol.pool_snapshot : null);
+        var wpSnap = (lenPol.world_pool_snapshot && typeof lenPol.world_pool_snapshot === 'object') ? lenPol.world_pool_snapshot : null;
+        var savedPoolMeta = (foundWork.checklist && foundWork.checklist.collection_pool) ? foundWork.checklist.collection_pool : {};
+        var curHierLp = (foundWork.checklist && foundWork.checklist.hierarchy_registration) ? foundWork.checklist.hierarchy_registration : {};
+        var preWorldSlug = String((wpSnap && wpSnap.world_slug) || curHierLp.world_slug || '');
+        var preWorldLabel = String((wpSnap && wpSnap.world_label) || curHierLp.world_label || '');
+        var defaultPoolMode = String(savedPoolMeta.pool_mode || (preWorldSlug ? 'first_ready' : 'genre_only'));
+
+        html += "<div style='margin-top:14px; padding:12px; border:1px solid " + lpBorder + "; border-radius:8px; background:" + lpBg + "; color:" + lpColor + "; font-size:0.89em;'>";
+        html += "<strong>📏 Terjedelem-Kapu &amp; Kiadási Forma:</strong> " + _esc((lenPol.measured_chars || 0).toLocaleString('hu-HU')) + " / " + _esc((lenPol.required_standalone_chars || 200000).toLocaleString('hu-HU')) + " karakter (" + (lenPol.is_lyric ? 'Líra' : 'Epika / Regény') + ")<br>";
+        if (lenPol.advisory_message) {
+            html += "<div style='margin-top:4px;'>" + _esc(lenPol.advisory_message) + "</div>";
+        }
+        if (Array.isArray(lenPol.companion_suggestions) && lenPol.companion_suggestions.length > 0) {
+            html += "<div style='margin-top:5px;'><strong>Javasolt kiegészítő tartalmak a kötethez:</strong> " + _esc(lenPol.companion_suggestions.join(' • ')) + "</div>";
+        }
+        if (lenPol.coauthor_inspiration) {
+            html += "<div style='margin-top:6px; padding:7px 9px; background:#ffffffaa; border:1px dashed " + lpBorder + "; border-radius:5px;'><strong>🤝 Közösségi inspiráció:</strong> " + _esc(lenPol.coauthor_inspiration) + "</div>";
+        }
+        if (lpSnap) {
+            html += "<div style='margin-top:6px; font-size:0.9em;'><strong>📖 1. Zsáner-gyűjtő (" + _esc(lenPol.main_genre || '') + "):</strong> " + _esc(lpSnap.item_count || 0) + "/" + _esc(lpSnap.min_works || 9) + " mű &bull; " + _esc((lpSnap.total_chars || 0).toLocaleString('hu-HU')) + " / " + _esc((lpSnap.min_chars || 200000).toLocaleString('hu-HU')) + " kar.</div>";
+        }
+        if (wpSnap && wpSnap.has_world) {
+            html += "<div style='margin-top:3px; font-size:0.9em;'><strong>🌐 2. Világ-gyűjtő (" + _esc(wpSnap.world_label || preWorldLabel) + "):</strong> " + _esc(wpSnap.item_count || 0) + "/" + _esc(wpSnap.min_works || 9) + " mű &bull; " + _esc((wpSnap.total_chars || 0).toLocaleString('hu-HU')) + " / " + _esc((wpSnap.min_chars || 200000).toLocaleString('hu-HU')) + " kar. (vegyes zsánerek/formák megengedve)</div>";
+        }
+
+        if (canEditAuthorPapat && !lpIsOk) {
+            if (lpStatus === 'too_short_for_novel' || lpStatus === 'lyric_too_short_offer_pool') {
+                var scopesLp = Array.isArray(window.availableHierarchyScopes) ? window.availableHierarchyScopes : [];
+                var worldSelectOpts = "<option value=''>-- Válassz világot --</option><option value='WORLD:abrigo|Abrigó Kánon Világ'" + (preWorldSlug === 'abrigo' ? ' selected' : '') + ">🌍 Abrigó Kánon Világ</option>";
+                var seenWOpt = { 'abrigo': true };
+                for (var wsi = 0; wsi < scopesLp.length; wsi++) {
+                    var scLp = scopesLp[wsi] || {};
+                    var scKeyLp = String(scLp.scope_key || '');
+                    var scLblLp = String(scLp.scope_label || scKeyLp || '').trim();
+                    if (!scKeyLp || !scLblLp) continue;
+                    if (String(scLp.scope_type || '') !== 'world' && scKeyLp.indexOf('world:') !== 0) continue;
+                    var slLp = scKeyLp.replace(/^world:/, '');
+                    if (seenWOpt[slLp]) continue;
+                    seenWOpt[slLp] = true;
+                    worldSelectOpts += "<option value='WORLD:" + _esc(slLp) + "|" + _esc(scLblLp) + "'" + (preWorldSlug === slLp ? ' selected' : '') + ">🌐 " + _esc(scLblLp) + "</option>";
+                }
+                if (preWorldSlug && !seenWOpt[preWorldSlug]) {
+                    worldSelectOpts += "<option value='WORLD:" + _esc(preWorldSlug) + "|" + _esc(preWorldLabel || preWorldSlug) + "' selected>🌐 " + _esc(preWorldLabel || preWorldSlug) + "</option>";
+                }
+                worldSelectOpts += "<option value='NEW_WORLD'>✨ Új világ létrehozása...</option>";
+
+                html += "<div style='margin-top:9px; padding:9px; background:#fff; border:1px solid #d97706; border-radius:6px; color:#451a03;'>";
+                html += "<strong style='display:block; margin-bottom:6px;'>🎛️ Gyűjteményes kötet módja (teljes szerzői döntési jog):</strong>";
+                html += "<label style='display:block; margin-bottom:4px; cursor:pointer;'><input type='radio' name='papat-pool-mode' value='genre_only'" + (defaultPoolMode === 'genre_only' ? ' checked' : '') + "> <strong>1. Zsánerhez kapcsolódó</strong> <small>(vegyes alzsánerek egy főzsáner alatt, eltérő világokból is)</small></label>";
+                html += "<label style='display:block; margin-bottom:4px; cursor:pointer;'><input type='radio' name='papat-pool-mode' value='world_only'" + (defaultPoolMode === 'world_only' ? ' checked' : '') + "> <strong>2. Világhoz kapcsolódó</strong> <small>(eltérő zsánerek és formák — epika, líra, napló, dráma — szigorúan egy világhoz)</small></label>";
+                html += "<label style='display:block; margin-bottom:6px; cursor:pointer;'><input type='radio' name='papat-pool-mode' value='first_ready'" + (defaultPoolMode === 'first_ready' ? ' checked' : '') + "> <strong>3. Amelyik hamarabb összegyűlik</strong> <small>(kettős regisztráció; a győztes kötet automatikusan kivezeti a másikból)</small></label>";
+                html += "<div style='margin-top:6px; padding:6px 8px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:5px;'>";
+                html += "<label for='papat-pool-world-select' style='display:block; font-size:0.86em; font-weight:bold; color:#0c4a6e; margin-bottom:3px;'>🌍 Világ kijelölése (a 2. és 3. opcióhoz):</label>";
+                html += "<select id='papat-pool-world-select' style='width:100%; padding:6px; border-radius:4px; border:1px solid #0284c7; margin-bottom:4px;' onchange=\"var inp=document.getElementById('papat-pool-world-new-input'); if(inp) inp.style.display=(this.value==='NEW_WORLD'?'block':'none');\">" + worldSelectOpts + "</select>";
+                html += "<input type='text' id='papat-pool-world-new-input' placeholder='Új világ neve...' style='display:none; width:100%; box-sizing:border-box; padding:6px; border-radius:4px; border:1px solid #0284c7;'>";
+                html += "</div></div>";
+            }
+            html += "<div style='display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;'>";
+            if (lpStatus === 'too_short_for_novel' || lpStatus === 'lyric_too_short_offer_pool') {
+                html += "<button type='button' class='btn btn-sm' style='background:#b45309; color:#fff;' onclick=\"window.saveWorkToCollectionPool('" + _esc(workId) + "', '" + _esc(lenPol.target_pool_type || 'ANTHOLOGY_POOL') + "')\">📚 Mentés a választott gyűjteménybe</button>";
+            }
+            html += "<button type='button' class='btn btn-sm' style='background:#0369a1; color:#fff;' onclick=\"window.postCoauthorSearchCall('" + _esc(workId) + "')\">📣 Szerzőtárs-kereső felhívás a Fórumra</button>";
+            html += "</div>";
+        }
+        html += "</div>";
+    }
+
+    var collBundle = (foundWork.checklist && foundWork.checklist.collection_bundle && typeof foundWork.checklist.collection_bundle === 'object')
+        ? foundWork.checklist.collection_bundle
+        : null;
+    if (collBundle && Array.isArray(collBundle.inner_title_covers)) {
+        html += "<div style='margin-top:14px; padding:12px; border:1px solid #8b5cf6; border-radius:8px; background:#f5f3ff; color:#3b0764; font-size:0.89em;'>";
+        html += "<h4 style='margin-top:0; color:#5b21b6;'>🖼️ Antológia / Verseskötet Belső Címoldal-Borítók &amp; Fő Borító Választása</h4>";
+        html += "<p style='margin:0 0 8px 0;'>Minden tagmű saját belső címoldal-borítót kap; az alábbiak közül kiválaszthatod, melyik legyen a kötet <strong>fő borítója</strong>:</p>";
+        html += "<div style='display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;'>";
+        for (var cbi = 0; cbi < collBundle.inner_title_covers.length; cbi++) {
+            var cov = collBundle.inner_title_covers[cbi] || {};
+            var isMainCov = (String(collBundle.selected_main_cover_work_id || '') === String(cov.member_work_id || ''));
+            html += "<div style='padding:8px; background:#fff; border:" + (isMainCov ? "2px solid #7c3aed" : "1px solid #d8b4fe") + "; border-radius:6px;'>";
+            html += "<strong>" + _esc(cov.title || ((cbi + 1) + '. mű')) + "</strong><br>";
+            html += "<small>Szerző: " + _esc(cov.author_name || cov.author_email || '') + "</small><br>";
+            html += "<span style='display:inline-block; margin-top:4px; padding:2px 6px; border-radius:4px; font-size:0.78em; background:" + (isMainCov ? "#7c3aed" : "#e2e8f0") + "; color:" + (isMainCov ? "#fff" : "#334155") + ";'>" + (isMainCov ? "⭐ Fő Borító" : "📄 Belső címoldal") + "</span>";
+            if (canEditAuthorPapat && !isMainCov) {
+                html += "<div style='margin-top:6px;'><button type='button' class='btn btn-sm' style='background:#6d28d9; color:#fff; padding:3px 8px; font-size:0.8em;' onclick=\"window.selectCollectionMainCover('" + _esc(workId) + "', '" + _esc(cov.member_work_id || '') + "')\">⭐ Legyen ez a Fő Borító</button></div>";
+            }
+            html += "</div>";
+        }
+        html += "</div></div>";
+    }
     var parentCtx = (foundWork.checklist && foundWork.checklist.parent_continuity_context && typeof foundWork.checklist.parent_continuity_context === 'object')
         ? foundWork.checklist.parent_continuity_context
         : ((report.parent_continuity_context && typeof report.parent_continuity_context === 'object') ? report.parent_continuity_context : null);
@@ -29392,13 +29650,115 @@ function openPapatReportModal(workId) {
         });
     }
 
+// === [#HEX:F.04.3A6.00] START | name: saveWorkToCollectionPool | lines: 52 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3A0.00], [#HEX:F.04.88.00], [#HEX:F.05.12.00] | @calledBy: [#HEX:F.04.C9.00]
+    window.saveWorkToCollectionPool = async function (targetWorkId, poolType) {
+        var modeRadio = document.querySelector('input[name="papat-pool-mode"]:checked');
+        var poolMode = modeRadio ? String(modeRadio.value || 'genre_only') : 'genre_only';
+        var worldSelEl = document.getElementById('papat-pool-world-select');
+        var worldNewEl = document.getElementById('papat-pool-world-new-input');
+        var worldSlugOut = '';
+        var worldLabelOut = '';
+        if (poolMode === 'world_only' || poolMode === 'first_ready') {
+            var wVal = worldSelEl ? String(worldSelEl.value || '').trim() : '';
+            if (wVal === 'NEW_WORLD') {
+                worldLabelOut = worldNewEl ? String(worldNewEl.value || '').trim() : '';
+                if (!worldLabelOut) {
+                    uiAlert('Kérlek, add meg az új világ nevét a világhoz kapcsolódó vagy kettős gyűjteményhez!', 'Hiányzó világ');
+                    return;
+                }
+                worldSlugOut = worldLabelOut.toLowerCase().replace(/[áàâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[íìîï]/g, 'i').replace(/[óöőòô]/g, 'o').replace(/[úüűùû]/g, 'u').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+            } else if (wVal.indexOf('WORLD:') === 0) {
+                var wp = wVal.substring(6).split('|');
+                worldSlugOut = String(wp[0] || '').trim();
+                worldLabelOut = String(wp[1] || wp[0] || '').trim();
+            } else {
+                uiAlert('Kérlek, válassz egy világot a világhoz kapcsolódó vagy kettős gyűjteményhez!', 'Hiányzó világ');
+                return;
+            }
+        }
+        if (typeof showLoading === 'function') showLoading('Mű elhelyezése a választott gyűjteményes kötetbe...');
+        var payload = {
+            pool_type: poolType || 'ANTHOLOGY_POOL',
+            pool_mode: poolMode,
+            world_slug: worldSlugOut,
+            world_label: worldLabelOut
+        };
+        try {
+            if (typeof _collectFullManuscriptForPapat === 'function') {
+                var col = await _collectFullManuscriptForPapat(targetWorkId);
+                if (col && col.fullText) {
+                    payload.fullText = col.fullText;
+                    payload.char_count = col.totalChars || col.fullText.length;
+                }
+            }
+        } catch (eColP) {}
+// === [#HEX:F.06.88.00] START | name: callBackend | lines: 10 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.05.12.00] | @calledBy: none
+        callBackend('manageWorkStatus', [targetWorkId, 'save_to_collection_pool', payload], function (res) {
+            if (typeof hideLoading === 'function') hideLoading();
+            if (res && res.success) {
+                uiAlert(res.message || 'Elmentve a gyűjteménybe!', 'Siker');
+                if (typeof closePapatReportModal === 'function') closePapatReportModal();
+                if (typeof refreshMonasteryWork === 'function') refreshMonasteryWork(true);
+            } else {
+                uiAlert((res && res.error) || 'Nem sikerült a gyűjteménybe mentés.', 'Hiba');
+            }
+        });
+// === [#HEX:F.06.88.00] END ===
+    };
+// === [#HEX:F.04.3A6.00] END ===
+
+// === [#HEX:F.01.2D.00] START | name: postCoauthorSearchCall | lines: 13 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C9.00]
+    window.postCoauthorSearchCall = function (targetWorkId, poolModeOverride) {
+        var modeRadio = document.querySelector('input[name="papat-pool-mode"]:checked');
+        var effMode = poolModeOverride || (modeRadio ? String(modeRadio.value || '') : '');
+        if (typeof showLoading === 'function') showLoading('Szerzőtárs-kereső felhívás közzététele a Fórumon...');
+// === [#HEX:F.06.89.00] START | name: callBackend | lines: 1 ===
+// @calls: [#HEX:B.07.48.00] | @calledBy: none
+        callBackend('manageWorkStatus', [targetWorkId, 'post_coauthor_call', effMode ? { pool_mode: effMode } : {}], function (res) {
+// === [#HEX:F.06.89.00] END ===
+            if (typeof hideLoading === 'function') hideLoading();
+            if (res && res.success) {
+                uiAlert(res.message || 'Felhívás közzétéve a Fórumon!', 'Siker');
+            } else {
+                uiAlert((res && res.error) || 'Nem sikerült közzétenni a felhívást.', 'Hiba');
+            }
+        });
+    };
+// === [#HEX:F.01.2D.00] END ===
+
+// === [#HEX:F.04.3A7.00] START | name: selectCollectionMainCover | lines: 16 ===
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.05.11.00], [#HEX:F.06.6E.00] | @calledBy: [#HEX:F.04.C9.00]
+    window.selectCollectionMainCover = function (targetWorkId, memberWorkId) {
+        if (typeof showLoading === 'function') showLoading('Fő borító beállítása...');
+// === [#HEX:F.06.8A.00] START | name: callBackend | lines: 1 ===
+// @calls: [#HEX:B.07.48.00] | @calledBy: none
+        callBackend('manageWorkStatus', [targetWorkId, 'select_collection_main_cover', { memberWorkId: memberWorkId }], function (res) {
+// === [#HEX:F.06.8A.00] END ===
+            if (typeof hideLoading === 'function') hideLoading();
+            if (res && res.success) {
+                if (foundWork && foundWork.checklist && res.collection_bundle) {
+                    foundWork.checklist.collection_bundle = res.collection_bundle;
+                }
+                uiAlert(res.message || 'Fő borító frissítve!', 'Siker');
+                if (typeof openPapatReportModal === 'function') openPapatReportModal(targetWorkId);
+                if (typeof refreshMonasteryWork === 'function') refreshMonasteryWork(true);
+            } else {
+                uiAlert((res && res.error) || 'Nem sikerült a fő borító kiválasztása.', 'Hiba');
+            }
+        });
+    };
+// === [#HEX:F.04.3A7.00] END ===
+
     var modal = document.getElementById('papat-report-modal');
     if (modal) modal.style.display = 'flex';
 }
 // === [#HEX:F.04.C9.00] END ===
 
 // === [#HEX:F.05.12.00] START | name: closePapatReportModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.372.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.11.00]
+// @calls: none | @calledBy: [#HEX:F.04.22E.00], [#HEX:F.04.372.00], [#HEX:F.04.3A6.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function closePapatReportModal() {
     var modal = document.getElementById('papat-report-modal');
     if (modal) modal.style.display = 'none';

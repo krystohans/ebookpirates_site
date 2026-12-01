@@ -186,6 +186,15 @@
 
                 <!-- Részletes 2D Kéziratfelvételi Űrlap -->
                 <div id="monk-work-meta-fields" style="background: rgba(18, 11, 6, 0.78); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 6px; padding: 10px; margin-bottom: 10px;">
+                    <div style="background: rgba(14, 116, 144, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 5px; padding: 8px; margin-bottom: 8px;">
+                        <label for="monk-upload-world-scope" style="display:block; font-size:0.82em; color:#7dd3fc; margin-bottom:3px; font-weight:bold;">0. Világ / Sorozat Beágyazódás (opcionális — kánon és világ-gyűjtemény)</label>
+                        <select id="monk-upload-world-scope" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #38bdf8; background: #fff; color: #000; margin-bottom: 5px;">
+                            <option value="">Önálló mű (nincs meglévő világ / sorozat)</option>
+                            <option value="WORLD:abrigo|Abrigó Kánon Világ">🌍 Abrigó Kánon Világ (fő univerzum)</option>
+                            <option value="NEW_WORLD">✨ Új világ / sorozat létrehozása...</option>
+                        </select>
+                        <input type="text" id="monk-upload-world-new-name" placeholder="Új világ vagy sorozat neve (pl. Fekete Vitorlák Univerzum)" style="display:none; width: 100%; box-sizing: border-box; padding: 7px; border-radius: 4px; border: 1px solid #38bdf8; background: #fff; color: #000;">
+                    </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 6px;">
                         <div>
                             <label for="monk-upload-main-genre" style="display:block; font-size:0.82em; color:#ffd700; margin-bottom:3px;">1. Főzsáner *</label>

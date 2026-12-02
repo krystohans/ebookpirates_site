@@ -3,7 +3,7 @@
 // Version: 20261018_v2
 // ==========================================================================
 
-const CACHE_NAME = 'ebp-cache-v20261201_m359';
+const CACHE_NAME = 'ebp-cache-v20261202_m368';
 
 // Előre gyorstárazandó statikus alapfájlok (Core App Shell)
 const PRECACHE_ASSETS = [
@@ -54,7 +54,7 @@ self.addEventListener('activate', (event) => {
 // === [#HEX:F.09.0C.00] END ===
 
 // 3. FETCH ESEMÉNY: Intelligens Kettős Stratégia
-// === [#HEX:F.06.49.00] START | name: on_fetch | lines: 69 ===
+// === [#HEX:F.06.49.00] START | name: on_fetch | lines: 90 ===
 // @calls: [#HEX:B.01.05.00] | @calledBy: none
 self.addEventListener('fetch', (event) => {
     const request = event.request;
@@ -80,13 +80,18 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // D2: Beágyazott SPA modulok kizárása (standalone Vite/iframe appok ne akadjanak meg a gyökér SW-ben)
+    // D2: Beágyazott SPA modulok, valamint külső P2P AI ONNX/WASM letöltések kizárása
     if (
         url.includes('/kryst_studio/') ||
         url.includes('/kryst_bookreader/') ||
         url.includes('/KrystMapGenerator/') ||
         url.includes('/kryst_vault/') ||
-        url.includes('/tools/')
+        url.includes('/tools/') ||
+        url.includes('huggingface.co') ||
+        url.includes('cdn.jsdelivr.net') ||
+        url.includes('cdnjs.cloudflare.com') ||
+        url.includes('.onnx') ||
+        url.includes('.wasm')
     ) {
         return;
     }

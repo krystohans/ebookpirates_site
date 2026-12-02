@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>LET-Könyvtár Kiolvasó Gépezet · v3.2 Master Final</title>
-  <script type="module" crossorigin src="./bundles/index-BbjPI8be.js"></script>
-  <link rel="stylesheet" crossorigin href="./bundles/index-D1OmF3qp.css">
+  <script type="module" crossorigin src="./bundles/index-ODoSD-6r.js"></script>
+  <link rel="stylesheet" crossorigin href="./bundles/index-D0rwaWGK.css">
 </head>
 <body>
 
   <!-- KÉSZÜLÉKEN KÍVÜLI TÁJOLÁSVÁLTÓ GOMB (EXTERNAL META-CONTROLLER) -->
   <div class="workspace-meta-toolbar">
+    <button class="meta-orientation-toggle" id="btn-toggle-fullscreen" title="Teljes képernyő ki/be (Fullscreen)">
+      <span class="orientation-icon" id="fullscreen-icon">⛶</span>
+      <span class="btn-text" id="fullscreen-text">Teljes képernyő</span>
+    </button>
     <button class="meta-orientation-toggle" id="btn-toggle-orientation" title="Készülék Kijelző Tájolás Váltása (Fekvő ↔ Álló)">
       <span class="orientation-icon" id="orientation-icon">🖥️</span>
       <span class="btn-text" id="orientation-text">Fekvő</span>
@@ -151,9 +155,9 @@
       </div>
 
       <!-- 2. SZÖVEGMEGJELENÍTŐ RÉTEG (Olvasás & Olvasás+Hang) -->
-      <div class="reader-text-viewport" id="view-text" style="display: none;">
+      <div class="reader-text-viewport clean-scroll-container" id="view-text" style="display: none;">
         <div id="text-tokens-container">
-          <!-- Szavak és tokenek a reflow motortól -->
+          <!-- B-verziós XHTML e-könyv tartalom -->
         </div>
       </div>
 
@@ -223,11 +227,7 @@
 
       </div>
 
-      <!-- 5. FEJEZET-ILLUSZTRÁCIÓK & BORÍTÓ GYORSGOMB + LIGHTBOX (Szöveg-lencse reflow megzavarása nélkül) -->
-      <button type="button" id="chapter-media-pill" class="chapter-media-pill" style="display: none;" title="Borító és beágyazott illusztrációk megtekintése">
-        🖼️ Illusztrációk (<span id="chapter-media-count">0</span>)
-      </button>
-
+      <!-- 5. BORÍTÓ & ILLUSZTRÁCIÓ LIGHTBOX (Kattintásra a szövegbe ágyazott képekről) -->
       <div id="chapter-media-lightbox" class="chapter-media-lightbox" style="display: none;">
         <div class="chapter-media-lightbox-header">
           <span id="chapter-media-lightbox-title">🖼️ Illusztrációk & Borító</span>

@@ -1300,10 +1300,11 @@ if (typeof document !== 'undefined') {
     }
 }
 
-// === [#HEX:F.06.05.00] START | name: callBackend | lines: 119 ===
+// === [#HEX:F.06.05.00] START | name: callBackend | lines: 144 ===
 // @calls: [#HEX:B.02.02.00], [#HEX:B.05.0A.00], [#HEX:B.06.0D.00], [#HEX:B.07.0F.00], [#HEX:B.07.10.00] | @calledBy: none
-function callBackend(funcName, params, onSuccess, onFailure, optHexId, optCacheTtl) {
+function callBackend(funcName, params, onSuccess, onFailure, optHexId, optCacheTtl, optOptions) {
     var hexId = optHexId || 'F.06.05.00';
+    var isSilentBg = !!(optOptions && optOptions.silentBackground);
     var cacheKey = funcName + '_' + JSON.stringify(params || []);
 
     // 1. Gyorsítótár ellenőrzése olvasási műveleteknél
@@ -1319,8 +1320,8 @@ function callBackend(funcName, params, onSuccess, onFailure, optHexId, optCacheT
         }
     }
 
-    // 2. Circuit Breaker védelem (ha a végpont ismétlődően hibára fut)
-    if (HexEngine.sentinel.isTripped(funcName)) {
+    // 2. Circuit Breaker védelem (ha a végpont ismétlődően hibára fut; csendes háttér-előtöltésnél nem riaszt)
+    if (!isSilentBg && HexEngine.sentinel.isTripped(funcName)) {
         var tripErr = new Error("A szerver átmenetileg nem elérhető (" + funcName + "). Kérjük, várj néhány másodpercet!");
         HexEngine.telemetry.log(hexId, funcName, 'CIRCUIT_TRIPPED', null);
         if (onFailure) {
@@ -1344,28 +1345,46 @@ function callBackend(funcName, params, onSuccess, onFailure, optHexId, optCacheT
         return;
     }
 
-    console.log("📡 Kérés indítása: " + funcName);
+    if (!isSilentBg) console.log("📡 Kérés indítása: " + funcName);
     var reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
     HexEngine.telemetry.log(hexId, funcName, 'SENT', params);
 
-    // 3. Sentinel Beragadás-védelem (időtúllépés őrző)
-    var isLongProcess = ['initiateGDocSzenteles', 'finalizeUpload', 'initiateUpgradeProcess', 'finalizeTranslation', 'uploadCoverAndFinishTask'].indexOf(funcName) !== -1;
-    var timeoutDuration = isLongProcess ? 60000 : 30000;
+    // 3. Sentinel Beragadás-védelem (időtúllépés őrző — csendes háttér-előtöltésnél helyi időzítő, Sentinel/CircuitBreaker riasztás nélkül)
+    var isLongProcess = ['initiateGDocSzenteles', 'finalizeUpload', 'initiateUpgradeProcess', 'finalizeTranslation', 'uploadCoverAndFinishTask', 'getAllChapterContents', 'getContentForReading', 'getLogContentForReading', 'getMapImageData'].indexOf(funcName) !== -1;
+    var timeoutDuration = (optOptions && typeof optOptions.timeoutMs === 'number' && optOptions.timeoutMs > 0)
+        ? optOptions.timeoutMs
+        : (funcName === 'getAllChapterContents' ? 150000 : (isLongProcess ? 90000 : 30000));
+    var bgSettled = false;
+    var bgTimer = null;
 
-    HexEngine.sentinel.startGuard(reqId, hexId, funcName, timeoutDuration, function (timeoutErr) {
-        HexEngine.sentinel.recordFailure(funcName);
-        if (onFailure) {
-            onFailure(timeoutErr);
-        } else {
-            uiAlert("Hálózati Időtúllépés", timeoutErr.message);
-        }
-    });
+    if (isSilentBg) {
+        bgTimer = setTimeout(function () {
+            if (bgSettled) return;
+            bgSettled = true;
+            if (onFailure) onFailure(new Error("Háttér-előtöltés időtúllépés (" + funcName + ")."));
+        }, timeoutDuration);
+    } else {
+        HexEngine.sentinel.startGuard(reqId, hexId, funcName, timeoutDuration, function (timeoutErr) {
+            HexEngine.sentinel.recordFailure(funcName);
+            if (onFailure) {
+                onFailure(timeoutErr);
+            } else {
+                uiAlert("Hálózati Időtúllépés", timeoutErr.message);
+            }
+        });
+    }
 
-// === [#HEX:F.04.2A.00] START | name: wrappedSuccess | lines: 21 ===
+// === [#HEX:F.04.2A.00] START | name: wrappedSuccess | lines: 27 ===
 // @calls: [#HEX:B.02.02.00], [#HEX:B.05.0A.00], [#HEX:B.06.0D.00], [#HEX:B.07.2A.00], [#HEX:B.07.2C.00] | @calledBy: [#HEX:F.06.05.00]
     var wrappedSuccess = function (result) {
-        HexEngine.sentinel.clearGuard(reqId);
-        HexEngine.sentinel.recordSuccess(funcName);
+        if (isSilentBg) {
+            if (bgSettled) return;
+            bgSettled = true;
+            if (bgTimer) clearTimeout(bgTimer);
+        } else {
+            HexEngine.sentinel.clearGuard(reqId);
+            HexEngine.sentinel.recordSuccess(funcName);
+        }
         HexEngine.telemetry.log(hexId, funcName, 'SUCCESS', null);
 
         // Sikeres válasz mentése gyorsítótárba
@@ -1386,11 +1405,17 @@ function callBackend(funcName, params, onSuccess, onFailure, optHexId, optCacheT
     };
 // === [#HEX:F.04.2A.00] END ===
 
-// === [#HEX:F.04.2B.00] START | name: wrappedFailure | lines: 10 ===
+// === [#HEX:F.04.2B.00] START | name: wrappedFailure | lines: 16 ===
 // @calls: [#HEX:F.04.21.00], [#HEX:F.04.24.00], [#HEX:F.06.04.00] | @calledBy: [#HEX:F.06.05.00]
     var wrappedFailure = function (err) {
-        HexEngine.sentinel.clearGuard(reqId);
-        HexEngine.sentinel.recordFailure(funcName);
+        if (isSilentBg) {
+            if (bgSettled) return;
+            bgSettled = true;
+            if (bgTimer) clearTimeout(bgTimer);
+        } else {
+            HexEngine.sentinel.clearGuard(reqId);
+            HexEngine.sentinel.recordFailure(funcName);
+        }
         HexEngine.telemetry.log(hexId, funcName, 'FAILED', err ? err.message : null);
         if (onFailure) {
             onFailure(err);
@@ -3442,7 +3467,7 @@ function runTutorialScript() {
 // === [#HEX:F.04.3B.00] END ===
 
 // === [#HEX:F.04.3C.00] START | name: showFeedback | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.04.31.00], [#HEX:F.04.3D.00], [#HEX:F.07.04.00], [#HEX:F.09.03.00]
+// @calls: none | @calledBy: [#HEX:F.04.31.00], [#HEX:F.04.3D.00], [#HEX:F.07.04.00], [#HEX:F.09.03.00], [#HEX:K.05.31.05]
     function showFeedback(message, color) {
         if (!feedbackEl) {
             return;
@@ -24117,7 +24142,7 @@ function finalizeResignation(leaveGame) {
 // === [#HEX:F.04.AA.00] END ===
 
     // --- KÖZÖS FÁJLFELDOLGOZÓ ÉS FELTÖLTŐ (Core Logic) ---
-// === [#HEX:F.04.AB.00] START | name: processFilesAndFinalize | lines: 1293 ===
+// === [#HEX:F.04.AB.00] START | name: processFilesAndFinalize | lines: 1484 ===
 // @calls: [#HEX:B.04.16.00], [#HEX:B.07.10.00], [#HEX:B.07.1F.00], [#HEX:B.07.21.00], [#HEX:B.07.60.00] | @calledBy: [#HEX:F.04.A9.00], [#HEX:F.04.AA.00]
     async function processFilesAndFinalize(formObject, basicCode, rowNumber, gdocId, logId, userEmail) {
         try {
@@ -24816,8 +24841,8 @@ function convertToPngDataUrl(inputDataUrl) {
 * Kezeli a térkép feltöltés gomb láthatóságát és a modalokat.
 * @param {object} data A szerverről kapott, előre betöltött adatcsomag.
 */
-// === [#HEX:F.04.C4.00] START | name: initializeLibraryAndMapPage | lines: 543 ===
-// @calls: [#HEX:F.04.224.00], [#HEX:F.04.325.00], [#HEX:F.04.326.00], [#HEX:F.04.33D.00], [#HEX:F.04.34F.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.AB.00], [#HEX:F.04.FC.00]
+// === [#HEX:F.04.C4.00] START | name: initializeLibraryAndMapPage | lines: 734 ===
+// @calls: [#HEX:F.04.224.00], [#HEX:F.04.325.00], [#HEX:F.04.326.00], [#HEX:F.04.32F.00], [#HEX:F.04.33D.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.AB.00], [#HEX:F.04.FC.00]
 function initializeLibraryAndMapPage(data) {
     var booksContainer = document.getElementById('konyvtar-books-content');
     var copiesContainer = document.getElementById('konyvtar-copies-content');
@@ -25366,6 +25391,209 @@ function initializeLibraryAndMapPage(data) {
             papatApprovalSection.style.display = 'none';
         }
     }
+
+    // ============================================================
+    // 8. MONK OPFS LEMEZ (AES-256) AUTOMATIKUS HÁTTÉR-ELŐLETÖLTŐ
+    // ============================================================
+// === [#HEX:F.06.8D.00] START | name: startLibraryOpfsBackgroundPrefetch | lines: 187 ===
+// @calls: [#HEX:F.04.32F.00], [#HEX:F.04.349.00], [#HEX:F.04.34A.00], [#HEX:F.04.34B.00], [#HEX:F.04.350.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
+    (function startLibraryOpfsBackgroundPrefetch() {
+        var vault = window.KrystSecretOpfsVault;
+        if (!vault || typeof hydrateLibraryItemForLetLit !== 'function' || typeof getOpfsCacheKeyForDescriptor !== 'function') return;
+
+        window._krystLibraryPrefetchRunId = (window._krystLibraryPrefetchRunId || 0) + 1;
+        var myRunId = window._krystLibraryPrefetchRunId;
+
+        var queue = [];
+        var seenKeys = {};
+// === [#HEX:F.04.3B3.00] START | name: enqueue | lines: 8 ===
+// @calls: [#HEX:F.04.34B.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.06.8D.00]
+        var enqueue = function (desc) {
+            if (!desc) return;
+            var cKey = getOpfsCacheKeyForDescriptor(desc);
+            if (!cKey || seenKeys[cKey]) return;
+            seenKeys[cKey] = true;
+            desc._prefetchCacheKey = cKey;
+            queue.push(desc);
+        };
+// === [#HEX:F.04.3B3.00] END ===
+
+        if (Array.isArray(data.books)) {
+            data.books.forEach(function (book) {
+                enqueue({
+                    itemType: 'book',
+                    libraryKey: 'book:' + String(book.downloadLink || book.krystWorkId || book.title),
+                    id: String(book.krystWorkId || book.downloadLink || ''),
+                    downloadLink: book.downloadLink,
+                    workId: String(book.krystWorkId || book.downloadLink || ''),
+                    title: book.title,
+                    author: book.author
+                });
+            });
+        }
+        if (Array.isArray(data.copies)) {
+            data.copies.forEach(function (copy) {
+                if (copy.inPlay) return;
+                var root6 = copy.code ? String(copy.code).substring(0, 6) : '';
+                enqueue({
+                    itemType: 'copy',
+                    libraryKey: 'copy:' + String(copy.code || copy.title),
+                    id: 'copy_' + String(copy.code || copy.title),
+                    copyCode: copy.code,
+                    workId: copy.krystWorkId || root6,
+                    title: copy.title,
+                    author: copy.author
+                });
+            });
+        }
+        if (Array.isArray(data.scrolls)) {
+            data.scrolls.forEach(function (scroll) {
+                enqueue({
+                    itemType: 'scroll',
+                    libraryKey: 'scroll:' + String(scroll.token || (scroll.title + '_' + scroll.fejezet)),
+                    id: 'scroll_' + String(scroll.token || (scroll.title + '_' + scroll.fejezet)),
+                    scrollToken: scroll.token,
+                    copyCode: scroll.copyCode || '',
+                    workId: scroll.krystWorkId || '',
+                    title: String(scroll.title || 'Tekercs') + (scroll.fejezet ? ' — ' + scroll.fejezet : ''),
+                    author: scroll.author || 'Tekercsmester',
+                    chapterLabel: scroll.fejezet || ''
+                });
+            });
+        }
+        if (Array.isArray(data.maps)) {
+            data.maps.forEach(function (map) {
+                if (!map.fileId) return;
+                enqueue({
+                    itemType: 'map',
+                    libraryKey: 'map:' + String(map.fileId || map.identifier),
+                    id: 'map_' + String(map.fileId || map.identifier),
+                    fileId: map.fileId,
+                    rowIndex: map.rowIndex,
+                    title: map.identifier
+                });
+            });
+        }
+        if (Array.isArray(data.logs)) {
+            data.logs.forEach(function (log) {
+                if (!log.id) return;
+                enqueue({
+                    itemType: 'log',
+                    libraryKey: 'log:' + String(log.id),
+                    id: 'log_' + String(log.id),
+                    logId: String(log.id),
+                    title: log.name || ('Napló (' + log.id + ')'),
+                    author: 'Hajónapló Archívum'
+                });
+            });
+        }
+
+        var statusEl = document.getElementById('konyvtar-opfs-prefetch-status');
+        var parentBox = booksContainer ? (booksContainer.closest('.page-section') && booksContainer.closest('.page-section').parentNode) : null;
+        if (!statusEl && parentBox) {
+            statusEl = document.createElement('div');
+            statusEl.id = 'konyvtar-opfs-prefetch-status';
+            statusEl.style.cssText = 'margin:0 0 12px 0;padding:8px 14px;border-radius:8px;border:1px solid rgba(212,175,55,0.45);background:linear-gradient(135deg,rgba(26,18,11,0.92),rgba(15,23,42,0.92));color:#f6d887;font-size:0.86em;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;';
+            parentBox.insertBefore(statusEl, parentBox.firstChild);
+        }
+        if (queue.length === 0) {
+            if (statusEl) statusEl.style.display = 'none';
+            return;
+        }
+
+        var vaultIdx = typeof vault.readVaultIndex === 'function' ? vault.readVaultIndex() : {};
+        var mapIdx = typeof readLibraryMapCacheIndex === 'function' ? readLibraryMapCacheIndex() : {};
+// === [#HEX:F.09.1D.00] START | name: isCachedLocally | lines: 9 ===
+// @calls: [#HEX:F.04.349.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.06.8D.00]
+        var isCachedLocally = function (desc) {
+            if (desc.itemType === 'map') {
+                var safeMapId = typeof sanitizeOpfsIdSegment === 'function' ? sanitizeOpfsIdSegment(desc.fileId) : desc.fileId;
+                return !!(safeMapId && mapIdx[safeMapId]);
+            }
+            if (vaultIdx[desc._prefetchCacheKey]) return true;
+            if (desc.workId && vaultIdx[String(desc.workId)]) return true;
+            return false;
+        };
+// === [#HEX:F.09.1D.00] END ===
+
+        var bgSkipKeys = {};
+        try {
+            var rawSkip = sessionStorage.getItem('kryst_opfs_bg_skip_keys');
+            if (rawSkip) bgSkipKeys = JSON.parse(rawSkip) || {};
+        } catch (eSkipRead) {}
+        var readyCount = 0;
+        var missingQueue = [];
+        for (var qi = 0; qi < queue.length; qi++) {
+            if (isCachedLocally(queue[qi])) readyCount++;
+            else if (!bgSkipKeys[queue[qi]._prefetchCacheKey]) missingQueue.push(queue[qi]);
+        }
+
+// === [#HEX:F.04.3B4.00] START | name: updateStatusBar | lines: 7 ===
+// @calls: none | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.06.8D.00]
+        var updateStatusBar = function (textHtml) {
+            var el = document.getElementById('konyvtar-opfs-prefetch-status');
+            if (el) {
+                el.style.display = 'flex';
+                el.innerHTML = textHtml;
+            }
+        };
+// === [#HEX:F.04.3B4.00] END ===
+
+        if (missingQueue.length === 0) {
+            updateStatusBar('<span>🔒 <b>Monk OPFS Lemez (AES-256)</b>: Minden olvasható műved (' + readyCount + '/' + queue.length + ') titkosítva előkészítve a gyors LET-LIT olvasáshoz.</span>');
+            return;
+        }
+
+        (async function () {
+            await new Promise(function (r) { setTimeout(r, 2500); });
+            if (window._krystLibraryPrefetchRunId !== myRunId) return;
+            for (var mi = 0; mi < missingQueue.length; mi++) {
+                while (window._krystLibraryPrefetchRunId === myRunId) {
+                    var openReaderModal = document.getElementById('kryst-book-reader-modal');
+                    if (!openReaderModal || openReaderModal.style.display === 'none') break;
+                    await new Promise(function (r) { setTimeout(r, 1000); });
+                }
+                if (window._krystLibraryPrefetchRunId !== myRunId) return;
+                var item = missingQueue[mi];
+                updateStatusBar('<span>🔒 <b>Monk OPFS Lemez (AES-256)</b> szinkron: <b>' + readyCount + ' / ' + queue.length + '</b> kész · Előtöltés: <i>' + escapeHtml(String(item.title || 'Olvasmány')) + '</i>...</span>');
+                try {
+                    var res = await hydrateLibraryItemForLetLit(Object.assign({}, item, { _backgroundPrefetch: true }));
+                    if (window._krystLibraryPrefetchRunId !== myRunId) return;
+                    if (res && res.error && (String(res.error).indexOf('AUTH_ERROR') !== -1 || String(res.error).indexOf('Érvénytelen token') !== -1)) {
+                        updateStatusBar('<span>⚠️ <b>Monk OPFS szinkron szüneteltetve:</b> lejárt munkamenet-token. Jelentkezz ki és vissza az előtöltés folytatásához (' + readyCount + '/' + queue.length + ' kész).</span>');
+                        return;
+                    }
+                    if (res && res.success) {
+                        readyCount++;
+                        var readerIframe = document.getElementById('kryst-book-reader-iframe');
+                        if (readerIframe && readerIframe.contentWindow && typeof syncUserLibraryToLetLitIframe === 'function') {
+                            syncUserLibraryToLetLitIframe(readerIframe);
+                        }
+                    }
+                } catch (errPref) {
+                    var errMsg = String((errPref && errPref.message) || errPref || '');
+                    if (errMsg.indexOf('AUTH_ERROR') !== -1 || errMsg.indexOf('Érvénytelen token') !== -1) {
+                        updateStatusBar('<span>⚠️ <b>Monk OPFS szinkron szüneteltetve:</b> lejárt munkamenet-token. Jelentkezz ki és vissza (' + readyCount + '/' + queue.length + ' kész).</span>');
+                        return;
+                    }
+                    if (errMsg.indexOf('időtúllépés') !== -1 || errMsg.indexOf('Failed to fetch') !== -1 || errMsg.indexOf('lejárt') !== -1) {
+                        if (item && item._prefetchCacheKey) {
+                            bgSkipKeys[item._prefetchCacheKey] = true;
+                            try { sessionStorage.setItem('kryst_opfs_bg_skip_keys', JSON.stringify(bgSkipKeys)); } catch (eSkipWrite) {}
+                        }
+                        console.info('[Monk OPFS Prefetch kihagyva ebben a munkamenetben]:', item.title, '— kattintáskor igény szerint töltődik.');
+                    } else {
+                        console.warn('[Monk OPFS Prefetch figyelmeztetés]:', item.title, errMsg);
+                    }
+                }
+                await new Promise(function (r) { setTimeout(r, 120); });
+            }
+            if (window._krystLibraryPrefetchRunId === myRunId) {
+                updateStatusBar('<span>🔒 <b>Monk OPFS Lemez (AES-256)</b> szinkron kész: <b>' + readyCount + ' / ' + queue.length + '</b> mű azonnal nyitható LET-LIT-ben.</span>');
+            }
+        })();
+    })();
+// === [#HEX:F.06.8D.00] END ===
 }
 // === [#HEX:F.04.C4.00] END ===
 
@@ -42089,8 +42317,8 @@ function openKrystMapWorkshopNewTab() {
 // === [#HEX:F.04.322.00] END ===
 window.openKrystMapWorkshopNewTab = openKrystMapWorkshopNewTab;
 
-// === [#HEX:F.05.91.00] START | name: openKrystBookReaderModal | lines: 26 ===
-// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.350.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.326.00], [#HEX:F.04.35A.00]
+// === [#HEX:F.05.91.00] START | name: openKrystBookReaderModal | lines: 38 ===
+// @calls: [#HEX:F.04.31E.00], [#HEX:F.04.320.00], [#HEX:F.04.324.00], [#HEX:F.04.350.00], [#HEX:F.04.F3.00] | @calledBy: [#HEX:F.04.326.00], [#HEX:F.04.35A.00]
 function openKrystBookReaderModal(extraQuery) {
     var modal = document.getElementById('kryst-book-reader-modal');
     var iframe = document.getElementById('kryst-book-reader-iframe');
@@ -42115,12 +42343,24 @@ function openKrystBookReaderModal(extraQuery) {
             syncUserLibraryToLetLitIframe(iframe);
         }
     }
+    modal.classList.add('kryst-fullscreen-active');
     modal.style.display = 'flex';
+    if (!window._krystReaderFsMsgBound) {
+        window._krystReaderFsMsgBound = true;
+        window.addEventListener('message', function (evFs) {
+            var dataFs = evFs && evFs.data;
+            if (dataFs && dataFs.type === 'KRYST_TOGGLE_FULLSCREEN') {
+                if (typeof toggleKrystModalFullscreen === 'function') {
+                    toggleKrystModalFullscreen('kryst-book-reader-modal');
+                }
+            }
+        });
+    }
 }
 // === [#HEX:F.05.91.00] END ===
 window.openKrystBookReaderModal = openKrystBookReaderModal;
 
-// === [#HEX:F.05.92.00] START | name: closeKrystBookReaderModal | lines: 16 ===
+// === [#HEX:F.05.92.00] START | name: closeKrystBookReaderModal | lines: 27 ===
 // @calls: none | @calledBy: [#HEX:F.04.353.00], [#HEX:F.05.94.00]
 function closeKrystBookReaderModal() {
     if (window._krystLetLitWatchdog) {
@@ -42128,6 +42368,17 @@ function closeKrystBookReaderModal() {
         window._krystLetLitWatchdog = null;
     }
     window._pendingLetLitOpenDescriptor = null;
+    try {
+        var iframe = document.getElementById('kryst-book-reader-iframe');
+        if (iframe && iframe.contentWindow) {
+            iframe.contentWindow.postMessage({ type: 'KRYST_STOP_ALL_AUDIO' }, '*');
+        }
+    } catch (e) {}
+    try {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+    } catch (e2) {}
     var modal = document.getElementById('kryst-book-reader-modal');
     if (modal) {
         modal.classList.remove('kryst-fullscreen-active');
@@ -42162,7 +42413,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
 // (Zero-Drive Kézirat-, Szerződés- és Priori Könyv Vault + .kryst / .ePub Fordító)
 // ==========================================================================
 
-// === [#HEX:F.04.328.00] START | name: initKrystSecretOpfsVault | lines: 1093 ===
+// === [#HEX:F.04.328.00] START | name: initKrystSecretOpfsVault | lines: 1105 ===
 // @calls: [#HEX:F.02.2A.00], [#HEX:F.04.329.00], [#HEX:F.04.32A.00], [#HEX:F.04.32B.00], [#HEX:F.04.32C.00] | @calledBy: none
 (function initKrystSecretOpfsVault() {
     var VAULT_ROOT_SEGMENTS = ['kryst_monk_disk', 'secret_vault'];
@@ -42293,13 +42544,18 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
     }
 // === [#HEX:F.04.330.00] END ===
 
-// === [#HEX:F.04.331.00] START | name: deriveKey | lines: 26 ===
+// === [#HEX:F.04.331.00] START | name: deriveKey | lines: 38 ===
 // @calls: [#HEX:F.04.329.00] | @calledBy: [#HEX:F.04.328.00], [#HEX:F.04.332.00], [#HEX:F.04.333.00]
     async function deriveKey(workId) {
         if (!window.crypto || !window.crypto.subtle) {
             return null;
         }
-        var passphraseBytes = encodeUtf8('KRYST-MONK-LOCAL-SECRET::' + String(workId));
+        deriveKey._keyCache = deriveKey._keyCache || Object.create(null);
+        var cacheId = String(workId || '');
+        if (deriveKey._keyCache[cacheId]) {
+            return deriveKey._keyCache[cacheId];
+        }
+        var passphraseBytes = encodeUtf8('KRYST-MONK-LOCAL-SECRET::' + cacheId);
         var saltBytes = encodeUtf8('EBP-KRYST-VAULT-SALT-v1-' + String(workId));
         var baseKey = await window.crypto.subtle.importKey(
             'raw',
@@ -42308,7 +42564,7 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
             false,
             ['deriveKey']
         );
-        return await window.crypto.subtle.deriveKey(
+        var keyPromise = window.crypto.subtle.deriveKey(
             {
                 name: 'PBKDF2',
                 salt: saltBytes,
@@ -42320,6 +42576,13 @@ window.openKrystBookReaderNewTab = openKrystBookReaderNewTab;
             false,
             ['encrypt', 'decrypt']
         );
+        deriveKey._keyCache[cacheId] = keyPromise;
+        try {
+            return await keyPromise;
+        } catch (errKey) {
+            delete deriveKey._keyCache[cacheId];
+            throw errKey;
+        }
     }
 // === [#HEX:F.04.331.00] END ===
 
@@ -43759,14 +44022,14 @@ var KRYST_LIBRARY_CATALOG_LS_KEY = 'kryst_user_library_catalog_v1';
 var KRYST_LIBRARY_MAP_INDEX_LS_KEY = 'kryst_library_map_cache_v1';
 
 // === [#HEX:F.04.349.00] START | name: sanitizeOpfsIdSegment | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:F.04.34B.00], [#HEX:F.04.34C.00], [#HEX:F.04.34D.00], [#HEX:F.09.1A.00]
+// @calls: none | @calledBy: [#HEX:F.04.34B.00], [#HEX:F.04.34C.00], [#HEX:F.04.34D.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
 function sanitizeOpfsIdSegment(raw) {
     return String(raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
 }
 // === [#HEX:F.04.349.00] END ===
 
 // === [#HEX:F.04.34A.00] START | name: readLibraryMapCacheIndex | lines: 8 ===
-// @calls: none | @calledBy: [#HEX:F.04.34C.00], [#HEX:F.04.34D.00]
+// @calls: none | @calledBy: [#HEX:F.04.34C.00], [#HEX:F.04.34D.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.06.8D.00]
 function readLibraryMapCacheIndex() {
     try {
         var raw = localStorage.getItem(KRYST_LIBRARY_MAP_INDEX_LS_KEY);
@@ -43787,7 +44050,7 @@ function writeLibraryMapCacheIndex(idxObj) {
 // === [#HEX:F.09.19.00] END ===
 
 // === [#HEX:F.04.34B.00] START | name: getOpfsCacheKeyForDescriptor | lines: 25 ===
-// @calls: [#HEX:F.04.349.00] | @calledBy: [#HEX:F.04.34D.00], [#HEX:F.04.357.00]
+// @calls: [#HEX:F.04.349.00] | @calledBy: [#HEX:F.04.34D.00], [#HEX:F.04.357.00], [#HEX:F.04.3B3.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
 function getOpfsCacheKeyForDescriptor(desc) {
     if (!desc) return '';
     var itemType = String(desc.itemType || desc.sourceKind || 'book');
@@ -44015,7 +44278,7 @@ function saveUserLibraryCatalogSnapshot(data) {
 // === [#HEX:F.04.34F.00] END ===
 
 // === [#HEX:F.04.350.00] START | name: syncUserLibraryToLetLitIframe | lines: 17 ===
-// @calls: [#HEX:F.04.34D.00] | @calledBy: [#HEX:F.04.34F.00], [#HEX:F.05.91.00]
+// @calls: [#HEX:F.04.34D.00] | @calledBy: [#HEX:F.04.34F.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.05.91.00], [#HEX:F.06.8D.00]
 function syncUserLibraryToLetLitIframe(iframeEl) {
     if (!iframeEl || !iframeEl.contentWindow) return;
     var catalog = window.currentUserLibraryCatalog || (window.currentUserLibraryData ? buildUserLibraryCatalogPayload(window.currentUserLibraryData, false) : null);
@@ -44117,7 +44380,7 @@ function showLetLitFallbackNotice(msgText) {
 
 // === [#HEX:F.06.6C.00] START | name: callBackendPromise | lines: 10 ===
 // @calls: [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.357.00]
-function callBackendPromise(fnName, args) {
+function callBackendPromise(fnName, args, optOptions) {
     return new Promise(function (resolve, reject) {
         if (typeof callBackend !== 'function') {
             return reject(new Error('A backend kapcsolat jelenleg nem érhető el.'));
@@ -44126,7 +44389,7 @@ function callBackendPromise(fnName, args) {
 // @calls: none | @calledBy: none
         callBackend(fnName, args || [], resolve, function (err) {
             reject(err || new Error('Ismeretlen szerverhiba'));
-        });
+        }, null, 0, optOptions);
 // === [#HEX:F.06.6D.00] END ===
     });
 }
@@ -44179,13 +44442,38 @@ function extractChapterTitleFromHtml(htmlStr, idx) {
 }
 // === [#HEX:F.04.356.00] END ===
 
-// === [#HEX:F.04.357.00] START | name: hydrateLibraryItemForLetLit | lines: 215 ===
-// @calls: [#HEX:B.07.1F.00], [#HEX:B.07.37.00], [#HEX:B.07.38.00], [#HEX:B.07.60.00], [#HEX:F.04.33B.00] | @calledBy: none
+// === [#HEX:F.04.357.00] START | name: hydrateLibraryItemForLetLit | lines: 278 ===
+// @calls: [#HEX:B.07.1F.00], [#HEX:B.07.37.00], [#HEX:B.07.38.00], [#HEX:B.07.60.00], [#HEX:F.04.33B.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.06.8D.00]
 async function hydrateLibraryItemForLetLit(desc) {
     if (!desc) return { success: false, error: 'Hiányzó könyvtár-azonosító.' };
     var itemType = String(desc.itemType || desc.sourceKind || 'book');
     var vault = window.KrystSecretOpfsVault;
     var cacheKey = getOpfsCacheKeyForDescriptor(desc);
+    var isBgPrefetch = !!desc._backgroundPrefetch;
+    var bgCallOpts = isBgPrefetch ? { silentBackground: true, timeoutMs: 90000 } : null;
+
+    // Base64 -> UTF-8 XHTML visszakódoló segéd (titkosítás előtt)
+// === [#HEX:F.04.3B2.00] START | name: decodeMaybeBase64Html | lines: 18 ===
+// @calls: none | @calledBy: [#HEX:F.04.357.00]
+    var decodeMaybeBase64Html = function (rawText) {
+        var trimmed = String(rawText || '').trim();
+        if (!trimmed || trimmed.indexOf('<') !== -1) return rawText;
+        var compact = trimmed.replace(/\s+/g, '');
+        if (compact.length < 40 || compact.length % 4 !== 0 || !/^[A-Za-z0-9+/=]+$/.test(compact)) {
+            return rawText;
+        }
+        try {
+            var binStr = atob(compact);
+            var u8 = new Uint8Array(binStr.length);
+            for (var bi = 0; bi < binStr.length; bi++) u8[bi] = binStr.charCodeAt(bi);
+            var decoded = typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8', { fatal: false }).decode(u8) : decodeURIComponent(escape(binStr));
+            if (/<[a-z][\s\S]*>/i.test(decoded) || /[\u00C0-\u024F\s]{6,}/.test(decoded)) {
+                return decoded;
+            }
+        } catch (eB64) {}
+        return rawText;
+    };
+// === [#HEX:F.04.3B2.00] END ===
 
     // 1. TÉRKÉP HIDRATÁLÁS (OPFS Cache First -> Drive Base64 Fallback + Titkosított OPFS mentés)
     if (itemType === 'map') {
@@ -44205,27 +44493,46 @@ async function hydrateLibraryItemForLetLit(desc) {
             };
         }
 
-        var rawUri = await callBackendPromise('getMapImageData', [fileId]);
-        if (!rawUri) {
-            return { success: false, error: 'A térkép képadatát nem sikerült betölteni a szerverről.', descriptor: desc };
-        }
-        var normalizedUri = String(rawUri).indexOf('data:image') === 0 ? String(rawUri) : ('data:image/png;base64,' + String(rawUri));
-        try {
-            await saveMapToOpfsCache(fileId, desc.title || 'Térkép', normalizedUri);
-            if (window.currentUserLibraryData) saveUserLibraryCatalogSnapshot(window.currentUserLibraryData);
-        } catch (eMapSave) {
-            console.warn('[LET-LIT Map OPFS cache mentési figyelmeztetés]:', eMapSave);
+        window._krystHydrationInFlight = window._krystHydrationInFlight || {};
+        if (cacheKey && window._krystHydrationInFlight[cacheKey]) {
+            return await window._krystHydrationInFlight[cacheKey];
         }
 
-        return {
-            success: true,
-            itemKind: 'map',
-            id: desc.id || ('map_' + fileId),
-            fileId: fileId,
-            title: desc.title || 'Térkép',
-            imageUrl: normalizedUri,
-            cachedInOpfs: true
-        };
+        var mapFetchPromise = (async function () {
+            var rawUri = await callBackendPromise('getMapImageData', [fileId], bgCallOpts);
+            if (!rawUri) {
+                return { success: false, error: 'A térkép képadatát nem sikerült betölteni a szerverről.', descriptor: desc };
+            }
+            var normalizedUri = String(rawUri).indexOf('data:image') === 0 ? String(rawUri) : ('data:image/png;base64,' + String(rawUri));
+            var mapSavePromise = (async function () {
+                try {
+                    await saveMapToOpfsCache(fileId, desc.title || 'Térkép', normalizedUri);
+                    if (window.currentUserLibraryData) saveUserLibraryCatalogSnapshot(window.currentUserLibraryData);
+                } catch (eMapSave) {
+                    console.warn('[LET-LIT Map OPFS cache mentési figyelmeztetés]:', eMapSave);
+                }
+            })();
+            if (isBgPrefetch) await mapSavePromise;
+
+            return {
+                success: true,
+                itemKind: 'map',
+                id: desc.id || ('map_' + fileId),
+                fileId: fileId,
+                title: desc.title || 'Térkép',
+                imageUrl: normalizedUri,
+                cachedInOpfs: true
+            };
+        })();
+
+        if (cacheKey) window._krystHydrationInFlight[cacheKey] = mapFetchPromise;
+        try {
+            return await mapFetchPromise;
+        } finally {
+            if (cacheKey && window._krystHydrationInFlight[cacheKey] === mapFetchPromise) {
+                delete window._krystHydrationInFlight[cacheKey];
+            }
+        }
     }
 
     // 2. KOLOSTORI KÉZIRAT (OPFS NATIVE)
@@ -44276,125 +44583,147 @@ async function hydrateLibraryItemForLetLit(desc) {
         }
     }
 
-    // 4. ELSŐ BETÖLTÉS BACKENDRŐL + ÁTALAKÍTÁS + TITKOSÍTOTT OPFS MENTÉS
-    var builtChapters = [];
-    var coverUri = '';
-    var titleFinal = String(desc.title || 'Olvasmány');
-    var authorFinal = String(desc.author || 'Kalóz Szerző');
+    // 4. ELSŐ BETÖLTÉS BACKENDRŐL + BASE64->XHTML VISSZAKÓDOLÁS + IN-FLIGHT DEDUPLIKÁCIÓ + TITKOSÍTOTT OPFS MENTÉS
+    window._krystHydrationInFlight = window._krystHydrationInFlight || {};
+    if (cacheKey && window._krystHydrationInFlight[cacheKey]) {
+        return await window._krystHydrationInFlight[cacheKey];
+    }
 
-    if (itemType === 'book' || itemType === 'copy') {
-        var lookupCode = String(desc.copyCode || desc.downloadLink || desc.workId || '');
-        var cachedBookMeta = findCachedWorkMetaById(desc.workId || lookupCode);
-        if (cachedBookMeta && cachedBookMeta.isKrystNative && cachedBookMeta.krystVault && vault) {
-            var syncedPkg = await vault.syncWorkFromServer(cachedBookMeta);
-            if (syncedPkg && Array.isArray(syncedPkg.chapters) && syncedPkg.chapters.length > 0) {
-                return {
-                    success: true,
-                    itemKind: itemType,
-                    id: desc.id || cacheKey,
-                    title: desc.title || syncedPkg.title,
-                    author: desc.author || syncedPkg.authorName,
-                    coverDataUrl: syncedPkg.coverDataUrl || '',
-                    chapters: syncedPkg.chapters,
-                    cachedInOpfs: true
-                };
+    var fetchAndProcessPromise = (async function () {
+        var builtChapters = [];
+        var coverUri = '';
+        var titleFinal = String(desc.title || 'Olvasmány');
+        var authorFinal = String(desc.author || 'Kalóz Szerző');
+
+        if (itemType === 'book' || itemType === 'copy') {
+            var lookupCode = String(desc.copyCode || desc.downloadLink || desc.workId || '');
+            var cachedBookMeta = findCachedWorkMetaById(desc.workId || lookupCode);
+            if (cachedBookMeta && cachedBookMeta.isKrystNative && cachedBookMeta.krystVault && vault) {
+                var syncedPkg = await vault.syncWorkFromServer(cachedBookMeta);
+                if (syncedPkg && Array.isArray(syncedPkg.chapters) && syncedPkg.chapters.length > 0) {
+                    return {
+                        success: true,
+                        itemKind: itemType,
+                        id: desc.id || cacheKey,
+                        title: desc.title || syncedPkg.title,
+                        author: desc.author || syncedPkg.authorName,
+                        coverDataUrl: syncedPkg.coverDataUrl || '',
+                        chapters: syncedPkg.chapters,
+                        cachedInOpfs: true
+                    };
+                }
             }
-        }
 
-        var chRes = await callBackendPromise('getAllChapterContents', [lookupCode]);
-        if (!chRes || !Array.isArray(chRes.chapters) || chRes.chapters.length === 0) {
-            return { success: false, error: (chRes && chRes.error) ? chRes.error : 'Nem sikerült lekérni a könyv/másolat fejezeteit.', descriptor: desc };
-        }
-        if (chRes.coverBase64) {
-            coverUri = String(chRes.coverBase64).indexOf('data:') === 0
-                ? String(chRes.coverBase64)
-                : ('data:image/png;base64,' + String(chRes.coverBase64));
-        }
-        var embMap = chRes.embeddedImages || {};
-        for (var ci = 0; ci < chRes.chapters.length; ci++) {
-            var processedHtml = replaceEmbeddedImagesInHtml(chRes.chapters[ci], embMap);
+            var chRes = await callBackendPromise('getAllChapterContents', [lookupCode], bgCallOpts);
+            if (!chRes || !Array.isArray(chRes.chapters) || chRes.chapters.length === 0) {
+                return { success: false, error: (chRes && chRes.error) ? chRes.error : 'Nem sikerült lekérni a könyv/másolat fejezeteit.', descriptor: desc };
+            }
+            if (chRes.coverBase64) {
+                coverUri = String(chRes.coverBase64).indexOf('data:') === 0
+                    ? String(chRes.coverBase64)
+                    : ('data:image/png;base64,' + String(chRes.coverBase64));
+            }
+            var embMap = chRes.embeddedImages || {};
+            for (var ci = 0; ci < chRes.chapters.length; ci++) {
+                var decodedChapterHtml = decodeMaybeBase64Html(chRes.chapters[ci]);
+                var processedHtml = replaceEmbeddedImagesInHtml(decodedChapterHtml, embMap);
+                builtChapters.push({
+                    id: 'ch_' + (ci + 1),
+                    order: ci + 1,
+                    title: extractChapterTitleFromHtml(decodedChapterHtml, ci),
+                    html: processedHtml
+                });
+            }
+        } else if (itemType === 'scroll') {
+            var sRes = await callBackendPromise('getContentForReading', [desc.scrollToken, 'tekercs'], bgCallOpts);
+            if (!sRes || !sRes.content) {
+                return { success: false, error: 'A tekercs tartalma üres vagy nem olvasható.', descriptor: desc };
+            }
+            if (sRes.coverBase64) {
+                coverUri = String(sRes.coverBase64).indexOf('data:') === 0
+                    ? String(sRes.coverBase64)
+                    : ('data:image/png;base64,' + String(sRes.coverBase64));
+            }
+            var decodedScrollHtml = decodeMaybeBase64Html(sRes.content);
+            var scrollHtml = replaceEmbeddedImagesInHtml(decodedScrollHtml, sRes.embeddedImages || {});
             builtChapters.push({
-                id: 'ch_' + (ci + 1),
-                order: ci + 1,
-                title: extractChapterTitleFromHtml(chRes.chapters[ci], ci),
-                html: processedHtml
+                id: 'scroll_1',
+                order: 1,
+                title: String(desc.chapterLabel || sRes.filename || desc.title || 'Tekercs'),
+                html: scrollHtml
             });
-        }
-    } else if (itemType === 'scroll') {
-        var sRes = await callBackendPromise('getContentForReading', [desc.scrollToken, 'tekercs']);
-        if (!sRes || !sRes.content) {
-            return { success: false, error: 'A tekercs tartalma üres vagy nem olvasható.', descriptor: desc };
-        }
-        if (sRes.coverBase64) {
-            coverUri = String(sRes.coverBase64).indexOf('data:') === 0
-                ? String(sRes.coverBase64)
-                : ('data:image/png;base64,' + String(sRes.coverBase64));
-        }
-        var scrollHtml = replaceEmbeddedImagesInHtml(sRes.content, sRes.embeddedImages || {});
-        builtChapters.push({
-            id: 'scroll_1',
-            order: 1,
-            title: String(desc.chapterLabel || sRes.filename || desc.title || 'Tekercs'),
-            html: scrollHtml
-        });
-    } else if (itemType === 'log') {
-        var lRes = await callBackendPromise('getLogContentForReading', [desc.logId]);
-        if (!lRes || lRes.error || !lRes.htmlContent) {
-            return { success: false, error: (lRes && lRes.error) ? lRes.error : 'A hajónapló tartalma nem tölthető be.', descriptor: desc };
-        }
-        var logHtml = String(lRes.htmlContent);
-        var imageDataMap = lRes.imageData || {};
-        logHtml = logHtml.replace(/\[IMAGE:([^:]+):([^\]]+)\]/g, function (match, fId, fName) {
-            var dataUri = imageDataMap[fId];
-            if (dataUri) {
-                var cleanName = String(fName || '').replace('.txt', '');
-                var imgSrc = String(dataUri).indexOf('data:image') === 0 ? String(dataUri) : ('data:image/png;base64,' + String(dataUri));
-                return '<p><img src="' + imgSrc + '" alt="' + escapeHtml(cleanName) + '"></p>';
+        } else if (itemType === 'log') {
+            var lRes = await callBackendPromise('getLogContentForReading', [desc.logId], bgCallOpts);
+            if (!lRes || lRes.error || !lRes.htmlContent) {
+                return { success: false, error: (lRes && lRes.error) ? lRes.error : 'A hajónapló tartalma nem tölthető be.', descriptor: desc };
             }
-            return '<p>[Kép (' + escapeHtml(String(fName || '').replace('.txt', '')) + ') nem tölthető be]</p>';
-        });
-        logHtml = replaceEmbeddedImagesInHtml(logHtml, {});
-        builtChapters.push({
-            id: 'log_1',
-            order: 1,
-            title: titleFinal,
-            html: logHtml
-        });
-    }
-
-    if (builtChapters.length === 0) {
-        return { success: false, error: 'A tételhez nem található olvasható tartalom.', descriptor: desc };
-    }
-
-    if (vault && cacheKey) {
-        try {
-            await vault.saveWorkPackage(cacheKey, {
-                workId: cacheKey,
-                basicCode: String(desc.downloadLink || (desc.copyCode && desc.copyCode.length >= 6 ? desc.copyCode.substring(0, 6) : '')),
-                title: titleFinal,
-                authorName: authorFinal,
-                status: 'CACHED_LIBRARY_ITEM',
-                sourceFormat: itemType,
-                chapters: builtChapters,
-                coverDataUrl: coverUri,
-                updatedAt: new Date().toISOString()
+            var logHtml = decodeMaybeBase64Html(String(lRes.htmlContent));
+            var imageDataMap = lRes.imageData || {};
+            logHtml = logHtml.replace(/\[IMAGE:([^:]+):([^\]]+)\]/g, function (match, fId, fName) {
+                var dataUri = imageDataMap[fId];
+                if (dataUri) {
+                    var cleanName = String(fName || '').replace('.txt', '');
+                    var imgSrc = String(dataUri).indexOf('data:image') === 0 ? String(dataUri) : ('data:image/png;base64,' + String(dataUri));
+                    return '<p><img src="' + imgSrc + '" alt="' + escapeHtml(cleanName) + '"></p>';
+                }
+                return '<p>[Kép (' + escapeHtml(String(fName || '').replace('.txt', '')) + ') nem tölthető be]</p>';
             });
-            if (window.currentUserLibraryData) saveUserLibraryCatalogSnapshot(window.currentUserLibraryData);
-        } catch (eSavePkg) {
-            console.warn('[LET-LIT OPFS mentési figyelmeztetés]:', eSavePkg);
+            logHtml = replaceEmbeddedImagesInHtml(logHtml, {});
+            builtChapters.push({
+                id: 'log_1',
+                order: 1,
+                title: titleFinal,
+                html: logHtml
+            });
+        }
+
+        if (builtChapters.length === 0) {
+            return { success: false, error: 'A tételhez nem található olvasható tartalom.', descriptor: desc };
+        }
+
+        var savePromise = Promise.resolve();
+        if (vault && cacheKey) {
+            savePromise = (async function () {
+                try {
+                    await vault.saveWorkPackage(cacheKey, {
+                        workId: cacheKey,
+                        basicCode: String(desc.downloadLink || (desc.copyCode && desc.copyCode.length >= 6 ? desc.copyCode.substring(0, 6) : '')),
+                        title: titleFinal,
+                        authorName: authorFinal,
+                        status: 'CACHED_LIBRARY_ITEM',
+                        sourceFormat: itemType,
+                        chapters: builtChapters,
+                        coverDataUrl: coverUri,
+                        updatedAt: new Date().toISOString()
+                    });
+                    if (window.currentUserLibraryData) saveUserLibraryCatalogSnapshot(window.currentUserLibraryData);
+                } catch (eSavePkg) {
+                    console.warn('[LET-LIT OPFS mentési figyelmeztetés]:', eSavePkg);
+                }
+            })();
+        }
+        if (isBgPrefetch) await savePromise;
+
+        return {
+            success: true,
+            itemKind: itemType,
+            id: desc.id || cacheKey,
+            title: titleFinal,
+            author: authorFinal,
+            coverDataUrl: coverUri,
+            chapters: builtChapters,
+            cachedInOpfs: true
+        };
+    })();
+
+    if (cacheKey) window._krystHydrationInFlight[cacheKey] = fetchAndProcessPromise;
+    try {
+        return await fetchAndProcessPromise;
+    } finally {
+        if (cacheKey && window._krystHydrationInFlight[cacheKey] === fetchAndProcessPromise) {
+            delete window._krystHydrationInFlight[cacheKey];
         }
     }
-
-    return {
-        success: true,
-        itemKind: itemType,
-        id: desc.id || cacheKey,
-        title: titleFinal,
-        author: authorFinal,
-        coverDataUrl: coverUri,
-        chapters: builtChapters,
-        cachedInOpfs: true
-    };
 }
 // === [#HEX:F.04.357.00] END ===
 

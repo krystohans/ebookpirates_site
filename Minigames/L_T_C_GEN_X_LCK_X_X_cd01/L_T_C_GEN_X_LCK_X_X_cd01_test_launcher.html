@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eBookPirates – Trilógia (Tesztindító)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #241a12 0%, #0b0806 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      color: #f0dfa8;
+      padding: 24px;
+    }
+    .launcher-card {
+      width: 560px;
+      max-width: 100%;
+      background: linear-gradient(180deg, #2d2015 0%, #17100a 100%);
+      border: 2px solid #c59b4e;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(197, 155, 78, 0.18);
+      border: 1px solid rgba(197, 155, 78, 0.45);
+      color: #f4e2ad;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 26px;
+      color: #ffe399;
+    }
+    .sub {
+      margin: 0 0 22px 0;
+      font-size: 14px;
+      color: #bda87d;
+      line-height: 1.5;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #e8d59e;
+      letter-spacing: 0.04em;
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #9c793e;
+      background: #130d08;
+      color: #f4e4b5;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(197, 155, 78, 0.25);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: #c59b4e;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .launch-btn {
+      flex: 1;
+      padding: 13px 20px;
+      border-radius: 8px;
+      border: 2px solid #ffe08a;
+      background: linear-gradient(180deg, #b88424 0%, #7a520c 100%);
+      color: #fffbe8;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .launch-btn:hover { filter: brightness(1.14); }
+    .launch-btn:active { transform: translateY(1px); }
+    .meta-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(197, 155, 78, 0.2);
+      font-size: 12px;
+      color: #9e8a64;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="launcher-card">
+    <div class="badge">eBookPirates • Fejlesztői Tesztindító</div>
+    <h1>📚 Trilógia (L_T_C_GEN_X_LCK_X_X_cd01)</h1>
+    <p class="sub">
+      Greybox alap verzió — 100 lapos pakli (8 könyvzsáner × 3 figura × 4 példány + 4 átlós Crossover Joker).
+      Közös rézkeret + elrejthető fejléc + szonáros audio fader.
+    </p>
+
+    <div class="field">
+      <label for="opt-diff">AI Ellenfelek nehézsége</label>
+      <select id="opt-diff">
+        <option value="easy">Könnyű (lazább lapválasztás)</option>
+        <option value="normal" selected>Normál (kiegyensúlyozott)</option>
+        <option value="hard">Ravasz (figyeli és blokkolja a zsánereidet)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="opt-speed">AI körök tempója</label>
+      <select id="opt-speed">
+        <option value="400">Gyors (0.4 mp / ellenfél)</option>
+        <option value="750" selected>Normál (0.75 mp / ellenfél)</option>
+        <option value="1200">Lassú / megfigyelős (1.2 mp / ellenfél)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="check-row">
+        <input type="checkbox" id="opt-reveal" />
+        <span>Debug mód: ellenfelek lapjainak mutatása (nyílt kéz)</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="btn-start" class="launch-btn">▶ Játék indítása</button>
+    </div>
+
+    <div class="meta-footer">
+      <span>Munkacím: L_T_C_GEN_X_LCK_X_X_cd01</span>
+      <span>Zóna-sablon: 2D Kártya / 1600×900</span>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("btn-start").addEventListener("click", () => {
+      const diff = document.getElementById("opt-diff").value;
+      const speed = document.getElementById("opt-speed").value;
+      const reveal = document.getElementById("opt-reveal").checked ? "1" : "0";
+      window.location.href = `L_T_C_GEN_X_LCK_X_X_cd01_game.html?difficulty=${encodeURIComponent(diff)}&speed=${encodeURIComponent(speed)}&reveal=${reveal}`;
+    });
+  </script>
+</body>
+</html>

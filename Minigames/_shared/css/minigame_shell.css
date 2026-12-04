@@ -1,0 +1,377 @@
+/* ==========================================================================
+   eBookPirates / Kalózsziget – Egységes Minijáték Keret (Minigame Shell)
+   Fix 16:9 (1600x900) logikai vászon + rézkeret + elrejthető fejléc + szonáros fader
+   ========================================================================== */
+
+:root {
+  --shell-bg: #0c0907;
+  --shell-brass-light: #e8d59e;
+  --shell-brass-mid: #c59b4e;
+  --shell-brass-dark: #4c3a2e;
+  --shell-ink: #2b1704;
+  --shell-header-h: 66px;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1d150f 0%, #090604 100%);
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--shell-brass-light);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+}
+
+button:not(:disabled), [role="button"], .clickable {
+  cursor: url("../assets/images/pointer.png") 4 2, pointer;
+}
+
+/* Külső viewport: a topbar ALATT tölti ki a maradék helyet, nem takarja a topbar */
+#mg-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px 10px 10px;
+  overflow: hidden;
+}
+
+/* 1600x900 fix logikai színpad, JS skálázza arányosan a #mg-viewport méretére */
+#mg-stage {
+  position: relative;
+  width: 1920px;
+  height: 900px;
+  flex: 0 0 auto;
+  transform-origin: center center;
+  background: #140f0b;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+}
+
+/* Játék belső tartalma (a rézkeret belső nyílásán belül) */
+#mg-content {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #16100c;
+  z-index: 10;
+}
+
+/* Kanonizált keskeny sárgaréz ablakkeret (sn01 stílus – torzulásmentes) */
+#mg-brass-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 6px solid #b8860b;
+  outline: 1px solid #ffd700;
+  outline-offset: -5px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(212, 175, 55, 0.35);
+  pointer-events: none;
+  z-index: 90;
+}
+
+/* ==========================================================================
+   ELREJTHETŐ PORTÁL TOPBAR (sn01 stílus – teljes szélesség, a keret FÖLÖTT!)
+   Összecsukáskor felfelé csúszik (margin-top: -66px), alatta a kép megnő.
+   ========================================================================== */
+#mg-header-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  height: var(--shell-header-h);
+  z-index: 1000;
+  transition: margin-top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 0;
+}
+
+#mg-header-wrap.collapsed {
+  margin-top: calc(-1 * var(--shell-header-h));
+}
+
+#mg-header-bar {
+  position: relative;
+  width: 100%;
+  height: var(--shell-header-h);
+  background: linear-gradient(180deg, #3a2717 0%, #24170c 60%, #1a1008 100%);
+  border-bottom: 2px solid #9c7435;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 20px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.85);
+}
+
+.mg-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  color: var(--shell-ink);
+  text-shadow: 0 1px 1px rgba(255, 235, 180, 0.9), 0 -1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.mg-header-badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(43, 23, 4, 0.16);
+  border: 1px solid rgba(43, 23, 4, 0.45);
+  color: #2b1704;
+}
+
+.mg-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mg-header-btn {
+  padding: 9px 18px;
+  border-radius: 7px;
+  border: 1px solid #6e4a1f;
+  background: linear-gradient(180deg, #4b3827 0%, #2d2015 100%);
+  color: var(--shell-brass-light);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: url("../assets/images/pointer.png") 4 2, pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.mg-header-btn:hover {
+  filter: brightness(1.18);
+}
+
+.mg-header-btn:active {
+  transform: translateY(1px);
+}
+
+/* Egységes lehúzó/elrejtő fül (sn01 kanonizált topbar_handle) */
+#mg-header-toggle {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 32px;
+  border: none;
+  padding: 0;
+  background: url("../assets/images/topbar_handle.png") center top / 100% 100% no-repeat;
+  cursor: url("../assets/images/pointer.png") 4 2, pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+  transition: filter 0.15s, transform 0.15s;
+}
+
+#mg-header-toggle:hover {
+  filter: brightness(1.15) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.75));
+  transform: translateX(-50%) translateY(2px);
+}
+
+#mg-header-wrap.collapsed #mg-header-toggle {
+  background-image: url("../assets/images/topbar_handle_down.png");
+}
+
+/* ==========================================================================
+   KANONIZÁLT SZONÁROS STÍLUSÚ AUDIO FADER (Zene / Hang)
+   ========================================================================== */
+.mg-fader-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(18, 12, 8, 0.72);
+  border: 1px solid rgba(164, 127, 68, 0.42);
+}
+
+.mg-fader-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mg-fader-label {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--shell-brass-light);
+}
+
+.mg-fader-track {
+  position: relative;
+  width: 18px;
+  height: 86px;
+  cursor: url("../assets/images/pointer.png") 4 2, pointer;
+}
+
+.mg-fader-slot {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  bottom: 4px;
+  width: 5px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #050302 0%, #241910 100%);
+  box-shadow: inset 0 1px 4px #000, 0 0 0 1px rgba(197, 155, 78, 0.25);
+}
+
+.mg-fader-knob {
+  position: absolute;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff3d1 0%, #d8b878 30%, #9c7332 68%, #3d280a 100%);
+  border: 1px solid #2a1b06;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 243, 209, 0.85);
+  transform: translate(-50%, -50%);
+  cursor: url("../assets/images/grab.png") 7 15, grab;
+}
+
+.mg-fader-knob.dragging {
+  cursor: url("../assets/images/grabbing.png") 6 11, grabbing;
+}
+
+.mg-fader-val {
+  font-size: 10px;
+  color: #bfa574;
+  min-width: 28px;
+  text-align: center;
+}
+
+/* Vízszintes fader variáns a 50px magas Játék-Topbarhoz (kompakt) */
+.mg-fader-group.horizontal {
+  gap: 14px;
+  padding: 6px 14px;
+  background: rgba(34, 21, 10, 0.84);
+  border: 1px solid #7d5928;
+  border-radius: 8px;
+}
+
+.mg-fader-group.horizontal .mg-fader-col {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.mg-fader-group.horizontal .mg-fader-label {
+  font-size: 13px;
+  color: #f4e2b2;
+}
+
+.mg-fader-group.horizontal .mg-fader-track {
+  width: 72px;
+  height: 22px;
+}
+
+.mg-fader-group.horizontal .mg-fader-slot {
+  top: 50%;
+  bottom: auto;
+  left: 3px;
+  right: 3px;
+  width: auto;
+  height: 6px;
+  transform: translateY(-50%);
+}
+
+.mg-fader-group.horizontal .mg-fader-knob {
+  top: 50%;
+  left: 50%;
+  width: 19px;
+  height: 19px;
+}
+
+.mg-fader-group.horizontal .mg-fader-val {
+  font-size: 14px;
+  font-weight: bold;
+  color: #f0dfa8;
+  min-width: 36px;
+}
+
+/* Topbar státusz jelzők */
+.mg-topbar-stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 7px 20px;
+  border-radius: 8px;
+  background: rgba(34, 21, 10, 0.82);
+  border: 1px solid #7d5928;
+  font-size: 17px;
+  color: #e6d3a6;
+}
+
+.mg-topbar-stats strong {
+  color: #ffe399;
+  margin-left: 5px;
+}
+
+/* Tutorial stílusú kerek ikon-gombok (Infó, Zene, Hang) */
+.mg-icon-btn,
+.mg-fader-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: url("../assets/images/pointer.png") 4 2, pointer;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.78));
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.mg-fader-icon-btn {
+  width: 38px;
+  height: 38px;
+}
+
+.mg-icon-btn img,
+.mg-fader-icon-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.mg-icon-btn:hover,
+.mg-fader-icon-btn:hover {
+  transform: scale(1.1);
+  filter: brightness(1.16) drop-shadow(0 3px 8px rgba(255, 224, 120, 0.5));
+}
+
+.mg-icon-btn:active,
+.mg-fader-icon-btn:active {
+  transform: scale(0.98);
+}

@@ -177,6 +177,96 @@
       margin-left: 0;
     }
 
+    .ai-mini-card.ai-just-drawn {
+      border: 2px solid #fff0a6;
+      box-shadow: 0 0 18px rgba(255, 224, 102, 0.98), 0 0 7px #fff8cc, 0 5px 12px rgba(0, 0, 0, 0.85);
+      filter: brightness(1.16);
+      z-index: 8;
+    }
+
+    @keyframes discardGlow {
+      0% { box-shadow: 0 0 28px rgba(255, 226, 110, 0.98), 0 0 10px #fff6c2; transform: scale(1.05); }
+      100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75); transform: scale(1); }
+    }
+
+    #discard-slot.discard-just-dropped .card {
+      animation: discardGlow 0.7s ease-out;
+      border-color: #ffe896;
+    }
+
+    /* Repülő kártya animációs réteg (60 FPS Web Animations) */
+    #anim-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 62;
+      overflow: hidden;
+    }
+
+    .flying-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 132px;
+      height: 198px;
+      border-radius: 7px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88), 0 0 24px rgba(255, 224, 108, 0.92);
+    }
+
+    .flying-card.face-down {
+      background: url("assets/images/card_back_opt.jpg") center / 100% 100% no-repeat;
+      border: 2px solid #ffe896;
+    }
+
+    .flying-card .card {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      border-color: #ffe896;
+    }
+
+    .flying-card .card-zoom-btn,
+    .flying-card .set-badge {
+      display: none !important;
+    }
+
+    .topbar-speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 7px;
+      background: rgba(20, 12, 6, 0.78);
+      border: 1px solid #6e4a1f;
+    }
+
+    .speed-pill-btn {
+      padding: 5px 9px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cdb68a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: url("../_shared/assets/images/pointer.png") 4 2, pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .speed-pill-btn:hover {
+      color: #fff2c6;
+      background: rgba(197, 155, 78, 0.18);
+    }
+
+    .speed-pill-btn.active {
+      background: linear-gradient(180deg, #6b4b22 0%, #3d2810 100%);
+      border-color: #d4a74a;
+      color: #ffe8a6;
+      box-shadow: 0 0 8px rgba(212, 167, 74, 0.35);
+    }
+
     .ai-mini-card.revealed {
       width: 54px;
       height: 78px;
@@ -191,6 +281,159 @@
       text-align: center;
       padding: 3px;
       line-height: 1.15;
+    }
+
+    /* LCK 70/80/90% – csak a zsáner színe sejlik át az ellenfél lapjain */
+    .ai-mini-card.lck-color-only {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-mini-card.lck-color-only::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--lck-tint, transparent);
+      opacity: 0.68;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* LCK 95%+ – szellemképes figura is átsejlik az ellenfél lapjain */
+    .ai-mini-card.lck-ghost-fig {
+      position: relative;
+      overflow: hidden;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+
+    .ai-mini-card.lck-ghost-fig::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--lck-art, none);
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.56;
+      filter: saturate(0.95) contrast(1.08);
+      pointer-events: none;
+    }
+
+    .ai-mini-card.lck-ghost-fig::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--lck-tint, transparent);
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    /* LCK 50%+ – szellemképes felső lap a Húzópaklin */
+    #deck-ghost-layer {
+      position: absolute;
+      inset: 5px;
+      border-radius: 5px;
+      background-size: cover;
+      background-position: center top;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      filter: brightness(1.12) saturate(1.1) drop-shadow(0 0 10px rgba(170, 230, 255, 0.45));
+      z-index: 2;
+    }
+
+    #deck-ghost-layer.visible {
+      opacity: 0.46;
+    }
+
+    #deck-ghost-pill {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 8px;
+      border-radius: 9px;
+      font-size: 9px;
+      font-weight: bold;
+      color: #fff8de;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    #deck-ghost-pill.visible {
+      opacity: 0.78;
+    }
+
+    /* LCK 51–69% – Jobb klikkes pakli-legyező (Dobópakli / Húzópakli szellemkép) */
+    #modal-peek-fan {
+      z-index: 86;
+    }
+
+    .peek-fan-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 96%;
+    }
+
+    #peek-fan-title {
+      font-family: "Great Vibes", Georgia, serif;
+      font-size: 48px;
+      color: #ffe7a8;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+      margin: 0;
+    }
+
+    #peek-fan-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 18px;
+      color: #dfd0ac;
+      margin-top: -12px;
+    }
+
+    #peek-fan-cards {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 24px 36px 26px 36px;
+      min-height: 290px;
+    }
+
+    #peek-fan-cards .card {
+      width: 156px;
+      height: 234px;
+      margin-left: -46px;
+      transform-origin: center 130%;
+      transition: transform 0.18s ease, z-index 0.1s;
+      cursor: default;
+    }
+
+    #peek-fan-cards .card:first-child {
+      margin-left: 0;
+    }
+
+    #peek-fan-cards .card:hover {
+      z-index: 30 !important;
+      transform: translateY(-22px) scale(1.08) !important;
+    }
+
+    #peek-fan-cards.ghost-fan .card {
+      opacity: 0.64;
+      filter: drop-shadow(0 0 18px rgba(140, 220, 255, 0.55));
+    }
+
+    #peek-fan-cards.ghost-fan .card:hover {
+      opacity: 0.88;
+    }
+
+    #peek-fan-cards .card .card-zoom-btn,
+    #peek-fan-cards .card .set-badge {
+      display: none !important;
     }
 
     /* Középső asztal: Húzópakli + Dobópakli + Állapot */
@@ -1141,6 +1384,10 @@
       z-index: 70;
     }
 
+    #modal-zoom {
+      z-index: 88;
+    }
+
     .modal-backdrop.open {
       display: flex;
     }
@@ -1641,6 +1888,281 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    /* Kezdő Indító Panel (egymás alatti nagy sorok + arany táblácskák) */
+    #modal-start .modal-card {
+      width: 860px;
+      max-width: 94%;
+      background: radial-gradient(circle at 50% 0%, #3a2314 0%, #1d110a 58%, #120905 100%);
+      border: 2px solid #c59b4e;
+      outline: 1px solid rgba(255, 224, 140, 0.34);
+      outline-offset: -8px;
+      border-radius: 14px;
+      padding: 28px 36px 26px 36px;
+    }
+
+    #modal-start h2 {
+      font-family: "Great Vibes", Georgia, serif;
+      font-size: 64px;
+      font-weight: normal;
+      line-height: 1.02;
+      color: #ffe7a8;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+      margin: 0 0 22px 0;
+    }
+
+    .start-menu-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .start-menu-row {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(10, 5, 3, 0.52);
+      border: 1px solid rgba(197, 155, 78, 0.34);
+    }
+
+    .start-row-plaque {
+      height: 44px;
+      padding: 0 18px;
+      background: url("../_shared/assets/images/brass_plaque.png") center / 100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: #1e1005;
+      text-shadow: 0 1px 0 rgba(255, 238, 196, 0.72);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.82));
+      white-space: nowrap;
+    }
+
+    .start-row-control {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      color: #f4e2b2;
+    }
+
+    .start-speed-big {
+      padding: 9px 16px;
+      font-size: 16px;
+    }
+
+    .start-vol-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 200px;
+    }
+
+    .vol-mute-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: url("../_shared/assets/images/pointer.png") 4 2, pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .vol-mute-btn:hover {
+      transform: scale(1.1);
+      filter: brightness(1.15);
+    }
+
+    .vol-mute-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .start-range {
+      flex: 1;
+      min-width: 90px;
+      accent-color: #d4a74a;
+      cursor: url("../_shared/assets/images/pointer.png") 4 2, pointer;
+    }
+
+    .vol-pct-lbl {
+      min-width: 42px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #ffe399;
+      text-align: right;
+    }
+
+    .start-lang-select {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1.5px solid #b5893e;
+      background: #140b06;
+      color: #ffe8a6;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: bold;
+      min-width: 220px;
+      cursor: url("../_shared/assets/images/pointer.png") 4 2, pointer;
+    }
+
+    /* Topbar Beállítások legördülő panel */
+    .topbar-right {
+      position: relative;
+    }
+
+    #settings-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 370px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #2d1c10 0%, #160d07 100%);
+      border: 2px solid #c59b4e;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+      z-index: 1200;
+      color: #f0dfa8;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    #settings-dropdown.open {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .dd-title {
+      font-family: "Great Vibes", Georgia, serif;
+      font-size: 32px;
+      line-height: 1;
+      color: #ffe7a8;
+      text-align: center;
+      border-bottom: 1px solid rgba(197, 155, 78, 0.32);
+      padding-bottom: 6px;
+    }
+
+    .dd-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dd-sec-lbl {
+      font-size: 14px;
+      font-style: italic;
+      font-weight: bold;
+      color: #f4d88c;
+    }
+
+    #settings-dropdown .start-vol-item {
+      flex: 0 0 auto;
+    }
+
+    /* Karakter-arc választó almenü (3 nem szerinti csoport + nagyító ikon) */
+    #modal-avatar .modal-card {
+      width: 1080px;
+      max-width: 95%;
+      max-height: 92%;
+      overflow-y: auto;
+      background: radial-gradient(circle at 50% 0%, #3a2314 0%, #1d110a 58%, #120905 100%);
+      border: 2px solid #c59b4e;
+      outline: 1px solid rgba(255, 224, 140, 0.34);
+      outline-offset: -8px;
+      border-radius: 14px;
+      padding: 20px 26px 20px 26px;
+    }
+
+    #modal-avatar h2 {
+      font-family: "Great Vibes", Georgia, serif;
+      font-size: 46px;
+      font-weight: normal;
+      line-height: 1.02;
+      color: #ffe7a8;
+      margin: 0 0 4px 0;
+    }
+
+    .avatar-group-block {
+      margin-bottom: 12px;
+    }
+
+    .avatar-group-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      font-weight: bold;
+      color: #f6d98c;
+      border-bottom: 1px solid rgba(197, 155, 78, 0.28);
+      padding-bottom: 2px;
+      margin: 0 0 7px 2px;
+    }
+
+    .avatar-group-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 9px;
+    }
+
+    .avatar-choice {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(197, 155, 78, 0.32);
+      background: rgba(12, 6, 4, 0.55);
+      cursor: url("../_shared/assets/images/pointer.png") 4 2, pointer;
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .avatar-choice-zoom {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid #d4a74a;
+      background: rgba(24, 13, 6, 0.9);
+      color: #ffe8a6;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: url("../_shared/assets/images/pointer.png") 4 2, zoom-in;
+      opacity: 0.78;
+      z-index: 4;
+      padding: 0;
+    }
+
+    .avatar-choice-zoom:hover {
+      opacity: 1;
+      transform: scale(1.14);
+      box-shadow: 0 0 10px rgba(255, 224, 120, 0.85);
+    }
+
+    #win-lck-line {
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #9be8b8;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1651,18 +2173,62 @@
         <button id="mg-btn-launcher" class="mg-header-btn">⚙ Tesztindító</button>
         <button id="mg-btn-restart-top" class="mg-header-btn">↻ Új osztás</button>
       </div>
-      <div class="topbar-center">
+      <div class="topbar-center" style="gap:12px;">
         <div class="mg-topbar-stats" style="border-color:#d4a74a;">
           <span>Egyenleg:<strong id="stat-balance">500</strong> kredit</span>
           <span>Tét:<strong id="stat-bet">—</strong></span>
           <span>Kassza:<strong id="stat-pot">—</strong></span>
         </div>
+        <div id="stat-lck-wrap" class="mg-topbar-stats" style="border-color:#d4a74a;" title="Szerencse képzettség (1000 pont = +0,1% LCK)">
+          <span>Szerencse:<strong id="stat-lck">0,0%</strong>, <strong id="stat-lck-pts">0</strong> Pont</span>
+        </div>
       </div>
       <div class="topbar-right">
-        <div id="audio-faders"></div>
+        <button id="mg-btn-settings-top" class="mg-icon-btn" type="button" title="Beállítások (Sebesség, Hang, Nyelv)">
+          <img src="../_shared/assets/images/icon_settings.png" alt="Beállítások" />
+        </button>
         <button id="mg-btn-info-top" class="mg-icon-btn" type="button" title="Szabályok és Infó">
           <img src="../_shared/assets/images/icon_info.png" alt="Infó" />
         </button>
+
+        <div id="settings-dropdown">
+          <div class="dd-title">Beállítások</div>
+          <div class="dd-sec">
+            <div class="dd-sec-lbl">Ellenfelek sebessége</div>
+            <div class="topbar-speed-group" style="justify-content:space-between; width:100%;">
+              <button type="button" class="speed-pill-btn" data-speed="1000" style="flex:1;">Lassú (1s)</button>
+              <button type="button" class="speed-pill-btn active" data-speed="850" style="flex:1;">Normál (0,85s)</button>
+              <button type="button" class="speed-pill-btn" data-speed="600" style="flex:1;">Gyors (0,6s)</button>
+            </div>
+          </div>
+          <div class="dd-sec">
+            <div class="dd-sec-lbl">Hang</div>
+            <div class="start-vol-item">
+              <button type="button" class="vol-mute-btn js-music-mute" title="Zene némítása / visszakapcsolása"><img src="../_shared/assets/images/icon_music.png" alt="Zene" /></button>
+              <input class="start-range js-music-vol" type="range" min="0" max="100" value="40" />
+              <span class="vol-pct-lbl js-music-pct">40%</span>
+            </div>
+            <div class="start-vol-item">
+              <button type="button" class="vol-mute-btn js-sfx-mute" title="Hanghatások némítása / visszakapcsolása"><img src="../_shared/assets/images/icon_sound.png" alt="Hang" /></button>
+              <input class="start-range js-sfx-vol" type="range" min="0" max="100" value="70" />
+              <span class="vol-pct-lbl js-sfx-pct">70%</span>
+            </div>
+          </div>
+          <div class="dd-sec">
+            <div class="dd-sec-lbl">Nyelv</div>
+            <select class="start-lang-select js-lang-select" style="width:100%; font-size:15px; padding:6px 10px;">
+              <option value="hu" selected>Magyar (HU)</option>
+              <option value="en">English (EN)</option>
+              <option value="de">Deutsch (DE)</option>
+              <option value="fr">Français (FR)</option>
+              <option value="es">Español (ES)</option>
+              <option value="pl">Polski (PL)</option>
+              <option value="ru">Русский (RU)</option>
+            </select>
+          </div>
+          <button id="btn-dd-open-avatar" class="win-modal-btn" type="button" style="width:100%; height:36px; font-size:15px;">Karakter-arc váltása</button>
+          <button id="btn-dd-open-demo" class="win-modal-btn" type="button" style="width:100%; height:36px; font-size:15px;">▶ Interaktív bemutató</button>
+        </div>
       </div>
     </div>
     <button id="mg-header-toggle" title="Játék-sáv elrejtése / megjelenítése"></button>
@@ -1685,7 +2251,9 @@
               <div class="pile-col">
                 <div class="pile-label">Húzópakli</div>
                 <div id="deck-pile" title="Kattints a húzáshoz">
-                  <div class="deck-count" id="deck-count" style="font-size:15px; padding:3px 12px; border-radius:12px; background:rgba(16,10,6,0.86); border:1px solid #d4a74a;">67</div>
+                  <div id="deck-ghost-layer"></div>
+                  <div id="deck-ghost-pill"></div>
+                  <div class="deck-count" id="deck-count" style="position:relative; z-index:4; font-size:15px; padding:3px 12px; border-radius:12px; background:rgba(16,10,6,0.86); border:1px solid #d4a74a;">67</div>
                 </div>
               </div>
 
@@ -1753,6 +2321,9 @@
           </div>
         </div>
 
+        <!-- Repülő kártya animációs réteg -->
+        <div id="anim-layer"></div>
+
         <!-- Szabályok modal (Tutorial pergamen tekercs – 1 oszlopos) -->
         <div id="modal-info" class="modal-backdrop">
           <div class="modal-card">
@@ -1761,10 +2332,10 @@
               <section>
                 <div class="info-sec-title">1. Játékmenet</div>
                 <ul class="info-list">
-                  <li><strong>Karakterválasztás:</strong> A játszma elején választhatsz magadnak egy karakter-arcot a kártyalapok közül (ha kihagyod, egy klasszikus kalóz sziluett jelenik meg a neved mellett).</li>
-                  <li><strong>Pakli (100 lap):</strong> 8 könyvzsáner × 3 figura × 4 példány (96 lap) + 4 átlós <strong>Crossover Joker</strong>. Minden játékos 8 lapot kap, és 1 nyitó lap kerül a Dobópaklira.</li>
+                  <li><strong>Beállítások:</strong> Az induló panelen — és játék közben a jobb felső Beállítások ikon alatt — állíthatod az ellenfelek sebességét, a zenét, a hanghatásokat és a nyelvet, továbbá választhatsz magadnak egy karakter-arcot a kártyalapok közül (ha kihagyod, egy klasszikus kalóz sziluett jelenik meg a neved mellett).</li>
+                  <li><strong>Leosztás:</strong> Leosztáskor minden játékos 8 lapot kap, és 1 db lap kerül a Dobópaklira.</li>
                   <li><strong>Tétválasztás:</strong> Miután átnézted a 8 lapodat, válassz tétet (max. 30 kredit) a parti elindításához.</li>
-                  <li><strong>Cél &amp; Kör menete:</strong> Állíts össze <strong>3 db 3 lapos szettet</strong> (pontosan 9 lap a kézben). Minden körben húzz 1 lapot a <em>Húzópakliból</em> vagy a <em>Dobópakliról</em> → ha kész a 3 szett, nyomd meg a <strong>KÉSZ!</strong> gombot; különben dobj el 1 lapot (dupla kattintással is eldobható).</li>
+                  <li><strong>Cél &amp; Kör menete:</strong> Állíts össze <strong>3 db 3 lapos szettet</strong> (pontosan 9 lappal). Minden körben húzz 1 lapot a <em>Húzópakliból</em> vagy a <em>Dobópakliról</em> → ha kész a 3 szett, nyomd meg a <strong>KÉSZ!</strong> gombot, vagy dobj el 1 lapot (dupla kattintással is eldobható).</li>
                 </ul>
               </section>
 
@@ -1775,13 +2346,16 @@
                   <li><strong>Tiszta vegyes szett (Joker nélkül):</strong> 20 pont (1 zsáner 3 eltérő figurája).</li>
                   <li><strong>Tripla Jokerrel:</strong> 15 pont.</li>
                   <li><strong>Vegyes szett Jokerrel:</strong> 10 pont.</li>
-                  <li><strong>Tiszta kéz bónusz:</strong> Ha egyik szettben sincs Joker, <strong>+10 bónuszpont</strong> jár (max. 3×25 + 10 = 85 pont).</li>
-                  <li><strong>Kassza &amp; Kifizetés:</strong> Győzelemkor visszakapod a tétedet + legfeljebb a kéz pontszámával egyező kreditet a Kasszából. A fel nem vett maradék bent marad a következő körre; ha a pontod meghaladja a Kasszát, a többletpont elvész.</li>
+                  <li><strong>Tiszta gyűjtés bónusz:</strong> Ha egyik szettben sincs Joker, <strong>+10 bónuszpont</strong> jár (max. 3×25 + 10 = 85 pont).</li>
+                  <li><strong>Kassza &amp; Kifizetés:</strong> Győzelemkor visszakapod a tétedet + legfeljebb a játék során összegyűjtött pontszámmal egyező kreditet a Kasszából. A fel nem vett maradék bent marad a következő körre; ha a pontod meghaladja a Kasszát, a többletpont elvész.</li>
                 </ul>
               </section>
 
               <section>
-                <div class="info-sec-title">3. Zsánerek, Karakterek &amp; Crossover Jokerek</div>
+                <div class="info-sec-title">3. A Pakli</div>
+                <p style="margin:0 0 10px 4px; font-size:21px; line-height:1.4; color:#2b1506;">A Pakli 100 lapból áll.</p>
+
+                <div style="font-size:22px; font-weight:bold; color:#4d2206; margin:4px 0 8px 4px;">Zsánerek és Figurák:</div>
                 <div class="info-genre-grid">
                   <div class="info-genre-row"><span class="info-genre-tag" style="background:#2d8a4e;">✦ Fantasy</span> Barbár harcos, Íjásznő, Bárd</div>
                   <div class="info-genre-row"><span class="info-genre-tag" style="background:#a86b2d;">⚔ Történelmi</span> Lovag, Udvarhölgy, Pestisdoktor</div>
@@ -1793,13 +2367,16 @@
                   <div class="info-genre-row"><span class="info-genre-tag" style="background:#c9961c;">★ Thriller</span> Tengerészgyalogos, Az Ártatlanság, Bérgyilkos</div>
                 </div>
 
-                <div class="info-joker-box">
-                  <div style="font-weight:bold; color:#4d2206; margin-bottom:4px;">4 Crossover Joker (bármelyik jelzett zsánerben bevethető):</div>
-                  <div><strong>Boszorkány / Alkimista:</strong> Fantasy + Történelmi</div>
-                  <div><strong>Királynő / Őrült tudós:</strong> Romantikus + Horror</div>
-                  <div><strong>Nyomozó / Sorozatgyilkos:</strong> Krimi + Thriller</div>
-                  <div style="margin-bottom:0;"><strong>Űrhajó-kapitány / Kalóznő:</strong> Sci-Fi + Kaland</div>
+                <div style="font-size:22px; font-weight:bold; color:#4d2206; margin:12px 0 8px 4px;">Crossover Jokerek:</div>
+                <div class="info-genre-grid">
+                  <div class="info-genre-row"><span class="info-genre-tag" style="min-width:210px; background:linear-gradient(90deg, #2d8a4e 50%, #a86b2d 50%);">✦ Fantasy / ⚔ Történelmi</span> Boszorkány / Alkimista</div>
+                  <div class="info-genre-row"><span class="info-genre-tag" style="min-width:210px; background:linear-gradient(90deg, #ba364d 50%, #7342a8 50%);">♥ Romantikus / ☾ Horror</span> Királynő / Őrült tudós</div>
+                  <div class="info-genre-row"><span class="info-genre-tag" style="min-width:210px; background:linear-gradient(90deg, #5d7182 50%, #c9961c 50%);">◈ Krimi / ★ Thriller</span> Nyomozó / Sorozatgyilkos</div>
+                  <div class="info-genre-row"><span class="info-genre-tag" style="min-width:210px; background:linear-gradient(90deg, #1896ad 50%, #2762a6 50%);">⚙ Sci-Fi / ⚓ Kaland</span> Űrhajó-kapitány / Kalóznő</div>
                 </div>
+
+                <p style="margin:8px 0 6px 4px; font-size:20px; line-height:1.42; color:#2b1506;">A 4 Crossover Joker a 2 jelzett kategóriában bármelyik lapot helyettesítheti.</p>
+                <p style="margin:0 0 4px 4px; font-size:20px; font-weight:bold; line-height:1.42; color:#3d1b05;">A Pakli így 8 könyvzsáner × 3 figura × 4 példány = 96 lap + 4 db Crossover Joker = 100 db lap.</p>
               </section>
             </div>
             <div id="info-coin-track" title="Görgetés">
@@ -1824,6 +2401,16 @@
           </div>
         </div>
 
+        <!-- LCK Pakli-legyező betekintő modal (51%+ Dobópakli / 60%+ Húzópakli szellemkép) -->
+        <div id="modal-peek-fan" class="modal-backdrop">
+          <div class="peek-fan-wrap">
+            <h2 id="peek-fan-title">Dobópakli betekintés</h2>
+            <div id="peek-fan-sub"></div>
+            <div id="peek-fan-cards"></div>
+            <button id="btn-close-peek-fan" class="win-modal-btn" type="button" style="min-width:175px; height:40px; font-size:16px;">Bezárás (Esc)</button>
+          </div>
+        </div>
+
         <!-- Ellenfél portré-nagyító modal -->
         <div id="modal-portrait" class="modal-backdrop">
           <div class="portrait-zoom-wrap">
@@ -1833,7 +2420,63 @@
           </div>
         </div>
 
-        <!-- Saját karakter-arc választó modal (kihagyható) -->
+        <!-- Kezdő Indító Panel (egymás alatti nagy sorok + arany réztáblák) -->
+        <div id="modal-start" class="modal-backdrop">
+          <div class="modal-card">
+            <h2>Trilógia</h2>
+            <div class="start-menu-rows">
+              <div class="start-menu-row">
+                <div class="start-row-plaque">Ellenfelek sebessége</div>
+                <div class="start-row-control">
+                  <div class="topbar-speed-group" style="gap:6px; padding:4px;">
+                    <button type="button" class="speed-pill-btn start-speed-big" data-speed="1000">Lassú (1s)</button>
+                    <button type="button" class="speed-pill-btn start-speed-big active" data-speed="850">Normál (0,85s)</button>
+                    <button type="button" class="speed-pill-btn start-speed-big" data-speed="600">Gyors (0,6s)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="start-menu-row">
+                <div class="start-row-plaque">Hang</div>
+                <div class="start-row-control">
+                  <div class="start-vol-item">
+                    <button type="button" class="vol-mute-btn js-music-mute" title="Zene némítása / visszakapcsolása"><img src="../_shared/assets/images/icon_music.png" alt="Zene" /></button>
+                    <input class="start-range js-music-vol" type="range" min="0" max="100" value="40" />
+                    <span class="vol-pct-lbl js-music-pct">40%</span>
+                  </div>
+                  <div class="start-vol-item">
+                    <button type="button" class="vol-mute-btn js-sfx-mute" title="Hanghatások némítása / visszakapcsolása"><img src="../_shared/assets/images/icon_sound.png" alt="Hang" /></button>
+                    <input class="start-range js-sfx-vol" type="range" min="0" max="100" value="70" />
+                    <span class="vol-pct-lbl js-sfx-pct">70%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="start-menu-row">
+                <div class="start-row-plaque">Nyelv</div>
+                <div class="start-row-control">
+                  <select class="start-lang-select js-lang-select">
+                    <option value="hu" selected>Magyar (HU)</option>
+                    <option value="en">English (EN)</option>
+                    <option value="de">Deutsch (DE)</option>
+                    <option value="fr">Français (FR)</option>
+                    <option value="es">Español (ES)</option>
+                    <option value="pl">Polski (PL)</option>
+                    <option value="ru">Русский (RU)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:center; gap:18px;">
+              <button id="btn-start-sit-down" class="win-modal-btn" type="button" style="min-width:210px; height:48px; font-size:19px;">Asztalhoz ülés</button>
+              <button id="btn-start-demo" class="win-modal-btn" type="button" style="min-width:190px; height:48px; font-size:18px;">▶ Bemutató</button>
+              <button id="btn-start-quick-skip" class="win-modal-btn" type="button" style="min-width:165px; height:48px; font-size:18px;">Kihagyás</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Karakter-arc választó almenü (3 nem szerinti csoport + nagyító) -->
         <div id="modal-avatar" class="modal-backdrop">
           <div class="modal-card">
             <h2>Válassz karakter-arcot</h2>
@@ -1841,10 +2484,11 @@
               <span>Kalózneved:</span>
               <input id="avatar-name-input" type="text" maxlength="20" placeholder="pl. Kapitány" />
             </div>
-            <div id="avatar-grid"></div>
-            <div style="display:flex; justify-content:center; gap:20px;">
-              <button id="btn-avatar-confirm" class="win-modal-btn" type="button">Belépés</button>
-              <button id="btn-avatar-skip" class="win-modal-btn" type="button">Kihagyás</button>
+            <div id="avatar-groups-host"></div>
+            <div style="display:flex; justify-content:center; gap:18px; margin-top:6px;">
+              <button id="btn-avatar-back" class="win-modal-btn" type="button" style="min-width:155px; height:40px; font-size:16px;">◀ Vissza</button>
+              <button id="btn-avatar-confirm" class="win-modal-btn" type="button" style="min-width:185px; height:40px; font-size:17px;">▶ Belépés</button>
+              <button id="btn-avatar-skip" class="win-modal-btn" type="button" style="min-width:185px; height:40px; font-size:16px;">Kihagyás</button>
             </div>
           </div>
         </div>
@@ -1857,6 +2501,7 @@
               <div id="win-payout-badge"></div>
             </div>
             <div id="win-subtitle" style="text-align:center; font-size:16px; color:#d8c394;"></div>
+            <div id="win-lck-line" style="display:none;"></div>
             <div id="win-sets-grid" class="win-sets-grid"></div>
             <div style="display:flex; justify-content:center; gap:20px; margin-top:8px;">
               <button id="btn-play-again" class="win-modal-btn">↻ Új játszma</button>
@@ -1873,12 +2518,26 @@
 
   <script src="../_shared/js/minigame_shell.js"></script>
   <script src="L_T_C_GEN_X_LCK_X_X_cd01_engine.js"></script>
+  <script src="L_T_C_GEN_X_LCK_X_X_cd01_walkthrough.js"></script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
-      const diff = params.get("difficulty") || "normal";
-      const aiSpeedMs = parseInt(params.get("speed") || "750", 10);
+      const diff = params.get("difficulty") || "auto";
+      const aiSpeedMs = parseInt(params.get("speed") || "850", 10);
       const revealAi = params.get("reveal") === "1";
+
+      let initLckPercent = 0;
+      let initLckPointsAcc = 0;
+      try {
+        const savedLck = JSON.parse(localStorage.getItem("trilogia_lck_state") || "null");
+        if (savedLck) {
+          initLckPercent = Number(savedLck.lckPercent) || 0;
+          initLckPointsAcc = Number(savedLck.lckPointsAcc) || 0;
+        }
+      } catch (e) {}
+      if (params.has("lck")) {
+        initLckPercent = Math.max(0, Math.min(100, parseFloat(params.get("lck")) || 0));
+      }
 
       const DIFF_LABELS = { easy: "Könnyű", normal: "Normál", hard: "Ravasz" };
       document.getElementById("stat-diff").textContent = DIFF_LABELS[diff] || "Normál";
@@ -2044,6 +2703,7 @@
           document.getElementById("modal-portrait").classList.remove("open");
           document.getElementById("modal-info").classList.remove("open");
           document.getElementById("modal-avatar").classList.remove("open");
+          document.getElementById("modal-peek-fan").classList.remove("open");
         }
       });
 
@@ -2075,66 +2735,121 @@
         <path d="M25 44 C29 47, 35 47, 39 44" />
       </svg>`;
 
+      const startModal = document.getElementById("modal-start");
       const avatarModal = document.getElementById("modal-avatar");
-      const avatarGrid = document.getElementById("avatar-grid");
+      const avatarGroupsHost = document.getElementById("avatar-groups-host");
       const avatarNameInp = document.getElementById("avatar-name-input");
       const playerAvatarBtn = document.getElementById("player-avatar-btn");
       const playerNameLabel = document.getElementById("player-name-label");
+      const btnAvatarBack = document.getElementById("btn-avatar-back");
 
       let selectedAvatarSrc = null;
       let playerPirateName = params.get("name") || "Kapitány";
+      let hasSeatedOnce = false;
       avatarNameInp.value = playerPirateName;
 
       function applyPlayerProfile() {
-        const cleanName = (avatarNameInp.value || "").trim() || "Kapitány";
-        playerPirateName = cleanName;
-        playerNameLabel.textContent = cleanName;
+        if (!hasSeatedOnce) {
+          const cleanName = (avatarNameInp.value || "").trim() || "Kapitány";
+          playerPirateName = cleanName;
+        }
+        playerNameLabel.textContent = playerPirateName;
         if (selectedAvatarSrc) {
-          playerAvatarBtn.innerHTML = `<img src="${selectedAvatarSrc}" alt="${cleanName}" />`;
+          playerAvatarBtn.innerHTML = `<img src="${selectedAvatarSrc}" alt="${playerPirateName}" />`;
         } else {
           playerAvatarBtn.innerHTML = PIRATE_SILHOUETTE_SVG;
         }
       }
 
-      // 24 karakter-arc feltöltése a választórácsba
-      Card01.GENRES.forEach((g) => {
-        g.chars.forEach((charName, idx) => {
-          const src = CARD_ART[`${g.id}_${idx}`];
-          if (!src) return;
-          const item = document.createElement("button");
-          item.type = "button";
+      // 24 karakter-arc nem szerint 3 csoportba rendezve (Férfi: 0, Női: 1, Semleges: 2) + nagyító ikonnal
+      const AVATAR_GROUPS = [
+        { charIdx: 0, title: "Férfi karakterek" },
+        { charIdx: 1, title: "Női karakterek" },
+        { charIdx: 2, title: "Semleges / Rejtélyes karakterek" }
+      ];
+
+      AVATAR_GROUPS.forEach((grpDef) => {
+        const block = document.createElement("div");
+        block.className = "avatar-group-block";
+        block.innerHTML = `<div class="avatar-group-title">${grpDef.title}</div>`;
+        const row = document.createElement("div");
+        row.className = "avatar-group-row";
+
+        Card01.GENRES.forEach((g) => {
+          const charName = g.chars[grpDef.charIdx];
+          const src = CARD_ART[`${g.id}_${grpDef.charIdx}`];
+          if (!src || !charName) return;
+
+          const item = document.createElement("div");
           item.className = "avatar-choice";
+          item.setAttribute("role", "button");
           item.title = `${g.name} – ${charName}`;
           item.innerHTML = `
+            <button type="button" class="avatar-choice-zoom" title="Kártya nagyítása">🔍</button>
             <div class="avatar-choice-ring"><img src="${src}" alt="${charName}" /></div>
             <div class="avatar-choice-name">${charName}</div>
           `;
+
+          item.querySelector(".avatar-choice-zoom").addEventListener("click", (e) => {
+            e.stopPropagation();
+            openCardZoom({ isJoker: false, genre: g.id, charIdx: grpDef.charIdx, charName });
+          });
+
           item.addEventListener("click", () => {
-            avatarGrid.querySelectorAll(".avatar-choice.selected").forEach((b) => b.classList.remove("selected"));
+            avatarGroupsHost.querySelectorAll(".avatar-choice.selected").forEach((b) => b.classList.remove("selected"));
             item.classList.add("selected");
             selectedAvatarSrc = src;
           });
-          avatarGrid.appendChild(item);
+
+          row.appendChild(item);
         });
+
+        block.appendChild(row);
+        avatarGroupsHost.appendChild(block);
       });
 
+      function openAvatarModal(fromStartPanel) {
+        avatarNameInp.value = playerPirateName;
+        avatarNameInp.disabled = hasSeatedOnce;
+        avatarNameInp.title = hasSeatedOnce ? "Játék közben a kalóznév nem módosítható" : "";
+        btnAvatarBack.style.display = fromStartPanel ? "inline-block" : "none";
+        avatarModal.classList.add("open");
+      }
+
+      document.getElementById("btn-start-sit-down").addEventListener("click", () => {
+        startModal.classList.remove("open");
+        openAvatarModal(true);
+      });
+      document.getElementById("btn-start-quick-skip").addEventListener("click", () => {
+        selectedAvatarSrc = null;
+        applyPlayerProfile();
+        hasSeatedOnce = true;
+        startModal.classList.remove("open");
+      });
+      btnAvatarBack.addEventListener("click", () => {
+        avatarModal.classList.remove("open");
+        startModal.classList.add("open");
+      });
       document.getElementById("btn-avatar-confirm").addEventListener("click", () => {
         applyPlayerProfile();
+        hasSeatedOnce = true;
         avatarModal.classList.remove("open");
       });
       document.getElementById("btn-avatar-skip").addEventListener("click", () => {
         selectedAvatarSrc = null;
-        avatarGrid.querySelectorAll(".avatar-choice.selected").forEach((b) => b.classList.remove("selected"));
+        avatarGroupsHost.querySelectorAll(".avatar-choice.selected").forEach((b) => b.classList.remove("selected"));
         applyPlayerProfile();
+        hasSeatedOnce = true;
         avatarModal.classList.remove("open");
       });
       playerAvatarBtn.addEventListener("click", () => {
-        avatarNameInp.value = playerPirateName;
-        avatarModal.classList.add("open");
+        openAvatarModal(false);
       });
       applyPlayerProfile();
       if (params.get("skipAvatar") !== "1") {
-        avatarModal.classList.add("open");
+        startModal.classList.add("open");
+      } else {
+        hasSeatedOnce = true;
       }
 
       function createCardElement(card, opts = {}) {
@@ -2238,7 +2953,52 @@
         right: "assets/images/opponent_vasgyuro.png"
       };
 
-      function renderSeat(elId, player, isActive, reveal) {
+      function getCardArtUrl(c) {
+        if (!c) return null;
+        if (c.isJoker) return JOKER_ART[c.jokerId] || null;
+        return CARD_ART[`${c.genre}_${c.charIdx}`] || null;
+      }
+
+      function getCardTintBg(c) {
+        if (!c) return "transparent";
+        if (c.isJoker) {
+          const g1 = Card01.GENRE_MAP[c.genres[0]];
+          const g2 = Card01.GENRE_MAP[c.genres[1]];
+          return `linear-gradient(135deg, ${g1.color} 50%, ${g2.color} 50%)`;
+        }
+        return Card01.GENRE_MAP[c.genre].color;
+      }
+
+      const peekModal = document.getElementById("modal-peek-fan");
+      const peekTitle = document.getElementById("peek-fan-title");
+      const peekSub = document.getElementById("peek-fan-sub");
+      const peekCardsHost = document.getElementById("peek-fan-cards");
+
+      function openPeekFan(title, sub, cards, isGhost) {
+        peekTitle.textContent = title;
+        peekSub.textContent = sub;
+        peekCardsHost.className = isGhost ? "ghost-fan" : "";
+        peekCardsHost.innerHTML = "";
+        const n = cards.length;
+        const maxAngle = Math.min(26, Math.max(8, n * 3.2));
+        cards.forEach((c, i) => {
+          const el = createCardElement(c, { isZoomView: true });
+          const ratio = n > 1 ? i / (n - 1) - 0.5 : 0;
+          const deg = ratio * maxAngle * 2;
+          const liftY = Math.abs(ratio) * 26;
+          el.style.transform = `translateY(${liftY.toFixed(1)}px) rotate(${deg.toFixed(1)}deg)`;
+          el.style.zIndex = String(i + 1);
+          peekCardsHost.appendChild(el);
+        });
+        peekModal.classList.add("open");
+      }
+
+      document.getElementById("btn-close-peek-fan").addEventListener("click", () => peekModal.classList.remove("open"));
+      peekModal.addEventListener("click", (e) => {
+        if (e.target === peekModal) peekModal.classList.remove("open");
+      });
+
+      function renderSeat(elId, player, isActive, reveal, aiDrawnUid, lckPercent) {
         const box = document.getElementById(elId);
         box.classList.toggle("active-turn", isActive);
         const imgSrc = AI_PORTRAIT_IMAGES[player.seat];
@@ -2263,16 +3023,30 @@
         handWrap.className = "ai-mini-hand" + (isFlat ? " flat-row" : "");
         const n = player.hand.length;
         const spreadDeg = Math.min(44, Math.max(18, n * 5.2));
+
+        const lck = lckPercent || 0;
+        const fullOpen = reveal || lck >= 99;
+        const seatColorThreshold = player.seat === "right" ? 70 : player.seat === "top" ? 80 : 90;
+        const showGhostFig = !fullOpen && lck >= 95;
+        const showColorOnly = !fullOpen && !showGhostFig && lck >= seatColorThreshold;
+
         player.hand.forEach((c, idx) => {
+          const isNewAiCard = isActive && aiDrawnUid && c.uid === aiDrawnUid;
           const mc = document.createElement("div");
-          mc.className = "ai-mini-card" + (reveal ? " revealed" : "");
+          mc.className = "ai-mini-card"
+            + (fullOpen ? " revealed" : "")
+            + (showGhostFig ? " lck-ghost-fig" : "")
+            + (showColorOnly ? " lck-color-only" : "")
+            + (isNewAiCard ? " ai-just-drawn" : "");
           if (!isFlat) {
             const ratio = n > 1 ? idx / (n - 1) - 0.5 : 0;
             const deg = ratio * spreadDeg;
-            const liftY = Math.abs(ratio) * 14;
+            const liftY = Math.abs(ratio) * 14 - (isNewAiCard ? 10 : 0);
             mc.style.transform = `translateY(${liftY.toFixed(1)}px) rotate(${deg.toFixed(1)}deg)`;
+          } else if (isNewAiCard) {
+            mc.style.transform = "translateY(-10px)";
           }
-          if (reveal) {
+          if (fullOpen) {
             if (c.isJoker) {
               const g1 = Card01.GENRE_MAP[c.genres[0]];
               const g2 = Card01.GENRE_MAP[c.genres[1]];
@@ -2283,31 +3057,148 @@
               mc.style.background = g.color;
               mc.textContent = `${g.icon} ${c.charName.slice(0, 6)}`;
             }
+          } else if (showGhostFig) {
+            const art = getCardArtUrl(c);
+            if (art) mc.style.setProperty("--lck-art", `url('${art}')`);
+            mc.style.setProperty("--lck-tint", getCardTintBg(c));
+          } else if (showColorOnly) {
+            mc.style.setProperty("--lck-tint", getCardTintBg(c));
           }
           handWrap.appendChild(mc);
         });
         box.appendChild(handWrap);
       }
 
+      let lastSeenDiscardPulse = 0;
+      let lastAnimatedMoveSeq = 0;
+
+      function getSeatAnchor(playerId) {
+        if (playerId === 0) return document.getElementById("player-hand");
+        if (playerId === 1) return document.querySelector("#seat-left .ai-mini-hand") || document.getElementById("seat-left");
+        if (playerId === 2) return document.querySelector("#seat-top .ai-mini-hand") || document.getElementById("seat-top");
+        if (playerId === 3) return document.querySelector("#seat-right .ai-mini-hand") || document.getElementById("seat-right");
+        return null;
+      }
+
+      function animateCardFlight(move, speedMs) {
+        const layer = document.getElementById("anim-layer");
+        const content = document.getElementById("mg-content");
+        if (!layer || !content || !move || !move.card) return;
+
+        let fromEl = null;
+        let toEl = null;
+        if (move.type === "draw") {
+          fromEl = move.source === "discard"
+            ? document.getElementById("discard-slot")
+            : document.getElementById("deck-pile");
+          toEl = getSeatAnchor(move.playerId);
+        } else if (move.type === "discard") {
+          fromEl = getSeatAnchor(move.playerId);
+          toEl = document.getElementById("discard-slot");
+        }
+        if (!fromEl || !toEl) return;
+
+        const cRect = content.getBoundingClientRect();
+        const scale = cRect.width / content.offsetWidth || 1;
+        const fRect = fromEl.getBoundingClientRect();
+        const tRect = toEl.getBoundingClientRect();
+
+        const cardW = 132;
+        const cardH = 198;
+        const startX = (fRect.left + fRect.width / 2 - cRect.left) / scale - cardW / 2;
+        const startY = (fRect.top + fRect.height / 2 - cRect.top) / scale - cardH / 2;
+        const endX = (tRect.left + tRect.width / 2 - cRect.left) / scale - cardW / 2;
+        const endY = (tRect.top + tRect.height / 2 - cRect.top) / scale - cardH / 2;
+        const midX = (startX + endX) / 2;
+        const midY = (startY + endY) / 2 - 28;
+
+        const faceUp = move.type === "discard" || move.source === "discard" || move.playerId === 0;
+        const fly = document.createElement("div");
+        fly.className = "flying-card" + (faceUp ? "" : " face-down");
+        if (faceUp) {
+          fly.appendChild(createCardElement(move.card, { isZoomView: true }));
+        }
+        layer.appendChild(fly);
+
+        const startScale = move.type === "discard" && move.playerId !== 0 ? 0.55 : 0.96;
+        const endScale = move.type === "draw" && move.playerId !== 0 ? 0.52 : 1.0;
+        const dur = Math.min(500, Math.max(280, Math.round((speedMs || 850) * 0.52)));
+
+        const anim = fly.animate(
+          [
+            { transform: `translate(${startX.toFixed(1)}px, ${startY.toFixed(1)}px) scale(${startScale})`, opacity: 0.96 },
+            { transform: `translate(${midX.toFixed(1)}px, ${midY.toFixed(1)}px) scale(1.06)`, opacity: 1, offset: 0.52 },
+            { transform: `translate(${endX.toFixed(1)}px, ${endY.toFixed(1)}px) scale(${endScale})`, opacity: 0.92 }
+          ],
+          { duration: dur, easing: "cubic-bezier(0.22, 0.85, 0.28, 1)", fill: "forwards" }
+        );
+        anim.onfinish = () => fly.remove();
+        anim.oncancel = () => fly.remove();
+      }
+
       function render(state) {
         const isHumanDraw = state.currentPlayer === 0 && state.phase === "draw";
         const isHumanDiscard = state.currentPlayer === 0 && state.phase === "discard";
 
-        // Ellenfelek
-        renderSeat("seat-left", state.players[1], state.currentPlayer === 1 && state.phase !== "gameover", state.options.revealAi);
-        renderSeat("seat-top", state.players[2], state.currentPlayer === 2 && state.phase !== "gameover", state.options.revealAi);
-        renderSeat("seat-right", state.players[3], state.currentPlayer === 3 && state.phase !== "gameover", state.options.revealAi);
+        // Ellenfelek (LCK 70/80/90/95/99% látomásokkal!)
+        const lckPct = state.lckPercent || 0;
+        renderSeat("seat-left", state.players[1], state.currentPlayer === 1 && state.phase !== "gameover", state.options.revealAi, state.aiDrawnUid, lckPct);
+        renderSeat("seat-top", state.players[2], state.currentPlayer === 2 && state.phase !== "gameover", state.options.revealAi, state.aiDrawnUid, lckPct);
+        renderSeat("seat-right", state.players[3], state.currentPlayer === 3 && state.phase !== "gameover", state.options.revealAi, state.aiDrawnUid, lckPct);
 
-        // Paklik
+        if (state.lastMove && state.lastMove.seq !== lastAnimatedMoveSeq) {
+          lastAnimatedMoveSeq = state.lastMove.seq;
+          animateCardFlight(state.lastMove, state.options.aiSpeedMs);
+        }
+
+        // Paklik + LCK 50%+ szellemkép a Húzópakli tetején
         document.getElementById("deck-count").textContent = state.deckCount;
         const deckEl = document.getElementById("deck-pile");
         deckEl.classList.toggle("clickable", isHumanDraw);
+        const deckPeekCount = lckPct >= 60 ? Math.min(10, Math.floor(lckPct) - 58) : 0;
+        deckEl.title = deckPeekCount > 0
+          ? `Kattints a húzáshoz • Jobb klikk: következő ${deckPeekCount} lap szellemképe (LCK)`
+          : "Kattints a húzáshoz";
+
+        const ghostLayer = document.getElementById("deck-ghost-layer");
+        const ghostPill = document.getElementById("deck-ghost-pill");
+        if (ghostLayer && ghostPill) {
+          if (lckPct >= 50 && state.deckTop) {
+            const art = getCardArtUrl(state.deckTop);
+            ghostLayer.style.backgroundImage = art ? `url('${art}')` : "none";
+            ghostLayer.classList.add("visible");
+            if (state.deckTop.isJoker) {
+              const g1 = Card01.GENRE_MAP[state.deckTop.genres[0]];
+              const g2 = Card01.GENRE_MAP[state.deckTop.genres[1]];
+              ghostPill.textContent = `${g1.icon} / ${g2.icon}`;
+              ghostPill.style.background = `linear-gradient(90deg, ${g1.dark} 50%, ${g2.dark} 50%)`;
+            } else {
+              const g = Card01.GENRE_MAP[state.deckTop.genre];
+              ghostPill.textContent = `${g.icon} ${g.name}`;
+              ghostPill.style.background = g.dark;
+            }
+            ghostPill.classList.add("visible");
+          } else {
+            ghostLayer.classList.remove("visible");
+            ghostPill.classList.remove("visible");
+          }
+        }
 
         const discardSlot = document.getElementById("discard-slot");
+        const discPeekCount = lckPct >= 51 ? Math.min(10, Math.floor(lckPct) - 49) : 0;
+        discardSlot.title = discPeekCount > 0
+          ? `Kattints a felső lap felhúzásához • Jobb klikk: felső ${discPeekCount} lap legyezője (LCK)`
+          : "Kattints a felső lap felhúzásához";
         discardSlot.innerHTML = "";
         discardSlot.classList.toggle("clickable", isHumanDraw && !!state.discardTop);
         if (state.discardTop) {
           discardSlot.appendChild(createCardElement(state.discardTop));
+          if (state.lastDiscardPulse && state.lastDiscardPulse !== lastSeenDiscardPulse) {
+            lastSeenDiscardPulse = state.lastDiscardPulse;
+            discardSlot.classList.remove("discard-just-dropped");
+            void discardSlot.offsetWidth;
+            discardSlot.classList.add("discard-just-dropped");
+          }
         } else {
           discardSlot.innerHTML = `<span style="font-size:12px; color:#8f7b59;">Üres</span>`;
         }
@@ -2319,9 +3210,16 @@
 
         document.getElementById("stat-turn").textContent = state.turnCount;
         document.getElementById("stat-sets").textContent = `${state.humanPartial.length} / 3`;
+        document.getElementById("stat-diff").textContent = DIFF_LABELS[state.activeDifficulty] || "Normál";
         document.getElementById("stat-balance").textContent = `${state.balance}`;
         document.getElementById("stat-bet").textContent = state.currentBet ? `${state.currentBet} kr` : "—";
         document.getElementById("stat-pot").textContent = state.pot ? `${state.pot} kr` : "—";
+        const lckEl = document.getElementById("stat-lck");
+        const lckPtsEl = document.getElementById("stat-lck-pts");
+        const lckWrap = document.getElementById("stat-lck-wrap");
+        if (lckEl) lckEl.textContent = `${Number(state.lckPercent || 0).toFixed(1).replace(".", ",")}%`;
+        if (lckPtsEl) lckPtsEl.textContent = `${state.lckPointsAcc || 0}`;
+        if (lckWrap) lckWrap.title = `Szerencse (LCK): ${Number(state.lckPercent || 0).toFixed(1).replace(".", ",")}% • Győzelmi pontok: ${state.lckPointsAcc || 0} / 1000 Pont (+0,1% LCK)`;
 
         const betBar = document.getElementById("bet-bar");
         betBar.classList.toggle("open", state.phase === "bet");
@@ -2446,10 +3344,20 @@
             payoutEl.style.display = "none";
           }
 
-          const pureTxt = state.winningDecomp.isPure ? " + 10 tiszta kéz bónusz" : "";
+          const pureTxt = state.winningDecomp.isPure ? " + 10 Joker nélküli bónusz" : "";
           const remTxt = state.lastPotRemainder > 0 ? ` • Kasszában maradt: ${state.lastPotRemainder} kredit` : "";
           document.getElementById("win-subtitle").textContent =
             `Összpontszám: ${state.winningDecomp.score} pont (${state.winningDecomp.baseScore} alappont${pureTxt}) • ${state.turnCount}. kör${remTxt}`;
+
+          const lckLine = document.getElementById("win-lck-line");
+          if (state.winner.isHuman && state.lastLckPointsGained > 0) {
+            const pctStr = Number(state.lckPercent || 0).toFixed(1).replace(".", ",");
+            const lvlUp = state.lastLckPercentGained > 0 ? ` • 🎉 +${state.lastLckPercentGained.toFixed(1).replace(".", ",")}% LCK!` : "";
+            lckLine.textContent = `🍀 Szerencse (LCK): +${state.lastLckPointsGained} SZP (${state.lckPointsAcc} / 1000 SZP → +0,1%) • Jelenlegi: ${pctStr}%${lvlUp}`;
+            lckLine.style.display = "block";
+          } else {
+            lckLine.style.display = "none";
+          }
 
           const grid = document.getElementById("win-sets-grid");
           grid.innerHTML = "";
@@ -2473,9 +3381,111 @@
       }
 
       const engine = new Card01.CardGameEngine(
-        { difficulty: diff, aiSpeedMs, revealAi },
+        { difficulty: diff, aiSpeedMs, revealAi, lckPercent: initLckPercent, lckPointsAcc: initLckPointsAcc },
         render
       );
+      window.TrilogiaEngine = engine;
+
+      // Sebesség-választó gombok (Topbar + Indító panel szinkronban)
+      const speedBtns = document.querySelectorAll(".speed-pill-btn");
+      const syncSpeedButtons = (ms) => {
+        speedBtns.forEach((b) => {
+          b.classList.toggle("active", parseInt(b.getAttribute("data-speed"), 10) === ms);
+        });
+      };
+      syncSpeedButtons(aiSpeedMs);
+      speedBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          const ms = parseInt(b.getAttribute("data-speed"), 10);
+          engine.setAiSpeed(ms);
+          syncSpeedButtons(ms);
+        });
+      });
+
+      // Egységes szinkronizált Hang, Nyelv & Beállítások legördülő kezelő (Indító Panel <-> Topbar Beállítások)
+      let lastNonZeroMusic = 0.4;
+      let lastNonZeroSfx = 0.7;
+
+      const syncMusicUI = (val) => {
+        const pct = Math.round(val * 100);
+        if (val > 0.01) lastNonZeroMusic = val;
+        bgmTargetVol = val;
+        bgm.volume = val;
+        if (val <= 0.01) { bgmDucked = false; bgm.pause(); }
+        else if (bgmStarted && bgm.paused && !bgmDucked) { bgm.play().catch(() => {}); }
+        document.querySelectorAll(".js-music-vol").forEach((inp) => { inp.value = String(pct); });
+        document.querySelectorAll(".js-music-pct").forEach((el) => { el.textContent = `${pct}%`; });
+        document.querySelectorAll(".js-music-mute img").forEach((img) => {
+          img.src = `../_shared/assets/images/${val <= 0.01 ? "icon_music_mute.png" : "icon_music.png"}`;
+        });
+      };
+
+      const syncSfxUI = (val) => {
+        const pct = Math.round(val * 100);
+        if (val > 0.01) lastNonZeroSfx = val;
+        Card01.Sfx.volume = val;
+        if (activeStinger) {
+          activeStinger.volume = Math.max(0, Math.min(1, val));
+          if (val <= 0.01) { activeStinger.pause(); restoreBgmAfterStinger(); }
+        }
+        document.querySelectorAll(".js-sfx-vol").forEach((inp) => { inp.value = String(pct); });
+        document.querySelectorAll(".js-sfx-pct").forEach((el) => { el.textContent = `${pct}%`; });
+        document.querySelectorAll(".js-sfx-mute img").forEach((img) => {
+          img.src = `../_shared/assets/images/${val <= 0.01 ? "icon_sound_mute.png" : "icon_sound.png"}`;
+        });
+      };
+
+      document.querySelectorAll(".js-music-vol").forEach((inp) => {
+        inp.addEventListener("input", () => syncMusicUI(Number(inp.value) / 100));
+      });
+      document.querySelectorAll(".js-music-mute").forEach((btn) => {
+        btn.addEventListener("click", () => syncMusicUI(bgmTargetVol <= 0.01 ? lastNonZeroMusic : 0));
+      });
+      document.querySelectorAll(".js-sfx-vol").forEach((inp) => {
+        inp.addEventListener("input", () => syncSfxUI(Number(inp.value) / 100));
+      });
+      document.querySelectorAll(".js-sfx-mute").forEach((btn) => {
+        btn.addEventListener("click", () => syncSfxUI(Card01.Sfx.volume <= 0.01 ? lastNonZeroSfx : 0));
+      });
+
+      const langSelects = document.querySelectorAll(".js-lang-select");
+      let currentLang = "hu";
+      try { currentLang = params.get("lang") || localStorage.getItem("trilogia_lang") || "hu"; } catch (e) {}
+      langSelects.forEach((sel) => {
+        sel.value = currentLang;
+        sel.addEventListener("change", () => {
+          currentLang = sel.value;
+          langSelects.forEach((other) => { other.value = currentLang; });
+          try { localStorage.setItem("trilogia_lang", currentLang); } catch (e) {}
+        });
+      });
+
+      const settingsBtn = document.getElementById("mg-btn-settings-top");
+      const settingsDd = document.getElementById("settings-dropdown");
+      settingsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        settingsDd.classList.toggle("open");
+      });
+      document.addEventListener("click", (e) => {
+        if (!settingsDd.contains(e.target) && e.target !== settingsBtn) {
+          settingsDd.classList.remove("open");
+        }
+      });
+      document.getElementById("btn-dd-open-avatar").addEventListener("click", () => {
+        settingsDd.classList.remove("open");
+        openAvatarModal(false);
+      });
+      document.getElementById("btn-dd-open-demo").addEventListener("click", () => {
+        settingsDd.classList.remove("open");
+        if (window.TrilogiaWalkthrough) window.TrilogiaWalkthrough.start();
+      });
+      document.getElementById("btn-start-demo").addEventListener("click", () => {
+        startModal.classList.remove("open");
+        if (window.TrilogiaWalkthrough) window.TrilogiaWalkthrough.start();
+      });
+      if (params.get("demo") === "1" && window.TrilogiaWalkthrough) {
+        setTimeout(() => window.TrilogiaWalkthrough.start(), 250);
+      }
 
       // Események
       document.querySelectorAll("#bet-bar .bet-chip-btn[data-bet]").forEach((btn) => {
@@ -2501,7 +3511,37 @@
         if (e.key === "Enter") submitCustomBet();
       });
       document.getElementById("deck-pile").addEventListener("click", () => engine.humanDraw("deck"));
+      document.getElementById("deck-pile").addEventListener("contextmenu", (e) => {
+        const st = engine.getState();
+        const lck = st.lckPercent || 0;
+        if (lck >= 60 && st.deckTopSlice && st.deckTopSlice.length > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          const cnt = Math.min(10, Math.floor(lck) - 58, st.deckTopSlice.length);
+          openPeekFan(
+            "Húzópakli látomás",
+            `A következő ${cnt} lap szellemképe (Szerencse: ${lck.toFixed(1).replace(".", ",")}% — balról jobbra a sorrend)`,
+            st.deckTopSlice.slice(0, cnt),
+            true
+          );
+        }
+      });
       document.getElementById("discard-slot").addEventListener("click", () => engine.humanDraw("discard"));
+      document.getElementById("discard-slot").addEventListener("contextmenu", (e) => {
+        const st = engine.getState();
+        const lck = st.lckPercent || 0;
+        if (lck >= 51 && st.discardTopSlice && st.discardTopSlice.length > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          const cnt = Math.min(10, Math.floor(lck) - 49, st.discardTopSlice.length);
+          openPeekFan(
+            "Dobópakli betekintés",
+            `A felső ${cnt} eldobott lap legyezője (Szerencse: ${lck.toFixed(1).replace(".", ",")}%)`,
+            st.discardTopSlice.slice(0, cnt),
+            false
+          );
+        }
+      }, true);
       document.getElementById("btn-discard").addEventListener("click", () => {
         if (selectedUid) {
           const uid = selectedUid;

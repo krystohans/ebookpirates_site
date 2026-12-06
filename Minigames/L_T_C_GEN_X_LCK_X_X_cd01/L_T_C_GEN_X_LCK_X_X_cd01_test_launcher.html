@@ -122,28 +122,24 @@
 <body>
   <div class="launcher-card">
     <div class="badge">eBookPirates • Fejlesztői Tesztindító</div>
-    <h1>📚 Trilógia (L_T_C_GEN_X_LCK_X_X_cd01)</h1>
+    <h1>Trilógia (L_T_C_GEN_X_LCK_X_X_cd01)</h1>
     <p class="sub">
-      Greybox alap verzió — 100 lapos pakli (8 könyvzsáner × 3 figura × 4 példány + 4 átlós Crossover Joker).
-      Közös rézkeret + elrejthető fejléc + szonáros audio fader.
+      100 lapos steampunk könyvzsáner kártyajáték — 8 zsáner × 3 figura × 4 példány + 4 átlós Crossover Joker.
     </p>
 
     <div class="field">
       <label for="opt-diff">AI Ellenfelek nehézsége</label>
       <select id="opt-diff">
-        <option value="easy">Könnyű (lazább lapválasztás)</option>
-        <option value="normal" selected>Normál (kiegyensúlyozott)</option>
-        <option value="hard">Ravasz (figyeli és blokkolja a zsánereidet)</option>
+        <option value="auto" selected>Automatikus (tét szerint: 1–10 Könnyű, 11–20 Normál, 21–30 Ravasz)</option>
+        <option value="easy">Könnyű (fix teszt)</option>
+        <option value="normal">Normál (fix teszt)</option>
+        <option value="hard">Ravasz (fix teszt)</option>
       </select>
     </div>
 
     <div class="field">
-      <label for="opt-speed">AI körök tempója</label>
-      <select id="opt-speed">
-        <option value="400">Gyors (0.4 mp / ellenfél)</option>
-        <option value="750" selected>Normál (0.75 mp / ellenfél)</option>
-        <option value="1200">Lassú / megfigyelős (1.2 mp / ellenfél)</option>
-      </select>
+      <label for="opt-lck">Szerencse (LCK) képzettség: <strong id="opt-lck-val" style="color:#ffe399;">0,0%</strong></label>
+      <input type="range" id="opt-lck" min="0" max="100" step="0.5" value="0" style="width:100%; accent-color:#d4a74a;" />
     </div>
 
     <div class="field">
@@ -155,6 +151,7 @@
 
     <div class="actions">
       <button id="btn-start" class="launch-btn">▶ Játék indítása</button>
+      <button id="btn-test-guide" class="launch-btn" type="button" style="flex:0.8; background:linear-gradient(180deg, #4b3827 0%, #2a1d12 100%); border-color:#c59b4e; font-size:14px;">▶ Tesztelési útmutató</button>
     </div>
 
     <div class="meta-footer">
@@ -163,12 +160,26 @@
     </div>
   </div>
 
+  <script src="L_T_C_GEN_X_LCK_X_X_cd01_test_walkthrough.js"></script>
   <script>
+    const lckInp = document.getElementById("opt-lck");
+    const lckVal = document.getElementById("opt-lck-val");
+    lckInp.addEventListener("input", () => {
+      lckVal.textContent = `${Number(lckInp.value).toFixed(1).replace(".", ",")}%`;
+    });
+
+    document.getElementById("btn-test-guide").addEventListener("click", () => {
+      if (window.TrilogiaTestWalkthrough) window.TrilogiaTestWalkthrough.start();
+    });
+    if (new URLSearchParams(window.location.search).get("guide") === "1" && window.TrilogiaTestWalkthrough) {
+      setTimeout(() => window.TrilogiaTestWalkthrough.start(), 250);
+    }
+
     document.getElementById("btn-start").addEventListener("click", () => {
       const diff = document.getElementById("opt-diff").value;
-      const speed = document.getElementById("opt-speed").value;
+      const lck = lckInp.value;
       const reveal = document.getElementById("opt-reveal").checked ? "1" : "0";
-      window.location.href = `L_T_C_GEN_X_LCK_X_X_cd01_game.html?difficulty=${encodeURIComponent(diff)}&speed=${encodeURIComponent(speed)}&reveal=${reveal}`;
+      window.location.href = `L_T_C_GEN_X_LCK_X_X_cd01_game.html?difficulty=${encodeURIComponent(diff)}&lck=${encodeURIComponent(lck)}&reveal=${reveal}`;
     });
   </script>
 </body>

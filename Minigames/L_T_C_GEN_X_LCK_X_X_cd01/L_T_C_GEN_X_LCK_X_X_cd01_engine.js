@@ -107,9 +107,9 @@
   ];
 
   const AI_PROFILES = [
-    { name: "Kalóz Pepi", seat: "left", style: "balanced" },
-    { name: "Árnyék", seat: "top", style: "greedy" },
-    { name: "Vasgyúró", seat: "right", style: "fast" }
+    { name: "Kalóz Pepi", seat: "left", style: "balanced", baseLck: 15, lckCap: 45 },
+    { name: "Árnyék", seat: "top", style: "greedy", baseLck: 10, lckCap: 35 },
+    { name: "Vasgyúró", seat: "right", style: "fast", baseLck: 5, lckCap: 25 }
   ];
 
   // Valódi MP3 SFX hangmotor (HANG faderhez kötve)
@@ -365,9 +365,11 @@
     constructor(options, onUpdate) {
       this.options = Object.assign(
         {
-          difficulty: "normal", // easy | normal | hard
-          aiSpeedMs: 750,
-          revealAi: false
+          difficulty: "auto", // auto (tét szerint) | easy | normal | hard
+          aiSpeedMs: 850,
+          revealAi: false,
+          lckPercent: 0,
+          lckPointsAcc: 0
         },
         options || {}
       );
@@ -376,7 +378,72 @@
       this.balance = 500;
       this.maxBet = 30;
       this.carryoverPot = 0;
+      this.lckPercent = Math.max(0, Math.min(100, Number(this.options.lckPercent) || 0));
+      this.lckPointsAcc = Math.max(0, Math.floor(Number(this.options.lckPointsAcc) || 0));
+      this.aiLckState = this.loadAiLckState();
+      this.activeDifficulty = this.options.difficulty === "auto" ? "normal" : this.options.difficulty;
       this.reset();
+    }
+
+    loadAiLckState() {
+      let saved = {};
+      try {
+        const raw = localStorage.getItem("trilogia_ai_lck_state");
+        if (raw) saved = JSON.parse(raw) || {};
+      } catch (e) {}
+      const state = {};
+      AI_PROFILES.forEach((p) => {
+        const prev = saved[p.name] || {};
+        const pct = typeof prev.lckPercent === "number"
+          ? Math.max(p.baseLck, Math.min(p.lckCap, +prev.lckPercent.toFixed(1)))
+          : p.baseLck;
+        const acc = typeof prev.lckPointsAcc === "number" ? Math.max(0, Math.floor(prev.lckPointsAcc)) : 0;
+        state[p.name] = { lckPercent: pct, lckPointsAcc: acc, lckCap: p.lckCap };
+      });
+      return state;
+    }
+
+    saveAiLckState() {
+      try {
+        localStorage.setItem("trilogia_ai_lck_state", JSON.stringify(this.aiLckState));
+      } catch (e) {}
+    }
+
+    getEffectiveDifficulty() {
+      return this.options.difficulty === "auto" ? this.activeDifficulty : this.options.difficulty;
+    }
+
+    notifyPortalResult(won, points) {
+      try {
+        localStorage.setItem("trilogia_lck_state", JSON.stringify({
+          lckPercent: this.lckPercent,
+          lckPointsAcc: this.lckPointsAcc
+        }));
+      } catch (e) {}
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "MINIGAME_RESULT",
+            gameCode: "L_T_C_GEN_X_LCK_X_X_cd01",
+            skill: "LCK",
+            won: !!won,
+            points: points || 0,
+            lckPointsDelta: won ? (points || 0) : 0,
+            lckPointsAcc: this.lckPointsAcc,
+            lckPercent: this.lckPercent,
+            lckPercentDelta: this.lastLckPercentGained || 0,
+            bet: this.currentBet,
+            payout: this.lastPayout,
+            creditDelta: won ? (this.lastPayout - this.currentBet) : -this.currentBet
+          }, "*");
+        }
+      } catch (e) {}
+    }
+
+    setAiSpeed(ms) {
+      const v = Math.max(250, Math.min(2000, Math.floor(Number(ms) || 850)));
+      this.options.aiSpeedMs = v;
+      this.emit();
     }
 
     reset() {
@@ -384,12 +451,17 @@
       this.deck = shuffle(createDeck());
       this.discardPile = [];
       this.turnCount = 1;
+      this.turnOrder = [0, 1, 2, 3]; // Szigorúan óramutató járásával megegyezően: Te -> Pepi -> Árnyék -> Vasgyúró
+      this.turnPos = 0;
       this.currentPlayer = 0; // 0 = ember, 1..3 = AI
       this.phase = "bet"; // bet | draw | discard | gameover
       this.currentBet = 0;
       this.pot = this.carryoverPot;
       this.lastPayout = 0;
       this.lastPotRemainder = 0;
+      this.lastLckPointsGained = 0;
+      this.lastLckPercentGained = 0;
+      this.activeDifficulty = this.options.difficulty === "auto" ? "normal" : this.options.difficulty;
       this.firstDrawDone = false;
       this.winner = null;
       this.winningDecomp = null;
@@ -397,18 +469,29 @@
         ? `Az előző körből ${this.carryoverPot} kredit maradt a Kasszában! Nézd meg a 8 lapodat, majd válassz tétet (max. ${this.maxBet} kredit).`
         : `Nézd meg a 8 induló lapodat, majd válassz tétet (max. ${this.maxBet} kredit) a játszma elindításához!`;
       this.lastDrawnUid = null;
+      this.aiDrawnUid = null;
+      this.lastDiscardedBy = null;
+      this.lastDiscardPulse = 0;
+      this.moveSeq = 0;
+      this.lastMove = null;
       this.playerPickedGenres = [new Set(), new Set(), new Set(), new Set()];
 
+      const randomStyles = shuffle(["balanced", "fast", "greedy"]);
       this.players = [
         { id: 0, name: "Te (Kapitány)", isHuman: true, seat: "bottom", hand: [] },
-        ...AI_PROFILES.map((p, idx) => ({
-          id: idx + 1,
-          name: p.name,
-          isHuman: false,
-          seat: p.seat,
-          style: p.style,
-          hand: []
-        }))
+        ...AI_PROFILES.map((p, idx) => {
+          const aiLck = this.aiLckState[p.name] || { lckPercent: p.baseLck, lckPointsAcc: 0, lckCap: p.lckCap };
+          return {
+            id: idx + 1,
+            name: p.name,
+            isHuman: false,
+            seat: p.seat,
+            style: randomStyles[idx],
+            lckPercent: aiLck.lckPercent,
+            lckCap: p.lckCap,
+            hand: []
+          };
+        })
       ];
 
       // 8-8 lap osztása
@@ -434,7 +517,10 @@
       const humanPartial = findPartialBestSets(human.hand);
       return {
         deckCount: this.deck.length,
+        deckTop: this.deck.length ? this.deck[this.deck.length - 1] : null,
+        deckTopSlice: this.deck.slice(-10).reverse(),
         discardTop: this.discardPile.length ? this.discardPile[this.discardPile.length - 1] : null,
+        discardTopSlice: this.discardPile.slice(-10).reverse(),
         discardCount: this.discardPile.length,
         turnCount: this.turnCount,
         currentPlayer: this.currentPlayer,
@@ -446,6 +532,11 @@
         carryoverPot: this.carryoverPot,
         lastPayout: this.lastPayout,
         lastPotRemainder: this.lastPotRemainder,
+        lckPercent: this.lckPercent,
+        lckPointsAcc: this.lckPointsAcc,
+        lastLckPointsGained: this.lastLckPointsGained,
+        lastLckPercentGained: this.lastLckPercentGained,
+        activeDifficulty: this.getEffectiveDifficulty(),
         showIntroBanner: !this.firstDrawDone && this.phase !== "gameover",
         players: this.players,
         humanWin,
@@ -454,6 +545,10 @@
         winningDecomp: this.winningDecomp,
         lastActionText: this.lastActionText,
         lastDrawnUid: this.lastDrawnUid,
+        aiDrawnUid: this.aiDrawnUid,
+        lastDiscardedBy: this.lastDiscardedBy,
+        lastDiscardPulse: this.lastDiscardPulse,
+        lastMove: this.lastMove,
         options: this.options
       };
     }
@@ -515,12 +610,64 @@
       if (bet <= 0) return;
       this.balance -= bet;
       this.currentBet = bet;
+      if (this.options.difficulty === "auto") {
+        this.activeDifficulty = bet <= 10 ? "easy" : bet <= 20 ? "normal" : "hard";
+      }
       this.pot = this.carryoverPot + bet * 4;
       this.carryoverPot = 0;
       this.phase = "draw";
-      this.lastActionText = `Tét rögzítve (${bet} kredit, Kassza: ${this.pot} kredit)! Húzz egy lapot a pakliból vagy a dobópakliból.`;
+      // Véletlen kezdő játékos (0..3), onnan szigorúan óramutató járásával megegyezően!
+      const starter = Math.floor(Math.random() * 4);
+      this.turnPos = starter;
+      this.currentPlayer = this.turnOrder[this.turnPos];
       Sfx.bet();
-      this.emit();
+      if (this.currentPlayer === 0) {
+        this.lastActionText = `Tét rögzítve (${bet} kredit, Kassza: ${this.pot} kredit)! Te kezded a kört — húzz egy lapot!`;
+        this.emit();
+      } else {
+        this.lastActionText = `Tét rögzítve (${bet} kredit, Kassza: ${this.pot} kredit)! ${this.players[this.currentPlayer].name} kezdi a kört...`;
+        this.emit();
+        this.aiTimer = setTimeout(() => this.runAiTurn(), this.options.aiSpeedMs);
+      }
+    }
+
+    drawFromDeckWithLck(hand, lckPercent, style = "balanced") {
+      // LCK (Szerencse) 2-lépcsős húzás-esély (embernek és AI-nak közös függvény):
+      // - 0..50% LCK -> 0..50% esély a gyűjtéshez szükséges SZÍNŰ (zsánerű) lapra
+      // - 25..50% LCK -> 0..25% esély pontosan a legerősebb hiányzó FIGURÁRA
+      const lck = Math.max(0, Number(lckPercent) || 0);
+      const exactFigChance = lck > 25 ? Math.min(0.25, (lck - 25) / 100) : 0;
+      const genreColorChance = Math.min(0.50, lck / 100);
+
+      if (exactFigChance > 0 && Math.random() < exactFigChance) {
+        let bestIdx = this.deck.length - 1;
+        let bestSc = -Infinity;
+        for (let i = 0; i < this.deck.length; i++) {
+          const sc = scoreHandPotential([...hand, this.deck[i]], style);
+          if (sc > bestSc) { bestSc = sc; bestIdx = i; }
+        }
+        return this.deck.splice(bestIdx, 1)[0];
+      }
+      if (genreColorChance > 0 && Math.random() < genreColorChance) {
+        const wantedGenres = new Set();
+        const counts = {};
+        hand.forEach((c) => {
+          if (!c.isJoker) counts[c.genre] = (counts[c.genre] || 0) + 1;
+        });
+        Object.entries(counts).forEach(([g, cnt]) => { if (cnt >= 1) wantedGenres.add(g); });
+        const matchIndices = [];
+        for (let i = 0; i < this.deck.length; i++) {
+          const dc = this.deck[i];
+          if (dc.isJoker ? dc.genres.some((g) => wantedGenres.has(g)) : wantedGenres.has(dc.genre)) {
+            matchIndices.push(i);
+          }
+        }
+        if (matchIndices.length > 0) {
+          const pickIdx = matchIndices[Math.floor(Math.random() * matchIndices.length)];
+          return this.deck.splice(pickIdx, 1)[0];
+        }
+      }
+      return this.deck.pop();
     }
 
     humanDraw(source) {
@@ -535,12 +682,13 @@
       } else {
         this.ensureDeckNotEmpty();
         if (!this.deck.length) return;
-        card = this.deck.pop();
+        card = this.drawFromDeckWithLck(this.players[0].hand, this.lckPercent, "balanced");
         this.lastActionText = `Húztál a pakliból: ${this.describeCard(card)}. Dobj el 1 lapot (vagy fejezd be, ha megvan a 3 szett!).`;
       }
       this.players[0].hand.push(card);
       this.lastDrawnUid = card.uid;
       this.phase = "discard";
+      this.lastMove = { seq: ++this.moveSeq, type: "draw", playerId: 0, source, card };
       Sfx.draw();
 
       const win = findBestWinningDecomposition(this.players[0].hand);
@@ -559,6 +707,9 @@
       const [removed] = hand.splice(idx, 1);
       this.discardPile.push(removed);
       this.lastDrawnUid = null;
+      this.lastDiscardedBy = 0;
+      this.lastDiscardPulse = Date.now();
+      this.lastMove = { seq: ++this.moveSeq, type: "discard", playerId: 0, source: "hand", card: removed };
       this.lastActionText = `Eldobtad: ${this.describeCard(removed)}.`;
       Sfx.discard();
       this.advanceTurn();
@@ -576,14 +727,25 @@
       this.lastPotRemainder = Math.max(0, this.pot - this.lastPayout);
       this.carryoverPot = this.lastPotRemainder;
       this.balance += this.lastPayout;
+      // LCK képzettség növelés: 1000 pont = +0,1% LCK
+      this.lastLckPointsGained = win.score;
+      this.lastLckPercentGained = 0;
+      this.lckPointsAcc += win.score;
+      while (this.lckPointsAcc >= 1000) {
+        this.lckPointsAcc -= 1000;
+        this.lckPercent = Math.min(100, +(this.lckPercent + 0.1).toFixed(1));
+        this.lastLckPercentGained = +(this.lastLckPercentGained + 0.1).toFixed(1);
+      }
       const remTxt = this.lastPotRemainder > 0 ? ` • Kasszában maradt: ${this.lastPotRemainder} kredit` : "";
       this.lastActionText = `GYŐZELEM! ${win.score} pont — Nyeremény: +${this.lastPayout} kredit${remTxt}`;
       Sfx.win();
+      this.notifyPortalResult(true, win.score);
       this.emit();
     }
 
     advanceTurn() {
-      this.currentPlayer = (this.currentPlayer + 1) % 4;
+      this.turnPos = (this.turnPos + 1) % 4;
+      this.currentPlayer = this.turnOrder[this.turnPos];
       if (this.currentPlayer === 0) {
         this.turnCount++;
       }
@@ -598,7 +760,7 @@
     runAiTurn() {
       if (this.phase === "gameover" || this.currentPlayer === 0) return;
       const p = this.players[this.currentPlayer];
-      const diff = this.options.difficulty;
+      const diff = this.getEffectiveDifficulty();
       const topDiscard = this.discardPile.length ? this.discardPile[this.discardPile.length - 1] : null;
 
       // 1. Döntés: dobópakli vagy zárt pakli?
@@ -613,7 +775,7 @@
           if (sc > bestAfterDiscard) bestAfterDiscard = sc;
         }
         const instantWin = findBestWinningDecomposition(withDiscard);
-        const threshold = diff === "easy" ? 45 : diff === "hard" ? 16 : 26;
+        const threshold = diff === "easy" ? 45 : diff === "hard" ? 16 : 24;
         if (instantWin || bestAfterDiscard > baseVal + threshold) {
           takeDiscard = true;
         }
@@ -627,11 +789,24 @@
         if (!drawn.isJoker) this.playerPickedGenres[p.id].add(drawn.genre);
       } else {
         this.ensureDeckNotEmpty();
-        drawn = this.deck.pop();
+        drawn = this.drawFromDeckWithLck(p.hand, p.lckPercent || 0, p.style);
         sourceLabel = "a pakliból";
       }
       p.hand.push(drawn);
+      this.aiDrawnUid = drawn.uid;
+      this.lastMove = { seq: ++this.moveSeq, type: "draw", playerId: p.id, source: takeDiscard ? "discard" : "deck", card: drawn };
+      this.lastActionText = `${p.name} húzott ${sourceLabel}, gondolkodik...`;
       Sfx.draw();
+      this.emit();
+
+      // 2. fázis: vár aiSpeedMs-t, hogy látható legyen az új 9. lap az AI kezében, majd dob vagy nyer
+      this.aiTimer = setTimeout(() => this.finishAiTurn(p, sourceLabel), this.options.aiSpeedMs);
+    }
+
+    finishAiTurn(p, sourceLabel) {
+      if (this.phase === "gameover" || this.currentPlayer !== p.id) return;
+      const diff = this.getEffectiveDifficulty();
+      this.aiDrawnUid = null;
 
       // 2. Nyert-e az AI a 9 lappal?
       const aiWin = findBestWinningDecomposition(p.hand);
@@ -643,30 +818,49 @@
         this.lastPotRemainder = Math.max(0, this.pot - aiTake);
         this.carryoverPot = this.lastPotRemainder;
         this.lastPayout = 0;
+        // AI LCK képzettség növelés (lassabban, karakter-plafonig: 2000 pont = +0,1% LCK)
+        const aiLck = this.aiLckState[p.name];
+        if (aiLck) {
+          aiLck.lckPointsAcc += aiWin.score;
+          while (aiLck.lckPointsAcc >= 2000) {
+            aiLck.lckPointsAcc -= 2000;
+            aiLck.lckPercent = Math.min(aiLck.lckCap, +(aiLck.lckPercent + 0.1).toFixed(1));
+          }
+          p.lckPercent = aiLck.lckPercent;
+          this.saveAiLckState();
+        }
         const remTxt = this.lastPotRemainder > 0 ? ` (Kasszában maradt: ${this.lastPotRemainder} kredit)` : "";
         this.lastActionText = `${p.name} húzott ${sourceLabel}, és ${aiWin.score} ponttal megnyerte a játszmát!${remTxt}`;
         Sfx.lose();
+        this.notifyPortalResult(false, 0);
         this.emit();
         return;
       }
 
-      // 3. Eldobandó lap kiválasztása
+      // 3. Eldobandó lap kiválasztása – az AI-k egymás ellen és a játékos ellen is taktikáznak
       let bestDiscardIdx = 0;
       let bestScore = -Infinity;
-      const nextPlayerId = (p.id + 1) % 4;
+      const nextPlayerId = this.turnOrder[(this.turnPos + 1) % 4];
       const nextWanted = this.playerPickedGenres[nextPlayerId];
 
       for (let i = 0; i < p.hand.length; i++) {
         const cand = p.hand.filter((_, idx) => idx !== i);
         let sc = scoreHandPotential(cand, p.style);
         const dropped = p.hand[i];
-        // Nehéz szinten kerüli, hogy olyat dobjon, amit a következő játékos gyűjt
-        if (diff === "hard" && !dropped.isJoker && nextWanted.has(dropped.genre)) {
-          sc -= 22;
+        if (!dropped.isJoker) {
+          // Következő ellenfél (ember VAGY másik AI) blokkolása
+          if (nextWanted.has(dropped.genre)) {
+            sc -= diff === "hard" ? 28 : diff === "normal" ? 16 : 6;
+          }
+          // Többi AI gyűjtött zsánereinek enyhe kerülése (egymás elleni játék)
+          for (let other = 0; other < 4; other++) {
+            if (other !== p.id && other !== nextPlayerId && this.playerPickedGenres[other].has(dropped.genre)) {
+              sc -= diff === "hard" ? 10 : 5;
+            }
+          }
         }
-        if (diff === "easy") {
-          sc += (Math.random() - 0.5) * 35;
-        }
+        // Pici véletlen döntetlen-bontás, hogy ne legyen mereven kiszámítható
+        sc += (Math.random() - 0.5) * (diff === "easy" ? 35 : 6);
         if (sc > bestScore) {
           bestScore = sc;
           bestDiscardIdx = i;
@@ -675,10 +869,19 @@
 
       const [discarded] = p.hand.splice(bestDiscardIdx, 1);
       this.discardPile.push(discarded);
-      this.lastActionText = `${p.name} húzott ${sourceLabel}, majd eldobta: ${this.describeCard(discarded)}.`;
+      this.lastDiscardedBy = p.id;
+      this.lastDiscardPulse = Date.now();
+      this.lastMove = { seq: ++this.moveSeq, type: "discard", playerId: p.id, source: "hand", card: discarded };
+      this.lastActionText = `${p.name} eldobta: ${this.describeCard(discarded)}.`;
       Sfx.discard();
 
-      this.advanceTurn();
+      const nextIsHuman = this.turnOrder[(this.turnPos + 1) % 4] === 0;
+      if (nextIsHuman) {
+        this.emit();
+        this.aiTimer = setTimeout(() => this.advanceTurn(), Math.round(this.options.aiSpeedMs * 0.55));
+      } else {
+        this.advanceTurn();
+      }
     }
 
     describeCard(c) {

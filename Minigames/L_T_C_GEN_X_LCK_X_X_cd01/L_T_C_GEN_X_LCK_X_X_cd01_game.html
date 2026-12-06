@@ -478,6 +478,7 @@
     }
 
     #deck-pile {
+      position: relative;
       width: 158px;
       height: 237px;
       border-radius: 7px;
@@ -3066,6 +3067,7 @@
           }
           handWrap.appendChild(mc);
         });
+        if (fullOpen || showGhostFig) { handWrap.style.cursor = "pointer"; handWrap.title = "Jobb klikk: az ellenfél lapjainak nagyított megtekintése"; handWrap.addEventListener("contextmenu", (e) => { e.preventDefault(); e.stopPropagation(); openPeekFan(`${player.name} lapjai`, fullOpen ? "Nyílt lapok (LCK 99%+ / Debug)" : "Szellemképes lapok (LCK 95%+)", player.hand, showGhostFig); }); }
         box.appendChild(handWrap);
       }
 

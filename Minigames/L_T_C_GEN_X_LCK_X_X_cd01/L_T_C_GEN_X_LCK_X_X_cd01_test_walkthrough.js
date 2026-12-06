@@ -127,7 +127,7 @@ window.TrilogiaTestWalkthrough = (function () {
     },
     {
       title: "2. Szerencse (LCK) képzettség szimulálása",
-      body: "Élesben a rendszer a karakterlapról húzza be az <strong>LCK – Szerencse – %</strong> értéket (<em>1000 győzelmi pont = +0,1%</em>). Teszteld bátran a lépcsőket:<br>• <strong>0–50%:</strong> növekvő esély a szükséges színre (25%-tól a pontos figurára is).<br>• <strong>50%:</strong> szellemképes felső lap a Húzópaklin.<br>• <strong>51–59% / 60–69%:</strong> <em>jobb klikk</em> a Dobópaklira / Húzópaklira → legyezőben mutatja a felső lapokat (max. 10 lap).<br>• <strong>70 / 80 / 90%:</strong> ellenfelek lapjainak színei • <strong>95%:</strong> szellemképes figurák • <strong>99%:</strong> nyílt lapok.",
+      body: "Élesben a rendszer a karakterlapról húzza be az <strong>LCK – Szerencse – %</strong> értéket (<em>1000 győzelmi pont = +0,1%</em>). Teszteld bátran a lépcsőket:<br>• <strong>0–50%:</strong> növekvő esély a szükséges színre (25%-tól a pontos figurára is).<br>• <strong>50%:</strong> szellemképes felső lap a Húzópaklin.<br>• <strong>51–59% / 60–69%:</strong> <em>jobb klikk</em> a Dobópaklira / Húzópaklira → legyezőben mutatja a felső lapokat (max. 10 lap).<br>• <strong>70 / 80 / 90%:</strong> ellenfelek lapjainak színei • <strong>95%:</strong> szellemképes figurák • <strong>99%:</strong> nyílt lapok (<em>95%-tól és Debug módban jobb klikkel nagyítva is megnézhetők</em>).",
       selector: "#opt-lck",
       bubblePos: "top",
       onEnter() {

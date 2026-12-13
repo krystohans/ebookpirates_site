@@ -390,7 +390,12 @@
       this.maxBet = 30;
       this.carryoverPot = 0;
       this.lckPercent = Math.max(0, Math.min(100, Number(this.options.lckPercent) || 0));
-      this.lckPointsAcc = Math.max(0, Math.floor(Number(this.options.lckPointsAcc) || 0));
+      this.lckTotalPoints = window.SkillCurve
+        ? window.SkillCurve.pointsForPercent(this.lckPercent)
+        : Math.max(0, Math.floor(Number(this.options.lckPointsAcc) || 0));
+      this.lckPointsAcc = window.SkillCurve
+        ? window.SkillCurve.getProgress(this.lckTotalPoints).stepCurrent
+        : Math.max(0, Math.floor(Number(this.options.lckPointsAcc) || 0));
       this.aiLckState = this.loadAiLckState();
       this.activeDifficulty = this.options.difficulty === "auto" ? "normal" : this.options.difficulty;
       this.reset();
@@ -558,6 +563,7 @@
         lastPotRemainder: this.lastPotRemainder,
         lckPercent: this.lckPercent,
         lckPointsAcc: this.lckPointsAcc,
+        lckProgress: window.SkillCurve ? window.SkillCurve.getProgress(this.lckTotalPoints) : null,
         lastLckPointsGained: this.lastLckPointsGained,
         lastLckPercentGained: this.lastLckPercentGained,
         activeDifficulty: this.getEffectiveDifficulty(),
@@ -849,14 +855,23 @@
       this.lastPotRemainder = Math.max(0, this.pot - this.lastPayout);
       this.carryoverPot = this.lastPotRemainder;
       this.balance += this.lastPayout;
-      // LCK képzettség növelés: 1000 pont = +0,1% LCK
+      // Közös RPG LCK képzettség-görbe (SkillCurve: k=2.5, max=100 000 pont)
       this.lastLckPointsGained = win.score;
-      this.lastLckPercentGained = 0;
-      this.lckPointsAcc += win.score;
-      while (this.lckPointsAcc >= 1000) {
-        this.lckPointsAcc -= 1000;
-        this.lckPercent = Math.min(100, +(this.lckPercent + 0.1).toFixed(1));
-        this.lastLckPercentGained = +(this.lastLckPercentGained + 0.1).toFixed(1);
+      const prevPct = this.lckPercent;
+      if (window.SkillCurve) {
+        this.lckTotalPoints = Math.min(window.SkillCurve.MAX_POINTS, (this.lckTotalPoints || 0) + win.score);
+        const prog = window.SkillCurve.getProgress(this.lckTotalPoints);
+        this.lckPercent = prog.percent;
+        this.lckPointsAcc = prog.stepCurrent;
+        this.lastLckPercentGained = +(Math.max(0, this.lckPercent - prevPct)).toFixed(1);
+      } else {
+        this.lastLckPercentGained = 0;
+        this.lckPointsAcc += win.score;
+        while (this.lckPointsAcc >= 1000) {
+          this.lckPointsAcc -= 1000;
+          this.lckPercent = Math.min(100, +(this.lckPercent + 0.1).toFixed(1));
+          this.lastLckPercentGained = +(this.lastLckPercentGained + 0.1).toFixed(1);
+        }
       }
       const remTxt = this.lastPotRemainder > 0 ? ` • Kasszában maradt: ${this.lastPotRemainder} kredit` : "";
       this.lastActionText = `GYŐZELEM! ${win.score} pont — Nyeremény: +${this.lastPayout} kredit${remTxt}`;

@@ -660,8 +660,23 @@
       font-size: 15px;
       line-height: 1.3;
       padding: 8px 12px;
+      cursor: context-menu;
+      transition: height 0.22s ease, width 0.22s ease, background 0.22s ease;
       scrollbar-width: thin;
       scrollbar-color: rgba(212, 167, 74, 0.55) rgba(12, 6, 4, 0.4);
+    }
+
+    #status-banner.scrollable-log.log-expanded {
+      height: 480px;
+      width: 470px;
+      font-size: 20px;
+      line-height: 1.42;
+      padding: 14px 18px;
+      gap: 7px;
+      background: rgba(18, 9, 5, 0.96);
+      border-color: #e0b65c;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.92);
+      z-index: 80;
     }
 
     #status-banner.scrollable-log .log-line {
@@ -2623,7 +2638,7 @@
       position: absolute;
       top: calc(100% + 10px);
       right: 112px;
-      width: 280px;
+      width: 310px;
       padding: 14px 18px;
       border-radius: 12px;
       background: linear-gradient(180deg, #2d1c10 0%, #160d07 100%);
@@ -2691,9 +2706,10 @@
 
         <div id="lck-dropdown">
           <div class="dd-title">Szerencse</div>
-          <div id="stat-lck-wrap" title="Szerencse képzettség (1000 pont = +0,1% LCK)">
+          <div id="stat-lck-wrap" title="RPG Képzettség-görbe (k = 2,5 • max. 100 000 pont)">
+            <div class="lck-dd-row"><span>Pont:</span><strong id="stat-lck-total">0</strong></div>
             <div class="lck-dd-row"><span>Képzettség:</span><strong id="stat-lck">0,0%</strong></div>
-            <div class="lck-dd-row"><span>Győzelmi pont:</span><span><strong id="stat-lck-pts">0</strong> / 1000</span></div>
+            <div class="lck-dd-row"><span>Pont (következő %-hoz):</span><strong id="stat-lck-rem">1</strong></div>
           </div>
         </div>
 
@@ -3046,6 +3062,7 @@
   </div>
 
   <script src="../_shared/js/minigame_shell.js"></script>
+  <script src="../_shared/js/skill_curve.js"></script>
   <script src="L_T_C_GEN_X_LCK_X_X_cd01_engine.js"></script>
   <script src="L_T_C_GEN_X_LCK_X_X_cd01_walkthrough.js"></script>
   <script>
@@ -3912,11 +3929,20 @@
         document.getElementById("stat-bet").textContent = state.currentBet ? `${state.currentBet} kr` : "—";
         document.getElementById("stat-pot").textContent = state.pot ? `${state.pot} kr` : "—";
         const lckEl = document.getElementById("stat-lck");
-        const lckPtsEl = document.getElementById("stat-lck-pts");
+        const lckTotalEl = document.getElementById("stat-lck-total");
+        const lckRemEl = document.getElementById("stat-lck-rem");
         const lckWrap = document.getElementById("stat-lck-wrap");
+        const prog = state.lckProgress;
         if (lckEl) lckEl.textContent = `${Number(state.lckPercent || 0).toFixed(1).replace(".", ",")}%`;
-        if (lckPtsEl) lckPtsEl.textContent = `${state.lckPointsAcc || 0}`;
-        if (lckWrap) lckWrap.title = `Szerencse (LCK): ${Number(state.lckPercent || 0).toFixed(1).replace(".", ",")}% • Győzelmi pontok: ${state.lckPointsAcc || 0} / 1000 Pont (+0,1% LCK)`;
+        if (prog) {
+          const rem = prog.currentWhole >= 100 ? 0 : Math.max(0, prog.stepTarget - prog.stepCurrent);
+          if (lckTotalEl) lckTotalEl.textContent = prog.totalPoints.toLocaleString("hu-HU");
+          if (lckRemEl) lckRemEl.textContent = prog.currentWhole >= 100 ? "MAX" : rem.toLocaleString("hu-HU");
+          if (lckWrap) lckWrap.title = `Szerencse (LCK): ${Number(state.lckPercent || 0).toFixed(1).replace(".", ",")}% • Összpont: ${prog.totalPoints.toLocaleString("hu-HU")} / ${prog.maxPoints.toLocaleString("hu-HU")}`;
+        } else {
+          if (lckTotalEl) lckTotalEl.textContent = `${state.lckPointsAcc || 0}`;
+          if (lckRemEl) lckRemEl.textContent = "—";
+        }
 
         const betBar = document.getElementById("bet-bar");
         betBar.classList.toggle("open", state.phase === "bet");
@@ -4237,7 +4263,20 @@
         if (lckDd && !lckDd.contains(e.target) && e.target !== lckBtn) {
           lckDd.classList.remove("open");
         }
+        const logBox = document.getElementById("status-banner");
+        if (logBox && logBox.classList.contains("log-expanded") && !logBox.contains(e.target)) {
+          logBox.classList.remove("log-expanded");
+        }
       });
+      const logBoxEl = document.getElementById("status-banner");
+      if (logBoxEl) {
+        logBoxEl.addEventListener("contextmenu", (e) => {
+          if (!logBoxEl.classList.contains("scrollable-log")) return;
+          e.preventDefault();
+          e.stopPropagation();
+          logBoxEl.classList.toggle("log-expanded");
+        });
+      }
       document.getElementById("btn-dd-open-avatar").addEventListener("click", () => {
         settingsDd.classList.remove("open");
         openAvatarModal(false);

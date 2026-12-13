@@ -649,6 +649,8 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
+      cursor: context-menu;
+      transition: height 0.22s ease, width 0.22s ease, background 0.22s ease;
     }
 
     #status-banner.scrollable-log {
@@ -660,16 +662,14 @@
       font-size: 15px;
       line-height: 1.3;
       padding: 8px 12px;
-      cursor: context-menu;
-      transition: height 0.22s ease, width 0.22s ease, background 0.22s ease;
       scrollbar-width: thin;
       scrollbar-color: rgba(212, 167, 74, 0.55) rgba(12, 6, 4, 0.4);
     }
 
-    #status-banner.scrollable-log.log-expanded {
-      height: 480px;
-      width: 470px;
-      font-size: 20px;
+    #status-banner.log-expanded {
+      height: 270px;
+      width: 490px;
+      font-size: 22px;
       line-height: 1.42;
       padding: 14px 18px;
       gap: 7px;
@@ -677,6 +677,10 @@
       border-color: #e0b65c;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.92);
       z-index: 80;
+    }
+
+    #status-banner.no-scroll-log {
+      overflow-y: hidden;
     }
 
     #status-banner.scrollable-log .log-line {
@@ -1514,6 +1518,11 @@
       box-shadow: 0 0 24px rgba(255, 210, 90, 0.9), inset 0 0 16px rgba(255, 210, 90, 0.4);
       border-color: #ffe38f;
       transform: scale(1.04);
+    }
+
+    #player-hand.drag-draw-target {
+      box-shadow: 0 0 26px rgba(255, 210, 90, 0.55);
+      border-radius: 14px;
     }
 
     /* Külön kerek szonáros gomb + mellette külön kis tábla a felirattal */
@@ -3170,6 +3179,7 @@
       let dragFromIdx = null;
       let dragCardUid = null;
       let dragFromSleeve = false;
+      let dragDrawPayload = null;
 
       // Végleges festett kártyaképek (mind a 24 normál karakter + kész Jokerek!)
       const CARD_ART = {};
@@ -3822,9 +3832,12 @@
         renderSeat("seat-right", state.players[3], state.currentPlayer === 3 && state.phase !== "gameover", state.options.revealAi, state.aiDrawnUid, lckPct);
 
         // Paklik + LCK 50%+ szellemkép a Húzópakli tetején
-        document.getElementById("deck-count").textContent = state.deckCount;
+        const dcEl = document.getElementById("deck-count");
+        dcEl.style.display = lckPct >= 25 ? "" : "none";
+        dcEl.textContent = state.deckCount;
         const deckEl = document.getElementById("deck-pile");
         deckEl.classList.toggle("clickable", isHumanDraw);
+        deckEl.draggable = isHumanDraw;
         const deckPeekCount = lckPct >= 60 ? Math.min(10, Math.floor(lckPct) - 58) : 0;
         deckEl.title = deckPeekCount > 0
           ? `Kattints a húzáshoz • Jobb klikk: következő ${deckPeekCount} lap szellemképe (LCK)`
@@ -3861,7 +3874,21 @@
           const secondDeckCard = state.deckTopSlice[1];
           const fan2 = document.createElement("div");
           fan2.className = "pile-fan-second deck-second";
-          fan2.title = `Húzópakli 2. lapja (LCK 90%+) — Kattints a felhúzásához!`;
+          fan2.title = `Húzópakli 2. lapja (LCK 90%+) — Kattints vagy húzd a kezedbe!`;
+          fan2.draggable = true;
+          fan2.addEventListener("dragstart", (e) => {
+            e.stopPropagation();
+            dragDrawPayload = { source: "deck", pickIdx: 1 };
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", "draw:deck:1");
+            }
+          });
+          fan2.addEventListener("dragend", () => {
+            dragDrawPayload = null;
+            const ph = document.getElementById("player-hand");
+            if (ph) ph.classList.remove("drag-draw-target");
+          });
           const c2El = createCardElement(secondDeckCard);
           c2El.style.opacity = "0.86";
           fan2.appendChild(c2El);
@@ -3879,13 +3906,28 @@
           : "Kattints a felső lap felhúzásához";
         discardSlot.innerHTML = "";
         discardSlot.classList.toggle("clickable", isHumanDraw && !!state.discardTop);
+        discardSlot.draggable = isHumanDraw && !!state.discardTop;
         if (state.discardTop) {
           discardSlot.appendChild(createCardElement(state.discardTop));
           if (isHumanDraw && lckPct >= 90 && state.discardTopSlice && state.discardTopSlice.length >= 2) {
             const secondDiscCard = state.discardTopSlice[1];
             const fanD2 = document.createElement("div");
             fanD2.className = "pile-fan-second discard-second";
-            fanD2.title = `Dobópakli 2. lapja (LCK 90%+) — Kattints a felhúzásához!`;
+            fanD2.title = `Dobópakli 2. lapja (LCK 90%+) — Kattints vagy húzd a kezedbe!`;
+            fanD2.draggable = true;
+            fanD2.addEventListener("dragstart", (e) => {
+              e.stopPropagation();
+              dragDrawPayload = { source: "discard", pickIdx: 1 };
+              if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", "draw:discard:1");
+              }
+            });
+            fanD2.addEventListener("dragend", () => {
+              dragDrawPayload = null;
+              const ph = document.getElementById("player-hand");
+              if (ph) ph.classList.remove("drag-draw-target");
+            });
             fanD2.appendChild(createCardElement(secondDiscCard));
             fanD2.addEventListener("click", (e) => {
               e.stopPropagation();
@@ -3906,10 +3948,12 @@
         // Státusz / Log (25% LCK-tól visszaolvasható, görgethető log!)
         const banner = document.getElementById("status-banner");
         banner.style.display = "flex";
-        if (lckPct >= 25 && Array.isArray(state.actionLog) && state.actionLog.length > 0) {
+        if (Array.isArray(state.actionLog) && state.actionLog.length > 0) {
           const prevLen = Number(banner.dataset.logLen || 0);
           banner.classList.add("scrollable-log");
-          banner.innerHTML = state.actionLog
+          banner.classList.toggle("no-scroll-log", lckPct < 25);
+          const visibleLog = lckPct >= 25 ? state.actionLog : state.actionLog.slice(-4);
+          banner.innerHTML = visibleLog
             .map((line) => `<div class="log-line">${line.replace(/</g, "&lt;")}</div>`)
             .join("");
           if (state.actionLog.length !== prevLen) {
@@ -4271,10 +4315,12 @@
       const logBoxEl = document.getElementById("status-banner");
       if (logBoxEl) {
         logBoxEl.addEventListener("contextmenu", (e) => {
-          if (!logBoxEl.classList.contains("scrollable-log")) return;
           e.preventDefault();
           e.stopPropagation();
           logBoxEl.classList.toggle("log-expanded");
+          if (logBoxEl.classList.contains("log-expanded")) {
+            logBoxEl.scrollTop = logBoxEl.scrollHeight;
+          }
         });
       }
       document.getElementById("btn-dd-open-avatar").addEventListener("click", () => {
@@ -4359,7 +4405,25 @@
         hdrEl.addEventListener("pointerup", stopDrag);
         hdrEl.addEventListener("pointercancel", stopDrag);
       })();
-      document.getElementById("deck-pile").addEventListener("click", () => engine.humanDraw("deck"));
+      const deckPileEl = document.getElementById("deck-pile");
+      deckPileEl.addEventListener("click", () => engine.humanDraw("deck"));
+      deckPileEl.addEventListener("dragstart", (e) => {
+        const st = engine.getState();
+        if (st.currentPlayer === 0 && st.phase === "draw") {
+          dragDrawPayload = { source: "deck", pickIdx: 0 };
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", "draw:deck:0");
+          }
+        } else {
+          e.preventDefault();
+        }
+      });
+      deckPileEl.addEventListener("dragend", () => {
+        dragDrawPayload = null;
+        const ph = document.getElementById("player-hand");
+        if (ph) ph.classList.remove("drag-draw-target");
+      });
       document.getElementById("deck-pile").addEventListener("contextmenu", (e) => {
         const st = engine.getState();
         const lck = st.lckPercent || 0;
@@ -4377,6 +4441,23 @@
       });
       const discardSlotEl = document.getElementById("discard-slot");
       discardSlotEl.addEventListener("click", () => engine.humanDraw("discard"));
+      discardSlotEl.addEventListener("dragstart", (e) => {
+        const st = engine.getState();
+        if (st.currentPlayer === 0 && st.phase === "draw" && st.discardTop) {
+          dragDrawPayload = { source: "discard", pickIdx: 0 };
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", "draw:discard:0");
+          }
+        } else {
+          e.preventDefault();
+        }
+      });
+      discardSlotEl.addEventListener("dragend", () => {
+        dragDrawPayload = null;
+        const ph = document.getElementById("player-hand");
+        if (ph) ph.classList.remove("drag-draw-target");
+      });
 
       // 50% LCK Titkos lap (ingujj) kattintás + Drag & Drop bekötése
       const sleeveSlotBind = document.getElementById("sleeve-slot");
@@ -4423,13 +4504,27 @@
       }
       if (playerHandBind) {
         playerHandBind.addEventListener("dragover", (e) => {
-          if (dragFromSleeve) e.preventDefault();
+          if (dragFromSleeve || dragDrawPayload) {
+            e.preventDefault();
+            if (dragDrawPayload) playerHandBind.classList.add("drag-draw-target");
+          }
+        });
+        playerHandBind.addEventListener("dragleave", (e) => {
+          if (!playerHandBind.contains(e.relatedTarget)) {
+            playerHandBind.classList.remove("drag-draw-target");
+          }
         });
         playerHandBind.addEventListener("drop", (e) => {
+          playerHandBind.classList.remove("drag-draw-target");
           if (dragFromSleeve) {
             e.preventDefault();
             dragFromSleeve = false;
             engine.sleeveTakeToHand();
+          } else if (dragDrawPayload) {
+            e.preventDefault();
+            const payload = dragDrawPayload;
+            dragDrawPayload = null;
+            engine.humanDraw(payload.source, payload.pickIdx);
           }
         });
       }

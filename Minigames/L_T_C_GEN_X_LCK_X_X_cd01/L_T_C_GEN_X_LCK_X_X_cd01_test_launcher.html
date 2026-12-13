@@ -26,6 +26,14 @@
       padding: 28px 32px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
     }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
     .badge {
       display: inline-block;
       font-size: 11px;
@@ -36,7 +44,34 @@
       background: rgba(197, 155, 78, 0.18);
       border: 1px solid rgba(197, 155, 78, 0.45);
       color: #f4e2ad;
-      margin-bottom: 10px;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .lang-btn {
+      padding: 2px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(197, 155, 78, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .lang-btn:hover { opacity: 1; border-color: #ffe08a; }
+    .lang-btn.active {
+      opacity: 1;
+      border-color: #ffe08a;
+      box-shadow: 0 0 8px rgba(255, 224, 138, 0.55);
+      transform: translateY(-1px);
+    }
+    .lang-btn img {
+      width: 24px;
+      height: 16px;
+      display: block;
+      object-fit: cover;
+      border-radius: 2px;
     }
     h1 {
       margin: 0 0 6px 0;
@@ -121,31 +156,34 @@
 </head>
 <body>
   <div class="launcher-card">
-    <div class="badge">eBookPirates • Fejlesztői Tesztindító</div>
-    <h1>Trilógia (L_T_C_GEN_X_LCK_X_X_cd01)</h1>
-    <p class="sub">
+    <div class="top-row">
+      <div class="badge" id="ui-badge">eBookPirates • Fejlesztői Tesztindító</div>
+      <div class="lang-bar" id="lang-bar"></div>
+    </div>
+    <h1 id="ui-title">Trilógia (L_T_C_GEN_X_LCK_X_X_cd01)</h1>
+    <p class="sub" id="ui-sub">
       100 lapos steampunk könyvzsáner kártyajáték — 8 zsáner × 3 figura × 4 példány + 4 átlós Crossover Joker.
     </p>
 
     <div class="field">
-      <label for="opt-diff">AI Ellenfelek nehézsége</label>
+      <label for="opt-diff" id="ui-diff-lbl">AI Ellenfelek nehézsége</label>
       <select id="opt-diff">
-        <option value="auto" selected>Automatikus (tét szerint: 1–10 Könnyű, 11–20 Normál, 21–30 Ravasz)</option>
-        <option value="easy">Könnyű (fix teszt)</option>
-        <option value="normal">Normál (fix teszt)</option>
-        <option value="hard">Ravasz (fix teszt)</option>
+        <option value="auto" id="opt-diff-auto" selected>Automatikus (tét szerint: 1–10 Könnyű, 11–20 Normál, 21–30 Ravasz)</option>
+        <option value="easy" id="opt-diff-easy">Könnyű (fix teszt)</option>
+        <option value="normal" id="opt-diff-normal">Normál (fix teszt)</option>
+        <option value="hard" id="opt-diff-hard">Ravasz (fix teszt)</option>
       </select>
     </div>
 
     <div class="field">
-      <label for="opt-lck">Szerencse (LCK) képzettség: <strong id="opt-lck-val" style="color:#ffe399;">0,0%</strong></label>
+      <label for="opt-lck"><span id="ui-lck-lbl">Szerencse (LCK) képzettség:</span> <strong id="opt-lck-val" style="color:#ffe399;">0,0%</strong></label>
       <input type="range" id="opt-lck" min="0" max="100" step="0.5" value="0" style="width:100%; accent-color:#d4a74a;" />
     </div>
 
     <div class="field">
       <label class="check-row">
         <input type="checkbox" id="opt-reveal" />
-        <span>Debug mód: ellenfelek lapjainak mutatása (nyílt kéz)</span>
+        <span id="ui-reveal-lbl">Debug mód: ellenfelek lapjainak mutatása (nyílt kéz)</span>
       </label>
     </div>
 
@@ -155,23 +193,201 @@
     </div>
 
     <div class="meta-footer">
-      <span>Munkacím: L_T_C_GEN_X_LCK_X_X_cd01</span>
-      <span>Zóna-sablon: 2D Kártya / 1600×900</span>
+      <span id="ui-code">Munkacím: L_T_C_GEN_X_LCK_X_X_cd01</span>
+      <span id="ui-zone">Zóna-sablon: 2D Kártya / 1600×900</span>
     </div>
   </div>
 
   <script src="L_T_C_GEN_X_LCK_X_X_cd01_test_walkthrough.js"></script>
   <script>
+    const DICT = {
+      hu: {
+        pageTitle: "eBookPirates – Trilógia (Tesztindító)",
+        badge: "eBookPirates • Fejlesztői Tesztindító",
+        title: "Trilógia (L_T_C_GEN_X_LCK_X_X_cd01)",
+        sub: "100 lapos steampunk könyvzsáner kártyajáték — 8 zsáner × 3 figura × 4 példány + 4 átlós Crossover Joker.",
+        diffLbl: "AI Ellenfelek nehézsége",
+        diffAuto: "Automatikus (tét szerint: 1–10 Könnyű, 11–20 Normál, 21–30 Ravasz)",
+        diffEasy: "Könnyű (fix teszt)",
+        diffNormal: "Normál (fix teszt)",
+        diffHard: "Ravasz (fix teszt)",
+        lckLbl: "Szerencse (LCK) képzettség:",
+        revealLbl: "Debug mód: ellenfelek lapjainak mutatása (nyílt kéz)",
+        start: "▶ Játék indítása",
+        guide: "▶ Tesztelési útmutató",
+        code: "Munkacím: L_T_C_GEN_X_LCK_X_X_cd01",
+        zone: "Zóna-sablon: 2D Kártya / 1600×900",
+        dec: ","
+      },
+      en: {
+        pageTitle: "eBookPirates – Trilogy (Test Launcher)",
+        badge: "eBookPirates • Developer Test Launcher",
+        title: "Trilogy (L_T_C_GEN_X_LCK_X_X_cd01)",
+        sub: "100-card steampunk literary genre card game — 8 genres × 3 figures × 4 copies + 4 diagonal Crossover Jokers.",
+        diffLbl: "AI Opponents Difficulty",
+        diffAuto: "Automatic (by stake: 1–10 Easy, 11–20 Normal, 21–30 Cunning)",
+        diffEasy: "Easy (fixed test)",
+        diffNormal: "Normal (fixed test)",
+        diffHard: "Cunning (fixed test)",
+        lckLbl: "Luck (LCK) skill:",
+        revealLbl: "Debug mode: reveal opponent hands (open cards)",
+        start: "▶ Start Game",
+        guide: "▶ Testing Guide",
+        code: "ID: L_T_C_GEN_X_LCK_X_X_cd01",
+        zone: "Template: 2D Card / 1600×900",
+        dec: "."
+      },
+      de: {
+        pageTitle: "eBookPirates – Trilogie (Teststarter)",
+        badge: "eBookPirates • Entwickler-Teststarter",
+        title: "Trilogie (L_T_C_GEN_X_LCK_X_X_cd01)",
+        sub: "100-Karten Steampunk-Buchgenre-Kartenspiel — 8 Genres × 3 Figuren × 4 Kopien + 4 diagonale Crossover-Joker.",
+        diffLbl: "KI-Gegner Schwierigkeit",
+        diffAuto: "Automatisch (nach Einsatz: 1–10 Leicht, 11–20 Normal, 21–30 Listig)",
+        diffEasy: "Leicht (fester Test)",
+        diffNormal: "Normal (fester Test)",
+        diffHard: "Listig (fester Test)",
+        lckLbl: "Glück (LCK) Fähigkeit:",
+        revealLbl: "Debug-Modus: Karten der Gegner anzeigen (offene Hand)",
+        start: "▶ Spiel starten",
+        guide: "▶ Testanleitung",
+        code: "ID: L_T_C_GEN_X_LCK_X_X_cd01",
+        zone: "Vorlage: 2D Karte / 1600×900",
+        dec: ","
+      },
+      fr: {
+        pageTitle: "eBookPirates – Trilogie (Lanceur Test)",
+        badge: "eBookPirates • Lanceur de Test",
+        title: "Trilogie (L_T_C_GEN_X_LCK_X_X_cd01)",
+        sub: "Jeu de 100 cartes steampunk par genres littéraires — 8 genres × 3 figures × 4 exemplaires + 4 Jokers Crossover.",
+        diffLbl: "Difficulté des adversaires IA",
+        diffAuto: "Automatique (selon la mise : 1–10 Facile, 11–20 Normal, 21–30 Rusé)",
+        diffEasy: "Facile (test fixe)",
+        diffNormal: "Normal (test fixe)",
+        diffHard: "Rusé (test fixe)",
+        lckLbl: "Compétence Chance (LCK) :",
+        revealLbl: "Mode Debug : afficher les cartes des adversaires",
+        start: "▶ Lancer le jeu",
+        guide: "▶ Guide de test",
+        code: "ID : L_T_C_GEN_X_LCK_X_X_cd01",
+        zone: "Modèle : Carte 2D / 1600×900",
+        dec: ","
+      },
+      es: {
+        pageTitle: "eBookPirates – Trilogía (Lanzador de Pruebas)",
+        badge: "eBookPirates • Lanzador de Pruebas",
+        title: "Trilogía (L_T_C_GEN_X_LCK_X_X_cd01)",
+        sub: "Juego de 100 cartas steampunk de géneros literarios — 8 géneros × 3 figuras × 4 copias + 4 Comodines Crossover.",
+        diffLbl: "Dificultad de los rivales IA",
+        diffAuto: "Automático (según apuesta: 1–10 Fácil, 11–20 Normal, 21–30 Astuto)",
+        diffEasy: "Fácil (prueba fija)",
+        diffNormal: "Normal (prueba fija)",
+        diffHard: "Astuto (prueba fija)",
+        lckLbl: "Habilidad de Suerte (LCK):",
+        revealLbl: "Modo Debug: mostrar las cartas de los rivales",
+        start: "▶ Iniciar juego",
+        guide: "▶ Guía de prueba",
+        code: "ID: L_T_C_GEN_X_LCK_X_X_cd01",
+        zone: "Plantilla: Carta 2D / 1600×900",
+        dec: ","
+      },
+      pl: {
+        pageTitle: "eBookPirates – Trylogia (Starter Testowy)",
+        badge: "eBookPirates • Starter Testowy",
+        title: "Trylogia (L_T_C_GEN_X_LCK_X_X_cd01)",
+        sub: "100-kartowa steampunkowa gra gatunków literackich — 8 gatunków × 3 figury × 4 kopie + 4 Jokery Crossover.",
+        diffLbl: "Poziom trudności przeciwników AI",
+        diffAuto: "Automatyczny (wg stawki: 1–10 Łatwy, 11–20 Normalny, 21–30 Sprytny)",
+        diffEasy: "Łatwy (stały test)",
+        diffNormal: "Normalny (stały test)",
+        diffHard: "Sprytny (stały test)",
+        lckLbl: "Umiejętność Szczęście (LCK):",
+        revealLbl: "Tryb Debug: pokaż karty przeciwników (otwarte ręce)",
+        start: "▶ Uruchom grę",
+        guide: "▶ Przewodnik testowy",
+        code: "ID: L_T_C_GEN_X_LCK_X_X_cd01",
+        zone: "Szablon: Karta 2D / 1600×900",
+        dec: ","
+      },
+      ru: {
+        pageTitle: "eBookPirates – Трилогия (Тестовый запуск)",
+        badge: "eBookPirates • Тестовый запуск",
+        title: "Трилогия (L_T_C_GEN_X_LCK_X_X_cd01)",
+        sub: "Стимпанк-карточная игра на 100 карт — 8 жанров × 3 фигуры × 4 копии + 4 диагональных Джокера Crossover.",
+        diffLbl: "Сложность соперников ИИ",
+        diffAuto: "Автоматически (по ставке: 1–10 Легко, 11–20 Нормально, 21–30 Хитро)",
+        diffEasy: "Легко (фикс. тест)",
+        diffNormal: "Нормально (фикс. тест)",
+        diffHard: "Хитро (фикс. тест)",
+        lckLbl: "Навык Удачи (LCK):",
+        revealLbl: "Режим Debug: показать карты соперников (открытые руки)",
+        start: "▶ Запустить игру",
+        guide: "▶ Руководство по тесту",
+        code: "ID: L_T_C_GEN_X_LCK_X_X_cd01",
+        zone: "Шаблон: 2D Карта / 1600×900",
+        dec: ","
+      }
+    };
+
+    const LANGS = ["hu", "en", "de", "fr", "es", "pl", "ru"];
+    const params = new URLSearchParams(window.location.search);
+    let curLang = (params.get("lang") || localStorage.getItem("ebook_pirates_language") || localStorage.getItem("siteLang") || "hu").toLowerCase();
+    if (!DICT[curLang]) curLang = "hu";
+
+    const langBar = document.getElementById("lang-bar");
+    LANGS.forEach(l => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lang-btn";
+      btn.dataset.lang = l;
+      btn.title = l.toUpperCase();
+      btn.innerHTML = `<img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_${l}-removebg-preview.png" alt="${l.toUpperCase()}" />`;
+      btn.addEventListener("click", () => applyLang(l));
+      langBar.appendChild(btn);
+    });
+
     const lckInp = document.getElementById("opt-lck");
     const lckVal = document.getElementById("opt-lck-val");
-    lckInp.addEventListener("input", () => {
-      lckVal.textContent = `${Number(lckInp.value).toFixed(1).replace(".", ",")}%`;
-    });
+
+    function updateLckText() {
+      const dec = (DICT[curLang] && DICT[curLang].dec) || ",";
+      lckVal.textContent = `${Number(lckInp.value).toFixed(1).replace(".", dec)}%`;
+    }
+
+    function applyLang(l) {
+      curLang = DICT[l] ? l : "hu";
+      try {
+        localStorage.setItem("ebook_pirates_language", curLang);
+        localStorage.setItem("siteLang", curLang);
+      } catch (e) {}
+      const d = DICT[curLang];
+      document.documentElement.lang = curLang;
+      document.title = d.pageTitle;
+      document.getElementById("ui-badge").textContent = d.badge;
+      document.getElementById("ui-title").textContent = d.title;
+      document.getElementById("ui-sub").textContent = d.sub;
+      document.getElementById("ui-diff-lbl").textContent = d.diffLbl;
+      document.getElementById("opt-diff-auto").textContent = d.diffAuto;
+      document.getElementById("opt-diff-easy").textContent = d.diffEasy;
+      document.getElementById("opt-diff-normal").textContent = d.diffNormal;
+      document.getElementById("opt-diff-hard").textContent = d.diffHard;
+      document.getElementById("ui-lck-lbl").textContent = d.lckLbl;
+      document.getElementById("ui-reveal-lbl").textContent = d.revealLbl;
+      document.getElementById("btn-start").textContent = d.start;
+      document.getElementById("btn-test-guide").textContent = d.guide;
+      document.getElementById("ui-code").textContent = d.code;
+      document.getElementById("ui-zone").textContent = d.zone;
+      langBar.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === curLang));
+      updateLckText();
+    }
+
+    lckInp.addEventListener("input", updateLckText);
+    applyLang(curLang);
 
     document.getElementById("btn-test-guide").addEventListener("click", () => {
       if (window.TrilogiaTestWalkthrough) window.TrilogiaTestWalkthrough.start();
     });
-    if (new URLSearchParams(window.location.search).get("guide") === "1" && window.TrilogiaTestWalkthrough) {
+    if (params.get("guide") === "1" && window.TrilogiaTestWalkthrough) {
       setTimeout(() => window.TrilogiaTestWalkthrough.start(), 250);
     }
 
@@ -179,7 +395,7 @@
       const diff = document.getElementById("opt-diff").value;
       const lck = lckInp.value;
       const reveal = document.getElementById("opt-reveal").checked ? "1" : "0";
-      window.location.href = `L_T_C_GEN_X_LCK_X_X_cd01_game.html?difficulty=${encodeURIComponent(diff)}&lck=${encodeURIComponent(lck)}&reveal=${reveal}`;
+      window.location.href = `L_T_C_GEN_X_LCK_X_X_cd01_game.html?difficulty=${encodeURIComponent(diff)}&lck=${encodeURIComponent(lck)}&reveal=${reveal}&lang=${encodeURIComponent(curLang)}`;
     });
   </script>
 </body>

@@ -141,7 +141,7 @@ window.TrilogiaTestWalkthrough = (function () {
     },
     {
       title: "3. Debug mód: nyílt ellenfél-lapok",
-      body: "Ha bepipálod ezt a négyzetet, az asztalnál <strong>láthatóvá válnak Pepi, Árnyék és Vasgyúró lapjai</strong>. Így ellenőrizheted, hogy az AI-k valóban ésszerűen gyűjtenek és egymás ellen is blokkolnak.",
+      body: "Ha bepipálod ezt a négyzetet, az asztalnál <strong>láthatóvá válnak Vöröskarom, Árnyék és Vasgyúró lapjai</strong>. Így ellenőrizheted, hogy az AI-k valóban ésszerűen gyűjtenek és egymás ellen is blokkolnak.",
       selector: ".check-row",
       bubblePos: "top"
     },

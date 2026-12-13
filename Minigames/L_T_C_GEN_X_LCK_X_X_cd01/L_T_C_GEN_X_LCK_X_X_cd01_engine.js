@@ -107,7 +107,7 @@
   ];
 
   const AI_PROFILES = [
-    { name: "Kalóz Pepi", seat: "left", style: "balanced", baseLck: 15, lckCap: 45 },
+    { name: "Vöröskarom", seat: "left", style: "balanced", baseLck: 15, lckCap: 45 },
     { name: "Árnyék", seat: "top", style: "greedy", baseLck: 10, lckCap: 35 },
     { name: "Vasgyúró", seat: "right", style: "fast", baseLck: 5, lckCap: 25 }
   ];
@@ -234,9 +234,20 @@
     return null;
   }
 
-  // Pontos 9-lapos (3×3 szett) győzelem-kereső – a legmagasabb pontszámú felbontást adja vissza
+  // Pontos 9-lapos (vagy 10 lapból a legjobb 9+1) 3×3 szett győzelem-kereső
   function findBestWinningDecomposition(hand) {
-    if (!hand || hand.length !== 9) return null;
+    if (!hand || (hand.length !== 9 && hand.length !== 10)) return null;
+    if (hand.length === 10) {
+      let best10 = null;
+      for (let dropIdx = 0; dropIdx < 10; dropIdx++) {
+        const sub = hand.filter((_, idx) => idx !== dropIdx);
+        const res = findBestWinningDecomposition(sub);
+        if (res && (!best10 || res.score > best10.score)) {
+          best10 = { ...res, extraDiscard: hand[dropIdx] };
+        }
+      }
+      return best10;
+    }
     let best = null;
 
     function backtrack(remainingIndices, chosenSets) {
@@ -467,7 +478,7 @@
       this.winningDecomp = null;
       this.lastActionText = this.carryoverPot > 0
         ? `Az előző körből ${this.carryoverPot} kredit maradt a Kasszában! Nézd meg a 8 lapodat, majd válassz tétet (max. ${this.maxBet} kredit).`
-        : `Nézd meg a 8 induló lapodat, majd válassz tétet (max. ${this.maxBet} kredit) a játszma elindításához!`;
+        : `Nézd meg a 9 induló lapodat, majd válassz tétet (max. ${this.maxBet} kredit) a játszma elindításához!`;
       this.lastDrawnUid = null;
       this.aiDrawnUid = null;
       this.lastDiscardedBy = null;
@@ -494,29 +505,42 @@
         })
       ];
 
-      // 8-8 lap osztása
-      for (let r = 0; r < 8; r++) {
+      // 9-9 lap osztása (az osztott lapok wasDealt=true jelölést kapnak, ezeket LCK nem fedi fel!)
+      for (let r = 0; r < 9; r++) {
         for (let p = 0; p < 4; p++) {
-          this.players[p].hand.push(this.deck.pop());
+          const dealtCard = this.deck.pop();
+          dealtCard.wasDealt = true;
+          this.players[p].hand.push(dealtCard);
         }
       }
       // 1 nyitó lap a dobópakliba
       this.discardPile.push(this.deck.pop());
+      this.actionLog = [];
+      this.sleeveCard = null;
+      this.sleeveInitialized = false;
+      this.sleeveNeedsRefill = false;
       this.sortPlayerHand("genre");
       Sfx.shuffle();
       this.emit();
     }
 
     emit() {
+      if (this.lastActionText && this.actionLog[this.actionLog.length - 1] !== this.lastActionText) {
+        this.actionLog.push(this.lastActionText);
+      }
       this.onUpdate(this.getState());
     }
 
     getState() {
       const human = this.players[0];
-      const humanWin = human.hand.length === 9 ? findBestWinningDecomposition(human.hand) : null;
+      const humanWin = (human.hand.length === 9 || human.hand.length === 10) ? findBestWinningDecomposition(human.hand) : null;
       const humanPartial = findPartialBestSets(human.hand);
       return {
         deckCount: this.deck.length,
+        actionLog: [...(this.actionLog || [])],
+        sleeveCard: this.sleeveCard,
+        sleeveInitialized: !!this.sleeveInitialized,
+        sleeveNeedsRefill: !!this.sleeveNeedsRefill,
         deckTop: this.deck.length ? this.deck[this.deck.length - 1] : null,
         deckTopSlice: this.deck.slice(-10).reverse(),
         discardTop: this.discardPile.length ? this.discardPile[this.discardPile.length - 1] : null,
@@ -670,21 +694,102 @@
       return this.deck.pop();
     }
 
-    humanDraw(source) {
+    sleeveActivate(selectedUid = null) {
+      if ((this.lckPercent || 0) < 50) return;
+      if (this.phase === "bet" || this.phase === "gameover") return;
+      if (this.sleeveInitialized || this.sleeveCard || this.sleeveNeedsRefill) return;
+      this.ensureDeckNotEmpty();
+      if (!this.deck.length) return;
+      const hand = this.players[0].hand;
+      if (selectedUid) {
+        const idx = hand.findIndex((c) => c.uid === selectedUid);
+        if (idx !== -1) {
+          const [hidden] = hand.splice(idx, 1);
+          this.sleeveCard = hidden;
+          const bonus = this.deck.pop();
+          bonus.wasDealt = false;
+          hand.push(bonus);
+          this.lastDrawnUid = bonus.uid;
+          this.sleeveInitialized = true;
+          this.lastActionText = `Elrejtettél 1 lapot az ingujjba, és húztál helyette egy plusz lapot: ${this.describeCard(bonus)}.`;
+          Sfx.draw();
+          this.emit();
+          return;
+        }
+      }
+      const hidden = this.deck.pop();
+      hidden.wasDealt = false;
+      this.sleeveCard = hidden;
+      this.sleeveInitialized = true;
+      this.lastActionText = `Húztál 1 titkos lapot az ingujjba (${this.describeCard(hidden)}).`;
+      Sfx.draw();
+      this.emit();
+    }
+
+    sleeveTakeToHand() {
+      if ((this.lckPercent || 0) < 50) return;
+      if (this.phase === "bet" || this.phase === "gameover") return;
+      if (!this.sleeveCard || this.sleeveNeedsRefill) return;
+      const c = this.sleeveCard;
+      this.sleeveCard = null;
+      this.sleeveNeedsRefill = true;
+      this.players[0].hand.push(c);
+      this.lastDrawnUid = c.uid;
+      this.lastActionText = `Áthúztad a titkos lapot a kezedbe (${this.describeCard(c)}). Húzz vissza 1 lapot a helyére a továbblépéshez!`;
+      Sfx.draw();
+      this.emit();
+    }
+
+    sleevePutFromHand(cardUid) {
+      if ((this.lckPercent || 0) < 50) return;
+      if (this.phase === "bet" || this.phase === "gameover") return;
+      if (!cardUid) return;
+      if (!this.sleeveInitialized && !this.sleeveCard) {
+        this.sleeveActivate(cardUid);
+        return;
+      }
+      if (!this.sleeveNeedsRefill) return;
+      const hand = this.players[0].hand;
+      const idx = hand.findIndex((c) => c.uid === cardUid);
+      if (idx === -1) return;
+      const [c] = hand.splice(idx, 1);
+      this.sleeveCard = c;
+      this.sleeveNeedsRefill = false;
+      this.lastActionText = `Elrejtetted az ingujjba: ${this.describeCard(c)}. Folytathatod a játékot!`;
+      Sfx.discard();
+      this.emit();
+    }
+
+    humanDraw(source, pickIdx = 0) {
+      if (this.sleeveNeedsRefill) {
+        this.lastActionText = "Előbb húzz vissza 1 lapot a kezedből a Titkos lap helyére!";
+        this.emit();
+        return;
+      }
       if (this.phase !== "draw" || this.currentPlayer !== 0) return;
       this.firstDrawDone = true;
+      const allowSecond = (this.lckPercent || 0) >= 90 && pickIdx === 1;
       let card = null;
       if (source === "discard") {
         if (!this.discardPile.length) return;
-        card = this.discardPile.pop();
+        if (allowSecond && this.discardPile.length >= 2) {
+          card = this.discardPile.splice(this.discardPile.length - 2, 1)[0];
+        } else {
+          card = this.discardPile.pop();
+        }
         if (!card.isJoker) this.playerPickedGenres[0].add(card.genre);
-        this.lastActionText = `Felhúztad a dobópakliból: ${this.describeCard(card)}. Dobj el 1 lapot (vagy fejezd be, ha megvan a 3 szett!).`;
+        this.lastActionText = `Felhúztad a dobópakliból${allowSecond ? " (2. lap)" : ""}: ${this.describeCard(card)}. Dobj el 1 lapot (vagy fejezd be, ha megvan a 3 szett!).`;
       } else {
         this.ensureDeckNotEmpty();
         if (!this.deck.length) return;
-        card = this.drawFromDeckWithLck(this.players[0].hand, this.lckPercent, "balanced");
-        this.lastActionText = `Húztál a pakliból: ${this.describeCard(card)}. Dobj el 1 lapot (vagy fejezd be, ha megvan a 3 szett!).`;
+        if (allowSecond && this.deck.length >= 2) {
+          card = this.deck.splice(this.deck.length - 2, 1)[0];
+        } else {
+          card = (this.lckPercent >= 50 ? this.deck.pop() : this.drawFromDeckWithLck(this.players[0].hand, this.lckPercent, "balanced"));
+        }
+        this.lastActionText = `Húztál a pakliból${allowSecond ? " (2. lap)" : ""}: ${this.describeCard(card)}. Dobj el 1 lapot (vagy fejezd be, ha megvan a 3 szett!).`;
       }
+      card.wasDealt = false;
       this.players[0].hand.push(card);
       this.lastDrawnUid = card.uid;
       this.phase = "discard";
@@ -700,6 +805,11 @@
     }
 
     humanDiscard(cardUid) {
+      if (this.sleeveNeedsRefill) {
+        this.lastActionText = "Előbb húzz vissza 1 lapot a kezedből a Titkos lap helyére!";
+        this.emit();
+        return;
+      }
       if (this.phase !== "discard" || this.currentPlayer !== 0) return;
       const hand = this.players[0].hand;
       const idx = hand.findIndex((c) => c.uid === cardUid);
@@ -716,9 +826,21 @@
     }
 
     humanDeclareWin() {
-      if (this.phase !== "discard" || this.currentPlayer !== 0) return;
+      if (this.sleeveNeedsRefill) {
+        this.lastActionText = "Előbb húzz vissza 1 lapot a kezedből a Titkos lap helyére!";
+        this.emit();
+        return;
+      }
+      if ((this.phase !== "discard" && this.phase !== "draw") || this.currentPlayer !== 0) return;
       const win = findBestWinningDecomposition(this.players[0].hand);
       if (!win) return;
+      if (win.extraDiscard) {
+        const dropIdx = this.players[0].hand.findIndex((c) => c.uid === win.extraDiscard.uid);
+        if (dropIdx !== -1) {
+          const [dropped] = this.players[0].hand.splice(dropIdx, 1);
+          this.discardPile.push(dropped);
+        }
+      }
       this.phase = "gameover";
       this.winner = this.players[0];
       this.winningDecomp = win;
@@ -792,6 +914,7 @@
         drawn = this.drawFromDeckWithLck(p.hand, p.lckPercent || 0, p.style);
         sourceLabel = "a pakliból";
       }
+      drawn.wasDealt = false;
       p.hand.push(drawn);
       this.aiDrawnUid = drawn.uid;
       this.lastMove = { seq: ++this.moveSeq, type: "draw", playerId: p.id, source: takeDiscard ? "discard" : "deck", card: drawn };
@@ -808,9 +931,16 @@
       const diff = this.getEffectiveDifficulty();
       this.aiDrawnUid = null;
 
-      // 2. Nyert-e az AI a 9 lappal?
+      // 2. Nyert-e az AI a 10 (vagy 9) lappal?
       const aiWin = findBestWinningDecomposition(p.hand);
       if (aiWin) {
+        if (aiWin.extraDiscard) {
+          const dropIdx = p.hand.findIndex((c) => c.uid === aiWin.extraDiscard.uid);
+          if (dropIdx !== -1) {
+            const [dropped] = p.hand.splice(dropIdx, 1);
+            this.discardPile.push(dropped);
+          }
+        }
         this.phase = "gameover";
         this.winner = p;
         this.winningDecomp = aiWin;

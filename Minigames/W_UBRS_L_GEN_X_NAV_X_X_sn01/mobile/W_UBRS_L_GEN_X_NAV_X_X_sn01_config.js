@@ -64,6 +64,19 @@ window.SonarConfig = {
     'Mini búvárhajó', 'Könnyű búvárhajó', 'Delejes búvárhajó', 'Vadász búvárhajó'
   ],
 
+  getCurrentShipName: function () {
+    if (window._sonarActiveShipName) return window._sonarActiveShipName;
+    try {
+      const p = new URLSearchParams(window.location.search).get('shipName');
+      if (p && p.trim()) { window._sonarActiveShipName = p.trim(); return window._sonarActiveShipName; }
+      const ls = localStorage.getItem('ebook_pirates_ship_name');
+      const isLive = (window.parent && window.parent !== window && new URLSearchParams(window.location.search).get('test') !== '1' && !/mobile_preview\.html/i.test(document.referrer || ''));
+      if (isLive && ls && ls.trim()) { window._sonarActiveShipName = ls.trim(); return window._sonarActiveShipName; }
+    } catch (_) {}
+    window._sonarActiveShipName = 'Hullámpróba';
+    return window._sonarActiveShipName;
+  },
+
   getCurrentShipType: function () {
     if (window._sonarActiveShipType) return window._sonarActiveShipType;
     try {
@@ -73,9 +86,12 @@ window.SonarConfig = {
       const isLive = (window.parent && window.parent !== window && new URLSearchParams(window.location.search).get('test') !== '1' && !/mobile_preview\.html/i.test(document.referrer || ''));
       if (isLive && ls && ls.trim()) { window._sonarActiveShipType = ls.trim(); return window._sonarActiveShipType; }
     } catch (_) {}
-    const list = this.SHIP_TYPES;
-    window._sonarActiveShipType = list[Math.floor(Math.random() * list.length)];
+    window._sonarActiveShipType = 'Szkúner';
     return window._sonarActiveShipType;
+  },
+
+  getShipHeaderLabel: function () {
+    return `⚓ ${this.getCurrentShipName()} (${this.getCurrentShipType()})`;
   },
 
   // Véletlenszerű Hajónapló Időjárási Indokok

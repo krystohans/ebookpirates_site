@@ -803,9 +803,10 @@
   <!-- Vékony steampunk külső keret -->
   <div id="outer-brass-frame"></div>
 
-  <!-- 1. ELREJTHETŐ TOPBAR (balra: kalóznév, jobbra: 3 egyforma kerek réz ikon) -->
+  <!-- 1. ELREJTHETŐ TOPBAR (balra: kalóznév, középen: hajó neve (típusa), jobbra: 3 egyforma kerek réz ikon) -->
   <header id="mobile-topbar">
     <div id="topbar-player-name" data-i18n="mob_player_default" style="font-family:'BriskB',Georgia,serif;color:#e8c77b;font-size:18px;letter-spacing:0.05em;text-shadow:0 2px 4px #000;">Navigátor</div>
+    <div id="topbar-ship-name" style="font-family:'BriskB',Georgia,serif;color:#d4a84f;font-size:16px;letter-spacing:0.04em;text-shadow:0 2px 4px #000;white-space:nowrap;">⚓ Hullámpróba (Szkúner)</div>
 
     <div class="flex items-center gap-3">
       <button id="tb-nav" type="button" class="tb-icon-btn">
@@ -1422,7 +1423,9 @@
           t('briefing_obs_3', { n: rc.large })
         ];
         if (rc.wreck > 0) obsLines.push(t('briefing_obs_4', { n: rc.wreck }));
-        const ship = window.SonarConfig?.getCurrentShipType?.() || 'Dingi';
+        const ship = window.SonarConfig?.getCurrentShipType?.() || 'Szkúner';
+        const topShipEl = document.getElementById('topbar-ship-name');
+        if (topShipEl && window.SonarConfig?.getShipHeaderLabel) topShipEl.textContent = window.SonarConfig.getShipHeaderLabel();
         const briefingLines = [
           t('briefing_header'),
           t('briefing_ship_line', { ship }),
@@ -1654,7 +1657,9 @@
           crtInner.appendChild(box);
         }
         if (res.status === 'TOWED') {
-          const ship = window.SonarConfig?.getCurrentShipType?.() || 'Dingi';
+          const ship = window.SonarConfig?.getCurrentShipType?.() || 'Szkúner';
+        const topShipEl = document.getElementById('topbar-ship-name');
+        if (topShipEl && window.SonarConfig?.getShipHeaderLabel) topShipEl.textContent = window.SonarConfig.getShipHeaderLabel();
           const isLivePortal = (window.parent && window.parent !== window && new URLSearchParams(window.location.search).get('test') !== '1' && !/mobile_preview\.html/i.test(document.referrer || ''));
           const towHtml = t('tow_msg', { ship });
           const actionBlock = isLivePortal

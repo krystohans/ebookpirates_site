@@ -495,7 +495,10 @@
         <span class="header-title" style="display: none;">Navigátor</span>
       </div>
 
-      <!-- 2. Középső zóna eltávolítva tengeri minijátékból (csak név + nyelv marad) -->
+      <!-- 2. Középső zóna: Aktuális hajó neve és típusa -->
+      <div id="header-ship-badge" class="header-nameplate" style="pointer-events:none; margin:0 auto;">
+        <span class="header-username-text" id="header-ship-label">⚓ Hullámpróba (Szkúner)</span>
+      </div>
 
       <!-- 3. Jobb oldali vezérlők: Asztali gyorsgombok + Mobil beállítások (Kikötő/Kilépés eltávolítva tengeri minijátékból) -->
       <div id="header-controls">
@@ -907,7 +910,9 @@
       ];
       if (rc.wreck > 0) obsLines.push(t('briefing_obs_4', { n: rc.wreck }));
 
-      const activeShip = window.SonarConfig?.getCurrentShipType?.() || 'Dingi';
+      const activeShip = window.SonarConfig?.getCurrentShipType?.() || 'Szkúner';
+      const shipLblEl = document.getElementById('header-ship-label');
+      if (shipLblEl && window.SonarConfig?.getShipHeaderLabel) shipLblEl.textContent = window.SonarConfig.getShipHeaderLabel();
       const briefingLines = [
         t('briefing_header'),
         t('briefing_ship_line', { ship: activeShip }),

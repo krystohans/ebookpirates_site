@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>eBookPirates – Szonár (Mobil)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'BriskB';
+      src: url('https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/fonts/Briskb.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --crt-green: #39ff14;
+      --crt-bg: #030e07;
+      --btn-cyan: url('https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/sonar_btn_cyan.png');
+      --btn-orange: url('https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/sonar_btn_orange.png');
+      --btn-gold: url('https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/sonar_btn_gold.png');
+      --btn-green: url('https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/sonar_btn_green.png');
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #080b0d url('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_panel_bg.jpg') center center / cover no-repeat;
+      color: #f3e0b5;
+      font-family: Georgia, 'Times New Roman', serif;
+      touch-action: none;
+    }
+
+    /* Fix 844x390 aránytartó mobil műszerfal-konténer (minden képarányon 0 elcsúszás) */
+    #mobile-stage {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 844px;
+      height: 390px;
+      transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+      transform-origin: center center;
+      overflow: hidden;
+      container-type: size;
+    }
+
+    /* Vékony 9-szeletes steampunk külső keret a teljes kijelzőn */
+    #outer-brass-frame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      border-style: solid;
+      border-width: clamp(10px, 2.2cqh, 18px);
+      border-image-source: url('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_frame_thin.png');
+      border-image-slice: 96;
+      border-image-repeat: stretch;
+    }
+
+    /* Modál gombok */
+    .brass-btn {
+      background: linear-gradient(180deg, #543e21 0%, #2a1d0d 100%);
+      border: 1.5px solid #c99a4b;
+      color: #f3e0b5;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 178, 0.3), 0 3px 7px rgba(0, 0, 0, 0.75);
+      transition: transform 0.1s ease;
+    }
+    .brass-btn:active { transform: scale(0.95); }
+    .brass-btn.active {
+      background: linear-gradient(180deg, #174c25 0%, #0a2411 100%);
+      border-color: #39ff14;
+      color: #c8ffba;
+    }
+
+    /* Valódi vékony keretes szegecselt réz Szonár névtábla (mobile_nameplate.png) */
+    .sonar-plate {
+      background: url('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_nameplate.png') center center / 100% 100% no-repeat;
+      border: none;
+      color: #d4a84f;
+      font-family: 'BriskB', Georgia, 'Times New Roman', serif;
+      font-size: clamp(11px, 1.5cqw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      text-shadow: 0 1px 2px #000, 0 0 5px rgba(0,0,0,0.9);
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.85));
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Valódi PC-s Szonár kerek világító módgombok */
+    .sonar-mode-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .sonar-mode-btn:active { transform: scale(0.93); }
+    .sonar-orb {
+      width: clamp(38px, 11cqh, 52px);
+      height: clamp(38px, 11cqh, 52px);
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      filter: brightness(0.72) saturate(0.75) drop-shadow(0 3px 6px rgba(0,0,0,0.85));
+      transition: filter 0.16s ease, transform 0.16s ease;
+    }
+    .sonar-mode-btn.active .sonar-orb {
+      filter: brightness(1.18) saturate(1.25) drop-shadow(0 0 12px var(--orb-glow, #39ff14)) drop-shadow(0 3px 6px rgba(0,0,0,0.85));
+      transform: scale(1.05);
+    }
+    .sonar-mode-btn.active .sonar-plate {
+      border-color: var(--orb-glow, #39ff14);
+      color: #ffffff;
+      box-shadow: 0 0 8px var(--orb-glow, #39ff14);
+    }
+
+    .orb-cyan   { background-image: var(--btn-cyan);   --orb-glow: #38e8ff; }
+    .orb-orange { background-image: var(--btn-orange); --orb-glow: #ff8c2b; }
+    .orb-gold   { background-image: var(--btn-gold);   --orb-glow: #ffd447; }
+    .orb-green  { background-image: var(--btn-green);  --orb-glow: #39ff14; }
+    /* Lila gyöngyház Pillanatkép gomb (mint a PC-s pulton!) */
+    .orb-pearl {
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #f5edff 0%, #c9b5f2 45%, #8d75c4 80%, #4e3b7a 100%);
+      border: 3px solid #9e7d3c;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.65), 0 0 0 2px #2a1d0d, 0 3px 6px rgba(0,0,0,0.85);
+      --orb-glow: #c9a7ff;
+    }
+
+    /* Safe-area keret */
+    #mobile-shell {
+      position: relative;
+      width: 100%;
+      height: 100cqh;
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      padding-left: max(22px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fő 3-oszlopos fekvő elrendezés */
+    #cockpit-grid {
+      width: 100%;
+      height: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.8cqw, 22px);
+    }
+
+    /* Bal oszlop: 2+2 kerek Szonár módgomb (kamera felett & alatt) + bal lent HP */
+    #left-col {
+      position: relative;
+      height: 100%;
+      width: clamp(134px, 19.5cqw, 192px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 2px 0;
+      flex-shrink: 0;
+    }
+
+    .mode-group {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(8px, 1.4cqw, 14px);
+    }
+
+    /* Középső Nagy CRT Monitor (1.12:1 enyhe téglalap, 1:1 négyzet cellákkal + belső bónusz sávval) */
+    #crt-stage {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 1.12 / 1;
+      border-radius: 10px;
+      background: var(--crt-bg);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    #crt-inner {
+      position: absolute;
+      inset: 6.2%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #030e07;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.92);
+    }
+    #sonar-extra-reward-icon { z-index: 28 !important; }
+
+    #crt-bezel-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    #crt-stage.hit-flash,
+    #mini-hp.hit-flash {
+      animation: redFlash 0.32s ease-in-out 3;
+    }
+
+    @keyframes redFlash {
+      0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+      50% { filter: drop-shadow(0 0 18px rgba(255, 38, 38, 0.95)); }
+    }
+    #crt-stage.hit-flash #crt-inner {
+      box-shadow: inset 0 0 42px 12px rgba(255, 38, 38, 0.88);
+    }
+
+    /* Érintéses célkereszt */
+    #touch-crosshair {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #39ff14;
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.85), inset 0 0 8px rgba(57, 255, 20, 0.35);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 35;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #touch-crosshair::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #39ff14;
+    }
+
+    /* Jobb oszlop: kontextuális eszközök + jobb lent Szonár számláló */
+    #right-col {
+      position: relative;
+      height: 100%;
+      width: clamp(146px, 22cqw, 218px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 2px 0;
+      flex-shrink: 0;
+    }
+
+    /* Kicsi CRT (valódi mini_crt.png steampunk kerettel) */
+    #mini-crt-wrap {
+      width: clamp(82px, 12.5cqw, 122px);
+      aspect-ratio: 542 / 414;
+      border-radius: 8px;
+      background: #030d06;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+    }
+    #mini-crt-canvas {
+      position: absolute;
+      inset: 10%;
+      width: 80%;
+      height: 80%;
+      display: block;
+    }
+    #mini-crt-bezel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Rábökéses Oszcilloszkóp (valódi mobile_osc_ring.png gyűrűvel!) */
+    #osc-touch-wrap {
+      position: relative;
+      width: clamp(94px, 28cqh, 138px);
+      height: clamp(94px, 28cqh, 138px);
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #082336 0%, #030d16 74%, transparent 75%);
+      overflow: hidden;
+      cursor: pointer;
+      align-self: center;
+      margin-bottom: clamp(26px, 8cqh, 42px);
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+    }
+    #osc-touch-wrap:active { transform: scale(0.96); }
+    #radar-scope-canvas {
+      position: absolute;
+      inset: 11%;
+      width: 78%;
+      height: 78%;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    #osc-ring-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 12;
+    }
+    #osc-level-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 15;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.98), 0 0 10px rgba(56, 189, 248, 0.9);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    /* 6 db színes kerek PC-s Szonár számgomb (2×3 rácsban, sötét fémdobozban!) */
+    #numpad-grid {
+      background: rgba(30, 26, 20, 0.78);
+      border: 1.5px solid #6b563a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+      justify-items: center;
+      align-self: center;
+      margin-bottom: clamp(28px, 8.5cqh, 44px);
+      box-shadow: inset 0 0 14px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.75);
+    }
+    .num-btn {
+      width: clamp(38px, 11cqh, 52px);
+      height: clamp(38px, 11cqh, 52px);
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      border: none;
+      color: #fff6e0;
+      font-family: Georgia, serif;
+      font-size: clamp(16px, 2.2cqw, 21px);
+      font-weight: 800;
+      text-shadow: 0 1px 4px #000, 0 0 6px rgba(0,0,0,0.9);
+      filter: brightness(0.85) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.85));
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .num-btn:active { transform: scale(0.92); }
+    .num-btn.num-active {
+      filter: brightness(1.25) saturate(1.3) drop-shadow(0 0 10px #fff) drop-shadow(0 3px 5px rgba(0,0,0,0.85));
+      transform: scale(1.07);
+    }
+    #btn-num-1 { background-image: var(--btn-cyan); }
+    #btn-num-2 { background-image: var(--btn-orange); }
+    #btn-num-3 { background-image: var(--btn-gold); }
+    #btn-num-4 { background-image: var(--btn-green); }
+    #btn-num-5 { background-image: var(--btn-cyan); filter: hue-rotate(68deg) brightness(0.85) drop-shadow(0 3px 5px rgba(0,0,0,0.85)); }
+    #btn-num-5.num-active { filter: hue-rotate(68deg) brightness(1.28) saturate(1.35) drop-shadow(0 0 10px #a78bfa); }
+    #btn-num-6 { background-image: var(--btn-orange); filter: hue-rotate(-52deg) brightness(0.85) drop-shadow(0 3px 5px rgba(0,0,0,0.85)); }
+    #btn-num-6.num-active { filter: hue-rotate(-52deg) brightness(1.28) saturate(1.35) drop-shadow(0 0 10px #f472b6); }
+
+    /* Steampunk szegmentált státusz-sávok (mobile_statusbar.png) */
+    .mini-counter {
+      position: absolute;
+      bottom: 0;
+      width: 176px;
+      aspect-ratio: 1024 / 182;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.88));
+      z-index: 20;
+    }
+    .sb-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .sb-icon {
+      position: absolute;
+      left: 3.1%;
+      top: 15%;
+      width: 12.2%;
+      height: 70%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .sb-track {
+      position: absolute;
+      left: 19.2%;
+      top: 30%;
+      width: 76.6%;
+      height: 40%;
+      background: #080d0a;
+      border-radius: 3px;
+      padding: 2px 3px;
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      z-index: 2;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.95);
+    }
+    .sb-seg {
+      flex: 1;
+      border-radius: 1.5px;
+      background: rgba(255,255,255,0.06);
+      transition: background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .sb-seg.on-hp {
+      background: linear-gradient(180deg, #ebd07c 0%, #c28e2e 52%, #7c5212 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 246, 204, 0.7), 0 0 4px rgba(212, 160, 56, 0.55);
+      border: 0.5px solid rgba(255, 224, 140, 0.35);
+    }
+    .sb-seg.on-hp-crit {
+      background: linear-gradient(180deg, #e05a4f 0%, #a8221b 55%, #630f0b 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 190, 180, 0.55), 0 0 6px rgba(217, 45, 32, 0.8);
+      border: 0.5px solid rgba(255, 120, 110, 0.45);
+    }
+    .sb-seg.on-sonar {
+      background: linear-gradient(180deg, #5cc8fa 0%, #1a82c4 52%, #08385e 100%);
+      box-shadow: inset 0 1px 1px rgba(186, 234, 255, 0.65), 0 0 5px rgba(56, 189, 248, 0.72);
+      border: 0.5px solid rgba(135, 215, 255, 0.4);
+    }
+    #mini-hp { left: 0; }
+    #mini-sonar { right: 0; }
+
+    /* Állandó jobb felső VALÓDI PC-s Szonár AN kapcsoló (switch_an_down_fit.png) */
+    #btn-an-mobile {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 30;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.88));
+    }
+    #btn-an-mobile:active { transform: scale(0.95); }
+    #an-switch-img {
+      width: clamp(32px, 8.8cqh, 44px);
+      height: clamp(48px, 13.5cqh, 66px);
+      object-fit: contain;
+      display: block;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    #btn-an-mobile.an-up #an-switch-img {
+      transform: scaleY(-1);
+      filter: drop-shadow(0 0 8px rgba(255, 119, 0, 0.85));
+    }
+
+    /* Elrejthető Topbar (alapból csukva) */
+    #mobile-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      background: linear-gradient(180deg, #271b0d 0%, #130c05 100%);
+      border-bottom: 2px solid #c99a4b;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9);
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translateY(-100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #mobile-topbar.open { transform: translateY(0); }
+
+    /* Topbar tiszta ikonok — felirat csak Infó módban jelenik meg! */
+    .tb-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+      transition: transform 0.1s ease;
+    }
+    .tb-icon-btn:active { transform: scale(0.92); }
+    .tb-icon-btn img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+    #tb-port img, #tb-exit img { width: 36px; height: 36px; }
+    #tb-nav img { width: 36px; height: 36px; }
+    #tb-settings img { width: 41.4px; height: 41.4px; }
+    #tb-info img { width: 42.3px; height: 42.3px; }
+
+    /* Trilógia-stílusú lenyíló Navigáció (NAV) RPG képzettség-kártya — szegecses steampunk panel! */
+    #nav-dropdown {
+      position: fixed;
+      top: 58px;
+      right: max(14px, env(safe-area-inset-right));
+      width: min(296px, 84cqw);
+      background: #120d08 url('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_panel_bg.jpg') center center / cover no-repeat;
+      border-style: solid;
+      border-width: 12px;
+      border-image-source: url('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_frame_thin.png');
+      border-image-slice: 96;
+      border-image-repeat: stretch;
+      padding: 10px 14px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.94);
+      z-index: 65;
+      display: none;
+      color: #f3e0b5;
+    }
+
+    /* 10x10-es CRT rács (hajszálpontosan a let_particles.js padL/padR/padT/padB margóira illesztve!) */
+    #crt-grid-lines {
+      position: absolute;
+      left: 11.50%;
+      right: 11.73%;
+      top: 3.40%;
+      bottom: 3.49%;
+      pointer-events: none;
+      z-index: 5;
+      border: 1px solid rgba(57, 255, 20, 0.28);
+      background-image:
+        linear-gradient(to right, rgba(57, 255, 20, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(57, 255, 20, 0.16) 1px, transparent 1px);
+      background-size: 10% 10%;
+    }
+    #nav-dropdown.open { display: block; }
+    .nav-dd-title {
+      font-family: 'BriskB', Georgia, serif;
+      font-size: 20px;
+      text-align: center;
+      color: #e8c77b;
+      border-bottom: 1px solid rgba(201, 154, 75, 0.35);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .nav-dd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(201, 154, 75, 0.2);
+    }
+    .nav-dd-row:last-child { border-bottom: none; }
+    .nav-dd-row strong { color: #ffe7a8; font-weight: 800; }
+
+    /* Steampunk rézkeretes felugró panelek (számláló + beállítások) */
+    .steampunk-panel {
+      background: #120d08 url('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_panel_bg.jpg') center center / cover no-repeat;
+      border-style: solid;
+      border-width: 14px;
+      border-image-source: url('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_frame_thin.png');
+      border-image-slice: 96;
+      border-image-repeat: stretch;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.95);
+      color: #f3e0b5;
+    }
+
+    /* PC-s 3D rézgolyós függőleges potméterek (SM / SS / GM / GS) */
+    .fader-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 8px 4px 4px;
+    }
+    .fader-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .fader-track {
+      position: relative;
+      width: 24px;
+      height: 86px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #090705 0%, #1c150e 50%, #090705 100%);
+      border: 1.5px solid #7a5b2b;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.95);
+      cursor: pointer;
+      touch-action: none;
+    }
+    .fader-track::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      transform: translateX(-50%);
+      background: #040302;
+      border-radius: 2px;
+      box-shadow: inset 0 0 3px #000;
+    }
+    .fader-knob {
+      position: absolute;
+      left: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 26%, #ffe9b3 0%, #d49d42 28%, #8f5c1a 64%, #3d2207 100%);
+      border: 1.5px solid #241304;
+      box-shadow: 0 3px 7px rgba(0,0,0,0.95), inset 0 1px 2px rgba(255,235,180,0.9), inset 0 -2px 4px rgba(50,24,4,0.8);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .fader-lbl {
+      font-family: 'BriskB', Georgia, serif;
+      font-size: 11px;
+      color: #d4a84f;
+      letter-spacing: 0.05em;
+    }
+    .tb-icon-btn span { display: none; }
+    body.info-mode .tb-icon-btn span {
+      display: inline;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #39ff14;
+      text-shadow: 0 0 6px rgba(57, 255, 20, 0.6);
+    }
+
+    /* Valódi PC-s topbar_handle_down.png / topbar_handle.png fül! */
+    #btn-topbar-arrow {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: clamp(38px, 10cqh, 48px);
+      height: clamp(32px, 8.5cqh, 42px);
+      cursor: pointer;
+      transition: top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.85));
+    }
+    #btn-topbar-arrow.open { top: 54px; }
+    #topbar-handle-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Álló mód (Portrait) figyelmeztetés */
+    #portrait-guard {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #1b140b 0%, #080604 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+    }
+    @media (orientation: portrait) {
+      #portrait-guard { display: flex; }
+    }
+
+    /* Pause / almenü modálok */
+    .mobile-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(5, 8, 10, 0.82);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .mobile-modal-backdrop.open { display: flex; }
+    .mobile-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88cqh;
+      overflow-y: auto;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #22170b 0%, #120c05 100%);
+      border: 2px solid #c99a4b;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.92);
+      padding: 16px 18px;
+      color: #f3e0b5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .lang-pill {
+      padding: 3px;
+      border-radius: 6px;
+      border: 1.5px solid #8a642c;
+      background: #1a1208;
+      cursor: pointer;
+      opacity: 0.7;
+    }
+    .lang-pill img { width: 26px; height: 17px; display: block; object-fit: cover; border-radius: 2px; }
+    .lang-pill.active-lang {
+      opacity: 1;
+      border-color: #39ff14;
+      box-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+    }
+
+    /* === FELHASZNÁLÓ ÁLTAL KIMÉRT VÉGLEGES MOBIL ELRENDEZÉS (ZÁROLT KOORDINÁTÁK) === */
+    #btn-mode-sonar, #lbl-mode-sonar,
+    #btn-mode-map, #lbl-mode-map,
+    #btn-mode-route, #lbl-mode-route,
+    #btn-mode-start, #lbl-mode-start,
+    #mini-hp, #crt-stage, #mini-crt-wrap,
+    #btn-an-mobile, #lbl-an,
+    #btn-num-ps, #lbl-ps,
+    #osc-touch-wrap, #numpad-grid,
+    #mini-sonar, #btn-topbar-arrow {
+      position: fixed !important;
+      margin: 0 !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform-origin: top left !important;
+    }
+    #btn-an-mobile    { left: 7.03%;  top: 10.79%; transform: scale(0.96, 0.82); }
+    #lbl-an           { left: 13.85%; top: 13.87%; transform: scale(1, 1); }
+    #btn-mode-sonar   { left: 6.95%;  top: 27.89%; transform: scale(0.95, 1); }
+    #lbl-mode-sonar   { left: 13.85%; top: 30.46%; transform: scale(1, 1); }
+    #btn-mode-map     { left: 7.03%;  top: 45.22%; transform: scale(0.95, 1); }
+    #lbl-mode-map     { left: 13.85%; top: 48.45%; transform: scale(1, 1); }
+    #btn-mode-route   { left: 7.03%;  top: 63.25%; transform: scale(0.9, 0.97); }
+    #lbl-mode-route   { left: 13.85%; top: 65.23%; transform: scale(1, 1); }
+    #btn-mode-start   { left: 7.03%;  top: 80.77%; transform: scale(0.87, 0.94); }
+    #lbl-mode-start   { left: 13.85%; top: 82.62%; transform: scale(1, 1); }
+    #crt-stage        { left: 27.54%; top: 3.59%;  height: 92.8cqh; transform: scale(1, 1); z-index: 15; }
+    #mini-crt-wrap    { left: 77.08%; top: 4.8%;   transform: scale(1.22, 1.62); }
+    #btn-num-ps       { left: 92.08%; top: 41.57%; transform: scale(0.73, 0.8); }
+    #lbl-ps           { left: 84.8%;  top: 50.8%;  transform: scale(0.86, 0.86); z-index: 35; opacity: 0; pointer-events: none; transition: opacity 0.18s ease; }
+    #btn-num-ps:hover + #lbl-ps,
+    #btn-num-ps:active + #lbl-ps,
+    body.info-mode #lbl-ps { opacity: 1; }
+    #osc-touch-wrap   { left: 77.42%; top: 42.35%; transform: scale(1.1, 1.12); }
+    #numpad-grid      { left: 77.35%; top: 41.82%; transform: scale(0.89, 0.78); }
+    #mini-sonar       { left: 77.04%; top: 76.31%; transform: scale(0.93, 0.94); }
+    #mini-hp          { left: 77.22%; top: 86.98%; transform: scale(0.91, 0.94); }
+    #btn-topbar-arrow { left: 47.85%; top: 1.41%;  transform: scale(0.86, 0.86); }
+    #btn-topbar-arrow.open { top: 54px !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ÁLLÓ MÓD (PORTRAIT) FIGYELMEZTETŐ -->
+  <div id="portrait-guard">
+    <div style="font-size: 52px;">📱↻</div>
+    <div class="text-lg font-bold tracking-wide text-[#f3e0b5]" data-i18n="mob_portrait_title">Fordítsd fekvő helyzetbe a készüléket!</div>
+    <div class="text-xs text-[#bfa77a] max-w-xs" data-i18n="mob_portrait_sub">A Szonár mobil műszerfala oldalfekvő (landscape) módban működik a legnagyobb, legpontosabb CRT kijelzővel.</div>
+  </div>
+
+  <!-- FIX 844x390 ARÁNYTARTÓ MOBIL MŰSZERFAL-KONTÉNER -->
+  <div id="mobile-stage">
+
+  <!-- Vékony steampunk külső keret -->
+  <div id="outer-brass-frame"></div>
+
+  <!-- 1. ELREJTHETŐ TOPBAR (balra: kalóznév, jobbra: 3 egyforma kerek réz ikon) -->
+  <header id="mobile-topbar">
+    <div id="topbar-player-name" data-i18n="mob_player_default" style="font-family:'BriskB',Georgia,serif;color:#e8c77b;font-size:18px;letter-spacing:0.05em;text-shadow:0 2px 4px #000;">Navigátor</div>
+
+    <div class="flex items-center gap-3">
+      <button id="tb-nav" type="button" class="tb-icon-btn">
+        <img src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/icon_nav.png" alt="Navigáció" />
+        <span data-lang="nav_skill">Navigáció</span>
+      </button>
+      <button id="tb-settings" type="button" class="tb-icon-btn">
+        <img src="https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/icon_settings.png" alt="Beállítások" />
+        <span data-lang="nav_settings">Beáll.</span>
+      </button>
+      <button id="tb-info" type="button" class="tb-icon-btn">
+        <img src="https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/icon_info.png" alt="Infó" />
+        <span data-lang="nav_info">Infó</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Valódi PC-s réz nyíl fül (Topbar nyitó/csukó) -->
+  <button id="btn-topbar-arrow" type="button">
+    <img id="topbar-handle-img" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/topbar_handle_down.png" alt="Menü" />
+  </button>
+
+  <!-- Trilógia-stílusú lenyíló Navigáció (NAV) RPG kártya -->
+  <div id="nav-dropdown">
+    <div class="nav-dd-title" data-i18n="mob_nav_title">Navigáció</div>
+    <div class="nav-dd-row"><span data-i18n="mob_nav_pts">Pont:</span><strong id="stat-nav-total">0</strong></div>
+    <div class="nav-dd-row"><span data-i18n="mob_nav_skill">Képzettség:</span><strong id="stat-nav-pct">0,0%</strong></div>
+    <div class="nav-dd-row"><span data-i18n="mob_nav_next">Pont (következő %-hoz):</span><strong id="stat-nav-rem">10</strong></div>
+  </div>
+
+  <!-- 2. ÁLLANDÓ JOBB FELSŐ VALÓDI PC-s SZONÁR AN KAPCSOLÓ -->
+  <button id="btn-an-mobile" type="button">
+    <img id="an-switch-img" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/images/switch_an_down_fit.png" alt="AN" />
+  </button>
+  <span id="lbl-an" class="sonar-plate" style="z-index:30;">AN</span>
+  <span id="img-switch-an-down" class="hidden"></span>
+
+  <!-- 3. FŐ MOBIL MŰSZERFAL -->
+  <main id="mobile-shell">
+    <div id="cockpit-grid">
+
+      <!-- BAL OLDAL: 2+2 Valódi PC-s Szonár kerek világító módgomb -->
+      <section id="left-col">
+        <div class="mode-group">
+          <div class="flex flex-col items-center gap-1">
+            <button id="btn-mode-sonar" type="button" class="sonar-mode-btn active"><span class="sonar-orb orb-cyan"></span></button>
+            <span id="lbl-mode-sonar" class="sonar-plate" data-lang="mode_sonar">Szonár</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <button id="btn-mode-map" type="button" class="sonar-mode-btn"><span class="sonar-orb orb-orange"></span></button>
+            <span id="lbl-mode-map" class="sonar-plate" data-lang="mode_map">Térkép</span>
+          </div>
+        </div>
+
+        <div class="mode-group" style="margin-bottom: clamp(32px, 9.5cqh, 48px);">
+          <div class="flex flex-col items-center gap-1">
+            <button id="btn-mode-route" type="button" class="sonar-mode-btn"><span class="sonar-orb orb-gold"></span></button>
+            <span id="lbl-mode-route" class="sonar-plate" data-lang="mode_route">Útvonal</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <button id="btn-mode-start" type="button" class="sonar-mode-btn"><span class="sonar-orb orb-green"></span></button>
+            <span id="lbl-mode-start" class="sonar-plate" data-lang="mode_start">Start</span>
+          </div>
+        </div>
+
+        <!-- Szerkezet (HP) szegmentált steampunk státusz-sáv -->
+        <button id="mini-hp" type="button" class="mini-counter">
+          <div id="hp-seg-track" class="sb-track"></div>
+          <img class="sb-bg" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_statusbar.png" alt="" />
+          <img class="sb-icon" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/images/hp_boat.png" alt="HP" />
+          <span id="mini-hp-val" class="hidden">3/3</span>
+        </button>
+      </section>
+
+      <!-- KÖZÉPEN: NAGY CRT MONITOR (1:1 négyzet, valódi steampunk CRT kerettel) -->
+      <section id="crt-stage">
+        <div id="crt-inner">
+          <img
+            src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/images/compass-black-background.png"
+            alt=""
+            class="absolute w-[68%] h-[68%] object-contain pointer-events-none"
+            style="left: 45.6%; top: 50%; transform: translate(-50%, -50%); opacity: 0.14; filter: grayscale(100%) sepia(40%) hue-rotate(95deg) brightness(90%);"
+          />
+          <div id="crt-grid-lines"></div>
+          <canvas id="let-crt-canvas" class="w-full h-full block bg-transparent relative z-10"></canvas>
+
+          <!-- Érintéses célkereszt -->
+          <div id="touch-crosshair"></div>
+
+          <!-- Steampunk lebegő számláló kártya (átlátszatlan, valódi ikonnal) -->
+          <div id="float-counter-overlay" class="hidden absolute inset-0 bg-[#040906]/75 items-center justify-center z-20 cursor-pointer">
+            <div class="steampunk-panel px-7 py-4 flex flex-col items-center justify-center gap-1.5 min-w-[200px]">
+              <img id="float-icon-img" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/images/sonar_device.png" alt="" style="width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.9));" />
+              <div id="float-title" style="font-family:'BriskB',Georgia,serif;color:#d4a84f;font-size:14px;letter-spacing:0.06em;text-transform:uppercase;">Maradék Szonár</div>
+              <div id="float-value" class="text-4xl font-mono font-extrabold text-[#5cc8fa]">6</div>
+            </div>
+          </div>
+
+          <!-- Automata Navigáció (AN) Megerősítő Overlay -->
+          <div id="an-prompt-overlay" class="hidden absolute inset-0 bg-[#040b07]/[0.96] flex-col items-center justify-center p-4 z-20 text-center">
+            <h3 id="an-prompt-title" class="text-amber-400 font-mono text-sm font-bold tracking-wider mb-3">
+              ÁTADOD AZ IRÁNYÍTÁST AZ AN RENDSZERNEK?
+            </h3>
+            <p id="an-prompt-sub" class="text-[11px] text-[#39ff14] font-mono mb-5 leading-snug">
+              (Az Automata Navigáció átjuttatja a hajót, de 0 Navi Pontot és 0 Hártyát kapsz!)
+            </p>
+            <div class="flex gap-3">
+              <button id="btn-an-yes" type="button" class="px-4 py-2 bg-[#0a2e16] text-[#bfffab] font-bold text-xs rounded-lg border border-[#39ff14]/80 cursor-pointer">
+                IGEN (Átadás)
+              </button>
+              <button id="btn-an-no" type="button" class="px-4 py-2 bg-[#0a2e16] text-[#bfffab] font-bold text-xs rounded-lg border border-[#39ff14]/80 cursor-pointer">
+                NEM (Kézi vezérlés)
+              </button>
+            </div>
+          </div>
+
+          <!-- Infó / Szabályzat CRT Overlay -->
+          <div id="crt-info-overlay" class="hidden absolute inset-0 bg-[#040b07]/[0.97] text-[#39ff14] font-mono text-[11.5px] px-4 py-3 flex-col justify-between z-20 leading-snug"></div>
+        </div>
+
+        <!-- Steampunk Nagy CRT Rézkeret -->
+        <img id="crt-bezel-img" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_crt_frame.png" alt="" />
+      </section>
+
+      <!-- JOBB OLDAL: Kontextuális eszközök + Jobb lent Szonár számláló -->
+      <section id="right-col">
+
+        <!-- KICSI CRT (Szonár ÉS Térkép módban is látszik!) -->
+        <div id="mini-crt-wrap">
+          <canvas id="mini-crt-canvas"></canvas>
+          <img id="mini-crt-bezel" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/mini_crt.png" alt="" />
+        </div>
+
+        <!-- SZONÁR MÓD: Valódi PC-s gyöngyház Pillanatkép gomb + Rábökéses Oszcilloszkóp -->
+        <div id="right-sonar-panel" class="w-full flex flex-col items-start gap-2 flex-1 justify-center">
+          <div class="flex flex-col items-center gap-1" style="align-self: flex-start;">
+            <button id="btn-num-ps" type="button" class="sonar-mode-btn">
+              <span class="sonar-orb orb-pearl" style="width: clamp(32px, 9cqh, 42px); height: clamp(32px, 9cqh, 42px);"></span>
+            </button>
+            <span id="lbl-ps" class="sonar-plate" data-lang="btn_snapshot">Pillanatkép</span>
+          </div>
+          <div id="osc-touch-wrap">
+            <canvas id="radar-scope-canvas"></canvas>
+            <img id="osc-ring-img" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_osc_ring.png" alt="" />
+            <div id="osc-level-badge">
+              <span id="osc-level-num" class="font-mono font-extrabold text-4xl text-[#e0f2fe] leading-none">1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TÉRKÉP MÓD: 6 színes PC-s Szonár kerek számgomb (2×3) -->
+        <div id="right-map-panel" class="hidden w-full flex-1 flex flex-col justify-center">
+          <div id="numpad-grid">
+            <button id="btn-num-1" type="button" class="num-btn">1</button>
+            <button id="btn-num-2" type="button" class="num-btn">2</button>
+            <button id="btn-num-3" type="button" class="num-btn">3</button>
+            <button id="btn-num-4" type="button" class="num-btn">4</button>
+            <button id="btn-num-5" type="button" class="num-btn">5</button>
+            <button id="btn-num-6" type="button" class="num-btn">6</button>
+          </div>
+        </div>
+
+        <!-- ÚTVONAL & START MÓD: tiszta jobb oldal -->
+        <div id="right-empty-panel" class="hidden flex-1"></div>
+
+        <!-- Szonár left szegmentált steampunk státusz-sáv -->
+        <button id="mini-sonar" type="button" class="mini-counter">
+          <div id="sonar-seg-track" class="sb-track"></div>
+          <img class="sb-bg" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/mobile/assets/images/mobile_statusbar.png" alt="" />
+          <img class="sb-icon" src="https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/images/sonar_device.png" alt="Szonár" />
+          <span id="mini-sonar-val" class="hidden">6</span>
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- STEAMPUNK BEÁLLÍTÁSOK PANEL (PC-s 4 rézgolyós potméterrel!) -->
+  <div id="modal-settings" class="mobile-modal-backdrop">
+    <div class="steampunk-panel w-[min(410px,92cqw)] p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-[#8a642c]/60 pb-1.5">
+        <span data-i18n="mob_settings_title" style="font-family:'BriskB',Georgia,serif;color:#d4a84f;font-size:17px;letter-spacing:0.06em;">Beállítások</span>
+        <button id="btn-close-settings" type="button" class="brass-btn px-2.5 py-0.5 rounded text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="fader-row">
+        <div class="fader-col">
+          <div class="fader-track" data-fader="SM"><div class="fader-knob" style="top:100%;"></div></div>
+          <span class="fader-lbl" title="Szonár Zene">SM</span>
+        </div>
+        <div class="fader-col">
+          <div class="fader-track" data-fader="SS"><div class="fader-knob" style="top:50%;"></div></div>
+          <span class="fader-lbl" title="Szonár Hang">SS</span>
+        </div>
+        <div class="fader-col">
+          <div class="fader-track" data-fader="GM"><div class="fader-knob" style="top:100%;"></div></div>
+          <span class="fader-lbl" title="Játék Zene">GM</span>
+        </div>
+        <div class="fader-col">
+          <div class="fader-track" data-fader="GS"><div class="fader-knob" style="top:100%;"></div></div>
+          <span class="fader-lbl" title="Tengerhang">GS</span>
+        </div>
+      </div>
+
+      <div class="border-t border-[#8a642c]/50 pt-2.5 flex flex-wrap justify-center gap-2">
+        <button type="button" class="lang-pill" data-lang="hu"><img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_hu-removebg-preview.png" alt="HU" /></button>
+        <button type="button" class="lang-pill" data-lang="en"><img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_en-removebg-preview.png" alt="EN" /></button>
+        <button type="button" class="lang-pill" data-lang="de"><img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_de-removebg-preview.png" alt="DE" /></button>
+        <button type="button" class="lang-pill" data-lang="fr"><img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_fr-removebg-preview.png" alt="FR" /></button>
+        <button type="button" class="lang-pill" data-lang="es"><img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_es-removebg-preview.png" alt="ES" /></button>
+        <button type="button" class="lang-pill" data-lang="pl"><img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_pl-removebg-preview.png" alt="PL" /></button>
+        <button type="button" class="lang-pill" data-lang="ru"><img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_ru-removebg-preview.png" alt="RU" /></button>
+      </div>
+
+      <div class="flex justify-between items-center border-t border-[#8a642c]/50 pt-2.5">
+        <button id="btn-fullscreen-mobile" type="button" data-i18n="mob_fullscreen" class="brass-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">⛶ Teljes képernyő</button>
+        <button id="btn-settings-resume" type="button" class="sonar-mode-btn active" style="flex-direction:row;gap:8px;">
+          <span class="sonar-orb orb-green" style="width:34px;height:34px;"></span>
+          <span class="sonar-plate" data-i18n="mob_resume">Folytatás</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KIKÖTŐ / KILÉPÉS MEGERŐSÍTŐ ALMENÜ (PAUSE) -->
+  <div id="modal-confirm" class="mobile-modal-backdrop">
+    <div class="mobile-modal-card text-center space-y-4">
+      <div id="confirm-title" data-i18n="mob_confirm_title" class="font-bold text-base text-[#ffd27d]">Megerősítés</div>
+      <div id="confirm-desc" data-i18n="mob_confirm_desc" class="text-xs text-[#e5d2aa]">Biztosan kilépsz az aktuális szonár-küldetésből?</div>
+      <div class="flex justify-center gap-3 pt-1">
+        <button id="btn-confirm-yes" type="button" data-i18n="mob_yes" class="brass-btn active px-5 py-2 rounded-lg text-xs font-bold cursor-pointer">Igen</button>
+        <button id="btn-confirm-no" type="button" data-i18n="mob_cancel" class="brass-btn px-5 py-2 rounded-lg text-xs font-bold cursor-pointer">Mégse</button>
+      </div>
+    </div>
+  </div>
+
+  </div> <!-- /#mobile-stage -->
+
+  <!-- KÖZÖS RPG GÖRBE + SZONÁR MOTOR + MOBIL INTERAKTÍV BEMUTATÓ -->
+  <script src="../../_shared/js/skill_curve.js"></script>
+  <script src="W_UBRS_L_GEN_X_NAV_X_X_sn01_i18n.js"></script>
+  <script src="W_UBRS_L_GEN_X_NAV_X_X_sn01_config.js"></script>
+  <script src="W_UBRS_L_GEN_X_NAV_X_X_sn01_oscilloscope.js"></script>
+  <script src="W_UBRS_L_GEN_X_NAV_X_X_sn01_let_particles.js"></script>
+  <script src="W_UBRS_L_GEN_X_NAV_X_X_sn01_gameplay.js"></script>
+  <script src="W_UBRS_L_GEN_X_NAV_X_X_sn01_mobile_walkthrough.js"></script>
+  <script src="W_UBRS_L_GEN_X_NAV_X_X_sn01_mobile_layout_editor.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('dragstart', (e) => e.preventDefault());
+
+      const HANDLE_DOWN = 'https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/topbar_handle_down.png';
+      const HANDLE_UP   = 'https://storage.googleapis.com/kalozsziget-assets/Minigames/_shared/assets/images/topbar_handle.png';
+
+      // 1. HANGKEZELÉS
+      window.SonarVolumes = { SM: 0.0, SS: 0.5, GM: 0.0, GS: 0.0 };
+      const bgm = new Audio('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/sounds/Gear%20and%20Gales.mp3');
+      window._sonarBgm = bgm;
+      bgm.loop = true;
+      bgm.volume = 0;
+
+      const gsAmb = new Audio('https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/sounds/ambient_sea.wav');
+      gsAmb.loop = true;
+      gsAmb.volume = 0;
+
+      const origPlay = Audio.prototype.play;
+      const activeSfx = new Set();
+      Audio.prototype.play = function () {
+        if (this !== bgm && this !== gsAmb && this.src && (this.src.includes('deepsea-sonar') || this.src.includes('sonar_short') || this.src.includes('alarm'))) {
+          this.volume = window.SonarVolumes.SS;
+          activeSfx.add(this);
+          this.addEventListener('ended', () => activeSfx.delete(this), { once: true });
+        }
+        return origPlay.apply(this, arguments);
+      };
+
+      // 2. MOBIL SZÁMLÁLÓ ADAPTER
+      const crtStage = document.getElementById('crt-stage');
+      const crtInner = document.getElementById('crt-inner');
+      const miniHpBtn = document.getElementById('mini-hp');
+      const miniHpVal = document.getElementById('mini-hp-val');
+      const miniSonarBtn = document.getElementById('mini-sonar');
+      const miniSonarVal = document.getElementById('mini-sonar-val');
+      const floatOverlay = document.getElementById('float-counter-overlay');
+      const floatIconImg = document.getElementById('float-icon-img');
+      const floatTitle = document.getElementById('float-title');
+      const floatValue = document.getElementById('float-value');
+      const ICON_SONAR_URL = 'https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/images/sonar_device.png';
+      const ICON_HP_URL    = 'https://storage.googleapis.com/kalozsziget-assets/Minigames/W_UBRS_L_GEN_X_NAV_X_X_sn01/assets/images/hp_boat.png';
+
+      let lastPingsCur = null;
+      let lastHpCur = null;
+      let lastMaxHp = 3;
+      let floatTimer = null;
+      let openFloatType = null;
+
+      function hideFloatCounter() {
+        clearTimeout(floatTimer);
+        floatTimer = null;
+        openFloatType = null;
+        floatOverlay.classList.add('hidden');
+        floatOverlay.classList.remove('flex');
+      }
+
+      function showFloatCounter(type, valText, autoMs = 0, isDanger = false) {
+        clearTimeout(floatTimer);
+        openFloatType = type;
+        const t = (k, fb) => (window.SonarI18n ? window.SonarI18n.t(k) : fb);
+        if (type === 'sonar') {
+          if (floatIconImg) floatIconImg.src = ICON_SONAR_URL;
+          floatTitle.textContent = t('mob_float_sonar', 'Maradék Szonár');
+          floatValue.style.color = '#5cc8fa';
+        } else {
+          if (floatIconImg) floatIconImg.src = ICON_HP_URL;
+          floatTitle.textContent = t('mob_float_hull', 'Szerkezet');
+          floatValue.style.color = isDanger ? '#e05a4f' : '#ebd07c';
+        }
+        floatValue.textContent = valText;
+        floatOverlay.classList.remove('hidden');
+        floatOverlay.classList.add('flex');
+        if (autoMs > 0) floatTimer = setTimeout(hideFloatCounter, autoMs);
+      }
+
+      function triggerCollisionFlash() {
+        crtStage.classList.remove('hit-flash');
+        miniHpBtn.classList.remove('hit-flash');
+        void crtStage.offsetWidth;
+        crtStage.classList.add('hit-flash');
+        miniHpBtn.classList.add('hit-flash');
+      }
+
+      miniSonarBtn.addEventListener('click', () => {
+        if (openFloatType === 'sonar') hideFloatCounter();
+        else showFloatCounter('sonar', miniSonarVal.textContent, 0, false);
+      });
+      miniHpBtn.addEventListener('click', () => {
+        if (openFloatType === 'hp') hideFloatCounter();
+        else showFloatCounter('hp', miniHpVal.textContent, 0, (lastHpCur !== null && lastHpCur < 2));
+      });
+      floatOverlay.addEventListener('click', hideFloatCounter);
+
+      function renderBarSegments(trackId, cur, max, onCls) {
+        const track = document.getElementById(trackId);
+        if (!track) return;
+        const total = Math.max(1, Math.floor(Number(max) || 1));
+        const active = Math.max(0, Math.min(total, Math.floor(Number(cur) || 0)));
+        track.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const seg = document.createElement('div');
+          seg.className = 'sb-seg' + (i < active ? (' ' + onCls) : '');
+          track.appendChild(seg);
+        }
+      }
+
+      window.SonarGauges = {
+        init() {
+          const st = window.SonarEngine && window.SonarEngine.state;
+          if (!st) return;
+          this.renderSonarNeedle(st.pingsCur, st.pingsMax);
+          this.renderHullNeedle(st.hp, st.maxHp || 3, st.hp < 2);
+        },
+        renderSonarNeedle(cur, max) {
+          const c = Math.max(0, Math.floor(Number(cur) || 0));
+          const m = Math.max(1, Math.floor(Number(max) || 6));
+          miniSonarVal.textContent = `${c}/${m}`;
+          renderBarSegments('sonar-seg-track', c, m, 'on-sonar');
+          lastPingsCur = c;
+        },
+        renderHullNeedle(hp, maxHp, isCritical) {
+          const h = Math.max(0, Math.floor(Number(hp) || 0));
+          const m = Math.max(1, Math.floor(Number(maxHp) || lastMaxHp || 3));
+          lastMaxHp = m;
+          miniHpVal.textContent = `${h}/${m}`;
+          renderBarSegments('hp-seg-track', h, m, isCritical ? 'on-hp-crit' : 'on-hp');
+          if (lastHpCur !== null && h < lastHpCur) {
+            triggerCollisionFlash();
+            showFloatCounter('hp', `${h}/${m}`, 1200, true);
+          }
+          lastHpCur = h;
+        }
+      };
+
+      const navDropdown = document.getElementById('nav-dropdown');
+      const tbNavBtn = document.getElementById('tb-nav');
+      function updateNavSkillCard(extraPts = 0) {
+        const st = window.SonarEngine && window.SonarEngine.state;
+        const pct = Number(st?.navSkill || 0);
+        const gained = Number(extraPts || st?.navPoints || 0);
+        const elTot = document.getElementById('stat-nav-total');
+        const elPct = document.getElementById('stat-nav-pct');
+        const elRem = document.getElementById('stat-nav-rem');
+        if (window.SkillCurve) {
+          const totalPts = Math.min(window.SkillCurve.MAX_POINTS, window.SkillCurve.pointsForPercent(pct) + gained);
+          const prog = window.SkillCurve.getProgress(totalPts);
+          const rem = Math.max(0, prog.stepTarget - prog.stepCurrent);
+          if (elTot) elTot.textContent = prog.totalPoints.toLocaleString('hu-HU');
+          if (elPct) elPct.textContent = `${prog.percent.toFixed(1).replace('.', ',')}%`;
+          if (elRem) elRem.textContent = prog.currentWhole >= 100 ? 'MAX' : rem.toLocaleString('hu-HU');
+        } else {
+          if (elTot) elTot.textContent = String(gained);
+          if (elPct) elPct.textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+          if (elRem) elRem.textContent = '10';
+        }
+      }
+
+      window.setOdometerValue = function (id, val) {
+        updateNavSkillCard(id === 'odometer-navi' ? val : 0);
+      };
+
+      tbNavBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateNavSkillCard();
+        navDropdown?.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (navDropdown?.classList.contains('open') && !navDropdown.contains(e.target) && e.target !== tbNavBtn) {
+          navDropdown.classList.remove('open');
+        }
+      });
+
+      // 3. TOPBAR & PAUSE ALMENÜK
+      const topbar = document.getElementById('mobile-topbar');
+      const topArrow = document.getElementById('btn-topbar-arrow');
+      const topHandleImg = document.getElementById('topbar-handle-img');
+      let isTopOpen = false;
+      function setTopbarOpen(open) {
+        isTopOpen = !!open;
+        topbar.classList.toggle('open', isTopOpen);
+        topArrow.classList.toggle('open', isTopOpen);
+        topHandleImg.src = isTopOpen ? HANDLE_UP : HANDLE_DOWN;
+        if (!isTopOpen) navDropdown?.classList.remove('open');
+      }
+      topArrow.addEventListener('click', () => setTopbarOpen(!isTopOpen));
+
+      const modalSettings = document.getElementById('modal-settings');
+      const modalConfirm = document.getElementById('modal-confirm');
+      const confirmTitle = document.getElementById('confirm-title');
+      const confirmDesc = document.getElementById('confirm-desc');
+      let pendingConfirmAction = null;
+
+      function openConfirm(title, desc, onYes) {
+        setTopbarOpen(false);
+        confirmTitle.textContent = title;
+        confirmDesc.textContent = desc;
+        pendingConfirmAction = onYes;
+        modalConfirm.classList.add('open');
+      }
+      document.getElementById('btn-confirm-no').addEventListener('click', () => { modalConfirm.classList.remove('open'); pendingConfirmAction = null; });
+      document.getElementById('btn-confirm-yes').addEventListener('click', () => {
+        modalConfirm.classList.remove('open');
+        if (pendingConfirmAction) pendingConfirmAction();
+        pendingConfirmAction = null;
+      });
+
+      // Kalóznév beállítása (élesben portálból / URL paraméterből, tesztben fix "Navigátor")
+      const urlPName = new URLSearchParams(window.location.search).get('playerName');
+      const pNameEl = document.getElementById('topbar-player-name');
+      if (pNameEl && urlPName && urlPName.trim()) pNameEl.textContent = urlPName.trim();
+
+      document.getElementById('tb-settings').addEventListener('click', () => { setTopbarOpen(false); modalSettings.classList.add('open'); });
+      document.getElementById('btn-close-settings').addEventListener('click', () => modalSettings.classList.remove('open'));
+      document.getElementById('btn-settings-resume').addEventListener('click', () => modalSettings.classList.remove('open'));
+
+      // 4 db PC-s 3D rézgolyós potméter bekötése (SM / SS / GM / GS)
+      document.querySelectorAll('.fader-track[data-fader]').forEach((track) => {
+        const key = track.dataset.fader;
+        const knob = track.querySelector('.fader-knob');
+        const setVal = (v) => {
+          const cl = Math.max(0, Math.min(1, v));
+          window.SonarVolumes[key] = cl;
+          if (knob) knob.style.top = `${10 + (1 - cl) * 80}%`;
+          if (key === 'SM') {
+            bgm.volume = cl;
+            if (cl > 0 && bgm.paused) bgm.play().catch(() => {});
+            else if (cl === 0 && !bgm.paused) bgm.pause();
+          } else if (key === 'SS') {
+            activeSfx.forEach((a) => { a.volume = cl; });
+          } else if (key === 'GS') {
+            gsAmb.volume = cl;
+            if (cl > 0 && gsAmb.paused) gsAmb.play().catch(() => {});
+            else if (cl === 0 && !gsAmb.paused) gsAmb.pause();
+          }
+        };
+        setVal(window.SonarVolumes[key] || 0);
+        const onMove = (clientY) => {
+          const r = track.getBoundingClientRect();
+          setVal(1 - (clientY - r.top) / r.height);
+        };
+        track.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          track.setPointerCapture(e.pointerId);
+          onMove(e.clientY);
+        });
+        track.addEventListener('pointermove', (e) => {
+          if (track.hasPointerCapture(e.pointerId)) onMove(e.clientY);
+        });
+        track.addEventListener('pointerup', (e) => {
+          try { track.releasePointerCapture(e.pointerId); } catch (_) {}
+        });
+      });
+
+      document.getElementById('btn-fullscreen-mobile').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      });
+
+      // Infó overlay + info-mode felirat kapcsolás
+      const infoOverlay = document.getElementById('crt-info-overlay');
+      function setInfoOpen(open) {
+        const crtEl = document.getElementById('let-crt-canvas');
+        document.body.classList.toggle('info-mode', open);
+        if (open) {
+          renderMobileInfo();
+          infoOverlay.classList.remove('hidden');
+          infoOverlay.classList.add('flex');
+          crtEl?.classList.add('invisible');
+        } else {
+          infoOverlay.classList.add('hidden');
+          infoOverlay.classList.remove('flex');
+          crtEl?.classList.remove('invisible');
+        }
+      }
+
+      function renderMobileInfo() {
+        if (!window.SonarI18n) return;
+        const t = (k, v) => window.SonarI18n.t(k, v);
+        const d = window.SonarI18n.dict();
+        const rk = (window.SonarEngine && window.SonarEngine.state && window.SonarEngine.state.rockCounts) || { small: 4, medium: 2, large: 1, wreck: 0 };
+        const fmt = d.info_obs_fmt || ['{n} db 1-es', '{n} db 2-es', '{n} db 3-as', '{n} db 4-es'];
+        const parts = [fmt[0].replace('{n}', rk.small), fmt[1].replace('{n}', rk.medium), fmt[2].replace('{n}', rk.large)];
+        if (rk.wreck > 0) parts.push(fmt[3].replace('{n}', rk.wreck));
+        infoOverlay.innerHTML =
+          '<div class="overflow-y-auto pr-1 flex-1 space-y-1.5">' +
+            `<div class="text-sm font-bold tracking-widest border-b border-[#39ff14]/40 pb-1 text-[#8aff70]">${t('info_title')}</div>` +
+            `<div class="py-1 flex justify-center"><button id="btn-start-mob-wt" type="button" class="px-3 py-1 rounded bg-[#0a2214] border border-[#39ff14]/80 text-[#8aff70] font-bold text-xs cursor-pointer">▶ ${t('info_play_intro', 'Bemutató indítása')}</button></div>` +
+            `<div class="font-bold text-[#ff9933]">${t('info_obs_h')} ${parts.join(', ')}</div>` +
+            `<div><b>${t('info_goal_h')}</b> ${t('info_goal_b')}</div>` +
+            `<div><b>${t('info_rew_h')}</b> ${t('info_rew_b')}</div>` +
+            `<div><b>${t('info_sonar_h')}</b> ${t('info_sonar_b')}</div>` +
+            `<div><b>${t('info_map_h')}</b> ${t('info_map_b')}</div>` +
+            `<div><b>${t('info_route_h')}</b> ${t('info_route_b')}</div>` +
+            `<div><b>${t('info_start_h')}</b> ${t('info_start_b')}</div>` +
+            `<div class="pt-1.5 border-t border-[#39ff14]/35 font-bold text-[#8aff70] tracking-wider">${t('info_legend_h')}</div>` +
+            `<div>${t('info_leg_amp')}</div>` +
+            `<div>${t('info_leg_ps')}</div>` +
+            `<div>${t('info_leg_sonar')}</div>` +
+            `<div>${t('info_leg_hull')}</div>` +
+            `<div>${t('info_leg_numpad')}</div>` +
+            `<div>${t('info_leg_an')}</div>` +
+            `<div>${t('info_leg_streak')}</div>` +
+            `<div>${t('info_leg_navi')}</div>` +
+          '</div>' +
+          `<div id="btn-close-info" class="text-center text-xs font-bold border-t border-[#39ff14]/35 pt-2 mt-1 cursor-pointer text-[#bfffab]">${t('info_close')}</div>`;
+        document.getElementById('btn-close-info')?.addEventListener('click', () => setInfoOpen(false));
+        document.getElementById('btn-start-mob-wt')?.addEventListener('click', () => {
+          setInfoOpen(false);
+          window.SonarMobileWalkthrough?.start?.();
+        });
+      }
+
+      document.getElementById('tb-info').addEventListener('click', () => {
+        setInfoOpen(infoOverlay.classList.contains('hidden'));
+      });
+
+      function applyLanguage(lang) {
+        if (!window.SonarI18n) return;
+        const active = window.SonarI18n.setLang(lang);
+        const t = (k, v) => window.SonarI18n.t(k, v);
+        document.documentElement.lang = active;
+        document.querySelectorAll('.lang-pill').forEach((b) => {
+          b.classList.toggle('active-lang', b.dataset.lang === active);
+        });
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key) el.textContent = t(key);
+        });
+        document.querySelectorAll('[data-lang]:not(.lang-pill)').forEach((el) => {
+          const key = el.getAttribute('data-lang');
+          if (key) el.textContent = t(key);
+        });
+        const anTitle = document.getElementById('an-prompt-title');
+        const anSub = document.getElementById('an-prompt-sub');
+        const anYes = document.getElementById('btn-an-yes');
+        const anNo = document.getElementById('btn-an-no');
+        if (anTitle) anTitle.textContent = t('an_title');
+        if (anSub) anSub.textContent = t('an_sub');
+        if (anYes) anYes.textContent = t('an_yes');
+        if (anNo) anNo.textContent = t('an_no');
+        if (!infoOverlay.classList.contains('hidden')) renderMobileInfo();
+        if (window.SonarMobileWalkthrough?.isRunning?.()) window.SonarMobileWalkthrough.refresh?.();
+        if (window.SonarLetParticles?.getState?.() === 'TEXT' && typeof renderBriefingText === 'function') renderBriefingText();
+      }
+      document.querySelectorAll('.lang-pill').forEach((b) => {
+        b.addEventListener('click', () => applyLanguage(b.dataset.lang));
+      });
+
+      // 4. MOTOR INICIALIZÁLÁS + HAJÓNAPLÓ INDÍTÁS
+      window.SonarLetParticles.init('let-crt-canvas');
+      window.SonarOscilloscope.init('radar-scope-canvas');
+      window.SonarGauges.init();
+      window.setOdometerValue('odometer-navi', 0);
+
+      const t = (k, v) => (window.SonarI18n ? window.SonarI18n.t(k, v) : k);
+      const briefingReasonSeed = Math.floor(Math.random() * 100);
+      function renderBriefingText() {
+        const d = window.SonarI18n ? window.SonarI18n.dict() : null;
+        const reasons = (d && d.weather_reasons) || window.SonarConfig.WEATHER_REASONS;
+        const reason = reasons[briefingReasonSeed % reasons.length];
+        const rc = (window.SonarEngine && window.SonarEngine.state && window.SonarEngine.state.rockCounts) || { small: 4, medium: 2, large: 1, wreck: 0 };
+        const obsLines = [
+          t('briefing_obs_1', { n: rc.small }),
+          t('briefing_obs_2', { n: rc.medium }),
+          t('briefing_obs_3', { n: rc.large })
+        ];
+        if (rc.wreck > 0) obsLines.push(t('briefing_obs_4', { n: rc.wreck }));
+        const ship = window.SonarConfig?.getCurrentShipType?.() || 'Dingi';
+        const briefingLines = [
+          t('briefing_header'),
+          t('briefing_ship_line', { ship }),
+          reason,
+          '',
+          t('briefing_obs_header'),
+          ...obsLines,
+          t('briefing_goal_note'),
+          '',
+          t('briefing_click_hint')
+        ];
+        window.SonarLetParticles.setText(briefingLines, 30, () => {});
+      }
+
+      if (window.SonarI18n) applyLanguage(window.SonarI18n.getLang());
+      renderBriefingText();
+
+      // 5. KONTEXTUÁLIS 4 MÓD + 6 SZÁM + PILLANATKÉP + RÁBÖKÉSES OSZCILLOSZKÓP
+      let currentMode = 'SONAR';
+      const modes = ['sonar', 'map', 'route', 'start'];
+      const miniCrtWrap = document.getElementById('mini-crt-wrap');
+      const rightSonarPanel = document.getElementById('right-sonar-panel');
+      const rightMapPanel = document.getElementById('right-map-panel');
+      const rightEmptyPanel = document.getElementById('right-empty-panel');
+
+      function clearNumActive() {
+        [1, 2, 3, 4, 5, 6].forEach((n) => document.getElementById(`btn-num-${n}`)?.classList.remove('num-active'));
+        window.SonarLetParticles?.setActiveNumber?.(null);
+      }
+
+      function setGameMode(mode) {
+        currentMode = mode.toUpperCase();
+        clearNumActive();
+        modes.forEach((m) => {
+          document.getElementById(`btn-mode-${m}`)?.classList.toggle('active', m === mode.toLowerCase());
+        });
+
+        miniCrtWrap.style.visibility = 'visible';
+        rightSonarPanel.classList.toggle('hidden', currentMode !== 'SONAR');
+        rightMapPanel.classList.toggle('hidden', currentMode !== 'MAP');
+        rightEmptyPanel.classList.toggle('hidden', !(currentMode === 'ROUTE' || currentMode === 'START'));
+
+        if (currentMode === 'SONAR') {
+          setTimeout(() => window.SonarOscilloscope?.resize?.(), 30);
+        }
+        window.SonarLetParticles?.setMode?.(currentMode);
+      }
+
+      document.getElementById('btn-mode-sonar').addEventListener('click', () => {
+        setGameMode('sonar');
+        if (window.SonarEngine?.state?.pingsCur <= 0 && window.onSonarOutOfPings) window.onSonarOutOfPings();
+      });
+      document.getElementById('btn-mode-map').addEventListener('click', () => setGameMode('map'));
+      document.getElementById('btn-mode-route').addEventListener('click', () => setGameMode('route'));
+      document.getElementById('btn-mode-start').addEventListener('click', () => setGameMode('start'));
+
+      [1, 2, 3, 4, 5, 6].forEach((n) => {
+        document.getElementById(`btn-num-${n}`).addEventListener('click', () => {
+          const wasActive = window.SonarLetParticles?.getActiveNumber?.() === n;
+          clearNumActive();
+          if (!wasActive) {
+            document.getElementById(`btn-num-${n}`).classList.add('num-active');
+            window.SonarLetParticles?.setActiveNumber?.(n);
+          } else {
+            window.SonarLetParticles?.setMode?.(currentMode);
+          }
+        });
+      });
+
+      const psBtn = document.getElementById('btn-num-ps');
+      psBtn.addEventListener('click', () => {
+        window.SonarLetParticles?.capturePrintScreen?.();
+        psBtn.classList.add('active');
+        setTimeout(() => psBtn.classList.remove('active'), 350);
+      });
+
+      const oscWrap = document.getElementById('osc-touch-wrap');
+      const oscBadge = document.getElementById('osc-level-badge');
+      const oscNum = document.getElementById('osc-level-num');
+      let oscFadeTimer = null;
+      oscWrap.addEventListener('click', () => {
+        const cur = window.SonarOscilloscope?.getPower?.() || 1;
+        const next = cur >= 3 ? 1 : cur + 1;
+        window.SonarOscilloscope?.setPower?.(next);
+        oscNum.textContent = String(next);
+        oscBadge.style.opacity = '1';
+        clearTimeout(oscFadeTimer);
+        oscFadeTimer = setTimeout(() => { oscBadge.style.opacity = '0'; }, 900);
+      });
+
+      // 6. ÉRINTÉSES CÉLKERESZT (Szonár / Térkép) & DRAG-AND-DRAW (Útvonal)
+      const crtCanvas = document.getElementById('let-crt-canvas');
+      const crosshairEl = document.getElementById('touch-crosshair');
+      let touchDragging = false;
+      let lastRouteCellKey = null;
+      let suppressNextClick = false;
+
+      function dispatchCanvasMouse(type, clientX, clientY) {
+        const ev = new MouseEvent(type, { bubbles: true, cancelable: true, clientX, clientY });
+        ev._fromMobileTouch = true;
+        crtCanvas.dispatchEvent(ev);
+      }
+
+      function getCellKey(clientX, clientY) {
+        const r = crtCanvas.getBoundingClientRect();
+        if (clientX < r.left || clientX > r.right || clientY < r.top || clientY > r.bottom) return null;
+        const col = Math.floor(((clientX - r.left) / r.width) * 10);
+        const row = Math.floor(((clientY - r.top) / r.height) * 10);
+        return `${row},${col}`;
+      }
+
+      crtCanvas.addEventListener('click', (e) => {
+        if (suppressNextClick && !e._fromMobileTouch) {
+          suppressNextClick = false;
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+      crtCanvas.addEventListener('click', () => { if (window.SonarLetParticles?.getState?.() === 'GRID') window.SonarLetParticles.triggerSonarWave(3, 3); });
+
+      crtCanvas.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+        if (window.SonarLetParticles?.getState?.() !== 'GRID') return;
+
+        touchDragging = true;
+        lastRouteCellKey = null;
+        crtCanvas.setPointerCapture(e.pointerId);
+
+        if (currentMode === 'ROUTE') {
+          const key = getCellKey(e.clientX, e.clientY);
+          if (key) {
+            lastRouteCellKey = key;
+            suppressNextClick = true;
+            dispatchCanvasMouse('click', e.clientX, e.clientY);
+          }
+        } else if (currentMode === 'SONAR' || currentMode === 'MAP') {
+          const aimY = e.clientY - 38;
+          const rect = crtInner.getBoundingClientRect();
+          crosshairEl.style.left = `${e.clientX - rect.left}px`;
+          crosshairEl.style.top = `${aimY - rect.top}px`;
+          crosshairEl.style.display = 'flex';
+          dispatchCanvasMouse('mousemove', e.clientX, aimY);
+        }
+      });
+
+      crtCanvas.addEventListener('pointermove', (e) => {
+        if (!touchDragging) return;
+        if (currentMode === 'ROUTE') {
+          const key = getCellKey(e.clientX, e.clientY);
+          if (key && key !== lastRouteCellKey) {
+            lastRouteCellKey = key;
+            dispatchCanvasMouse('click', e.clientX, e.clientY);
+          }
+        } else if (currentMode === 'SONAR' || currentMode === 'MAP') {
+          const aimY = e.clientY - 38;
+          const rect = crtInner.getBoundingClientRect();
+          const inside = (e.clientX >= rect.left && e.clientX <= rect.right && aimY >= rect.top && aimY <= rect.bottom);
+          crosshairEl.style.display = inside ? 'flex' : 'none';
+          if (inside) {
+            crosshairEl.style.left = `${e.clientX - rect.left}px`;
+            crosshairEl.style.top = `${aimY - rect.top}px`;
+            dispatchCanvasMouse('mousemove', e.clientX, aimY);
+          }
+        }
+      });
+
+      crtCanvas.addEventListener('pointerup', (e) => {
+        if (!touchDragging) return;
+        touchDragging = false;
+        try { crtCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (currentMode === 'SONAR' || currentMode === 'MAP') {
+          const aimY = e.clientY - 38;
+          crosshairEl.style.display = 'none';
+          const rect = crtInner.getBoundingClientRect();
+          if (e.clientX >= rect.left && e.clientX <= rect.right && aimY >= rect.top && aimY <= rect.bottom) {
+            suppressNextClick = true;
+            dispatchCanvasMouse('click', e.clientX, aimY);
+          }
+        }
+      });
+
+      // 7. VALÓDI PC-s SZONÁR AN KAPCSOLÓ + VÉGJÁTÉK / PINGELFOGYÁS OVERLAY-EK
+      const anOverlay = document.getElementById('an-prompt-overlay');
+      const anBtn = document.getElementById('btn-an-mobile');
+      anBtn.addEventListener('click', () => {
+        const opening = anOverlay.classList.contains('hidden');
+        anOverlay.classList.toggle('hidden', !opening);
+        anOverlay.classList.toggle('flex', opening);
+        crtCanvas.classList.toggle('invisible', opening);
+        anBtn.classList.toggle('an-up', opening);
+      });
+      document.getElementById('btn-an-yes').addEventListener('click', () => {
+        anOverlay.classList.add('hidden');
+        anOverlay.classList.remove('flex');
+        crtCanvas.classList.remove('invisible');
+        anBtn.classList.add('an-up');
+        window.SonarLetParticles?.triggerAutoNav?.();
+      });
+      document.getElementById('btn-an-no').addEventListener('click', () => {
+        anOverlay.classList.add('hidden');
+        anOverlay.classList.remove('flex');
+        crtCanvas.classList.remove('invisible');
+        anBtn.classList.remove('an-up');
+      });
+
+      window.onSonarOutOfPings = function () {
+        let box = document.getElementById('crt-result-overlay');
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'crt-result-overlay';
+          box.className = 'absolute inset-0 bg-[#040b07]/[0.96] text-[#39ff14] font-mono text-xs px-5 py-4 flex flex-col justify-between z-20 leading-relaxed';
+          crtInner.appendChild(box);
+        }
+        box.innerHTML = `<div class="border-b border-[#39ff14]/40 pb-1.5 font-bold tracking-widest text-[#8aff70]">${t('log_title', 'HAJÓNAPLÓ BEJEGYZÉS')}</div><div class="my-auto text-center text-[#bfffab] text-sm">${t('out_of_pings_msg', 'Nincs több Szonár jel indítási lehetőséged.<br><br>Tervezd meg az útvonalat, vagy add át az AutoNavigációnak az irányítást!')}</div><div class="text-center text-xs opacity-75 border-t border-[#39ff14]/30 pt-2 cursor-pointer">${t('click_continue', '[Koppints a folytatáshoz]')}</div>`;
+        box.classList.remove('hidden');
+        setGameMode('route');
+        box.onclick = () => { box.classList.add('hidden'); crtCanvas.classList.remove('invisible'); };
+      };
+
+      window.onSonarGameEnd = function (res) {
+        if (!res) return;
+        window.SonarEngine?.markSonarPlayed?.();
+        let box = document.getElementById('crt-result-overlay');
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'crt-result-overlay';
+          box.className = 'absolute inset-0 bg-[#040b07]/[0.96] text-[#39ff14] font-mono text-xs px-5 py-4 flex flex-col justify-between z-20 leading-relaxed';
+          crtInner.appendChild(box);
+        }
+        if (res.status === 'TOWED') {
+          const ship = window.SonarConfig?.getCurrentShipType?.() || 'Dingi';
+          const isLivePortal = (window.parent && window.parent !== window && new URLSearchParams(window.location.search).get('test') !== '1' && !/mobile_preview\.html/i.test(document.referrer || ''));
+          const towHtml = t('tow_msg', { ship });
+          const actionBlock = isLivePortal
+            ? `<div class="flex justify-center pt-2"><button id="btn-tow-workshop" class="brass-btn active px-4 py-1.5 rounded-lg text-xs font-bold cursor-pointer">${t('tow_to_workshop')}</button></div>`
+            : `<div class="text-xs text-[#ffd27d] font-bold pt-2">${t('tow_new_test_q')}</div>
+               <div class="flex justify-center gap-3">
+                 <button id="btn-tow-yes" class="brass-btn active px-4 py-1.5 rounded-lg text-xs font-bold cursor-pointer">${t('tow_yes')}</button>
+                 <button id="btn-tow-no" class="brass-btn px-4 py-1.5 rounded-lg text-xs font-bold cursor-pointer">${t('tow_no')}</button>
+               </div>`;
+          box.innerHTML = `
+            <div class="border-b border-[#ff4444]/50 pb-1.5 font-bold tracking-widest text-[#ff5555]">${t('log_title', 'HAJÓNAPLÓ BEJEGYZÉS')}</div>
+            <div class="my-auto text-center space-y-3">
+              <div class="text-sm text-[#ffb3b3]">${towHtml}</div>
+              ${actionBlock}
+            </div>
+            <div></div>`;
+          box.classList.remove('hidden');
+          crtCanvas.classList.add('invisible');
+          if (isLivePortal) {
+            document.getElementById('btn-tow-workshop').onclick = () => {
+              window.parent.postMessage({ source: 'sonar-minigame', status: 'EXIT_TO_PORT', targetPage: 'hajomuhely_oldal', hp: res.hp, maxHp: res.maxHp }, '*');
+            };
+          } else {
+            document.getElementById('btn-tow-yes').onclick = () => window.location.reload();
+            document.getElementById('btn-tow-no').onclick = () => {
+              window.location.href = 'W_UBRS_L_GEN_X_NAV_X_X_sn01_mobile_test_launcher.html';
+            };
+          }
+          return;
+        }
+
+        const rows = [`<li>• <b>+${res.navPoints} ${t('rew_nav', 'Navi pont')}</b></li>`];
+        if (res.extraReward) {
+          let rewLabel = res.extraReward.label;
+          if (res.extraReward.type === 'CHEST') rewLabel = `+${res.extraReward.amount} ${t('rew_credit', 'Kredit')}`;
+          else if (res.extraReward.type === 'BARREL') rewLabel = `+${res.extraReward.amount} ${t('rew_membrane', 'Hártya')}`;
+          else if (res.extraReward.type === 'BOTTLE') rewLabel = `+1 ${res.extraReward.subType === 'rum' ? t('rew_rum', 'Rum') : t('rew_food', 'Élelem')}`;
+          rows.push(`<li>• <b>${rewLabel}</b></li>`);
+        }
+        box.innerHTML = `
+          <div class="border-b border-[#39ff14]/40 pb-1.5 font-bold tracking-widest text-[#8aff70]">${t('log_title', 'HAJÓNAPLÓ BEJEGYZÉS')}</div>
+          <div class="my-auto text-center">
+            <div class="text-lg font-bold text-[#bfffab] mb-3">${t('win_title', 'Átjutottál!')}</div>
+            <ul class="space-y-1 text-sm text-[#ff9933]">${rows.join('')}</ul>
+          </div>
+          <div class="flex justify-center border-t border-[#39ff14]/30 pt-2.5">
+            <button id="btn-win-next" class="brass-btn active px-5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">${t('win_btn_continue', 'TOVÁBB')}</button>
+          </div>`;
+        box.classList.remove('hidden');
+        crtCanvas.classList.add('invisible');
+        document.getElementById('btn-win-next').onclick = () => window.location.reload();
+      };
+
+      if (new URLSearchParams(window.location.search).get('intro') === '1') {
+        setTimeout(() => window.SonarMobileWalkthrough?.start?.(), 450);
+      }
+
+      function updateMobileStageScale() {
+        const s = Math.min(window.innerWidth / 844, window.innerHeight / 390);
+        document.documentElement.style.setProperty('--stage-scale', String(s));
+      }
+      updateMobileStageScale();
+
+      window.addEventListener('resize', () => {
+        updateMobileStageScale();
+        setTimeout(() => {
+          window.SonarLetParticles?.resize?.();
+          window.SonarOscilloscope?.resize?.();
+        }, 120);
+      });
+    });
+  </script>
+</body>
+</html>

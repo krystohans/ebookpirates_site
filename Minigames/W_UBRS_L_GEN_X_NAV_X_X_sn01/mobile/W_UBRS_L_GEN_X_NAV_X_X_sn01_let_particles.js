@@ -746,7 +746,7 @@ window.SonarLetParticles = (function() {
           mctx.fillStyle = col; mctx.globalAlpha = 0.88;
           mctx.fillRect(x0 + pad, y0 + pad, mw - pad * 2, mh - pad * 2);
         } else if (val === '0') {
-          mctx.fillStyle = col; mctx.globalAlpha = 0.28;
+          mctx.fillStyle = col; mctx.globalAlpha = 0.55;
           mctx.fillRect(x0 + pad, y0 + pad, mw - pad * 2, mh - pad * 2);
         } else {
           mctx.fillStyle = col; mctx.globalAlpha = 0.85;

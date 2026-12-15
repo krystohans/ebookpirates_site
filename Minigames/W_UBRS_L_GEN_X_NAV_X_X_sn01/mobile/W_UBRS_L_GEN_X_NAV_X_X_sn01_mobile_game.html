@@ -779,7 +779,8 @@
     #lbl-mode-start   { left: 13.85%; top: 82.62%; transform: scale(1, 1); }
     #crt-stage        { left: 27.54%; top: 3.59%;  height: 92.8cqh; transform: scale(1, 1); z-index: 15; }
     #mini-crt-wrap    { left: 77.08%; top: 4.8%;   transform: scale(1.22, 1.62); }
-    #btn-num-ps       { left: 92.08%; top: 41.57%; transform: scale(0.73, 0.8); }
+    #btn-num-ps       { left: 92.08%; top: 41.57%; transform: scale(0.73, 0.8); z-index: 32; }
+    #btn-num-ps::before { content: ''; position: absolute; inset: -12px; }
     #lbl-ps           { left: 84.8%;  top: 50.8%;  transform: scale(0.86, 0.86); z-index: 35; opacity: 0; pointer-events: none; transition: opacity 0.18s ease; }
     #btn-num-ps:hover + #lbl-ps,
     #btn-num-ps:active + #lbl-ps,
@@ -1504,7 +1505,11 @@
       psBtn.addEventListener('click', () => {
         window.SonarLetParticles?.capturePrintScreen?.();
         psBtn.classList.add('active');
-        setTimeout(() => psBtn.classList.remove('active'), 350);
+        miniCrtWrap.style.filter = 'brightness(1.45) drop-shadow(0 0 10px #39ff14)';
+        setTimeout(() => {
+          psBtn.classList.remove('active');
+          miniCrtWrap.style.filter = '';
+        }, 320);
       });
 
       const oscWrap = document.getElementById('osc-touch-wrap');

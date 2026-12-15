@@ -491,23 +491,11 @@
     <div id="header">
       <!-- 1. Bal oldali zóna: Névtábla -->
       <div class="header-nameplate" id="header-user-badge" title="Játékos Kalózprofil">
-        <span class="header-username-text" id="header-user-name">Turista</span>
-        <span class="header-title" style="display: none;">Turista</span>
+        <span class="header-username-text" id="header-user-name">Navigátor</span>
+        <span class="header-title" style="display: none;">Navigátor</span>
       </div>
 
-      <!-- 2. Középső zóna: Kreditek, Könyvtár, Kincsek -->
-      <div id="header-main-actions">
-        <div id="creditCell" class="header-action-btn credit-btn" title="Kreditegyenleg frissítése" data-lang-title="header_credits_tooltip" onclick="updateCreditDisplay()">
-          <img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/eBookPirates_coin_r.png" alt="Kredit" class="header-icon-img" onerror="this.src='assets/images/eBookPirates_coin_r.png'">
-          <span id="creditValue">0</span>
-        </div>
-        <div id="libraryLink" class="header-action-btn" title="Könyvtár" data-lang-title="header_library" onclick="loadPage('konyvtar')">
-          <img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/konyvtar_removebg.png" alt="Könyvtár" class="header-icon-img" onerror="this.src='assets/images/konyvtar_removebg.png'">
-        </div>
-        <div id="treasuresLink" class="header-action-btn" title="Kincsek" data-lang-title="header_treasures" onclick="loadPage('kincsek')">
-          <img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/lada_nocolor.png" alt="Kincsek" class="header-icon-img" onerror="this.src='assets/images/lada_nocolor.png'">
-        </div>
-      </div>
+      <!-- 2. Középső zóna eltávolítva tengeri minijátékból (csak név + nyelv marad) -->
 
       <!-- 3. Jobb oldali vezérlők: Asztali gyorsgombok + Mobil beállítások (Kikötő/Kilépés eltávolítva tengeri minijátékból) -->
       <div id="header-controls">

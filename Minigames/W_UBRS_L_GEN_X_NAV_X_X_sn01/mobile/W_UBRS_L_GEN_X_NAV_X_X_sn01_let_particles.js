@@ -243,11 +243,11 @@ window.SonarLetParticles = (function() {
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
 
-      if (!textLines._wrapped) { const wl = []; textLines.forEach(s => { if (s.length <= 40 || s.startsWith('[')) { wl.push(s); return; } let cur = ''; s.split(' ').forEach(wd => { if ((cur + (cur ? ' ' : '') + wd).length > 40) { if (cur) wl.push(cur); cur = wd; } else { cur += (cur ? ' ' : '') + wd; } }); if (cur) wl.push(cur); }); textLines = wl; textLines._wrapped = true; } const fontSize = Math.max(12, Math.floor(w * 0.031));
+      if (!textLines._wrapped) { const wl = []; textLines.forEach(s => { if (s.length <= 32 || s.startsWith('[')) { wl.push(s); return; } let cur = ''; s.split(' ').forEach(wd => { if ((cur + (cur ? ' ' : '') + wd).length > 32) { if (cur) wl.push(cur); cur = wd; } else { cur += (cur ? ' ' : '') + wd; } }); if (cur) wl.push(cur); }); textLines = wl; textLines._wrapped = true; } const fontSize = Math.max(15, Math.floor(w * 0.042));
       ctx.font = `600 ${fontSize}px 'Share Tech Mono', monospace`;
 
-      const startY = h * 0.12;
-      const lineH = fontSize * 1.6;
+      const startY = h * 0.07;
+      const lineH = fontSize * 1.28;
 
       const visibleLinesCount = Math.min(textLines.length, Math.floor((now - textStartTime) / 100));
       for (let i = 0; i < visibleLinesCount; i++) {
@@ -289,10 +289,10 @@ window.SonarLetParticles = (function() {
         ctx.fillStyle = 'rgba(4, 15, 8, 0.75)';
         ctx.fillRect(0, 0, w, h);
 
-        const fontSize = Math.max(12, Math.floor(w * 0.031));
+        const fontSize = Math.max(15, Math.floor(w * 0.042));
         ctx.font = `600 ${fontSize}px 'Share Tech Mono', monospace`;
-        const startY = h * 0.12;
-        const lineH = fontSize * 1.6;
+        const startY = h * 0.07;
+        const lineH = fontSize * 1.28;
         textLines.forEach((line, i) => {
           ctx.fillStyle = line.startsWith('HAJÓNAPLÓ') ? '#00ff88' : (line.trim().startsWith('•') ? '#ff9933' : '#39ff14');
           ctx.fillText(line, w * 0.08, startY + i * lineH);

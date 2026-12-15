@@ -703,6 +703,10 @@
     }
     @media (orientation: portrait) {
       #portrait-guard { display: flex; }
+      body.force-landscape #portrait-guard { display: none !important; }
+      body.force-landscape #mobile-stage {
+        transform: translate(-50%, -50%) rotate(90deg) scale(var(--stage-scale, 1));
+      }
     }
 
     /* Pause / almenü modálok */
@@ -795,6 +799,7 @@
     <div style="font-size: 52px;">📱↻</div>
     <div class="text-lg font-bold tracking-wide text-[#f3e0b5]" data-i18n="mob_portrait_title">Fordítsd fekvő helyzetbe a készüléket!</div>
     <div class="text-xs text-[#bfa77a] max-w-xs" data-i18n="mob_portrait_sub">A Szonár mobil műszerfala oldalfekvő (landscape) módban működik a legnagyobb, legpontosabb CRT kijelzővel.</div>
+    <button id="btn-enter-landscape" type="button" class="brass-btn active px-5 py-2.5 rounded-lg text-sm font-bold cursor-pointer mt-2">↻ Belépés fekvő nézetbe</button>
   </div>
 
   <!-- FIX 844x390 ARÁNYTARTÓ MOBIL MŰSZERFAL-KONTÉNER -->
@@ -1718,12 +1723,41 @@
       }
 
       function updateMobileStageScale() {
-        const s = Math.min(window.innerWidth / 844, window.innerHeight / 390);
+        const isPortraitRotated = document.body.classList.contains('force-landscape') && window.innerHeight > window.innerWidth;
+        const s = isPortraitRotated
+          ? Math.min(window.innerHeight / 844, window.innerWidth / 390)
+          : Math.min(window.innerWidth / 844, window.innerHeight / 390);
         document.documentElement.style.setProperty('--stage-scale', String(s));
       }
       updateMobileStageScale();
 
+      const btnEnterLandscape = document.getElementById('btn-enter-landscape');
+      if (btnEnterLandscape) {
+        btnEnterLandscape.addEventListener('click', async () => {
+          document.body.classList.add('force-landscape');
+          try {
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+              await document.documentElement.requestFullscreen();
+            }
+          } catch (_) {}
+          try {
+            if (screen.orientation && screen.orientation.lock) {
+              await screen.orientation.lock('landscape');
+            }
+          } catch (_) {}
+          updateMobileStageScale();
+          setTimeout(() => {
+            updateMobileStageScale();
+            window.SonarLetParticles?.resize?.();
+            window.SonarOscilloscope?.resize?.();
+          }, 180);
+        });
+      }
+
       window.addEventListener('resize', () => {
+        if (window.innerWidth >= window.innerHeight) {
+          document.body.classList.remove('force-landscape');
+        }
         updateMobileStageScale();
         setTimeout(() => {
           window.SonarLetParticles?.resize?.();

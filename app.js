@@ -659,7 +659,7 @@ var clockworkEngine = (function () {
 
     return {
 // === [#HEX:F.04.13.00] START | name: start | lines: 16 ===
-// @calls: [#HEX:F.04.11.00], [#HEX:F.04.22D.00] | @calledBy: [#HEX:A.01.00.00], [#HEX:A.01.09.00], [#HEX:A.01.10.00], [#HEX:A.01.15.00], [#HEX:A.04.17.00]
+// @calls: [#HEX:F.04.11.00], [#HEX:F.04.22D.00] | @calledBy: [#HEX:A.01.00.00], [#HEX:A.01.09.00], [#HEX:A.01.10.00], [#HEX:A.01.15.00], [#HEX:A.02.1C.00]
         start: function (container) {
             var c = container || document.getElementById('clockwork-canvas-container');
             if (c) {
@@ -1102,7 +1102,7 @@ var HexEngine = (function () {
             },
 // === [#HEX:F.04.1E.00] END ===
 // === [#HEX:F.04.1F.00] START | name: clear | lines: 3 ===
-// @calls: none | @calledBy: [#HEX:A.05.05.00], [#HEX:A.05.06.00], [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.372.00]
+// @calls: none | @calledBy: [#HEX:F.04.17E.00], [#HEX:F.04.190.00], [#HEX:F.04.372.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
             clear: function () {
                 _cache = {};
             }
@@ -3467,7 +3467,7 @@ function runTutorialScript() {
 // === [#HEX:F.04.3B.00] END ===
 
 // === [#HEX:F.04.3C.00] START | name: showFeedback | lines: 7 ===
-// @calls: none | @calledBy: [#HEX:F.04.31.00], [#HEX:F.04.3D.00], [#HEX:F.07.04.00], [#HEX:F.09.03.00], [#HEX:K.05.31.05]
+// @calls: none | @calledBy: [#HEX:F.04.31.00], [#HEX:F.04.3D.00], [#HEX:F.07.04.00], [#HEX:F.09.03.00]
     function showFeedback(message, color) {
         if (!feedbackEl) {
             return;
@@ -8927,7 +8927,7 @@ function processUpgrade() {
                     uiAlert(t('error_prefix') + err.message);
                 }
             );
-        }, "Kérlek add meg a PIN kódodat a(z) <b>" + selectedCopy.title + "</b> felszenteléséhez:");
+        }, "Kérlek add meg a PIN kódodat a(z) <b>" + selectedCopy.title + "</b> felszenteléséhez (" + selectedCopy.value + " " + t('talentum_label') + "):");
 // === [#HEX:F.06.24.00] END ===
     });
 }
@@ -18920,7 +18920,7 @@ function runTekercsmester3DModule(THREE, OrbitControls, GLTFLoader) {
         name: "TekercsmesterKikotoKilepoParavan",
         title: "⚓ Visszatérés a Kikötőbe (Kattints a kilépéshez)",
 // === [#HEX:F.04.2C1.00] START | name: action | lines: 3 ===
-// @calls: [#HEX:F.04.2B2.00] | @calledBy: [#HEX:A.05.1A.00], [#HEX:A.05.24.00], [#HEX:A.05.27.06], [#HEX:A.05.4C.00], [#HEX:A.06.05.00]
+// @calls: [#HEX:F.04.2B2.00] | @calledBy: [#HEX:A.02.51.00], [#HEX:A.05.0C.00], [#HEX:A.05.1A.00], [#HEX:A.05.24.00], [#HEX:A.05.27.06]
         action: function () {
             openTekercsmesterExitPrompt();
         }
@@ -19401,7 +19401,7 @@ function mountAnonymus3DPortrait() {
                 }
 
 // === [#HEX:F.04.395.00] START | name: tick | lines: 8 ===
-// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:F.04.393.00]
+// @calls: [#HEX:F.04.160.00] | @calledBy: [#HEX:A.02.A5.00], [#HEX:A.05.0C.00], [#HEX:F.04.393.00]
                 var tick = function () {
                     if (stopped) return;
                     rafId = requestAnimationFrame(tick);
@@ -19619,7 +19619,7 @@ function openMonasteryUniverNPC() {
 window.openMonasteryUniverNPC = openMonasteryUniverNPC;
 
 // === [#HEX:F.04.3AB.00] START | name: enterCanonSphereRoomWithUniver | lines: 25 ===
-// @calls: [#HEX:F.05.19.00], [#HEX:F.05.A0.00] | @calledBy: none
+// @calls: [#HEX:F.05.19.00], [#HEX:F.05.A0.00] | @calledBy: [#HEX:B.01.4A.00], [#HEX:B.01.4B.00]
 function enterCanonSphereRoomWithUniver(payload) {
     if (typeof window._univerEscortRouteHook === 'function') {
         try { window._univerEscortRouteHook(payload); } catch (eHook) {}

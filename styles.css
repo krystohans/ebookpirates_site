@@ -5964,3 +5964,147 @@ html.ebp-force-landscape .loading-orientation-hint.mobile-portrait-active {
     margin: 0 !important;
     padding: 0 !important;
 }
+
+/* === EBANKPIRATES MULTI-MOR & PAYPAL TRIGGER HOZZÁFÉRÉSI KÖZPONT === */
+.bank-mor-container {
+    max-width: 1120px;
+    width: 96%;
+    margin: 24px auto;
+    background: linear-gradient(160deg, #071911 0%, #0b2419 55%, #07141f 100%);
+    border: 2px solid #d4af37;
+    color: #f1f5f9;
+}
+.bank-mor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+}
+.bank-mor-card {
+    background: rgba(11, 31, 20, 0.9);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.bank-mor-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.bank-mor-card h4 { margin: 0; color: #fde047; font-size: 1.05rem; }
+.bank-mor-card p { margin: 0; color: #cbd5e1; font-size: 0.86rem; line-height: 1.4; }
+.bank-mor-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+.bank-mor-badge.live { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+.bank-mor-badge.prepared { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #f59e0b; }
+.bank-mor-badge.off { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid #64748b; }
+.bank-mor-notice {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #e0f2fe;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+.bank-mor-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.bank-mor-form-grid label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #fde68a;
+    margin-bottom: 4px;
+}
+.bank-mor-form-grid input[type="text"],
+.bank-mor-form-grid input[type="email"],
+.bank-mor-form-grid input[type="url"],
+.bank-mor-form-grid input[type="number"],
+.bank-mor-form-grid input[type="password"],
+.bank-mor-form-grid select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    background: #10261b;
+    color: #f8fafc;
+}
+.bank-mor-admin-box {
+    background: rgba(10, 24, 20, 0.92);
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 14px;
+}
+.bank-mor-subcard {
+    background: rgba(15, 38, 28, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.bank-mor-inline-3 {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.8fr;
+    gap: 8px;
+}
+.bank-mor-checks-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 12px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 8px;
+}
+.bank-mor-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+.bank-mor-status {
+    margin-top: 10px;
+    font-size: 0.86rem;
+    color: #86efac;
+    min-height: 18px;
+}
+.bank-mor-scan-output {
+    margin-top: 10px;
+    background: #020806;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 6px;
+    padding: 10px;
+    color: #a7f3d0;
+    font-size: 0.78rem;
+    max-height: 220px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+@media (max-width: 720px) {
+    .bank-mor-grid,
+    .bank-mor-form-grid,
+    .bank-mor-inline-3 {
+        grid-template-columns: 1fr;
+    }
+}

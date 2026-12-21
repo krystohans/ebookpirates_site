@@ -66,6 +66,7 @@
 
         <p style="color: #dcedc8; font-size: 0.95rem; margin-bottom: 10px;">Válassz a banki funkciók közül:</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px;">
+            <button class="btn" style="background: linear-gradient(135deg, #059669, #065f46); border: 1px solid #ffd700; color: #fff; font-weight: bold;" onclick="openBankMorModal()"><i class="fas fa-credit-card"></i> 💳 MoR Pénztár &amp; Hozzáférés</button>
             <button class="btn" style="background-color: #1b4d2e; border: 1px solid #ffd700;" onclick="openBankExchangeModal()"><i class="fas fa-balance-scale"></i> 🪙 Tálentum Váltás (1:100)</button>
             <button class="btn" style="background-color: #2b4c6f; border: 1px solid #ffd700;" onclick="openBankSendModal()"><i class="fas fa-paper-plane"></i> 📜 Tétel Küldése Kalóznak</button>
             <button class="btn" style="background-color: #4a3818; border: 1px solid #ffd700;" onclick="openBankVaultModal()"><i class="fas fa-vault"></i> 🏦 Páncélterem & Vagyon</button>
@@ -166,6 +167,7 @@
                     <h5 style="margin: 0; color: #ffd700; font-size: 1.1rem;">Készpénz Kínálat</h5>
                     <p style="font-size: 0.85rem; color: #c8e6c9; margin: 5px 0;">Kredit & Tálentum egyenleg</p>
                     <button class="btn" style="margin-top: 8px; width: 100%; background: #2e7d32;" onclick="closeBankVaultModal(); openBankExchangeModal();">Váltás Indítása</button>
+                    <button class="btn" style="margin-top: 8px; width: 100%; background: linear-gradient(135deg, #059669, #047857); border: 1px solid #ffd700;" onclick="closeBankVaultModal(); openBankMorModal();">💳 MoR Pénztár &amp; Feltöltés</button>
                 </div>
                 <div style="background: rgba(21, 101, 192, 0.25); border: 1px solid #ffd700; border-radius: 8px; padding: 15px; text-align: center;">
                     <i class="fas fa-gem" style="font-size: 2.2rem; color: #64b5f6; margin-bottom: 8px;"></i>
@@ -193,6 +195,243 @@
             </div>
             <div style="margin-top: 20px; text-align: right;">
                 <button class="btn btn-secondary" onclick="closeBankVaultModal()">Bezárás</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- C2. MULTI-MOR PÉNZTÁR & PÉNZÜGYI HOZZÁFÉRÉSI KÖZPONT MODAL -->
+    <div id="bank-mor-modal" class="gamemode-modal" style="display: none; align-items: flex-start; overflow-y: auto; z-index: 6450;" onclick="if(event.target===this) closeBankMorModal()">
+        <div class="gamemode-modal-content ebank-calc-container bank-mor-container">
+            <div class="ebank-header">
+                <div>
+                    <h2>💳 eBankPirates — MoR Pénztár &amp; Pénzügyi Hozzáférési Központ</h2>
+                    <p>Egységes Tálentum-fedezet: Patreon v2 (ÉLŐ webhook) • Független PayPal Gmail Trigger • Lemon Squeezy &amp; Paddle (előkészítve)</p>
+                </div>
+                <button class="ebank-close-btn" onclick="closeBankMorModal()">✕</button>
+            </div>
+
+            <div class="role-switcher-bar" style="margin-bottom: 14px;">
+                <span class="role-switcher-label">🏦 Nézet:</span>
+                <button class="role-tab-btn active" id="bank-mor-tab-btn-channels" onclick="switchBankMorTab('channels')">💳 Feltöltés &amp; Csatornák</button>
+                <button class="role-tab-btn" id="bank-mor-tab-btn-profile" onclick="switchBankMorTab('profile')">🔐 Fiók &amp; E-mail Párosítás</button>
+                <button class="role-tab-btn" id="bank-mor-tab-btn-admin" style="display: none;" onclick="switchBankMorTab('admin')">🛠️ Kincstárnok Admin &amp; Trigger</button>
+            </div>
+
+            <!-- PANEL 1: FELTÖLTÉS & CSATORNÁK -->
+            <div id="bank-mor-panel-channels" class="bank-mor-panel">
+                <div class="ebank-kpi-grid">
+                    <div class="ebank-kpi-card gold">
+                        <span class="kpi-title">Saját Látható Tálentum</span>
+                        <span class="kpi-value" id="bmor-kpi-talentum">0.00 T</span>
+                        <span class="kpi-sub">1:1 bruttó névértékű jóváírás</span>
+                    </div>
+                    <div class="ebank-kpi-card cyan">
+                        <span class="kpi-title">Saját Kalózkredit</span>
+                        <span class="kpi-value" id="bmor-kpi-kredit">0 Kr</span>
+                        <span class="kpi-sub">Azonnali piaci / játékbeli egyenleg</span>
+                    </div>
+                    <div class="ebank-kpi-card purple">
+                        <span class="kpi-title">Személyes Háttérfedezet</span>
+                        <span class="kpi-value" id="bmor-kpi-ratio">1.0000 €/T</span>
+                        <span class="kpi-sub" id="bmor-kpi-pools">EUR: 0.00 € | USD: 0.00 $</span>
+                    </div>
+                    <div class="ebank-kpi-card green">
+                        <span class="kpi-title">Aktív Fizetési Csatornák</span>
+                        <span class="kpi-value" id="bmor-kpi-active-mor">1 / 4</span>
+                        <span class="kpi-sub" id="bmor-kpi-routing">Mód: Hibrid alapértelmezett</span>
+                    </div>
+                </div>
+
+                <div id="bank-mor-channels-grid" class="bank-mor-grid">
+                    <div class="bank-mor-card">
+                        <p style="color:#c8e6c9; margin:0;">⏳ Pénzügyi csatornák betöltése...</p>
+                    </div>
+                </div>
+
+                <div class="bank-mor-notice">
+                    <b>⚖️ Adózási &amp; Biztonsági Tájékoztató (Merchant of Record):</b>
+                    Minden digitális tartalomhoz és Tálentum-jóváíráshoz tartozó forgalmi adót / ÁFÁ-t (EU OSS, Sales Tax) a választott <b>MoR platform</b> (Patreon, később Lemon Squeezy / Paddle) vall be és fizet meg a vevő országa szerint.
+                    PayPal esetében <b>szigorúan tilos a „Barátok és család” (Friends &amp; Family) utalás</b> — kizárólag a hivatalos „Termékek és szolgáltatások” (Goods &amp; Services) csatorna fogadható el, teljesen külön Gmail-feldolgozóval a Patreon webhooktól elválasztva.
+                    A későbbi tokenes e-könyv letöltés teljesítés (fulfillment), nem keletkeztet új adóeseményt.
+                </div>
+
+                <div class="ebank-panel" style="margin-top: 14px;">
+                    <h4 style="margin-top: 0; color: #fde047;">📜 Saját Jóváírt MoR &amp; PayPal Befizetések (utolsó 10)</h4>
+                    <div class="fc-table-scroll" style="max-height: 220px;">
+                        <table class="fc-table">
+                            <thead>
+                                <tr>
+                                    <th>Azonosító</th>
+                                    <th>Időpont</th>
+                                    <th>Csatorna</th>
+                                    <th>Bruttó Összeg</th>
+                                    <th>Jóváírt Tálentum</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bmor-deposits-tbody">
+                                <tr><td colspan="5" style="color:#94a3b8;">Nincs megjeleníthető befizetés.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: FIÓK & E-MAIL PÁROSÍTÁS -->
+            <div id="bank-mor-panel-profile" class="bank-mor-panel" style="display: none;">
+                <div class="ebank-panel">
+                    <h4 style="margin-top: 0; color: #ffd700;">🔐 MoR Fiók, Patreon Tagnév &amp; Alternatív Fizetési E-mail Párosítás</h4>
+                    <p style="font-size: 0.9rem; color: #c8e6c9; margin-top: 0;">
+                        Ha Patreonon, PayPalon, Lemon Squeezy-n vagy Paddle-ön eltérő e-mail címmel vagy tagnévvel fizetsz, add meg itt, hogy a rendszer automatikusan a Te kalózszámládra írja jóvá a Tálentumokat.
+                        A mentés a <b>talentum_backing</b> háttérfedezetedet sértetlenül megőrzi.
+                    </p>
+                    <form onsubmit="return false;" class="bank-mor-form-grid">
+                        <div>
+                            <label for="bmor-prof-patreon">Patreon tagnév (P oszlop):</label>
+                            <input type="text" id="bmor-prof-patreon" placeholder="Pl. Kaptany Bela">
+                        </div>
+                        <div>
+                            <label for="bmor-prof-email">Alternatív PayPal / MoR e-mail (R oszlop):</label>
+                            <input type="email" id="bmor-prof-email" placeholder="fizetes@example.com">
+                        </div>
+                        <div>
+                            <label for="bmor-prof-preferred">Preferált fizetési csatorna:</label>
+                            <select id="bmor-prof-preferred">
+                                <option value="patreon">Patreon (Havi tagság / MoR)</option>
+                                <option value="paypal">PayPal (Termékek és Szolgáltatások)</option>
+                                <option value="lemonsqueezy">Lemon Squeezy (Előkészítve)</option>
+                                <option value="paddle">Paddle (B2B / Failover, előkészítve)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="bmor-prof-entity">Elszámolási státusz:</label>
+                            <select id="bmor-prof-entity">
+                                <option value="b2c">B2C — Magánszemély / Olvasó</option>
+                                <option value="b2b">B2B — Vállalkozás / Kiadó / Szerző</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="bmor-prof-country">Országkód (ISO-2, jövőbeli georoutinghoz):</label>
+                            <input type="text" id="bmor-prof-country" maxlength="2" placeholder="HU">
+                        </div>
+                        <div>
+                            <label for="bmor-prof-taxnote">EU Adószám / W-8BEN státusz megjegyzés (opcionális):</label>
+                            <input type="text" id="bmor-prof-taxnote" placeholder="Pl. HU12345678 / W-8BEN OK">
+                        </div>
+                        <div>
+                            <label for="bmor-prof-pin">Titkos PIN kódod a mentéshez:</label>
+                            <input type="password" id="bmor-prof-pin" placeholder="4 jegyű PIN">
+                        </div>
+                        <div style="display: flex; align-items: flex-end;">
+                            <button class="btn" style="width: 100%; background: #1b4d2e; border: 1px solid #ffd700; color: #fff; font-weight: bold; padding: 11px;" onclick="saveBankMorProfileForm()">
+                                💾 Párosítás Mentése
+                            </button>
+                        </div>
+                    </form>
+                    <div id="bmor-prof-status" class="bank-mor-status"></div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: KINCSTÁRNOK ADMIN & FÜGGETLEN PAYPAL TRIGGER -->
+            <div id="bank-mor-panel-admin" class="bank-mor-panel" style="display: none;">
+                <div class="bank-mor-admin-box">
+                    <h4 style="margin-top: 0; color: #fde047;">🛠️ A) Multi-MoR Gateway Kapcsolótábla (0 új táblázat → npc_memory)</h4>
+                    <div class="bank-mor-form-grid">
+                        <div class="bank-mor-subcard">
+                            <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-pat-en"> <b>Patreon (MoR — Cloud Run v2 ÉLŐ)</b></label>
+                            <label for="bmor-adm-pat-url">Checkout / Kampány URL:</label>
+                            <input type="url" id="bmor-adm-pat-url" placeholder="https://www.patreon.com/c/...">
+                            <small style="color:#94a3b8; word-break:break-all;">Webhook (külön csatorna): <code>https://kikialto-automata-t2hmh4fyuq-ew.a.run.app/api/webhook/patreon</code></small>
+                        </div>
+                        <div class="bank-mor-subcard">
+                            <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-pp-en"> <b>PayPal (Termékek &amp; Szolgáltatások — Gmail Parser)</b></label>
+                            <label for="bmor-adm-pp-url">PayPal Fizetési / Gomb URL:</label>
+                            <input type="url" id="bmor-adm-pp-url" placeholder="https://www.paypal.com/...">
+                            <div class="bank-mor-inline-3">
+                                <div>
+                                    <label for="bmor-adm-pp-label">Gmail címke:</label>
+                                    <input type="text" id="bmor-adm-pp-label" value="paypal-ertesitok">
+                                </div>
+                                <div>
+                                    <label for="bmor-adm-pp-feepct">Díj (%):</label>
+                                    <input type="number" step="0.1" id="bmor-adm-pp-feepct" value="3.4">
+                                </div>
+                                <div>
+                                    <label for="bmor-adm-pp-feefix">Fix díj:</label>
+                                    <input type="number" step="0.01" id="bmor-adm-pp-feefix" value="0.35">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bank-mor-subcard">
+                            <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-ls-en"> <b>Lemon Squeezy (Előkészített MoR)</b></label>
+                            <label for="bmor-adm-ls-url">Store / Checkout URL (custom_data auto-passthrough):</label>
+                            <input type="url" id="bmor-adm-ls-url" placeholder="https://...lemonsqueezy.com/buy/...">
+                            <small style="color:#94a3b8;">Később aktiválható webhookkal. 5% + $0.50 alapdíj.</small>
+                        </div>
+                        <div class="bank-mor-subcard">
+                            <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-pad-en"> <b>Paddle (B2B EU VIES / SEPA / Failover MoR)</b></label>
+                            <label for="bmor-adm-pad-url">Checkout URL (passthrough auto):</label>
+                            <input type="url" id="bmor-adm-pad-url" placeholder="https://buy.paddle.com/...">
+                            <small style="color:#94a3b8;">Később aktiválható webhookkal. 5% + $0.50 alapdíj.</small>
+                        </div>
+                    </div>
+
+                    <div class="bank-mor-form-grid" style="margin-top: 12px;">
+                        <div>
+                            <label for="bmor-adm-routing">Útválasztási / Failover Mód:</label>
+                            <select id="bmor-adm-routing">
+                                <option value="hybrid_default">Hibrid alapértelmezett (minden engedélyezett csatorna)</option>
+                                <option value="patreon_only">Csak Patreon (biztonsági mód)</option>
+                                <option value="failover_paddle">Failover → Paddle előrehelyezése</option>
+                                <option value="georouting_auto">Georouting előkészítő (ország alapján)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="bmor-adm-pin">Kincstárnok Admin PIN (minden admin művelethez):</label>
+                            <input type="password" id="bmor-adm-pin" placeholder="Admin 4 jegyű PIN">
+                        </div>
+                    </div>
+
+                    <div class="bank-mor-checks-row">
+                        <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-chk-w8ben"> W-8BEN / W-8BEN-E benyújtva (30% US forrásadó ellen)</label>
+                        <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-chk-benefits"> Patreon Benefits digitális tartalomként jelölve</label>
+                        <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-chk-dac7"> DAC7 / EU OSS jelentés a MoR platformon</label>
+                        <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-chk-nofnf" checked disabled> PayPal Barátok és Család tiltva (fix szabály)</label>
+                        <label class="bank-mor-check"><input type="checkbox" id="bmor-adm-chk-aup"> Árparitás &amp; AUP ellenőrizve</label>
+                    </div>
+
+                    <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <button class="btn" style="background: linear-gradient(135deg, #d4af37, #aa7c11); color: #111; font-weight: bold; border: 1px solid #fef08a;" onclick="saveBankMorAdminConfigForm()">
+                            💾 MoR Konfiguráció Mentése
+                        </button>
+                        <span id="bmor-adm-status" class="bank-mor-status" style="margin-top:0;"></span>
+                    </div>
+                </div>
+
+                <div class="bank-mor-admin-box" style="margin-top: 14px; border-color: #38bdf8;">
+                    <h4 style="margin-top: 0; color: #7dd3fc;">⏱️ B) Független PayPal Gmail Trigger Vezérlő (Patreontól 100%-ban elkülönítve)</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                        <span id="bmor-adm-trigger-badge" class="bank-mor-badge off">Állapot: Ismeretlen</span>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <label for="bmor-adm-pp-interval" style="color: #c8e6c9; font-size: 0.85rem;">Intervallum:</label>
+                            <select id="bmor-adm-pp-interval" style="padding: 6px; border-radius: 4px; border: 1px solid #38bdf8; background: #142a1d; color: #fff;">
+                                <option value="5">5 perc (ajánlott, ~10 perc/nap)</option>
+                                <option value="10">10 perc (~5 perc/nap)</option>
+                                <option value="15">15 perc (~3 perc/nap)</option>
+                                <option value="30">30 perc (~1.5 perc/nap)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.82rem; color: #cbd5e1; margin: 0 0 10px 0;">
+                        Gmail keresés: <code>from:service@intl.paypal.com is:unread label:paypal-ertesitok</code> (max. 10 szál/futás, szigorú <code>@paypal.com</code> feladó-ellenőrzéssel). Napi GAS limit: 90 perc — az 5 perces trigger biztonságosan belefér.
+                    </p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn" style="background: #047857; border: 1px solid #34d399;" onclick="handleBankPayPalTriggerToggle(true)">⏱️ Trigger Bekapcsolása</button>
+                        <button class="btn" style="background: #7f1d1d; border: 1px solid #f87171;" onclick="handleBankPayPalTriggerToggle(false)">🛑 Trigger Leállítása</button>
+                        <button class="btn" style="background: #1e3a8a; border: 1px solid #60a5fa;" onclick="handleBankPayPalScan(true)">🔍 Dry-Run Levél-Teszt</button>
+                        <button class="btn" style="background: #b45309; border: 1px solid #fbbf24;" onclick="handleBankPayPalScan(false)">⚡ Éles Levél-Szinkron Most</button>
+                    </div>
+                    <pre id="bmor-adm-scan-output" class="bank-mor-scan-output">Kattints a „Dry-Run Levél-Teszt” gombra a bejövő PayPal értesítők biztonságos ellenőrzéséhez.</pre>
+                </div>
             </div>
         </div>
     </div>

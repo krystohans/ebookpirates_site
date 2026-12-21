@@ -195,7 +195,7 @@ window._hasPreloadedUserData = false;
 var _userDataPreloadCallbacks = [];
 
 // === [#HEX:F.04.05.00] START | name: preloadUserBaseData | lines: 52 ===
-// @calls: [#HEX:B.03.15.00], [#HEX:F.03.03.00], [#HEX:F.04.06.00], [#HEX:F.06.00.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.178.00], [#HEX:F.04.64.00]
+// @calls: [#HEX:B.03.15.00], [#HEX:F.03.03.00], [#HEX:F.04.06.00], [#HEX:F.06.00.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.178.00], [#HEX:F.04.64.00]
 function preloadUserBaseData(user, onComplete) {
     if (typeof onComplete === 'function') {
         _userDataPreloadCallbacks.push(onComplete);
@@ -748,7 +748,7 @@ function getPageHtmlUrl(pageName) {
 
 // Globális Unity / Tutorial befejező rutin (mindig elérhető a szülő ablakban!)
 // === [#HEX:F.04.17.00] START | name: onTutorialSuccess | lines: 14 ===
-// @calls: [#HEX:B.06.06.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00], [#HEX:F.07.02.00] | @calledBy: none
+// @calls: [#HEX:B.06.06.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00], [#HEX:F.07.02.00] | @calledBy: none
 window.onTutorialSuccess = function (boatData) {
     var extraData = (typeof boatData === 'object' && boatData !== null) ? boatData : { boatName: boatData || 'Gyöngyhalász', passed: true, score: 10 };
     window.userTutorialCompleted = true;
@@ -1625,7 +1625,7 @@ function parseJsonFromText(text) {
 // === [#HEX:F.04.51.00] END ===
 
 // === [#HEX:F.01.0F.00] START | name: login | lines: 45 ===
-// @calls: [#HEX:B.07.01.00], [#HEX:F.04.64.00], [#HEX:F.06.0A.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.18.00], [#HEX:F.04.19.00], [#HEX:F.04.64.00], [#HEX:F.04.B3.00]
+// @calls: [#HEX:B.07.01.00], [#HEX:F.04.64.00], [#HEX:F.06.0A.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.18.00], [#HEX:F.04.19.00], [#HEX:F.04.64.00], [#HEX:F.04.B3.00]
 function login() {
     if (typeof requestLandscapeAndFullscreen === 'function') {
         requestLandscapeAndFullscreen();
@@ -1974,7 +1974,7 @@ function logout() {
 // ==========================================
 
 // === [#HEX:F.07.00.00] START | name: updateCreditDisplay | lines: 24 ===
-// @calls: [#HEX:B.07.0B.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.07.0B.00], [#HEX:F.06.90.00] | @calledBy: none
 function updateCreditDisplay() {
     var token = localStorage.getItem('ebookPiratesToken') || sessionStorage.getItem('ebookPiratesToken') || '';
     if (!currentUserEmail && !token) return;
@@ -2498,7 +2498,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // === [#HEX:F.07.02.00] START | name: updateCreditDisplay | lines: 14 ===
-// @calls: [#HEX:B.07.0B.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.17.00], [#HEX:F.04.20C.00], [#HEX:F.04.216.00], [#HEX:F.04.31.00], [#HEX:F.04.374.00]
+// @calls: [#HEX:B.07.0B.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.17.00], [#HEX:F.04.20C.00], [#HEX:F.04.216.00], [#HEX:F.04.31.00], [#HEX:F.04.374.00]
 function updateCreditDisplay() {
     if (!currentUserEmail) return; // Csak biztonsági check kliens oldalon
     document.getElementById('creditValue').innerText = t('credit_loading');
@@ -2643,7 +2643,7 @@ function loadPage(pageName) {
         if (kSplash) kSplash.style.display = 'none';
 
 // === [#HEX:F.04.114.00] START | name: afterKikotoMount | lines: 32 ===
-// @calls: [#HEX:B.07.00.00], [#HEX:F.04.134.00], [#HEX:F.04.2C.00], [#HEX:F.04.2E.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.FC.00]
+// @calls: [#HEX:B.07.00.00], [#HEX:F.04.134.00], [#HEX:F.04.2C.00], [#HEX:F.04.2E.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.FC.00]
         function afterKikotoMount() {
             var kContentEl = document.getElementById('kikoto_oldal-content');
             if (kContentEl) kContentEl.style.display = 'block';
@@ -3006,7 +3006,7 @@ function toggleAccordionPanel() {
  * Ha nem -> Splash (Infó) képernyő megjelenítése.
  */
 // === [#HEX:F.04.2E.00] START | name: initializePage | lines: 56 ===
-// @calls: [#HEX:B.07.09.00], [#HEX:F.04.134.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.114.00], [#HEX:F.04.17F.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:B.07.09.00], [#HEX:F.04.134.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.114.00], [#HEX:F.04.17F.00], [#HEX:F.04.FC.00]
 function initializePage(pageName) {
     if (pageName === 'kikoto_oldal') {
         const kSplash = document.getElementById('kikoto_oldal-splash');
@@ -3206,7 +3206,7 @@ function runTutorialScript() {
 // === [#HEX:F.09.02.00] END ===
 
 // === [#HEX:F.04.32.00] START | name: completeQuizLocally | lines: 19 ===
-// @calls: [#HEX:B.06.06.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.31.00], [#HEX:F.09.03.00]
+// @calls: [#HEX:B.06.06.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.31.00], [#HEX:F.09.03.00]
     function completeQuizLocally() {
 // === [#HEX:F.06.0B.00] START | name: callBackend | lines: 10 ===
 // @calls: [#HEX:B.06.06.00] | @calledBy: none
@@ -3586,7 +3586,7 @@ function runTutorialScript() {
 // === [#HEX:F.09.03.00] END ===
 
 // === [#HEX:F.01.04.00] START | name: SaveTokenToSheet | lines: 9 ===
-// @calls: [#HEX:B.06.05.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.31.00]
+// @calls: [#HEX:B.06.05.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.31.00]
     window.SaveTokenToSheet = function (email, token) {
         var finalToken = token || '';
         if (!finalToken) {
@@ -3602,7 +3602,7 @@ function runTutorialScript() {
 // === [#HEX:F.01.04.00] END ===
 
 // === [#HEX:F.04.3E.00] START | name: onTutorialSuccess | lines: 14 ===
-// @calls: [#HEX:B.06.06.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.31.00]
+// @calls: [#HEX:B.06.06.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.31.00]
     window.onTutorialSuccess = function (boatData) {
         var extraData = (typeof boatData === 'object' && boatData !== null) ? boatData : { boatName: boatData || 'Gyöngyhalász', passed: true, score: 10 };
         window.userTutorialCompleted = true;
@@ -3785,7 +3785,7 @@ const tavernaImageSources = {
  * @param {function} callback A függvény, ami a sikeres betöltés után lefut.
  */
 // === [#HEX:F.04.44.00] START | name: preloadTavernaImages | lines: 37 ===
-// @calls: [#HEX:B.07.3E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.31B.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.75.00]
+// @calls: [#HEX:B.07.3E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.31B.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.75.00]
 function preloadTavernaImages(callback) {
     // Ha már be vannak töltve a képek, nem kérjük le újra.
     if (typeof tavernaImageSources !== 'undefined' && tavernaImageSources && tavernaImageSources.kartya_hatlap) {
@@ -3858,7 +3858,7 @@ function showPultView(viewName) {
  * Betölti a felhasználó üzeneteit a szerverről és megjeleníti őket.
  */
 // === [#HEX:F.04.46.00] START | name: loadTavernaMessages | lines: 25 ===
-// @calls: [#HEX:B.05.00.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.45.00], [#HEX:F.04.4C.00]
+// @calls: [#HEX:B.05.00.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.45.00], [#HEX:F.04.4C.00]
 function loadTavernaMessages() {
     const messagesListDiv = document.getElementById('pult-messages-list');
     messagesListDiv.innerHTML = '<p>' + t('taverna_messages_loading') + '</p>';
@@ -6730,7 +6730,7 @@ function showCardsForChoice(bet) {
 // === [#HEX:F.04.4A.00] END ===
 
 // === [#HEX:F.04.4B.00] START | name: handleCardChoice | lines: 62 ===
-// @calls: [#HEX:B.07.3D.00], [#HEX:F.04.1EE.00], [#HEX:F.04.48.00], [#HEX:F.06.8C.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.4A.00]
+// @calls: [#HEX:B.07.3D.00], [#HEX:F.04.1EE.00], [#HEX:F.04.48.00], [#HEX:F.06.90.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.4A.00]
 function handleCardChoice(bet, chosenCard) {
     if (gameState !== 'choosing') return;
     gameState = 'result';
@@ -6865,7 +6865,7 @@ function openPultModal() {
 // 1.B Új Taverna Asztaltársaság hívása
 
 // === [#HEX:F.04.4D.00] START | name: sendTavernJobsChat | lines: 27 ===
-// @calls: [#HEX:B.01.04.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.04.00], [#HEX:F.06.90.00] | @calledBy: none
 function sendTavernJobsChat() {
     var inputEl = document.getElementById('tavern-jobs-chat-input');
     if (!inputEl) return;
@@ -6899,7 +6899,7 @@ function sendTavernJobsChat() {
 // === [#HEX:F.04.4D.00] END ===
 
 // === [#HEX:F.04.4E.00] START | name: openMercenaryMarketFromTavern | lines: 41 ===
-// @calls: [#HEX:B.07.C1.00], [#HEX:F.04.4F.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.4F.00], [#HEX:F.06.11.00], [#HEX:F.06.5C.00]
+// @calls: [#HEX:B.07.C1.00], [#HEX:F.04.4F.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.4F.00], [#HEX:F.06.11.00], [#HEX:F.06.5C.00]
 function openMercenaryMarketFromTavern() {
     var modal = document.getElementById('mercenary-market-modal');
     var listContainer = document.getElementById('mercenary-market-list');
@@ -6947,11 +6947,11 @@ function openMercenaryMarketFromTavern() {
 // === [#HEX:F.04.4E.00] END ===
 
 // === [#HEX:F.04.4F.00] START | name: handleHireMercenary | lines: 23 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.4E.00], [#HEX:F.06.39.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.4E.00], [#HEX:F.06.10.00]
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.4E.00], [#HEX:F.06.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.4E.00], [#HEX:F.06.10.00]
 function handleHireMercenary(mercName, cost) {
     var msg = "Zsoldos felbérlése: " + mercName + "<br>Ár: " + cost + " Kr<br><br>Kérlek, add meg a Munkavállalói PIN kódodat a szerződés hitelesítéséhez:";
 // === [#HEX:F.06.11.00] START | name: requestPin | lines: 20 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.4E.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.4E.00], [#HEX:F.06.90.00] | @calledBy: none
     requestPin(function (pinCode) {
         if (!pinCode) return;
 
@@ -6980,7 +6980,7 @@ function handleHireMercenary(mercName, cost) {
 // === [#HEX:F.04.4F.00] END ===
 
 // === [#HEX:F.04.50.00] START | name: openTavernJobs | lines: 20 ===
-// @calls: [#HEX:B.07.95.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.5F.00]
+// @calls: [#HEX:B.07.95.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.5F.00]
 function openTavernJobs() {
     const modal = document.getElementById('tavern-jobs-modal');
     if (modal) {
@@ -7081,7 +7081,7 @@ function initiateBetaUpload() {
 // =========================================
 
 // === [#HEX:F.04.53.00] START | name: sendBetaUploadToServer | lines: 35 ===
-// @calls: [#HEX:B.07.3F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.4C.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.52.00], [#HEX:F.06.13.00]
+// @calls: [#HEX:B.07.3F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.4C.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.52.00], [#HEX:F.06.13.00]
 function sendBetaUploadToServer(pinCode, payload) {
     document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -7121,7 +7121,7 @@ function sendBetaUploadToServer(pinCode, payload) {
 
 // 2. LISTA BETÖLTÉSE
 // === [#HEX:F.04.54.00] START | name: loadBetaWorks | lines: 23 ===
-// @calls: [#HEX:B.07.40.00], [#HEX:F.04.55.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.4C.00], [#HEX:F.04.57.00]
+// @calls: [#HEX:B.07.40.00], [#HEX:F.04.55.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.4C.00], [#HEX:F.04.57.00]
 function loadBetaWorks() {
     var container = document.getElementById('beta-list-container');
     container.innerHTML = '<p style="text-align:center;">' + t('beta_list_loading') + '</p>';
@@ -7219,7 +7219,7 @@ let currentBetaWorkTitle = null;
 // 1. Olvasó Megnyitása
 // (Ezt hívja a lista "Olvasás" gombja)
 // === [#HEX:F.04.205.00] START | name: openBetaReader | lines: 20 ===
-// @calls: [#HEX:B.07.42.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.55.00]
+// @calls: [#HEX:B.07.42.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.55.00]
 function openBetaReader(workId, workTitle) {
     currentBetaWorkId = workId;
     currentBetaWorkTitle = workTitle;
@@ -7295,7 +7295,7 @@ function closeBetaReader() {
 
 // 3. Napló Beküldése
 // === [#HEX:F.04.206.00] START | name: submitLogbook | lines: 46 ===
-// @calls: [#HEX:B.04.14.00], [#HEX:F.04.1EE.00], [#HEX:F.04.57.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.04.14.00], [#HEX:F.04.1EE.00], [#HEX:F.04.57.00], [#HEX:F.06.90.00] | @calledBy: none
 function submitLogbook() {
     const gender = document.getElementById('log-gender').value;
     const age = document.getElementById('log-age').value;
@@ -7350,7 +7350,7 @@ function submitLogbook() {
 
 // 1. Saját művek listázása
 // === [#HEX:F.04.207.00] START | name: showMyBetaStats | lines: 20 ===
-// @calls: [#HEX:B.06.11.00], [#HEX:F.04.208.00], [#HEX:F.04.4C.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.06.18.00]
+// @calls: [#HEX:B.06.11.00], [#HEX:F.04.208.00], [#HEX:F.04.4C.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.06.18.00]
 function showMyBetaStats() {
     showPultView('beta_my_works');
 
@@ -7445,7 +7445,7 @@ function initiateStatPurchase(workId) {
 
 // 3. Adatok lekérése és megjelenítése
 // === [#HEX:F.06.15.00] START | name: fetchBetaStats | lines: 22 ===
-// @calls: [#HEX:B.02.0A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.20A.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.209.00], [#HEX:F.06.14.00]
+// @calls: [#HEX:B.02.0A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.20A.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.209.00], [#HEX:F.06.14.00]
 function fetchBetaStats(workId, pinCode) {
     document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -7569,7 +7569,7 @@ function initiateBetaClose(workId, title) {
 
 // Közös szerverhívó
 // === [#HEX:F.06.18.00] START | name: sendManageRequest | lines: 22 ===
-// @calls: [#HEX:B.07.41.00], [#HEX:F.04.1EE.00], [#HEX:F.04.207.00], [#HEX:F.04.2C1.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.20B.00], [#HEX:F.04.60.00], [#HEX:F.06.16.00], [#HEX:F.06.17.00]
+// @calls: [#HEX:B.07.41.00], [#HEX:F.04.1EE.00], [#HEX:F.04.207.00], [#HEX:F.04.2C1.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.20B.00], [#HEX:F.04.60.00], [#HEX:F.06.16.00], [#HEX:F.06.17.00]
 function sendManageRequest(pinCode, action, workId, amount) {
     document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -7951,7 +7951,7 @@ function displayListings(listings, container) {
 // === [#HEX:F.07.06.00] END ===
 
 // === [#HEX:F.04.20E.00] START | name: loadMyListedItems | lines: 39 ===
-// @calls: [#HEX:B.07.2B.00], [#HEX:F.04.66.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.62.00]
+// @calls: [#HEX:B.07.2B.00], [#HEX:F.04.66.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.62.00]
 function loadMyListedItems() {
     var loader = document.getElementById('meghirdetett-lista-loader');
     var container = document.getElementById('meghirdetett-lista');
@@ -7997,11 +7997,11 @@ function loadMyListedItems() {
 // === [#HEX:F.04.20E.00] END ===
 
 // === [#HEX:F.04.66.00] START | name: withdrawListingAction | lines: 10 ===
-// @calls: [#HEX:B.07.2C.00], [#HEX:F.04.213.00], [#HEX:F.06.39.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.20E.00], [#HEX:F.06.1C.00]
+// @calls: [#HEX:B.07.2C.00], [#HEX:F.04.213.00], [#HEX:F.06.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.20E.00], [#HEX:F.06.1C.00]
 function withdrawListingAction(listingId, itemName) {
     var msg = t('market_withdraw_pin_prefix') + itemName + t('market_withdraw_pin_suffix');
 // === [#HEX:F.06.1E.00] START | name: requestPin | lines: 7 ===
-// @calls: [#HEX:B.07.2C.00], [#HEX:F.04.213.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.07.2C.00], [#HEX:F.04.213.00], [#HEX:F.06.90.00] | @calledBy: none
     requestPin(function (pinCode) {
         if (!pinCode) return;
 
@@ -8014,7 +8014,7 @@ function withdrawListingAction(listingId, itemName) {
 // === [#HEX:F.04.66.00] END ===
 
 // === [#HEX:F.04.20F.00] START | name: initializeSellableItemsSection | lines: 41 ===
-// @calls: [#HEX:B.06.0D.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.62.00]
+// @calls: [#HEX:B.06.0D.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.62.00]
 function initializeSellableItemsSection() {
     var typeSelect = document.getElementById('sell-item-type-select');
     var itemSelect = document.getElementById('sell-item-select');
@@ -8062,7 +8062,7 @@ function initializeSellableItemsSection() {
 // === [#HEX:F.04.20F.00] END ===
 
 // === [#HEX:F.04.210.00] START | name: loadMyActiveOffers | lines: 19 ===
-// @calls: [#HEX:B.07.30.00], [#HEX:F.04.212.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.62.00]
+// @calls: [#HEX:B.07.30.00], [#HEX:F.04.212.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.62.00]
 function loadMyActiveOffers(container, loader) {
 // === [#HEX:F.06.5D.00] START | name: callBackend | lines: 17 ===
 // @calls: [#HEX:B.07.30.00], [#HEX:F.04.212.00] | @calledBy: none
@@ -8088,10 +8088,10 @@ function loadMyActiveOffers(container, loader) {
 // === [#HEX:F.04.210.00] END ===
 
 // === [#HEX:F.04.211.00] START | name: buyNowAction | lines: 8 ===
-// @calls: [#HEX:B.02.02.00], [#HEX:F.04.213.00], [#HEX:F.06.39.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.07.06.00]
+// @calls: [#HEX:B.02.02.00], [#HEX:F.04.213.00], [#HEX:F.06.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.07.06.00]
 function buyNowAction(listingId) {
 // === [#HEX:F.06.21.00] START | name: requestPin | lines: 6 ===
-// @calls: [#HEX:B.02.02.00], [#HEX:F.04.213.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.02.02.00], [#HEX:F.04.213.00], [#HEX:F.06.90.00] | @calledBy: none
     requestPin(function (pinCode) {
         if (!pinCode) return;
         document.getElementById('loading-overlay').style.display = 'flex';
@@ -8103,10 +8103,10 @@ function buyNowAction(listingId) {
 // === [#HEX:F.04.211.00] END ===
 
 // === [#HEX:F.04.212.00] START | name: retractOfferAction | lines: 8 ===
-// @calls: [#HEX:B.07.2F.00], [#HEX:F.04.213.00], [#HEX:F.06.39.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.210.00], [#HEX:F.06.5D.00]
+// @calls: [#HEX:B.07.2F.00], [#HEX:F.04.213.00], [#HEX:F.06.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.210.00], [#HEX:F.06.5D.00]
 function retractOfferAction(offerId) {
 // === [#HEX:F.06.22.00] START | name: requestPin | lines: 6 ===
-// @calls: [#HEX:B.07.2F.00], [#HEX:F.04.213.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.07.2F.00], [#HEX:F.04.213.00], [#HEX:F.06.90.00] | @calledBy: none
     requestPin(function (pinCode) {
         if (!pinCode) return;
         document.getElementById('loading-overlay').style.display = 'flex';
@@ -8137,7 +8137,7 @@ function openOfferModal(action, listingId, offerId, itemName) {
 // === [#HEX:F.05.04.00] END ===
 
 // === [#HEX:F.05.05.00] START | name: setupOfferModalListeners | lines: 18 ===
-// @calls: [#HEX:B.07.2E.00], [#HEX:B.07.31.00], [#HEX:F.04.213.00], [#HEX:F.04.2C1.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.62.00]
+// @calls: [#HEX:B.07.2E.00], [#HEX:B.07.31.00], [#HEX:F.04.213.00], [#HEX:F.04.2C1.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.62.00]
 function setupOfferModalListeners() {
     var submitBtn = document.getElementById('ajanlat-submit-btn');
     if (submitBtn) {
@@ -8159,7 +8159,7 @@ function setupOfferModalListeners() {
 // === [#HEX:F.05.05.00] END ===
 
 // === [#HEX:F.05.06.00] START | name: setupSellModalListeners | lines: 61 ===
-// @calls: [#HEX:B.07.2A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.213.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.62.00]
+// @calls: [#HEX:B.07.2A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.213.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.62.00]
 function setupSellModalListeners() {
     // --- SZÜKSÉGES ELEMEK ---
     var fixedPriceContainer = document.getElementById('fixed-price-container');
@@ -8377,7 +8377,7 @@ function confirmRepair(shipId) {
 
     // Feltételezzük, hogy a requestPin létezik
 // === [#HEX:F.06.1F.00] START | name: requestPin | lines: 52 ===
-// @calls: [#HEX:B.03.0A.00], [#HEX:F.03.01.00], [#HEX:F.04.1EE.00], [#HEX:F.04.21E.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.03.0A.00], [#HEX:F.03.01.00], [#HEX:F.04.1EE.00], [#HEX:F.04.21E.00], [#HEX:F.06.90.00] | @calledBy: none
     requestPin(function (pin) {
         var overlay = document.getElementById('loading-overlay');
         if (overlay) overlay.style.display = 'flex';
@@ -8690,7 +8690,7 @@ function initializeKonyvszentely(retryCount) {
  * Vagyon lekérdezése (Kristály, Tálentum)
  */
 // === [#HEX:F.04.220.00] START | name: loadWalletStats | lines: 28 ===
-// @calls: [#HEX:B.04.0E.00], [#HEX:F.04.7A.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.21F.00], [#HEX:F.04.374.00], [#HEX:F.04.378.00], [#HEX:F.04.7F.00], [#HEX:F.05.3F.00]
+// @calls: [#HEX:B.04.0E.00], [#HEX:F.04.7A.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.21F.00], [#HEX:F.04.374.00], [#HEX:F.04.378.00], [#HEX:F.04.7F.00], [#HEX:F.05.3F.00]
 function loadWalletStats(retryCount) {
     retryCount = retryCount || 0;
     callBackend('getKonyvszentelyStats', [],
@@ -8725,7 +8725,7 @@ function loadWalletStats(retryCount) {
  * Letkristály eladás gomb
  */
 // === [#HEX:F.04.7A.00] START | name: renderSellButton | lines: 56 ===
-// @calls: [#HEX:B.02.06.00], [#HEX:F.04.1EE.00], [#HEX:F.04.C6.00], [#HEX:F.06.39.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.220.00]
+// @calls: [#HEX:B.02.06.00], [#HEX:F.04.1EE.00], [#HEX:F.04.C6.00], [#HEX:F.06.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.220.00]
 function renderSellButton() {
     var sellContainer = document.getElementById('ksz-sell-container');
 
@@ -8748,7 +8748,7 @@ function renderSellButton() {
                 if (typeof requestPin === 'function') {
 
 // === [#HEX:F.06.23.00] START | name: requestPin | lines: 26 ===
-// @calls: [#HEX:B.02.06.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.02.06.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: none
                     requestPin(function (pinCode) {
                         document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -8800,7 +8800,7 @@ function toggleSearchTerm() {
 // === [#HEX:F.04.7B.00] END ===
 
 // === [#HEX:F.04.7C.00] START | name: searchCopies | lines: 26 ===
-// @calls: [#HEX:B.06.0F.00], [#HEX:F.04.80.00], [#HEX:F.06.8C.00], [#HEX:F.07.07.00] | @calledBy: [#HEX:F.04.21F.00], [#HEX:F.04.7F.00], [#HEX:F.05.41.00]
+// @calls: [#HEX:B.06.0F.00], [#HEX:F.04.80.00], [#HEX:F.06.90.00], [#HEX:F.07.07.00] | @calledBy: [#HEX:F.04.21F.00], [#HEX:F.04.7F.00], [#HEX:F.05.41.00]
 function searchCopies(retryCount) {
     retryCount = retryCount || 0;
     setLoadingState(true, 'search');
@@ -8906,7 +8906,7 @@ function processUpgrade() {
 
     uiConfirm(confirmMsg, t('ksz_upgrade_title'), function () {
 // === [#HEX:F.06.24.00] START | name: requestPin | lines: 21 ===
-// @calls: [#HEX:B.07.33.00], [#HEX:F.04.1EE.00], [#HEX:F.04.7F.00], [#HEX:F.04.80.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.07.33.00], [#HEX:F.04.1EE.00], [#HEX:F.04.7F.00], [#HEX:F.04.80.00], [#HEX:F.06.90.00] | @calledBy: none
         requestPin(function (pinCode) {
             setLoadingState(true, 'upgrade');
 
@@ -9274,7 +9274,7 @@ function unlockSanctuaryCopyEdit() {
 // === [#HEX:F.04.378.00] END ===
 
 // === [#HEX:F.04.379.00] START | name: saveSanctuaryCopyOverride | lines: 57 ===
-// @calls: [#HEX:B.05.40.00], [#HEX:F.04.1EE.00], [#HEX:F.04.375.00], [#HEX:F.04.376.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.374.00]
+// @calls: [#HEX:B.05.40.00], [#HEX:F.04.1EE.00], [#HEX:F.04.375.00], [#HEX:F.04.376.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.374.00]
 function saveSanctuaryCopyOverride() {
     var book = window.selectedSanctuaryEditableBook;
     if (!book || !book.unlocked) {
@@ -9355,7 +9355,7 @@ function openSanctuaryKrystStudio() {
 // === [#HEX:F.04.37A.00] END ===
 
 // === [#HEX:F.04.37B.00] START | name: sendSanctuaryPaideiaAssist | lines: 15 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.375.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.374.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.375.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.374.00]
 function sendSanctuaryPaideiaAssist() {
     var inp = document.getElementById('ksz-paideia-chat-input');
     if (!inp) return;
@@ -13359,7 +13359,7 @@ function requestPaidEbankService(serviceType) {
         'Add meg a titkos PIN kódodat a 4 központi Google Sheets táblázatból és a Kincsek (kincsek.html) leltáradból készülő élő kimutatás és prezentáció összeállításához:';
 
 // === [#HEX:F.06.64.00] START | name: requestPin | lines: 36 ===
-// @calls: [#HEX:B.02.11.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2FB.00], [#HEX:F.06.62.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.02.11.00], [#HEX:F.04.1EE.00], [#HEX:F.04.2FB.00], [#HEX:F.06.62.00], [#HEX:F.06.90.00] | @calledBy: none
     requestPin(function (pinCode) {
         if (!pinCode) return;
         if (typeof showLoading === 'function') {
@@ -13676,7 +13676,7 @@ function saveForecastData() {
 window.saveForecastData = saveForecastData;
 
 // === [#HEX:F.05.78.00] START | name: loadForecastFromCloud | lines: 27 ===
-// @calls: [#HEX:B.07.DC.00], [#HEX:F.04.2FB.00], [#HEX:F.05.72.00], [#HEX:F.05.81.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.7A.00]
+// @calls: [#HEX:B.07.DC.00], [#HEX:F.04.2FB.00], [#HEX:F.05.72.00], [#HEX:F.05.81.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.374.00], [#HEX:F.05.7A.00]
 function loadForecastFromCloud() {
     var statusEl = document.getElementById('fc-cloud-sync-status');
     if (statusEl) {
@@ -13711,7 +13711,7 @@ function loadForecastFromCloud() {
 window.loadForecastFromCloud = loadForecastFromCloud;
 
 // === [#HEX:F.05.79.00] START | name: syncForecastWithCloud | lines: 24 ===
-// @calls: [#HEX:B.07.DD.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.2F8.00], [#HEX:F.04.374.00], [#HEX:F.05.7D.00], [#HEX:F.05.7E.00]
+// @calls: [#HEX:B.07.DD.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.2F8.00], [#HEX:F.04.374.00], [#HEX:F.05.7D.00], [#HEX:F.05.7E.00]
 function syncForecastWithCloud() {
     var statusEl = document.getElementById('fc-cloud-sync-status');
     if (statusEl) {
@@ -14723,7 +14723,7 @@ function initBank3DScene() {
 // === [#HEX:F.02.1B.00] END ===
 window.initBank3DScene = initBank3DScene;
 
-// === [#HEX:F.04.295.00] START | name: runBank3DModule | lines: 1360 ===
+// === [#HEX:F.04.295.00] START | name: runBank3DModule | lines: 1417 ===
 // @calls: [#HEX:F.01.1C.00], [#HEX:F.01.22.00], [#HEX:F.01.23.00], [#HEX:F.02.1C.00], [#HEX:F.02.2F.00] | @calledBy: [#HEX:F.02.1B.00]
 function runBank3DModule(THREE, OrbitControls, GLTFLoader) {
     var container = document.getElementById('bank-webgl-canvas-container');
@@ -15865,6 +15865,66 @@ function runBank3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.04.300.00] END ===
     });
 
+    // D4. 💳 MULTI-MOR PÉNZTÁR & PÉNZÜGYI HOZZÁFÉRÉSI TERMINÁL (Középen elöl: X = 0, Z = -1.45, kompakt magasság ~1.15m)
+    var morCashierGroup = new THREE.Group();
+    morCashierGroup.name = "BankMorCashierStationGroup";
+    morCashierGroup.position.set(0, 0, -1.45);
+
+    var morBase = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.92, 0.56), marbleMat);
+    morBase.position.set(0, 0.46, 0);
+    morBase.castShadow = true;
+    morBase.receiveShadow = true;
+    morCashierGroup.add(morBase);
+
+    var morTrim = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.06, 0.62), brassMat);
+    morTrim.position.set(0, 0.93, 0);
+    morCashierGroup.add(morTrim);
+
+    var morFrame = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.34, 0.06), goldMat);
+    morFrame.position.set(0, 1.07, -0.08);
+    morFrame.rotation.x = -Math.PI / 6;
+    morCashierGroup.add(morFrame);
+
+    var morScreenMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.9 });
+    var morScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 0.26), morScreenMat);
+    morScreen.position.set(0, 1.07, -0.045);
+    morScreen.rotation.x = -Math.PI / 6;
+    morCashierGroup.add(morScreen);
+
+    var morBadgeGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.025, 16);
+    for (var mbi = -1; mbi <= 1; mbi++) {
+        var mBadge = new THREE.Mesh(morBadgeGeo, mbi === 0 ? goldMat : (mbi < 0 ? brassMat : steelMat));
+        mBadge.rotation.x = Math.PI / 2;
+        mBadge.position.set(mbi * 0.22, 1.01, 0.16);
+        morCashierGroup.add(mBadge);
+    }
+
+    var morLight = new THREE.PointLight(0x10b981, 0.85, 4.5);
+    morLight.position.set(0, 1.55, -1.25);
+    scene.add(morLight);
+
+    var morAura = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.65, 0.65, 1.55, 12),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.0, depthWrite: false })
+    );
+    morAura.position.set(0, 0.8, 0);
+    morCashierGroup.add(morAura);
+
+    registerInteractiveGroup(morCashierGroup, {
+        name: "BankMorCashierStation",
+        title: "💳 MoR Pénztár & Pénzügyi Hozzáférés (Patreon, PayPal & MoR)",
+// === [#HEX:F.04.3B5.00] START | name: action | lines: 7 ===
+// @calls: [#HEX:F.02.2F.00], [#HEX:F.05.A2.00] | @calledBy: none
+        action: function () {
+            glideCameraTo(new THREE.Vector3(0, 1.65, 0.2), new THREE.Vector3(0, 1.02, -1.45), function () {
+                if (typeof openBankMorModal === 'function') {
+                    openBankMorModal();
+                }
+            });
+        }
+// === [#HEX:F.04.3B5.00] END ===
+    });
+
     // E. 🚪 LÁTHATATLAN KIKÖTŐI KILÉPŐ PARAVÁN (Exit Backdrop Screen a déli kapunál Z = 5.2)
     var exitScreenGroup = new THREE.Group();
     exitScreenGroup.name = "BankExitScreenGroup";
@@ -16338,7 +16398,7 @@ function closeCartographerCrystalModal() {
 // === [#HEX:F.05.9D.00] END ===
 
 // === [#HEX:F.04.389.00] START | name: refreshCartographerCrystalWorkshop | lines: 83 ===
-// @calls: [#HEX:B.07.ED.00], [#HEX:F.04.1EE.00], [#HEX:F.04.388.00], [#HEX:F.05.8F.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.388.00], [#HEX:F.04.38A.00], [#HEX:F.04.38B.00], [#HEX:F.04.38C.00], [#HEX:F.05.9C.00]
+// @calls: [#HEX:B.07.ED.00], [#HEX:F.04.1EE.00], [#HEX:F.04.388.00], [#HEX:F.05.8F.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.388.00], [#HEX:F.04.38A.00], [#HEX:F.04.38B.00], [#HEX:F.04.38C.00], [#HEX:F.05.9C.00]
 function refreshCartographerCrystalWorkshop() {
 // === [#HEX:F.06.7E.00] START | name: callBackend | lines: 81 ===
 // @calls: [#HEX:B.07.ED.00], [#HEX:F.04.1EE.00], [#HEX:F.04.388.00], [#HEX:F.05.8F.00] | @calledBy: none
@@ -16429,7 +16489,7 @@ function refreshCartographerCrystalWorkshop() {
 // === [#HEX:F.04.389.00] END ===
 
 // === [#HEX:F.04.38A.00] START | name: attemptCartographerSkillTrial | lines: 18 ===
-// @calls: [#HEX:B.01.1B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.1B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.06.90.00] | @calledBy: none
 function attemptCartographerSkillTrial() {
     var shipSel = document.getElementById('carto-ship-select');
     var shipId = shipSel ? shipSel.value : '';
@@ -16454,7 +16514,7 @@ function attemptCartographerSkillTrial() {
 // === [#HEX:F.04.38A.00] END ===
 
 // === [#HEX:F.04.38B.00] START | name: createLogbookMapOrder | lines: 34 ===
-// @calls: [#HEX:B.04.25.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.04.25.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00], [#HEX:F.06.90.00] | @calledBy: none
 function createLogbookMapOrder(serviceMode) {
     var shipSel = document.getElementById('carto-ship-select');
     var titleEl = document.getElementById('carto-log-title');
@@ -16495,7 +16555,7 @@ function createLogbookMapOrder(serviceMode) {
 // === [#HEX:F.04.38B.00] END ===
 
 // === [#HEX:F.05.9E.00] START | name: issueStandaloneBookPngScroll | lines: 30 ===
-// @calls: [#HEX:B.04.26.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.04.26.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.06.90.00] | @calledBy: none
 function issueStandaloneBookPngScroll() {
     var workSel = document.getElementById('carto-scroll-work-select');
     var titleEl = document.getElementById('carto-scroll-title');
@@ -16532,7 +16592,7 @@ function issueStandaloneBookPngScroll() {
 // === [#HEX:F.05.9E.00] END ===
 
 // === [#HEX:F.04.38C.00] START | name: createGmExpeditionDraftMap | lines: 39 ===
-// @calls: [#HEX:B.01.1C.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.1C.00], [#HEX:F.04.1EE.00], [#HEX:F.04.389.00], [#HEX:F.05.8F.00], [#HEX:F.06.90.00] | @calledBy: none
 function createGmExpeditionDraftMap() {
     var copySel = document.getElementById('carto-gm-copy-select');
     var titleEl = document.getElementById('carto-gm-title');
@@ -19437,7 +19497,7 @@ function mountAnonymus3DPortrait() {
 // === [#HEX:F.04.393.00] END ===
 
 // === [#HEX:F.04.396.00] START | name: openMonasteryIntakeWithDraft | lines: 103 ===
-// @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.30A.00], [#HEX:F.04.390.00], [#HEX:F.04.392.00] | @calledBy: [#HEX:B.01.07.00], [#HEX:B.01.26.00], [#HEX:B.04.0B.00]
+// @calls: [#HEX:A.06.10.08], [#HEX:F.04.30A.00], [#HEX:F.04.390.00], [#HEX:F.04.392.00], [#HEX:F.04.397.00] | @calledBy: [#HEX:B.01.07.00], [#HEX:B.01.26.00], [#HEX:B.04.0B.00]
 window.openMonasteryIntakeWithDraft = function (draft) {
     cleanupAnonymus3DPreview();
     if (typeof closeUniversalNPCModal === 'function') {
@@ -19461,7 +19521,7 @@ window.openMonasteryIntakeWithDraft = function (draft) {
     }
 
 // === [#HEX:F.04.397.00] START | name: applyDraftValues | lines: 74 ===
-// @calls: [#HEX:A.06.10.08], [#HEX:F.04.16B.00], [#HEX:F.04.39B.00], [#HEX:F.04.3A9.00] | @calledBy: [#HEX:F.04.396.00]
+// @calls: [#HEX:A.06.10.08], [#HEX:F.04.39B.00], [#HEX:F.04.3A9.00], [#HEX:F.04.3BC.00] | @calledBy: [#HEX:F.04.396.00]
     var applyDraftValues = function () {
         if (!draft || typeof draft !== 'object') return;
 // === [#HEX:F.04.398.00] START | name: setVal | lines: 4 ===
@@ -19902,7 +19962,7 @@ function refreshScriptoriumDashboard() {
 // === [#HEX:F.04.37F.00] END ===
 
 // === [#HEX:F.04.380.00] START | name: enterScriptoriumWithTalentum | lines: 14 ===
-// @calls: [#HEX:B.01.16.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.16.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.90.00] | @calledBy: none
 function enterScriptoriumWithTalentum() {
     var costVal = (window.currentScriptoriumDashboard && window.currentScriptoriumDashboard.entryCostTalentum) ? window.currentScriptoriumDashboard.entryCostTalentum : 5;
     if (!confirm('Belépsz a Szkriptóriumba ' + costVal + ' Tálentumért?')) return;
@@ -19923,7 +19983,7 @@ function enterScriptoriumWithTalentum() {
 // === [#HEX:F.04.380.00] END ===
 
 // === [#HEX:F.04.381.00] START | name: hireScriptoriumAiHelper | lines: 15 ===
-// @calls: [#HEX:B.01.17.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37D.00], [#HEX:F.04.37F.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.17.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37D.00], [#HEX:F.04.37F.00], [#HEX:F.06.90.00] | @calledBy: none
 function hireScriptoriumAiHelper() {
     var costVal = (window.currentScriptoriumDashboard && window.currentScriptoriumDashboard.helperCostCredit) ? window.currentScriptoriumDashboard.helperCostCredit : 50;
     if (!confirm('Felbérelsz egy Szkriptórium AI Segítőt ' + costVal + ' Kalózkreditért?')) return;
@@ -19945,7 +20005,7 @@ function hireScriptoriumAiHelper() {
 // === [#HEX:F.04.381.00] END ===
 
 // === [#HEX:F.04.382.00] START | name: saveScriptoriumProject | lines: 38 ===
-// @calls: [#HEX:B.01.18.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.18.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.90.00] | @calledBy: none
 function saveScriptoriumProject(promoteToPapat) {
     var idEl = document.getElementById('scr-proj-id');
     var titleEl = document.getElementById('scr-proj-title');
@@ -19990,7 +20050,7 @@ function saveScriptoriumProject(promoteToPapat) {
 // === [#HEX:F.04.382.00] END ===
 
 // === [#HEX:F.04.383.00] START | name: submitAbrigoSegment | lines: 27 ===
-// @calls: [#HEX:B.01.19.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.19.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.90.00] | @calledBy: none
 function submitAbrigoSegment() {
     var regEl = document.getElementById('scr-abrigo-region');
     var titleEl = document.getElementById('scr-abrigo-title');
@@ -20024,7 +20084,7 @@ function submitAbrigoSegment() {
 // === [#HEX:F.04.383.00] END ===
 
 // === [#HEX:F.04.384.00] START | name: canonizeAbrigoSegment | lines: 15 ===
-// @calls: [#HEX:B.01.1A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.37F.00], [#HEX:F.06.77.00]
+// @calls: [#HEX:B.01.1A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.37F.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.37F.00], [#HEX:F.06.77.00]
 function canonizeAbrigoSegment(artifactId, decision) {
     var msg = (decision === 'reject') ? 'Visszaküldöd átdolgozásra?' : 'Kanonizálod ezt az Abrigo térképszegmenst? (Kanonizálás után más nem írhatja felül!)';
     if (!confirm(msg)) return;
@@ -20073,7 +20133,7 @@ function openScriptoriumMapGenerator() {
 // === [#HEX:F.04.386.00] END ===
 
 // === [#HEX:F.04.387.00] START | name: sendScriptoriumHelperChat | lines: 15 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.37D.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.37D.00], [#HEX:F.06.90.00] | @calledBy: none
 function sendScriptoriumHelperChat() {
     var inp = document.getElementById('scr-helper-chat-input');
     if (!inp) return;
@@ -22665,7 +22725,7 @@ function escapeHtml(text) {
 }
 
 // === [#HEX:F.04.8A.00] START | name: handleQuizDecision | lines: 59 ===
-// @calls: [#HEX:B.15.7A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.04.C6.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.89.00], [#HEX:F.06.27.00]
+// @calls: [#HEX:B.15.7A.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.04.C6.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.89.00], [#HEX:F.06.27.00]
 function handleQuizDecision(rowIndex, decision) {
     var editedData = null;
     var gColumnValue = 'FALSE';
@@ -22733,7 +22793,7 @@ function handleQuizDecision(rowIndex, decision) {
 // --- KVÍZKÉRDÉS BEKÜLDŐ MODÁLIS ABLAK ---
 
 // === [#HEX:F.05.08.00] START | name: openQuizBookModal | lines: 67 ===
-// @calls: [#HEX:B.06.1F.00], [#HEX:F.04.E9.00], [#HEX:F.05.09.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.2D5.00], [#HEX:F.04.308.00], [#HEX:F.04.89.00]
+// @calls: [#HEX:B.06.1F.00], [#HEX:F.04.E9.00], [#HEX:F.05.09.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.2D5.00], [#HEX:F.04.308.00], [#HEX:F.04.89.00]
 function openQuizBookModal() {
     try {
         console.log("openQuizBookModal() elindult");
@@ -22873,7 +22933,7 @@ function closeQuizBookModal() {
 // === [#HEX:F.05.0A.00] END ===
 
 // === [#HEX:F.05.0B.00] START | name: submitQuizFromModal | lines: 53 ===
-// @calls: [#HEX:F.04.DF.00], [#HEX:F.04.FC.00], [#HEX:F.05.0A.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.89.00]
+// @calls: [#HEX:F.04.DF.00], [#HEX:F.04.FC.00], [#HEX:F.05.0A.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.89.00]
 function submitQuizFromModal() {
     // Honeypot ellenőrzés (bot védelem)
     var honeypot = document.getElementById('modal-website-url-hp');
@@ -23116,7 +23176,7 @@ function openPublishWindow(btnId, workId, gdocId, workTitle, coverId) {
 // === [#HEX:F.04.8D.00] END ===
 
 // === [#HEX:F.08.05.00] START | name: finalizeTranslationProcess | lines: 36 ===
-// @calls: [#HEX:B.07.B5.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.06.39.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.89.00]
+// @calls: [#HEX:B.07.B5.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.06.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.89.00]
 function finalizeTranslationProcess(workId, title, targetLangName, gdocId, rootCode, targetLangCode) {
     if (!rootCode || rootCode === 'null') {
         uiAlert("Hiba: A könyv forráskódja nem található a fordításhoz!");
@@ -23124,7 +23184,7 @@ function finalizeTranslationProcess(workId, title, targetLangName, gdocId, rootC
     }
 
 // === [#HEX:F.06.2D.00] START | name: requestPin | lines: 29 ===
-// @calls: [#HEX:B.07.B5.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.07.B5.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.06.90.00] | @calledBy: none
     requestPin(function (pinCode) {
         document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -23160,7 +23220,7 @@ function finalizeTranslationProcess(workId, title, targetLangName, gdocId, rootC
 
 // --- PAPÁT CLOUD INDÍTÁSA ---
 // === [#HEX:F.04.8E.00] START | name: triggerPapatAgent | lines: 27 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.88.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.89.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.88.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.89.00]
 function triggerPapatAgent(workId) {
     if (!confirm("Biztosan elindítod az AI elemzést (Papát)? Ez eltarthat 1-2 percig.")) return;
 
@@ -23197,7 +23257,7 @@ function triggerPapatAgent(workId) {
 // === [#HEX:F.04.8E.00] END ===
 
 // === [#HEX:F.04.8F.00] START | name: cancelAgentAnalysis | lines: 13 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.88.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.89.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.88.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.89.00]
 function cancelAgentAnalysis(workId) {
     if (!confirm("Biztosan megszakítod az AI elemzést? A mű visszakerül 'Elbírálás alatt' státuszba, és kézzel kell elbírálnod.")) return;
 
@@ -23456,7 +23516,7 @@ async function doWorkAction(workId, action, param1, param2) {
 
 // --- 2. FÓRUM (Közös Terem) ---
 // === [#HEX:F.04.96.00] START | name: loadForumPosts | lines: 27 ===
-// @calls: [#HEX:B.07.4F.00], [#HEX:F.04.325.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.30B.00], [#HEX:F.04.82.00], [#HEX:F.04.97.00]
+// @calls: [#HEX:B.07.4F.00], [#HEX:F.04.325.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.30B.00], [#HEX:F.04.82.00], [#HEX:F.04.97.00]
 function loadForumPosts() {
     var container = document.getElementById('monastery-forum-posts');
     if (!container) return;
@@ -23487,7 +23547,7 @@ function loadForumPosts() {
 // === [#HEX:F.04.96.00] END ===
 
 // === [#HEX:F.04.97.00] START | name: submitForumPost | lines: 24 ===
-// @calls: [#HEX:B.07.51.00], [#HEX:F.04.1EE.00], [#HEX:F.04.96.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.07.51.00], [#HEX:F.04.1EE.00], [#HEX:F.04.96.00], [#HEX:F.06.90.00] | @calledBy: none
 function submitForumPost() {
     var input = document.getElementById('forum-post-input');
     var text = input.value;
@@ -23518,7 +23578,7 @@ function submitForumPost() {
 var currentChatPartnerEmail = null;
 
 // === [#HEX:F.04.98.00] START | name: loadChatPartners | lines: 34 ===
-// @calls: [#HEX:B.05.02.00], [#HEX:F.04.99.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.30C.00], [#HEX:F.04.82.00]
+// @calls: [#HEX:B.05.02.00], [#HEX:F.04.99.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.30C.00], [#HEX:F.04.82.00]
 function loadChatPartners() {
     var list = document.getElementById('chat-partners-list');
     list.innerHTML = '<i>' + t('monk_chat_loading') + '</i>';
@@ -23556,7 +23616,7 @@ function loadChatPartners() {
 // === [#HEX:F.04.98.00] END ===
 
 // === [#HEX:F.04.99.00] START | name: selectMonasteryChatPartner | lines: 29 ===
-// @calls: [#HEX:B.07.53.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.98.00]
+// @calls: [#HEX:B.07.53.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.98.00]
 function selectMonasteryChatPartner(element, email, name) {
     var items = document.querySelectorAll('.chat-user-item');
     for (var i = 0; i < items.length; i++) {
@@ -23589,7 +23649,7 @@ function selectMonasteryChatPartner(element, email, name) {
 // === [#HEX:F.04.99.00] END ===
 
 // === [#HEX:F.04.9A.00] START | name: sendPrivateMessage | lines: 15 ===
-// @calls: [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:F.06.90.00] | @calledBy: none
 function sendPrivateMessage() {
     var input = document.getElementById('chat-message-input');
     var msg = input.value;
@@ -23719,7 +23779,7 @@ function loadPersonnelData() {
 // === [#HEX:F.04.9F.00] END ===
 
 // === [#HEX:F.04.A0.00] START | name: adminUpdateMonkRoles | lines: 26 ===
-// @calls: [#HEX:B.07.57.00], [#HEX:F.04.1EE.00], [#HEX:F.04.9F.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.9F.00]
+// @calls: [#HEX:B.07.57.00], [#HEX:F.04.1EE.00], [#HEX:F.04.9F.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.9F.00]
 function adminUpdateMonkRoles(email) {
     var roles = [];
     var safeEmail = CSS.escape(email);
@@ -23879,7 +23939,7 @@ function resignFromOrder() {
 // === [#HEX:F.04.A4.00] END ===
 
 // === [#HEX:F.04.A7.00] START | name: finalizeResignation | lines: 19 ===
-// @calls: [#HEX:B.07.56.00], [#HEX:F.01.03.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.A4.00], [#HEX:F.04.A5.00], [#HEX:F.04.A6.00]
+// @calls: [#HEX:B.07.56.00], [#HEX:F.01.03.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.A4.00], [#HEX:F.04.A5.00], [#HEX:F.04.A6.00]
 function finalizeResignation(leaveGame) {
     var loading = document.getElementById('loading-overlay');
     if (loading) loading.style.display = 'flex';
@@ -24682,7 +24742,7 @@ function disableContextMenuOnElement(elementId) {
  * Elindítja a térképmásolási folyamatot.
  */
 // === [#HEX:F.04.C1.00] START | name: initiateMapCopy | lines: 26 ===
-// @calls: [#HEX:B.04.16.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.CC.00]
+// @calls: [#HEX:B.04.16.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.CC.00]
 function initiateMapCopy(mapSheetRowIndex, mapName) {
     const pinCodeInput = document.getElementById('copy-map-pin');
     const pinCode = pinCodeInput ? pinCodeInput.value : null;
@@ -24715,7 +24775,7 @@ function initiateMapCopy(mapSheetRowIndex, mapName) {
  * Kezeli a térképfeltöltő modal "Feltöltés" gombjának megnyomását.
  */
 // === [#HEX:F.04.C2.00] START | name: handleMapUploadSubmit | lines: 80 ===
-// @calls: [#HEX:B.07.61.00], [#HEX:F.04.C3.00], [#HEX:F.04.F3.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
+// @calls: [#HEX:B.07.61.00], [#HEX:F.04.C3.00], [#HEX:F.04.F3.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
 function handleMapUploadSubmit() {
     var identifierInput = document.getElementById('map-identifier');
     var fileInput = document.getElementById('map-file');
@@ -25838,7 +25898,7 @@ function openReaderFor(copyCode) {
 
 // 3. TEKERCS OLVASÓ (Ugyanazzal a logikával)
 // === [#HEX:F.05.0C.00] START | name: openReaderForScroll | lines: 47 ===
-// @calls: [#HEX:B.07.37.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00], [#HEX:F.07.0B.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.07.37.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00], [#HEX:F.07.0B.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function openReaderForScroll(tekercsToken) {
     document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -26434,7 +26494,7 @@ function initializeMasolatokAndCopyMapPage(data) {
  * Betölti a kiválasztott hajónaplót kivonatolás céljából
  */
 // === [#HEX:F.04.CD.00] START | name: loadLogForExtraction | lines: 120 ===
-// @calls: [#HEX:B.07.1F.00], [#HEX:F.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.07.1F.00], [#HEX:F.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function loadLogForExtraction() {
     var select = document.getElementById('log-extract-select');
     var modalDiv = document.getElementById('log-extract-modal');
@@ -26561,7 +26621,7 @@ function loadLogForExtraction() {
  * Papát feltölti a GDoc naplómásolatot.
  */
 // === [#HEX:F.04.CE.00] START | name: submitPapatLogUpload | lines: 37 ===
-// @calls: [#HEX:B.04.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.04.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function submitPapatLogUpload() {
     var gdocUrl = document.getElementById('papat-log-gdoc').value.trim();
     var copyName = document.getElementById('papat-log-name').value.trim();
@@ -26605,7 +26665,7 @@ function submitPapatLogUpload() {
  * Végrehajtja a kiválasztott bejegyzések kivonatolását és a kifizetést
  */
 // === [#HEX:F.04.CF.00] START | name: executeLogExtraction | lines: 51 ===
-// @calls: [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.39.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function executeLogExtraction() {
     var select = document.getElementById('log-extract-select');
     var checkboxes = document.querySelectorAll('.log-extract-checkbox:checked');
@@ -26631,7 +26691,7 @@ function executeLogExtraction() {
 
     if (typeof requestPin === 'function') {
 // === [#HEX:F.06.32.00] START | name: requestPin | lines: 23 ===
-// @calls: [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00], [#HEX:F.07.02.00] | @calledBy: none
+// @calls: [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00], [#HEX:F.07.02.00] | @calledBy: none
         requestPin(function (pinCode) {
             document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -27279,7 +27339,7 @@ function renderMarketingQuestions(config, isOwner, bookId, folderId) {
  * Válaszok összegyűjtése és beküldése.
  */
 // === [#HEX:F.04.DA.00] START | name: submitMarketingForm | lines: 85 ===
-// @calls: [#HEX:B.04.18.00], [#HEX:F.04.31B.00], [#HEX:F.04.D7.00], [#HEX:F.05.01.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.04.18.00], [#HEX:F.04.31B.00], [#HEX:F.04.D7.00], [#HEX:F.05.01.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function submitMarketingForm() {
     var form = document.getElementById('marketing-form');
     var formData = new FormData(form);
@@ -27399,7 +27459,7 @@ function openDashboardTab(evt, tabName) {
  * @param {string} title - A könyv címe (fejléchez).
  */
 // === [#HEX:F.01.05.00] START | name: openAuthorDashboard | lines: 19 ===
-// @calls: [#HEX:B.06.18.00], [#HEX:F.04.DD.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D8.00], [#HEX:F.04.EF.00]
+// @calls: [#HEX:B.06.18.00], [#HEX:F.04.DD.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.D8.00], [#HEX:F.04.EF.00]
 function openAuthorDashboard(bookId, folderId, title) {
     currentDashBookId = bookId;
     currentDashFolderId = folderId;
@@ -27554,7 +27614,7 @@ function renderDashboardStats(response) {
  * Összeszedi a 3 Verify mezőt és elküldi a szervernek mentésre.
  */
 // === [#HEX:F.04.DE.00] START | name: submitVerificationQuiz | lines: 44 ===
-// @calls: [#HEX:B.07.6D.00], [#HEX:F.05.01.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.07.6D.00], [#HEX:F.05.01.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function submitVerificationQuiz() {
     var questionsToSave = [];
 
@@ -27602,7 +27662,7 @@ function submitVerificationQuiz() {
 // === [#HEX:F.04.DE.00] END ===
 
 // === [#HEX:F.04.DF.00] START | name: submitNewQuestion | lines: 35 ===
-// @calls: [#HEX:B.07.6C.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.89.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.0B.00], [#HEX:F.06.2A.00]
+// @calls: [#HEX:B.07.6C.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.89.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.05.0B.00], [#HEX:F.06.2A.00]
 function submitNewQuestion() {
     var text = document.getElementById('nq-text').value;
     var type = document.getElementById('nq-type').value;
@@ -27645,7 +27705,7 @@ function submitNewQuestion() {
 // =============
 
 // === [#HEX:F.04.E0.00] START | name: initializeKincsekPage | lines: 125 ===
-// @calls: [#HEX:B.07.68.00], [#HEX:B.07.A8.00], [#HEX:F.04.E1.00], [#HEX:F.06.70.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00]
+// @calls: [#HEX:B.07.68.00], [#HEX:B.07.A8.00], [#HEX:F.04.E1.00], [#HEX:F.06.70.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.FC.00], [#HEX:F.06.6E.00]
 function initializeKincsekPage(response) {
     if (!response || !response.success) {
         var errorMessage = response ? response.error : t('unknown_server_error');
@@ -27774,7 +27834,7 @@ function initializeKincsekPage(response) {
 // === [#HEX:F.04.E0.00] END ===
 
 // === [#HEX:F.04.E1.00] START | name: handleMercenaryAction | lines: 22 ===
-// @calls: [#HEX:B.07.A9.00], [#HEX:B.07.AA.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.E0.00]
+// @calls: [#HEX:B.07.A9.00], [#HEX:B.07.AA.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.E0.00]
 function handleMercenaryAction(actionType, targetEmail) {
     if (!confirm("Biztosan " + (actionType === 'extend' ? "meghosszabbítod" : "elküldöd") + " ezt a zsoldost?")) {
         return;
@@ -27934,7 +27994,7 @@ if (togglePassword && passwordInput) {
 var MIN_LOG_RANK = 'Fregattkapitány';
 
 // === [#HEX:F.05.0E.00] START | name: checkRankAndOpenLogModal | lines: 41 ===
-// @calls: [#HEX:B.07.24.00], [#HEX:B.07.67.00], [#HEX:F.04.1EE.00], [#HEX:F.05.0F.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.07.24.00], [#HEX:B.07.67.00], [#HEX:F.04.1EE.00], [#HEX:F.05.0F.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function checkRankAndOpenLogModal() {
     console.log("Rang ellenőrzése és napló ID lekérése a naplóíráshoz...");
     document.getElementById('loading-overlay').style.display = 'flex';
@@ -28256,7 +28316,7 @@ function toggleLogSplash() {
 // === [#HEX:F.04.12B.00] END ===
 
 // === [#HEX:F.04.E8.00] START | name: showLogPublishingSection | lines: 65 ===
-// @calls: [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.06.90.00], [#HEX:F.07.02.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function showLogPublishingSection(logId, gdocId) {
     var section = document.getElementById('log-publish-section');
     if (!section) {
@@ -28355,7 +28415,7 @@ window.toggleVideoAudio = toggleVideoAudio;
 var ACTIVE_NPC_CONFIG = {};
 
 // === [#HEX:F.04.E9.00] START | name: openUniversalNPC | lines: 170 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13E.00], [#HEX:F.05.13.00], [#HEX:F.06.8C.00], [#HEX:F.07.0C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13B.00], [#HEX:F.04.1F0.00], [#HEX:F.04.1F5.00], [#HEX:F.04.23B.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13E.00], [#HEX:F.05.13.00], [#HEX:F.06.90.00], [#HEX:F.07.0C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.13B.00], [#HEX:F.04.1F0.00], [#HEX:F.04.1F5.00], [#HEX:F.04.23B.00]
 function openUniversalNPC(npcId, config) {
     if (npcId === 'harbormaster') {
         if (typeof openHarbormasterModal === 'function') {
@@ -28530,7 +28590,7 @@ function openUniversalNPC(npcId, config) {
 window.openUniversalNPC = openUniversalNPC;
 
 // === [#HEX:F.04.EA.00] START | name: sendUniversalMessage | lines: 43 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.90.00] | @calledBy: none
 function sendUniversalMessage() {
     var input = document.getElementById('universal-chat-input');
     var msg = input.value.trim();
@@ -28883,7 +28943,7 @@ function handleNPCButtonAction(btn) {
         var npcId = document.getElementById('current-npc-id').value;
 
 // === [#HEX:F.06.33.00] START | name: requestPin | lines: 26 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.90.00] | @calledBy: none
         requestPin(function (pinCode) {
             addBubbleToUniversal(t('chat_me_label'), t('pin_provided_masked'), "outgoing");
 
@@ -28940,7 +29000,7 @@ function handleNPCButtonAction(btn) {
 // === [#HEX:F.04.EF.00] END ===
 
 // === [#HEX:F.04.F0.00] START | name: triggerUniversalServerAction | lines: 25 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.EF.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.EF.00]
 function triggerUniversalServerAction(actionType, extraData) {
     var npcId = document.getElementById('current-npc-id').value;
     var chatArea = document.getElementById('universal-chat-area');
@@ -28969,7 +29029,7 @@ function triggerUniversalServerAction(actionType, extraData) {
 // === [#HEX:F.04.F0.00] END ===
 
 // === [#HEX:F.04.F1.00] START | name: triggerNPCPayment | lines: 11 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function triggerNPCPayment(amount) {
     var npcId = document.getElementById('current-npc-id').value;
     addBubbleToUniversal(t('chat_you_label'), t('payment_sent_prefix') + amount + ' ' + t('credit_short') + t('payment_sent_suffix'), "outgoing");
@@ -29104,7 +29164,7 @@ function toggleAccordionPanel() {
  * Ezt a 'tutorial_oldal.html'-en lévő "Ugrás a mentett álláshoz" gomb hívja.
  */
 // === [#HEX:F.04.F5.00] START | name: jumpToSavedState | lines: 41 ===
-// @calls: [#HEX:B.06.04.00], [#HEX:F.04.1EE.00], [#HEX:F.04.39.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.06.04.00], [#HEX:F.04.1EE.00], [#HEX:F.04.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function jumpToSavedState() {
     console.log("Kísérlet a mentett játékállás betöltésére...");
     document.getElementById('loading-overlay').style.display = 'flex';
@@ -29249,7 +29309,7 @@ async function triggerAgentAnalysis(workId) {
     var MAX_RESUME_PASSES = 12;
 
 // === [#HEX:F.04.3A2.00] START | name: _dispatchAnalysisPass | lines: 37 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F6.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.F6.00]
     var _dispatchAnalysisPass = function (passPayload) {
         callBackend('manageWorkStatus', [workId, 'agent_analysis_start', passPayload],
             function (res) {
@@ -29914,7 +29974,7 @@ function openPapatReportModal(workId) {
     // (5. Akciógombok a véglegesítés utáni szekcióban renderelődnek)
 
 // === [#HEX:F.04.373.00] START | name: savePapatCrystalChoices | lines: 32 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C9.00]
     window.savePapatCrystalChoices = function (targetWorkId) {
         var voiceLvlEl = document.getElementById('papat-choice-voice-level');
         var narratorEl = document.getElementById('papat-choice-narrator-voice');
@@ -29986,7 +30046,7 @@ function openPapatReportModal(workId) {
 // === [#HEX:F.04.3A3.00] END ===
 
 // === [#HEX:F.04.3A4.00] START | name: saveWorkHierarchyClassification | lines: 38 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.05.11.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.05.11.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C9.00]
     window.saveWorkHierarchyClassification = function (targetWorkId) {
         var selEl = document.getElementById('papat-hier-scope-type');
         var exSelEl = document.getElementById('papat-hier-existing-scope');
@@ -30147,7 +30207,7 @@ function openPapatReportModal(workId) {
 // === [#HEX:F.04.3A6.00] END ===
 
 // === [#HEX:F.01.2D.00] START | name: postCoauthorSearchCall | lines: 13 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.88.00], [#HEX:F.04.C9.00]
     window.postCoauthorSearchCall = function (targetWorkId, poolModeOverride) {
         var modeRadio = document.querySelector('input[name="papat-pool-mode"]:checked');
         var effMode = poolModeOverride || (modeRadio ? String(modeRadio.value || '') : '');
@@ -30167,7 +30227,7 @@ function openPapatReportModal(workId) {
 // === [#HEX:F.01.2D.00] END ===
 
 // === [#HEX:F.04.3A7.00] START | name: selectCollectionMainCover | lines: 16 ===
-// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.05.11.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.07.48.00], [#HEX:F.04.1EE.00], [#HEX:F.04.88.00], [#HEX:F.05.11.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C9.00]
     window.selectCollectionMainCover = function (targetWorkId, memberWorkId) {
         if (typeof showLoading === 'function') showLoading('Fő borító beállítása...');
 // === [#HEX:F.06.8A.00] START | name: callBackend | lines: 1 ===
@@ -30207,7 +30267,7 @@ console.log("EOF");
 
 // === KOCSMAI HIRDETOTABLA ===
 // === [#HEX:F.04.225.00] START | name: openNoticeBoard | lines: 18 ===
-// @calls: [#HEX:B.07.B8.00], [#HEX:F.04.F8.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.69.00], [#HEX:F.04.79.00]
+// @calls: [#HEX:B.07.B8.00], [#HEX:F.04.F8.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.69.00], [#HEX:F.04.79.00]
 function openNoticeBoard() {
     var modal = document.getElementById('notice-board-modal');
     if (modal) modal.style.display = 'flex';
@@ -30316,7 +30376,7 @@ function reloadCopiesPage() {
 // --- TOBORZÓBARAKK LOGIKA ---
 
 // === [#HEX:F.04.FA.00] START | name: openToborzoBarakk | lines: 40 ===
-// @calls: [#HEX:B.03.15.00], [#HEX:F.03.08.00], [#HEX:F.04.1EE.00], [#HEX:F.04.1F.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.03.15.00], [#HEX:F.03.08.00], [#HEX:F.04.1EE.00], [#HEX:F.04.1F.00], [#HEX:F.06.90.00] | @calledBy: none
 function openToborzoBarakk() {
     // UI Initialization
     document.getElementById('toborzo-modal').style.display = 'flex';
@@ -30400,7 +30460,7 @@ function hasRequiredRank(playerRank, role) {
 // === [#HEX:F.04.13F.00] END ===
 
 // === [#HEX:F.07.0D.00] START | name: savePlayerJobStatus | lines: 27 ===
-// @calls: [#HEX:B.07.BC.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.07.BC.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: none
 function savePlayerJobStatus() {
     const status = document.getElementById('toborzo-status-select').value;
     const role = document.getElementById('toborzo-role-select').value;
@@ -30614,7 +30674,7 @@ function renderSelectedShipCrew() {
 // === [#HEX:F.03.02.00] END ===
 
 // === [#HEX:F.04.FD.00] START | name: submitBulkCrewAssignment | lines: 53 ===
-// @calls: [#HEX:B.03.17.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.03.17.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: none
 function submitBulkCrewAssignment(shipId) {
     var assignmentsMap = {
         "Kapitány": [], "Navigátor": [], "Kormányos": [], "Vitorlamester": [], "Fedélzetmester": [],
@@ -30671,7 +30731,7 @@ function submitBulkCrewAssignment(shipId) {
 // === [#HEX:F.04.FD.00] END ===
 
 // === [#HEX:F.04.FE.00] START | name: assignToRole | lines: 23 ===
-// @calls: [#HEX:B.03.16.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.03.16.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: none
 function assignToRole(shipId, role) {
     var targetEmail = prompt("Kit szeretnél beosztani a(z) " + role + " pozícióra ezen a hajón?\\n\\nÍrd be a zsoldos/játékos email címét. Ha SAJÁT MAGADAT akarod beosztani, hagyd üresen a mezőt!", "");
 
@@ -30698,7 +30758,7 @@ function assignToRole(shipId, role) {
 // === [#HEX:F.04.FE.00] END ===
 
 // === [#HEX:F.04.FF.00] START | name: removeRole | lines: 20 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: none
 function removeRole(shipId, roleToClear, specificEmail) {
     var msg = specificEmail ? "Biztosan ki akarod rúgni ezt a személyt: " + specificEmail + "?" : "Biztosan ki akarod rúgni a(z) " + roleToClear + " pozíción lévő összes személyt?";
     if (!confirm(msg)) return;
@@ -31032,7 +31092,7 @@ function handleHarbormasterChipClick(btn) {
         var params = parts.slice(3);
 
 // === [#HEX:F.06.35.00] START | name: requestPin | lines: 16 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00], [#HEX:F.06.90.00] | @calledBy: none
         requestPin(function (pinCode) {
             var loaderId = 'hb-load-' + Date.now();
             addHarbormasterLoader(loaderId, 'PIN hitelesítés...');
@@ -31111,7 +31171,7 @@ function sendHarbormasterMessage() {
 window.sendHarbormasterMessage = sendHarbormasterMessage;
 
 // === [#HEX:F.04.106.00] START | name: sendHarbormasterMessageText | lines: 21 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.102.00], [#HEX:F.04.105.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.101.00], [#HEX:F.04.103.00], [#HEX:F.04.104.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.102.00], [#HEX:F.04.105.00]
 function sendHarbormasterMessageText(msg) {
     addBubbleToHarbormaster('Te', msg, 'outgoing');
 
@@ -32460,7 +32520,7 @@ function executeDeckDeparture(gameType) {
 window.executeDeckDeparture = executeDeckDeparture;
 
 // === [#HEX:F.04.31C.00] START | name: executeDeckCrewMessageSend | lines: 45 ===
-// @calls: [#HEX:B.05.01.00], [#HEX:F.04.118.00], [#HEX:F.04.226.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.05.01.00], [#HEX:F.04.118.00], [#HEX:F.04.226.00], [#HEX:F.06.90.00] | @calledBy: none
 function executeDeckCrewMessageSend() {
     var select = document.getElementById('deck-msg-recipient-select');
     var subj = document.getElementById('deck-msg-subject-select');
@@ -32598,7 +32658,7 @@ function getDeckLogGeoLocation(silent) {
 // === [#HEX:F.04.123.00] END ===
 
 // === [#HEX:F.04.124.00] START | name: loadDeckLogEntry | lines: 196 ===
-// @calls: [#HEX:B.07.21.00], [#HEX:B.07.24.00], [#HEX:F.04.123.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.11E.00], [#HEX:F.04.122.00], [#HEX:F.04.125.00], [#HEX:F.04.126.00], [#HEX:F.06.3B.00]
+// @calls: [#HEX:B.07.21.00], [#HEX:B.07.24.00], [#HEX:F.04.123.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.11E.00], [#HEX:F.04.122.00], [#HEX:F.04.125.00], [#HEX:F.04.126.00], [#HEX:F.06.3B.00]
 function loadDeckLogEntry(entryId) {
     var entryIdInput = document.getElementById('deck-log-entry-id');
     var dateInput = document.getElementById('deck-log-date');
@@ -32928,7 +32988,7 @@ async function executeDeckSaveLogEntry() {
 // === [#HEX:F.04.126.00] END ===
 
 // === [#HEX:F.04.127.00] START | name: loadCompletableScrolls | lines: 28 ===
-// @calls: [#HEX:B.04.03.00], [#HEX:F.05.15.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.FC.00], [#HEX:F.05.4A.00]
+// @calls: [#HEX:B.04.03.00], [#HEX:F.05.15.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.FC.00], [#HEX:F.05.4A.00]
 function loadCompletableScrolls() {
 // === [#HEX:F.06.3F.00] START | name: callBackend | lines: 26 ===
 // @calls: [#HEX:B.04.03.00], [#HEX:F.05.15.00] | @calledBy: none
@@ -32963,7 +33023,7 @@ function loadCompletableScrolls() {
 // === [#HEX:F.04.127.00] END ===
 
 // === [#HEX:F.05.15.00] START | name: bindScrolls | lines: 17 ===
-// @calls: [#HEX:B.04.1F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.127.00], [#HEX:F.06.3F.00]
+// @calls: [#HEX:B.04.1F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.127.00], [#HEX:F.06.3F.00]
 function bindScrolls(baseCode) {
     if (!confirm("Biztosan összefűzöd a tekercseket? A felhasznált fejezetek eltűnnek, és egy új Másolat jön létre!")) return;
 
@@ -32991,7 +33051,7 @@ function bindScrolls(baseCode) {
 var currentFetchedVehicles = [];
 
 // === [#HEX:F.05.16.00] START | name: openVehicleModal | lines: 27 ===
-// @calls: [#HEX:B.06.1D.00], [#HEX:F.03.03.00], [#HEX:F.04.128.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.06.1D.00], [#HEX:F.03.03.00], [#HEX:F.04.128.00], [#HEX:F.06.90.00] | @calledBy: none
 function openVehicleModal(category) {
     var modal = document.getElementById('vehicle-modal');
     var title = document.getElementById('vehicle-modal-title');
@@ -33175,7 +33235,7 @@ function stopSessionPolling() {
 // === [#HEX:F.01.07.00] END ===
 
 // === [#HEX:F.01.08.00] START | name: checkActiveSessionStatus | lines: 52 ===
-// @calls: [#HEX:B.07.CA.00], [#HEX:F.01.07.00], [#HEX:F.04.12C.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.01.14.00]
+// @calls: [#HEX:B.07.CA.00], [#HEX:F.01.07.00], [#HEX:F.04.12C.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.01.14.00]
 function checkActiveSessionStatus() {
     if (!selectedShipForDeparture || typeof currentPageName === 'undefined' || currentPageName !== 'fedelzet_oldal') {
         stopSessionPolling();
@@ -33664,7 +33724,7 @@ function renderGameCheckpoint(sessionData, currentCheckpoint) {
         if (currentNode.mediaSequence.arrival) mediaToPlay.push(currentNode.mediaSequence.arrival);
 
 // === [#HEX:F.07.11.00] START | name: playMediaSequence | lines: 18 | action: 'CONTINUE_TRAVEL_TO_LOCATION' ===
-// @calls: [#HEX:B.07.CB.00], [#HEX:F.04.1EE.00], [#HEX:F.04.228.00], [#HEX:F.04.2C1.00], [#HEX:F.06.8C.00] | @calledBy: none
+// @calls: [#HEX:B.07.CB.00], [#HEX:F.04.1EE.00], [#HEX:F.04.228.00], [#HEX:F.04.2C1.00], [#HEX:F.06.90.00] | @calledBy: none
         playMediaSequence(mediaToPlay, function () {
             narrativeText.textContent = "Megérkeztetek a célhoz. Itt az ideje a Képzettségpróbának!";
             actionsContainer.innerHTML = '';
@@ -34958,7 +35018,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.1A.00] END ===
 
 // === [#HEX:F.04.13C.00] START | name: sendUniversalMessage | lines: 55 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
     window.sendUniversalMessage = function () {
         var input = document.getElementById('universal-chat-input');
         if (!input) return;
@@ -35240,7 +35300,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 
         if (typeof window.callBackend === 'function') {
 // === [#HEX:F.04.144.00] START | name: loadFallback | lines: 20 ===
-// @calls: [#HEX:B.03.15.00], [#HEX:F.03.08.00], [#HEX:F.04.145.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00]
+// @calls: [#HEX:B.03.15.00], [#HEX:F.03.08.00], [#HEX:F.04.145.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.143.00]
             var loadFallback = function () {
                 window.callBackend('getToborzoData', [],
                     function (fbData) {
@@ -35495,7 +35555,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.145.00] END ===
 
 // === [#HEX:F.07.13.00] START | name: savePlayerJobStatus | lines: 57 ===
-// @calls: [#HEX:B.07.BC.00], [#HEX:F.04.141.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00]
+// @calls: [#HEX:B.07.BC.00], [#HEX:F.04.141.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00]
     window.savePlayerJobStatus = function () {
         var stSelect = document.getElementById('toborzo-status-select');
         var rSelect = document.getElementById('toborzo-role-select');
@@ -35746,7 +35806,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.03.08.00] END ===
 
 // === [#HEX:F.04.147.00] START | name: submitBulkCrewAssignment | lines: 51 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.03.02.00], [#HEX:F.03.08.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.03.02.00], [#HEX:F.03.08.00]
     window.submitBulkCrewAssignment = function (shipId) {
         var assignmentsMap = {
             "Kapitány": [], "Navigátor": [], "Kormányos": [], "Vitorlamester": [], "Fedélzetmester": [],
@@ -35850,7 +35910,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.1C.00] END ===
 
 // === [#HEX:F.04.148.00] START | name: submitPostJobOpening | lines: 39 ===
-// @calls: [#HEX:B.03.20.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.05.1B.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00]
+// @calls: [#HEX:B.03.20.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.05.1B.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00]
     window.submitPostJobOpening = function () {
         var shipId = document.getElementById('post-job-ship-id').value;
         var role = document.getElementById('post-job-role').value;
@@ -35953,7 +36013,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.149.00] END ===
 
 // === [#HEX:F.04.14A.00] START | name: submitDirectJobOffer | lines: 43 ===
-// @calls: [#HEX:B.07.D2.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.05.1B.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00]
+// @calls: [#HEX:B.07.D2.00], [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.05.1B.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00]
     window.submitDirectJobOffer = function () {
         var targetMatrozEmail = document.getElementById('direct-offer-matroz-email').value;
         var shipSelect = document.getElementById('direct-offer-ship-select');
@@ -36000,7 +36060,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.14A.00] END ===
 
 // === [#HEX:F.04.14B.00] START | name: applyForJobOpening | lines: 29 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
     window.applyForJobOpening = function (hirdetesId) {
         if (!confirm("Biztosan jelentkezni szeretnél erre a hajós pozícióra?")) return;
 
@@ -36033,7 +36093,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.14B.00] END ===
 
 // === [#HEX:F.04.14C.00] START | name: reviewJobApplicant | lines: 30 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
     window.reviewJobApplicant = function (jelentkezesId, isApproved) {
         var actionName = isApproved ? "elfogadni és ajánlatot tenni a pozícióra" : "elutasítani ezt a jelentkezést";
         if (!confirm("Biztosan szeretnéd " + actionName + "?")) return;
@@ -36067,7 +36127,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.04.14C.00] END ===
 
 // === [#HEX:F.04.14D.00] START | name: respondToJobOffer | lines: 32 ===
-// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
+// @calls: [#HEX:F.04.143.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00], [#HEX:F.04.145.00]
     window.respondToJobOffer = function (ajanlatId, isAccepted) {
         var promptMsg = isAccepted ?
             "Biztosan ELFOGADOD az állásajánlatot? Ezzel a szerződés azonnal megkötésre kerül, és szolgálatba lépsz a hajón!" :
@@ -36319,7 +36379,7 @@ function runKikoto3DModule(THREE, OrbitControls, GLTFLoader, RoomEnvironment, Wa
 // === [#HEX:F.05.1F.00] END ===
 
 // === [#HEX:F.04.14F.00] START | name: fedelzetInit | lines: 91 ===
-// @calls: [#HEX:B.03.14.00], [#HEX:F.03.09.00], [#HEX:F.04.14E.00], [#HEX:F.06.00.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.02.0F.00]
+// @calls: [#HEX:B.03.14.00], [#HEX:F.03.09.00], [#HEX:F.04.14E.00], [#HEX:F.06.00.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.02.0F.00]
     window.fedelzetInit = function () {
         var loadingEl = document.getElementById('fedelzet-loading');
         if (loadingEl) loadingEl.style.display = 'flex';
@@ -40767,10 +40827,10 @@ function runAuthTerminal3DModule(THREE, OrbitControls, GLTFLoader) {
 // === [#HEX:F.05.23.00] END ===
 
 // === [#HEX:F.05.24.00] START | name: syncModalInputsFrom3D | lines: 14 ===
-// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.16B.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16A.00], [#HEX:F.04.170.00], [#HEX:F.04.171.00], [#HEX:F.05.23.00]
+// @calls: [#HEX:F.01.0F.00], [#HEX:F.04.3BC.00] | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.16A.00], [#HEX:F.04.170.00], [#HEX:F.04.171.00], [#HEX:F.05.23.00]
     function syncModalInputsFrom3D() {
 // === [#HEX:F.04.16B.00] START | name: setVal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.396.00], [#HEX:F.04.397.00], [#HEX:F.05.24.00]
+// @calls: none | @calledBy: none
         const setVal = (id, val) => {
             const el = document.getElementById(id);
             if (el && el.value !== val) el.value = val || '';
@@ -41949,7 +42009,7 @@ function resolveKrystFrontendAppUrl(folderName, extraQuery) {
 window.resolveKrystFrontendAppUrl = resolveKrystFrontendAppUrl;
 
 // === [#HEX:F.04.320.00] START | name: syncKrystIframeHostContext | lines: 14 ===
-// @calls: [#HEX:B.07.DE.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.05.8D.00], [#HEX:F.05.8F.00], [#HEX:F.05.91.00]
+// @calls: [#HEX:B.07.DE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.05.8D.00], [#HEX:F.05.8F.00], [#HEX:F.05.91.00]
 function syncKrystIframeHostContext(iframeEl, moduleKey) {
     if (!iframeEl || typeof callBackend !== 'function') return;
 // === [#HEX:F.06.6A.00] START | name: callBackend | lines: 11 ===
@@ -42049,7 +42109,7 @@ function openCrystal3DAndTranslationHub(workId) {
 // === [#HEX:F.08.0D.00] END ===
 
 // === [#HEX:F.04.38E.00] START | name: loadCrystal3DHubWork | lines: 78 ===
-// @calls: [#HEX:B.01.1D.00], [#HEX:F.04.38D.00], [#HEX:F.04.38F.00], [#HEX:F.06.8C.00], [#HEX:F.08.0E.00] | @calledBy: [#HEX:F.04.38D.00], [#HEX:F.04.38F.00], [#HEX:F.05.9F.00], [#HEX:F.06.85.00], [#HEX:F.08.0D.00]
+// @calls: [#HEX:B.01.1D.00], [#HEX:F.04.38D.00], [#HEX:F.04.38F.00], [#HEX:F.06.90.00], [#HEX:F.08.0E.00] | @calledBy: [#HEX:F.04.38D.00], [#HEX:F.04.38F.00], [#HEX:F.05.9F.00], [#HEX:F.06.85.00], [#HEX:F.08.0D.00]
 function loadCrystal3DHubWork(workId) {
     var bodyEl = document.getElementById('c3d-hub-body');
     if (bodyEl) bodyEl.innerHTML = '<p style="color:#93c5fd;">Betöltés a szerverről...</p>';
@@ -42134,7 +42194,7 @@ function loadCrystal3DHubWork(workId) {
 // === [#HEX:F.04.38E.00] END ===
 
 // === [#HEX:F.04.38F.00] START | name: saveCrystal3DHubPackage | lines: 40 ===
-// @calls: [#HEX:B.01.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.38E.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.38E.00], [#HEX:F.06.83.00]
+// @calls: [#HEX:B.01.1E.00], [#HEX:F.04.1EE.00], [#HEX:F.04.38E.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.38E.00], [#HEX:F.06.83.00]
 function saveCrystal3DHubPackage() {
     var sel = document.getElementById('c3d-hub-work-select');
     var wid = sel ? sel.value : '';
@@ -42181,7 +42241,7 @@ function saveCrystal3DHubPackage() {
 // === [#HEX:F.04.38F.00] END ===
 
 // === [#HEX:F.08.0E.00] START | name: triggerCrystalSalesTranslationSync | lines: 17 ===
-// @calls: [#HEX:B.01.1F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.38E.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.38E.00], [#HEX:F.06.83.00]
+// @calls: [#HEX:B.01.1F.00], [#HEX:F.04.1EE.00], [#HEX:F.04.38E.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.38E.00], [#HEX:F.06.83.00]
 function triggerCrystalSalesTranslationSync() {
     var sel = document.getElementById('c3d-hub-work-select');
     var rootEl = document.getElementById('c3d-tr-rootcode');
@@ -44379,7 +44439,7 @@ function showLetLitFallbackNotice(msgText) {
 // === [#HEX:F.04.354.00] END ===
 
 // === [#HEX:F.06.6C.00] START | name: callBackendPromise | lines: 10 ===
-// @calls: [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.04.357.00]
+// @calls: [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.357.00]
 function callBackendPromise(fnName, args, optOptions) {
     return new Promise(function (resolve, reject) {
         if (typeof callBackend !== 'function') {
@@ -45425,7 +45485,7 @@ window.currentCanonSphereDataset = window.currentCanonSphereDataset || null;
 window._pendingCanonSphereFocusHint = window._pendingCanonSphereFocusHint || null;
 
 // === [#HEX:F.06.8B.00] START | name: fetchAndSyncCanonSphereData | lines: 27 ===
-// @calls: [#HEX:B.07.F4.00], [#HEX:F.06.8C.00] | @calledBy: [#HEX:F.05.A0.00]
+// @calls: [#HEX:B.07.F4.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.05.A0.00]
 function fetchAndSyncCanonSphereData(forceRefresh) {
     if (window.currentCanonSphereDataset && !forceRefresh) {
         var ifrCached = document.getElementById('kryst-canon-sphere-iframe');
@@ -45440,7 +45500,7 @@ function fetchAndSyncCanonSphereData(forceRefresh) {
     }
     if (typeof callBackend !== 'function') return;
 // === [#HEX:F.06.8C.00] START | name: callBackend | lines: 13 ===
-// @calls: [#HEX:B.07.F4.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.04.00], [#HEX:F.01.05.00], [#HEX:F.01.08.00], [#HEX:F.01.0F.00]
+// @calls: [#HEX:B.07.F4.00] | @calledBy: none
     callBackend('getCanonSphereUniverseData', [], function (res) {
         if (res && res.success) {
             window.currentCanonSphereDataset = res;
@@ -45562,6 +45622,485 @@ if (!window._krystCanonSphereMsgBound) {
     });
 }
 window.openKrystVaultNewTab = openKrystVaultNewTab;
+// =================================================================
+// === EBANKPIRATES MULTI-MOR PÉNZTÁR & PAYPAL TRIGGER CLIENT UI
+// =================================================================
 
+// === [#HEX:F.04.3B6.00] START | name: _bmorEsc | lines: 203 ===
+// @calls: [#HEX:B.02.19.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3B7.00], [#HEX:F.04.3B8.00], [#HEX:F.04.3B9.00] | @calledBy: [#HEX:F.04.3B9.00], [#HEX:F.04.3BA.00], [#HEX:F.06.8E.00]
+function _bmorEsc(val) {
+    return String(val === undefined || val === null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
+// === [#HEX:F.04.3B7.00] START | name: _bmorSetStatus | lines: 6 ===
+// @calls: none | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3BF.00], [#HEX:F.04.3C0.00], [#HEX:F.04.3C3.00], [#HEX:F.04.3C4.00]
+function _bmorSetStatus(id, msg, isError) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.style.color = isError ? '#fca5a5' : '#86efac';
+}
+// === [#HEX:F.04.3B7.00] END ===
+
+// === [#HEX:F.05.A2.00] START | name: openBankMorModal | lines: 12 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.3B9.00], [#HEX:F.09.1E.00] | @calledBy: [#HEX:F.04.295.00], [#HEX:F.04.3B5.00], [#HEX:F.04.3B6.00]
+function openBankMorModal(initialTab) {
+    var modal = document.getElementById('bank-mor-modal');
+    if (!modal) {
+        if (typeof uiAlert === 'function') {
+            uiAlert('A MoR Pénztár felület csak a Bank aloldalon érhető el.', 'eBankPirates');
+        }
+        return;
+    }
+    modal.style.display = 'flex';
+    switchBankMorTab(initialTab || 'channels');
+    loadBankFinancialCenter();
+}
+// === [#HEX:F.05.A2.00] END ===
+
+// === [#HEX:F.05.A3.00] START | name: closeBankMorModal | lines: 4 ===
+// @calls: none | @calledBy: [#HEX:F.04.3B6.00]
+function closeBankMorModal() {
+    var modal = document.getElementById('bank-mor-modal');
+    if (modal) modal.style.display = 'none';
+}
+// === [#HEX:F.05.A3.00] END ===
+
+// === [#HEX:F.09.1E.00] START | name: switchBankMorTab | lines: 14 ===
+// @calls: none | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.05.A2.00]
+function switchBankMorTab(tabKey) {
+    var keys = ['channels', 'profile', 'admin'];
+    var activeKey = (keys.indexOf(tabKey) !== -1) ? tabKey : 'channels';
+    for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var panel = document.getElementById('bank-mor-panel-' + k);
+        var btn = document.getElementById('bank-mor-tab-btn-' + k);
+        if (panel) panel.style.display = (k === activeKey) ? 'block' : 'none';
+        if (btn) {
+            if (k === activeKey) btn.classList.add('active');
+            else btn.classList.remove('active');
+        }
+    }
+}
+// === [#HEX:F.09.1E.00] END ===
+
+// === [#HEX:F.04.3B8.00] START | name: buildBankMorCheckoutUrl | lines: 28 ===
+// @calls: none | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3BE.00]
+function buildBankMorCheckoutUrl(providerKey, baseUrl, player) {
+    var url = String(baseUrl || '').trim();
+    if (!url || url.indexOf('https://') !== 0) return '';
+    var p = player || {};
+    var userEmail = String(p.email || '').trim();
+    var kaloznev = String(p.kaloznev || '').trim();
+    var sep = (url.indexOf('?') === -1) ? '?' : '&';
+
+    if (providerKey === 'lemonsqueezy') {
+        var lsParts = [];
+        if (userEmail) {
+            lsParts.push('checkout[email]=' + encodeURIComponent(userEmail));
+            lsParts.push('checkout[custom][user_email]=' + encodeURIComponent(userEmail));
+        }
+        if (kaloznev) {
+            lsParts.push('checkout[custom][kaloznev]=' + encodeURIComponent(kaloznev));
+        }
+        return lsParts.length ? (url + sep + lsParts.join('&')) : url;
+    }
+    if (providerKey === 'paddle') {
+        var passObj = { user_email: userEmail, kaloznev: kaloznev };
+        var pdParts = [];
+        if (userEmail) pdParts.push('custom_data_email=' + encodeURIComponent(userEmail));
+        pdParts.push('passthrough=' + encodeURIComponent(JSON.stringify(passObj)));
+        return url + sep + pdParts.join('&');
+    }
+    return url;
+}
+// === [#HEX:F.04.3B8.00] END ===
+
+// === [#HEX:F.04.3B9.00] START | name: loadBankFinancialCenter | lines: 23 ===
+// @calls: [#HEX:B.02.19.00], [#HEX:F.04.3B6.00], [#HEX:F.04.3BA.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3BF.00], [#HEX:F.04.3C0.00], [#HEX:F.04.3C4.00], [#HEX:F.05.A2.00]
+function loadBankFinancialCenter() {
+    var grid = document.getElementById('bank-mor-channels-grid');
+    if (grid) {
+        grid.innerHTML = '<div class="bank-mor-card"><p style="color:#c8e6c9; margin:0;">⏳ Pénzügyi központ és MoR állapot betöltése...</p></div>';
+    }
+    if (typeof callBackend !== 'function') return;
+// === [#HEX:F.06.8E.00] START | name: callBackend | lines: 11 ===
+// @calls: [#HEX:B.02.19.00], [#HEX:F.04.3B6.00], [#HEX:F.04.3BA.00] | @calledBy: none
+    callBackend('getBankFinancialCenterData', [], function (res) {
+        if (!res || !res.success) {
+            var errMsg = (res && res.error) ? res.error : 'Nem sikerült betölteni a MoR Pénztárt.';
+            if (grid) {
+                grid.innerHTML = '<div class="bank-mor-card"><p style="color:#fca5a5; margin:0;">⚠️ ' + _bmorEsc(errMsg) + '</p></div>';
+            }
+            return;
+        }
+        window._bankMorState = res;
+        renderBankMorCenter(res);
+    }, function (err) {
+// === [#HEX:F.06.8E.00] END ===
+        var msg = (err && err.message) ? err.message : 'Hálózati hiba a MoR Pénztár betöltésekor.';
+        if (grid) {
+            grid.innerHTML = '<div class="bank-mor-card"><p style="color:#fca5a5; margin:0;">⚠️ ' + _bmorEsc(msg) + '</p></div>';
+        }
+    });
+}
+// === [#HEX:F.04.3B9.00] END ===
+
+// === [#HEX:F.04.3BA.00] START | name: renderBankMorCenter | lines: 165 ===
+// @calls: [#HEX:F.04.3B6.00], [#HEX:F.04.3BB.00], [#HEX:F.04.3BC.00], [#HEX:F.04.3BD.00], [#HEX:F.04.3BE.00] | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3B9.00], [#HEX:F.06.8E.00]
+function renderBankMorCenter(data) {
+    if (!data || !data.player) return;
+    var p = data.player;
+    var b = p.backing || {};
+    var cfg = data.morConfig || {};
+    var pat = cfg.patreon || {};
+    var pp = cfg.paypal || {};
+    var ls = cfg.lemonsqueezy || {};
+    var pad = cfg.paddle || {};
+
+    var elTal = document.getElementById('bmor-kpi-talentum');
+    var elKr = document.getElementById('bmor-kpi-kredit');
+    var elRat = document.getElementById('bmor-kpi-ratio');
+    var elPools = document.getElementById('bmor-kpi-pools');
+    var elAct = document.getElementById('bmor-kpi-active-mor');
+    var elRoute = document.getElementById('bmor-kpi-routing');
+
+    if (elTal) elTal.textContent = (Number(p.talentum) || 0).toFixed(2) + ' T';
+    if (elKr) elKr.textContent = (Number(p.kredit) || 0).toFixed(0) + ' Kr';
+    if (elRat) elRat.textContent = (Number(b.eur_per_talentum) || 1.0).toFixed(4) + ' €/T';
+    if (elPools) elPools.textContent = 'EUR: ' + (Number(b.eur_pool) || 0).toFixed(2) + ' € | USD: ' + (Number(b.usd_pool) || 0).toFixed(2) + ' $';
+
+    var activeCount = 0;
+    if (pat.enabled && pat.checkout_url) activeCount++;
+    if (pp.enabled && pp.checkout_url) activeCount++;
+    if (ls.enabled && ls.checkout_url) activeCount++;
+    if (pad.enabled && pad.checkout_url) activeCount++;
+    if (elAct) elAct.textContent = activeCount + ' / 4';
+
+    var routeLabels = {
+        hybrid_default: 'Mód: Hibrid alapértelmezett',
+        patreon_only: 'Mód: Csak Patreon',
+        failover_paddle: 'Mód: Paddle Failover',
+        georouting_auto: 'Mód: Georouting előkészítve'
+    };
+    if (elRoute) elRoute.textContent = routeLabels[cfg.routing_mode] || 'Mód: Hibrid';
+
+    var cardsDef = [
+        {
+            key: 'patreon',
+            title: '🟠 Patreon (MoR Tagság)',
+            enabled: Boolean(pat.enabled),
+            hasUrl: Boolean(pat.checkout_url),
+            badge: (pat.enabled && pat.checkout_url) ? 'ÉLŐ WEBHOOK v2' : 'INAKTÍV',
+            badgeCls: (pat.enabled && pat.checkout_url) ? 'live' : 'off',
+            desc: 'Havi támogatói tagság, VIP rang és rendszeres 1:1 Tálentum-jóváírás Cloud Run HMAC-MD5 webhookon keresztül.',
+            fee: pat.fee_note || '10% platform + 5% + $0.30 + FX',
+            btnLabel: '🟠 Patreon Megnyitása'
+        },
+        {
+            key: 'paypal',
+            title: '🔵 PayPal (Termékek és Szolgáltatások)',
+            enabled: Boolean(pp.enabled),
+            hasUrl: Boolean(pp.checkout_url),
+            badge: (pp.enabled && pp.checkout_url) ? 'GMAIL PARSER AKTÍV' : 'ELŐKÉSZÍTVE',
+            badgeCls: (pp.enabled && pp.checkout_url) ? 'live' : 'prepared',
+            desc: 'A Patreontól 100%-ban különálló 5 perces Gmail értesítő feldolgozás. Baráti/családi (F&F) utalás szigorúan tilos!',
+            fee: 'Díj: ' + (pp.fee_pct || 3.4) + '% + ' + (pp.fee_fixed || 0.35) + ' (+ FX puffer)',
+            btnLabel: '🔵 PayPal Fizetés Indítása'
+        },
+        {
+            key: 'lemonsqueezy',
+            title: '🍋 Lemon Squeezy (MoR Mikrotranzakció)',
+            enabled: Boolean(ls.enabled),
+            hasUrl: Boolean(ls.checkout_url),
+            badge: (ls.enabled && ls.checkout_url) ? 'AKTÍV MoR' : 'ELŐKÉSZÍTVE',
+            badgeCls: (ls.enabled && ls.checkout_url) ? 'live' : 'prepared',
+            desc: 'Egyszeri Tálentum/e-könyv csomagok Overlay Checkouttal, automatikus custom_data user azonosító átadással.',
+            fee: ls.fee_note || '5% + $0.50 / tranzakció',
+            btnLabel: '🍋 Lemon Squeezy Pénztár'
+        },
+        {
+            key: 'paddle',
+            title: '⚓ Paddle (B2B / EU VIES / Failover)',
+            enabled: Boolean(pad.enabled),
+            hasUrl: Boolean(pad.checkout_url),
+            badge: (pad.enabled && pad.checkout_url) ? 'AKTÍV MoR' : 'ELŐKÉSZÍTVE',
+            badgeCls: (pad.enabled && pad.checkout_url) ? 'live' : 'prepared',
+            desc: 'B2B számlázás, valós idejű EU VIES adószám-ellenőrzés, SEPA/Wire utalás és tartalék failover MoR csatorna.',
+            fee: pad.fee_note || '5% + $0.50 / tranzakció',
+            btnLabel: '⚓ Paddle Pénztár'
+        }
+    ];
+
+    var grid = document.getElementById('bank-mor-channels-grid');
+    if (grid) {
+        var html = '';
+        for (var i = 0; i < cardsDef.length; i++) {
+            var c = cardsDef[i];
+            var btnDisabled = !(c.enabled && c.hasUrl);
+            html += '<div class="bank-mor-card">' +
+                '<div class="bank-mor-card-head">' +
+                '<h4>' + _bmorEsc(c.title) + '</h4>' +
+                '<span class="bank-mor-badge ' + c.badgeCls + '">' + _bmorEsc(c.badge) + '</span>' +
+                '</div>' +
+                '<p>' + _bmorEsc(c.desc) + '</p>' +
+                '<small style="color:#fde68a;">' + _bmorEsc(c.fee) + '</small>' +
+                '<button class="btn" style="margin-top:auto; width:100%; background:' + (btnDisabled ? '#334155' : '#047857') + '; border:1px solid ' + (btnDisabled ? '#64748b' : '#ffd700') + '; color:#fff;" onclick="launchBankMorChannel(\'' + c.key + '\')">' +
+                _bmorEsc(btnDisabled ? (c.title.split(' ')[0] + ' Hamarosan aktív') : c.btnLabel) +
+                '</button></div>';
+        }
+// === [#HEX:F.04.3B6.00] END ===
+        grid.innerHTML = html;
+    }
+
+    var tbody = document.getElementById('bmor-deposits-tbody');
+    if (tbody) {
+        var deps = data.deposits || [];
+        if (!deps.length) {
+            tbody.innerHTML = '<tr><td colspan="5" style="color:#94a3b8;">Még nincs jóváírt befizetési tétel a fiókodhoz.</td></tr>';
+        } else {
+            var rowsHtml = '';
+            for (var d = 0; d < deps.length; d++) {
+                var item = deps[d];
+                rowsHtml += '<tr>' +
+                    '<td style="font-size:0.78rem;">' + _bmorEsc(item.paymentId) + '</td>' +
+                    '<td>' + _bmorEsc(item.date) + '</td>' +
+                    '<td>' + _bmorEsc(item.type) + '</td>' +
+                    '<td>' + _bmorEsc((Number(item.gross) || 0).toFixed(2) + ' ' + (item.currency || '')) + '</td>' +
+                    '<td style="color:#6ee7b7; font-weight:700;">+' + _bmorEsc((Number(item.visibleTalentum) || 0).toFixed(2)) + ' T</td>' +
+                    '</tr>';
+            }
+            tbody.innerHTML = rowsHtml;
+        }
+    }
+
+    var prof = p.morProfile || {};
+    var fPat = document.getElementById('bmor-prof-patreon');
+    var fEm = document.getElementById('bmor-prof-email');
+    var fPref = document.getElementById('bmor-prof-preferred');
+    var fEnt = document.getElementById('bmor-prof-entity');
+    var fCtry = document.getElementById('bmor-prof-country');
+    var fTax = document.getElementById('bmor-prof-taxnote');
+    if (fPat) fPat.value = p.patreonTagnev || '';
+    if (fEm) fEm.value = p.utalasEmail || '';
+    if (fPref) fPref.value = prof.preferred_channel || 'patreon';
+    if (fEnt) fEnt.value = prof.entity_type || 'b2c';
+    if (fCtry) fCtry.value = prof.country || 'HU';
+    if (fTax) fTax.value = prof.tax_note || '';
+
+    var admBtn = document.getElementById('bank-mor-tab-btn-admin');
+    if (admBtn) admBtn.style.display = data.isAdmin ? 'inline-flex' : 'none';
+    if (data.isAdmin) {
+// === [#HEX:F.04.3BB.00] START | name: setChk | lines: 1 ===
+// @calls: none | @calledBy: [#HEX:F.04.3BA.00]
+        var setChk = function (id, val) { var el = document.getElementById(id); if (el) el.checked = Boolean(val); };
+// === [#HEX:F.04.3BB.00] END ===
+// === [#HEX:F.04.3BC.00] START | name: setVal | lines: 1 ===
+// @calls: none | @calledBy: [#HEX:F.01.0B.00], [#HEX:F.04.396.00], [#HEX:F.04.397.00], [#HEX:F.04.3BA.00], [#HEX:F.05.24.00]
+        var setVal = function (id, val) { var el = document.getElementById(id); if (el) el.value = (val === undefined || val === null) ? '' : String(val); };
+// === [#HEX:F.04.3BC.00] END ===
+        setChk('bmor-adm-pat-en', pat.enabled);
+        setVal('bmor-adm-pat-url', pat.checkout_url);
+        setChk('bmor-adm-pp-en', pp.enabled);
+        setVal('bmor-adm-pp-url', pp.checkout_url);
+        setVal('bmor-adm-pp-label', pp.gmail_label || 'paypal-ertesitok');
+        setVal('bmor-adm-pp-feepct', pp.fee_pct !== undefined ? pp.fee_pct : 3.4);
+        setVal('bmor-adm-pp-feefix', pp.fee_fixed !== undefined ? pp.fee_fixed : 0.35);
+        setVal('bmor-adm-pp-interval', pp.trigger_interval_min || 5);
+        setChk('bmor-adm-ls-en', ls.enabled);
+        setVal('bmor-adm-ls-url', ls.checkout_url);
+        setChk('bmor-adm-pad-en', pad.enabled);
+        setVal('bmor-adm-pad-url', pad.checkout_url);
+        setVal('bmor-adm-routing', cfg.routing_mode || 'hybrid_default');
+        var comp = cfg.compliance || {};
+        setChk('bmor-adm-chk-w8ben', comp.w8ben_filed);
+        setChk('bmor-adm-chk-benefits', comp.patreon_benefits_digital);
+        setChk('bmor-adm-chk-dac7', comp.dac7_oss_mor);
+        setChk('bmor-adm-chk-aup', comp.aup_price_parity);
+        _bmorRenderTriggerBadge(data.paypalTrigger);
+    }
+}
+// === [#HEX:F.04.3BA.00] END ===
+
+// === [#HEX:F.04.3BD.00] START | name: _bmorRenderTriggerBadge | lines: 11 ===
+// @calls: none | @calledBy: [#HEX:F.04.3BA.00], [#HEX:F.04.3C3.00]
+function _bmorRenderTriggerBadge(tr) {
+    var badge = document.getElementById('bmor-adm-trigger-badge');
+    if (!badge) return;
+    if (tr && tr.active) {
+        badge.className = 'bank-mor-badge live';
+        badge.textContent = 'Trigger AKTÍV (' + (tr.intervalMinutes || 5) + ' percenként, ' + (tr.count || 1) + ' db)';
+    } else {
+        badge.className = 'bank-mor-badge off';
+        badge.textContent = 'Trigger INAKTÍV';
+    }
+}
+// === [#HEX:F.04.3BD.00] END ===
+
+// === [#HEX:F.04.3BE.00] START | name: launchBankMorChannel | lines: 14 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.3B8.00] | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3BA.00]
+function launchBankMorChannel(providerKey) {
+    var st = window._bankMorState;
+    if (!st || !st.morConfig) return;
+    var sec = st.morConfig[providerKey] || {};
+    if (!sec.enabled || !sec.checkout_url) {
+        var msg = 'Ez a fizetési csatorna (' + providerKey + ') jelenleg előkészített vagy inaktív állapotban van. Válaszd a Patreon csatornát, vagy az Admin kapcsolótáblán aktiváld a checkout URL-t.';
+        if (typeof uiAlert === 'function') uiAlert(msg, 'eBankPirates MoR Pénztár');
+        else alert(msg);
+        return;
+    }
+    var targetUrl = buildBankMorCheckoutUrl(providerKey, sec.checkout_url, st.player);
+    if (!targetUrl) return;
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+}
+// === [#HEX:F.04.3BE.00] END ===
+
+// === [#HEX:F.04.3BF.00] START | name: saveBankMorProfileForm | lines: 28 ===
+// @calls: [#HEX:B.02.1A.00], [#HEX:F.04.3B7.00], [#HEX:F.04.3B9.00], [#HEX:F.06.90.00] | @calledBy: none
+function saveBankMorProfileForm() {
+    var pin = (document.getElementById('bmor-prof-pin') || {}).value || '';
+    if (!pin) {
+        _bmorSetStatus('bmor-prof-status', 'Add meg a titkos PIN kódodat a mentéshez!', true);
+        return;
+    }
+    var payload = {
+        patreonTagnev: (document.getElementById('bmor-prof-patreon') || {}).value || '',
+        utalasEmail: (document.getElementById('bmor-prof-email') || {}).value || '',
+        preferred_channel: (document.getElementById('bmor-prof-preferred') || {}).value || 'patreon',
+        entity_type: (document.getElementById('bmor-prof-entity') || {}).value || 'b2c',
+        country: (document.getElementById('bmor-prof-country') || {}).value || 'HU',
+        tax_note: (document.getElementById('bmor-prof-taxnote') || {}).value || ''
+    };
+    _bmorSetStatus('bmor-prof-status', 'Mentés folyamatban...', false);
+// === [#HEX:F.06.8F.00] START | name: callBackend | lines: 10 ===
+// @calls: [#HEX:B.02.1A.00], [#HEX:F.04.3B7.00], [#HEX:F.04.3B9.00] | @calledBy: none
+    callBackend('saveBankMorProfile', [payload, pin], function (res) {
+        if (res && res.success) {
+            _bmorSetStatus('bmor-prof-status', res.message || 'Sikeresen elmentve!', false);
+            var pinEl = document.getElementById('bmor-prof-pin');
+            if (pinEl) pinEl.value = '';
+            loadBankFinancialCenter();
+        } else {
+            _bmorSetStatus('bmor-prof-status', (res && res.error) ? res.error : 'Hiba a mentéskor.', true);
+        }
+    }, function (err) {
+// === [#HEX:F.06.8F.00] END ===
+        _bmorSetStatus('bmor-prof-status', (err && err.message) ? err.message : 'Hálózati hiba.', true);
+    });
+}
+// === [#HEX:F.04.3BF.00] END ===
+
+// === [#HEX:F.04.3C0.00] START | name: saveBankMorAdminConfigForm | lines: 41 ===
+// @calls: [#HEX:B.02.1B.00], [#HEX:F.04.3B7.00], [#HEX:F.04.3B9.00], [#HEX:F.04.3C1.00], [#HEX:F.04.3C2.00] | @calledBy: none
+function saveBankMorAdminConfigForm() {
+    var pin = (document.getElementById('bmor-adm-pin') || {}).value || '';
+    if (!pin) {
+        _bmorSetStatus('bmor-adm-status', 'Add meg az admin PIN kódot!', true);
+        return;
+    }
+// === [#HEX:F.04.3C1.00] START | name: getChk | lines: 1 ===
+// @calls: none | @calledBy: [#HEX:F.04.3C0.00]
+    var getChk = function (id) { var el = document.getElementById(id); return el ? el.checked : false; };
+// === [#HEX:F.04.3C1.00] END ===
+// === [#HEX:F.04.3C2.00] START | name: getVal | lines: 1 ===
+// @calls: none | @calledBy: [#HEX:F.04.3C0.00]
+    var getVal = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+// === [#HEX:F.04.3C2.00] END ===
+    var cfgPayload = {
+        patreon: { enabled: getChk('bmor-adm-pat-en'), checkout_url: getVal('bmor-adm-pat-url') },
+        paypal: {
+            enabled: getChk('bmor-adm-pp-en'),
+            checkout_url: getVal('bmor-adm-pp-url'),
+            gmail_label: getVal('bmor-adm-pp-label'),
+            trigger_interval_min: parseInt(getVal('bmor-adm-pp-interval'), 10) || 5,
+            fee_pct: parseFloat(getVal('bmor-adm-pp-feepct')),
+            fee_fixed: parseFloat(getVal('bmor-adm-pp-feefix'))
+        },
+        lemonsqueezy: { enabled: getChk('bmor-adm-ls-en'), checkout_url: getVal('bmor-adm-ls-url') },
+        paddle: { enabled: getChk('bmor-adm-pad-en'), checkout_url: getVal('bmor-adm-pad-url') },
+        routing_mode: getVal('bmor-adm-routing') || 'hybrid_default',
+        compliance: {
+            w8ben_filed: getChk('bmor-adm-chk-w8ben'),
+            patreon_benefits_digital: getChk('bmor-adm-chk-benefits'),
+            dac7_oss_mor: getChk('bmor-adm-chk-dac7'),
+            no_paypal_fnf: true,
+            aup_price_parity: getChk('bmor-adm-chk-aup')
+        }
+    };
+    _bmorSetStatus('bmor-adm-status', 'Konfiguráció mentése...', false);
+// === [#HEX:F.06.90.00] START | name: callBackend | lines: 8 ===
+// @calls: [#HEX:B.02.1B.00], [#HEX:F.04.3B7.00], [#HEX:F.04.3B9.00] | @calledBy: [#HEX:F.01.01.00], [#HEX:F.01.04.00], [#HEX:F.01.05.00], [#HEX:F.01.08.00], [#HEX:F.01.0F.00]
+    callBackend('saveBankMorAdminConfig', [cfgPayload, pin], function (res) {
+        if (res && res.success) {
+            _bmorSetStatus('bmor-adm-status', res.message || 'Mentve!', false);
+            loadBankFinancialCenter();
+        } else {
+            _bmorSetStatus('bmor-adm-status', (res && res.error) ? res.error : 'Hiba a mentéskor.', true);
+        }
+    }, function (err) {
+// === [#HEX:F.06.90.00] END ===
+        _bmorSetStatus('bmor-adm-status', (err && err.message) ? err.message : 'Hálózati hiba.', true);
+    });
+}
+// === [#HEX:F.04.3C0.00] END ===
+
+// === [#HEX:F.04.3C3.00] START | name: handleBankPayPalTriggerToggle | lines: 19 ===
+// @calls: [#HEX:B.02.1C.00], [#HEX:F.04.3B7.00], [#HEX:F.04.3BD.00], [#HEX:F.06.90.00] | @calledBy: none
+function handleBankPayPalTriggerToggle(enableFlag) {
+    var pin = (document.getElementById('bmor-adm-pin') || {}).value || '';
+    if (!pin) {
+        _bmorSetStatus('bmor-adm-status', 'Add meg az admin PIN kódot a trigger állításához!', true);
+        return;
+    }
+    var intervalMin = parseInt((document.getElementById('bmor-adm-pp-interval') || {}).value, 10) || 5;
+    _bmorSetStatus('bmor-adm-status', 'Trigger frissítése...', false);
+    callBackend('toggleBankPayPalTrigger', [Boolean(enableFlag), intervalMin, pin], function (res) {
+        if (res && res.success) {
+            _bmorSetStatus('bmor-adm-status', res.message || 'Trigger frissítve.', false);
+            _bmorRenderTriggerBadge(res.paypalTrigger);
+        } else {
+            _bmorSetStatus('bmor-adm-status', (res && res.error) ? res.error : 'Trigger hiba.', true);
+        }
+    }, function (err) {
+        _bmorSetStatus('bmor-adm-status', (err && err.message) ? err.message : 'Hálózati hiba.', true);
+    });
+}
+// === [#HEX:F.04.3C3.00] END ===
+
+// === [#HEX:F.04.3C4.00] START | name: handleBankPayPalScan | lines: 17 ===
+// @calls: [#HEX:B.02.1D.00], [#HEX:F.04.3B7.00], [#HEX:F.04.3B9.00], [#HEX:F.06.90.00] | @calledBy: none
+function handleBankPayPalScan(dryRun) {
+    var pin = (document.getElementById('bmor-adm-pin') || {}).value || '';
+    var outEl = document.getElementById('bmor-adm-scan-output');
+    if (!pin) {
+        _bmorSetStatus('bmor-adm-status', 'Add meg az admin PIN kódot a PayPal levél-ellenőrzéshez!', true);
+        return;
+    }
+    if (outEl) outEl.textContent = dryRun ? 'Dry-run ellenőrzés fut...' : 'Éles PayPal levél-szinkron fut...';
+    callBackend('runBankPayPalScanNow', [Boolean(dryRun), pin], function (res) {
+        if (outEl) outEl.textContent = JSON.stringify(res, null, 2);
+        if (res && res.success && !dryRun) {
+            loadBankFinancialCenter();
+        }
+    }, function (err) {
+        if (outEl) outEl.textContent = 'Hiba: ' + ((err && err.message) ? err.message : String(err));
+    });
+}
+// === [#HEX:F.04.3C4.00] END ===
+
+window.openBankMorModal = openBankMorModal;
+window.closeBankMorModal = closeBankMorModal;
+window.switchBankMorTab = switchBankMorTab;
+window.loadBankFinancialCenter = loadBankFinancialCenter;
+window.buildBankMorCheckoutUrl = buildBankMorCheckoutUrl;
+window.launchBankMorChannel = launchBankMorChannel;
+window.saveBankMorProfileForm = saveBankMorProfileForm;
+window.saveBankMorAdminConfigForm = saveBankMorAdminConfigForm;
+window.handleBankPayPalTriggerToggle = handleBankPayPalTriggerToggle;
+window.handleBankPayPalScan = handleBankPayPalScan;
 

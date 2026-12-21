@@ -45751,7 +45751,7 @@ function loadBankFinancialCenter() {
 }
 // === [#HEX:F.04.3B9.00] END ===
 
-// === [#HEX:F.04.3BA.00] START | name: renderBankMorCenter | lines: 165 ===
+// === [#HEX:F.04.3BA.00] START | name: renderBankMorCenter | lines: 182 ===
 // @calls: [#HEX:F.04.3B6.00], [#HEX:F.04.3BB.00], [#HEX:F.04.3BC.00], [#HEX:F.04.3BD.00], [#HEX:F.04.3BE.00] | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3B9.00], [#HEX:F.06.8E.00]
 function renderBankMorCenter(data) {
     if (!data || !data.player) return;
@@ -45867,10 +45867,30 @@ function renderBankMorCenter(data) {
             var rowsHtml = '';
             for (var d = 0; d < deps.length; d++) {
                 var item = deps[d];
+                var dispName = item.kaloznev || item.donor || 'Kalóz';
+                var dispDate = String(item.date || '');
+                if (dispDate.indexOf('GMT') !== -1 || dispDate.indexOf('CET') !== -1 || dispDate.indexOf('CEST') !== -1) {
+                    var parsedDt = new Date(dispDate);
+                    if (!isNaN(parsedDt.getTime())) {
+// === [#HEX:F.04.3C5.00] START | name: pad2 | lines: 1 ===
+// @calls: none | @calledBy: [#HEX:F.04.3BA.00]
+                        var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+// === [#HEX:F.04.3C5.00] END ===
+                        dispDate = parsedDt.getFullYear() + '.' + pad2(parsedDt.getMonth() + 1) + '.' + pad2(parsedDt.getDate()) + '. ' + pad2(parsedDt.getHours()) + ':' + pad2(parsedDt.getMinutes());
+                    }
+                }
+                var rawType = String(item.type || '');
+                var rawId = String(item.paymentId || '');
+                var chLow = (rawId + ' ' + rawType + ' ' + String(item.channelLabel || '')).toLowerCase();
+                var chText = item.channelLabel || 'MoR';
+                if (chLow.indexOf('paypal') !== -1 || rawId.indexOf('PP_') === 0) chText = '🔵 PayPal';
+                else if (chLow.indexOf('patreon') !== -1 || chLow.indexOf('pledge') !== -1 || chLow.indexOf('members:') !== -1 || chLow.indexOf('api_sync:') !== -1) chText = '🟠 Patreon';
+                else if (chLow.indexOf('lemon') !== -1 || rawId.indexOf('LS_') === 0) chText = '🍋 Lemon Squeezy';
+                else if (chLow.indexOf('paddle') !== -1 || rawId.indexOf('PAD_') === 0) chText = '⚓ Paddle';
                 rowsHtml += '<tr>' +
-                    '<td style="font-size:0.78rem;">' + _bmorEsc(item.paymentId) + '</td>' +
-                    '<td>' + _bmorEsc(item.date) + '</td>' +
-                    '<td>' + _bmorEsc(item.type) + '</td>' +
+                    '<td style="font-weight:700; color:#fde68a;" title="Azonosító: ' + _bmorEsc(rawId) + '">' + _bmorEsc(dispName) + '</td>' +
+                    '<td style="white-space:nowrap;">' + _bmorEsc(dispDate) + '</td>' +
+                    '<td title="Esemény: ' + _bmorEsc(rawType) + '">' + _bmorEsc(chText) + '</td>' +
                     '<td>' + _bmorEsc((Number(item.gross) || 0).toFixed(2) + ' ' + (item.currency || '')) + '</td>' +
                     '<td style="color:#6ee7b7; font-weight:700;">+' + _bmorEsc((Number(item.visibleTalentum) || 0).toFixed(2)) + ' T</td>' +
                     '</tr>';

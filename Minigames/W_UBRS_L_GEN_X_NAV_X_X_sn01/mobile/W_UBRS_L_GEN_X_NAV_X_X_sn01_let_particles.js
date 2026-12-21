@@ -47,7 +47,7 @@ window.SonarLetParticles = (function() {
     window.addEventListener('resize', resize);
     canvas.addEventListener('click', handleScreenClick);
     canvas.addEventListener('mousemove', handleMouseMove);
-    canvas.addEventListener('mouseleave', () => { hoveredCell = null; });
+    canvas.addEventListener('mouseleave', () => { /* mobilon a kijelölt négyzet megmarad az aktiváló gombhoz */ });
 
     if (!animId) animate(); setTimeout(capturePrintScreen, 150);
     const mcEl = document.getElementById('mini-crt-canvas');
@@ -59,7 +59,7 @@ window.SonarLetParticles = (function() {
 
   function resize() {
     if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
+    const rect = { width: canvas.offsetWidth || 390, height: canvas.offsetHeight || 350 };
     if (rect.width > 0 && rect.height > 0) {
       canvas.width = rect.width * (window.devicePixelRatio || 1);
       canvas.height = rect.height * (window.devicePixelRatio || 1);
@@ -69,7 +69,7 @@ window.SonarLetParticles = (function() {
 
   function handleMouseMove(e) {
     gridConfig = { cols: 10, rows: 10 };
-    const rect = canvas.getBoundingClientRect();
+    const raw = canvas.getBoundingClientRect(), rot = document.body.classList.contains('force-landscape') && window.innerHeight > window.innerWidth, rect = rot ? { width: raw.height, height: raw.width, left: e.clientX - (e.clientY - raw.top), top: e.clientY - (raw.right - e.clientX) } : raw;
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
@@ -151,41 +151,48 @@ window.SonarLetParticles = (function() {
   }
 
   function triggerSonarWave(r, c) {
-    if (activeNumber !== null) {
-      if (hoveredCell) {
-        const k = `${hoveredCell.r},${hoveredCell.c}`;
-        markedCells.delete(k);
-        cellNumbers.set(k, String(activeNumber));
-      }
-      return;
-    }
-    if (currentMode === 'MAP') {
-      if (hoveredCell) {
-        const k = `${hoveredCell.r},${hoveredCell.c}`;
-        const nt = performance.now();
-        if (lastMapClick.key === k && (nt - lastMapClick.t) < 350) {
-          markedCells.delete(k);
-          cellNumbers.set(k, '0');
-          lastMapClick = { key: null, t: 0 };
-        } else {
-          lastMapClick = { key: k, t: nt };
-          if (markedCells.has(k) || cellNumbers.has(k)) {
-            markedCells.delete(k);
-            cellNumbers.delete(k);
-          } else {
-            markedCells.add(k);
-          }
-        }
-      }
-      return;
-    }
     if (currentMode === 'ROUTE') {
       if (!isSailing && hoveredCell) {
+        if (activeNumber === 'X' || activeNumber === '0' || activeNumber === 0) {
+          const k = `${hoveredCell.r},${hoveredCell.c}`;
+          if (activeNumber === '0' || activeNumber === 0) {
+            markedCells.delete(k);
+            if (cellNumbers.get(k) === 'W') cellNumbers.delete(k);
+            else cellNumbers.set(k, 'W');
+          } else {
+            cellNumbers.delete(k);
+            if (markedCells.has(k)) markedCells.delete(k);
+            else markedCells.add(k);
+          }
+          return;
+        }
         const idx = routeCells.findIndex(p => p.r === hoveredCell.r && p.c === hoveredCell.c);
+        const minIdx = window._sailStartIdx || 0;
         if (idx !== -1) {
-          if (idx >= (window._sailStartIdx || 0)) routeCells.splice(idx);
-        } else if ((routeCells.length === 0 && hoveredCell.c === 9 && Math.abs(hoveredCell.r - ((window.SonarEngine && window.SonarEngine.state.secretPath[0]) ? window.SonarEngine.state.secretPath[0].r : hoveredCell.r)) <= 1) || (routeCells.length > 0 && Math.abs(hoveredCell.r - routeCells[routeCells.length - 1].r) <= 1 && Math.abs(hoveredCell.c - routeCells[routeCells.length - 1].c) <= 1)) {
-          routeCells.push({ r: hoveredCell.r, c: hoveredCell.c });
+          if (!window._routeDragging) {
+            if (idx >= minIdx) routeCells.splice(idx);
+          } else if (idx === routeCells.length - 2 && idx >= minIdx) {
+            routeCells.pop();
+          }
+        } else if (routeCells.length === 0) {
+          const startR = (window.SonarEngine && window.SonarEngine.state.secretPath[0]) ? window.SonarEngine.state.secretPath[0].r : hoveredCell.r;
+          if ((hoveredCell.c === 9 || hoveredCell.c === 8) && Math.abs(hoveredCell.r - startR) <= 1) {
+            routeCells.push({ r: hoveredCell.r, c: hoveredCell.c });
+          }
+        } else {
+          let cur = routeCells[routeCells.length - 1];
+          const drTot = hoveredCell.r - cur.r, dcTot = hoveredCell.c - cur.c;
+          const steps = Math.max(Math.abs(drTot), Math.abs(dcTot));
+          if (steps >= 1 && steps <= 4) {
+            let nr = cur.r, nc = cur.c;
+            for (let s = 0; s < steps; s++) {
+              if (nr !== hoveredCell.r) nr += Math.sign(hoveredCell.r - nr);
+              if (nc !== hoveredCell.c) nc += Math.sign(hoveredCell.c - nc);
+              if (!routeCells.some(p => p.r === nr && p.c === nc)) {
+                routeCells.push({ r: nr, c: nc });
+              }
+            }
+          }
         }
       }
       return;
@@ -202,14 +209,14 @@ window.SonarLetParticles = (function() {
             if (sk >= 99) {
               if (cell.isRock) persistentHints.set(`${rr},${cc}`, { text: 'X', isAutoRock: true });
             } else {
-              const txt = isCenter ? (cell.isRock ? 'X' : '0') : String(cell.adjacentCount);
+              const txt = isCenter ? (cell.isRock ? 'X' : 'W' + cell.adjacentCount) : String(cell.adjacentCount);
               persistentHints.set(`${rr},${cc}`, { text: txt, isAutoRock: false });
             }
           }
         }
       }
     }
-    activeWaves.push({
+    window._lastSonarWave = { r: tr, c: tc, power: pwr }; (window._sonarWaveHistory = window._sonarWaveHistory || []).push({ r: tr, c: tc, power: pwr }); activeWaves.push({
       r: tr, c: tc, power: pwr,
       startTime: performance.now(),
       duration: 2400 + Math.min(49, sk) * 28 + (pwr > 1 ? 300 : 0)
@@ -229,6 +236,7 @@ window.SonarLetParticles = (function() {
 
     // Teljesen transzparens törlés, hogy a háttérben lévő eredeti fotó hálója látszódjon!
     ctx.clearRect(0, 0, w, h);
+    if (displayState !== 'GRID') { const _r = document.getElementById('sonar-extra-reward-icon'); if (_r) _r.style.display = 'none'; }
 
     // 1. TEXT FÁZIS: TŰÉLES CRT FOSZFOR SZÖVEG
     if (displayState === 'TEXT') {
@@ -243,11 +251,11 @@ window.SonarLetParticles = (function() {
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
 
-      if (!textLines._wrapped) { const wl = []; textLines.forEach(s => { if (s.length <= 32 || s.startsWith('[')) { wl.push(s); return; } let cur = ''; s.split(' ').forEach(wd => { if ((cur + (cur ? ' ' : '') + wd).length > 32) { if (cur) wl.push(cur); cur = wd; } else { cur += (cur ? ' ' : '') + wd; } }); if (cur) wl.push(cur); }); textLines = wl; textLines._wrapped = true; } const fontSize = Math.max(15, Math.floor(w * 0.042));
+      if (!textLines._wrapped) { const wl = []; textLines.forEach(s => { if (s.length <= 34) { wl.push(s); return; } let cur = ''; s.split(' ').forEach(wd => { if ((cur + (cur ? ' ' : '') + wd).length > 34) { if (cur) wl.push(cur); cur = wd; } else { cur += (cur ? ' ' : '') + wd; } }); if (cur) wl.push(cur); }); textLines = wl; textLines._wrapped = true; } const fontSize = Math.max(14, Math.floor(w * 0.037));
       ctx.font = `600 ${fontSize}px 'Share Tech Mono', monospace`;
 
-      const startY = h * 0.07;
-      const lineH = fontSize * 1.28;
+      const startY = h * 0.045;
+      const lineH = fontSize * 1.16;
 
       const visibleLinesCount = Math.min(textLines.length, Math.floor((now - textStartTime) / 100));
       for (let i = 0; i < visibleLinesCount; i++) {
@@ -255,7 +263,7 @@ window.SonarLetParticles = (function() {
         if (line.startsWith('HAJÓNAPLÓ')) {
           ctx.fillStyle = '#00ff88';
           ctx.font = `bold ${fontSize * 1.15}px 'Share Tech Mono', monospace`;
-        } else if (line.startsWith('[')) {
+        } else if (line.startsWith('[') || line.endsWith(']')) {
           ctx.fillStyle = 'rgba(57, 255, 20, 0.7)';
           ctx.font = `italic ${fontSize * 0.85}px 'Share Tech Mono', monospace`;
         } else if (line.trim().startsWith('•')) {
@@ -368,16 +376,18 @@ window.SonarLetParticles = (function() {
       const cellW = gridW / gridConfig.cols;
       const cellH = gridH / gridConfig.rows;
 
-      // Egér föléhúzás finom kiemelése
+      // Kijelölt négyzet fényes kiemelése (Szonár / Térkép / Útvonal)
       if (hoveredCell) {
         ctx.save();
-        ctx.fillStyle = 'rgba(57, 255, 20, 0.15)';
-        ctx.strokeStyle = 'rgba(57, 255, 20, 0.6)';
-        ctx.lineWidth = 1.5;
+        ctx.fillStyle = 'rgba(57, 255, 20, 0.24)';
+        ctx.strokeStyle = '#39ff14';
+        ctx.shadowColor = '#39ff14';
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 2.4;
         const hx = padL + hoveredCell.c * cellW;
         const hy = padT + hoveredCell.r * cellH;
-        ctx.fillRect(hx, hy, cellW, cellH);
-        ctx.strokeRect(hx, hy, cellW, cellH);
+        ctx.fillRect(hx + 1, hy + 1, cellW - 2, cellH - 2);
+        ctx.strokeRect(hx + 1, hy + 1, cellW - 2, cellH - 2);
         ctx.restore();
       }
 
@@ -398,10 +408,24 @@ window.SonarLetParticles = (function() {
             return (hr === w.r && hc === w.c) || (el > 250 && Math.hypot((hc - w.c) * cellW, (hr - w.r) * cellH) <= cr);
           });
           if (coveredByWave) return;
-          ctx.fillStyle = hint.isAutoRock ? 'rgba(255, 110, 64, 0.88)' : 'rgba(110, 255, 175, 0.52)';
-          ctx.shadowColor = hint.isAutoRock ? '#ff5500' : '#00ffaa';
-          ctx.shadowBlur = hint.isAutoRock ? 8 : 4;
-          ctx.fillText(hint.text, padL + hc * cellW + cellW / 2, padT + hr * cellH + cellH / 2);
+          if (String(hint.text).startsWith('W')) {
+            ctx.fillStyle = 'rgba(34, 211, 238, 0.28)';
+            ctx.shadowColor = '#22d3ee';
+            ctx.shadowBlur = 6;
+            const pad = Math.max(1.5, cellW * 0.08);
+            ctx.fillRect(padL + hc * cellW + pad, padT + hr * cellH + pad, cellW - pad * 2, cellH - pad * 2);
+            if (String(hint.text).length > 1) {
+              ctx.fillStyle = 'rgba(110, 255, 175, 0.72)';
+              ctx.shadowColor = '#00ffaa';
+              ctx.shadowBlur = 4;
+              ctx.fillText(String(hint.text).slice(1), padL + hc * cellW + cellW / 2, padT + hr * cellH + cellH / 2);
+            }
+          } else {
+            ctx.fillStyle = hint.isAutoRock ? 'rgba(255, 110, 64, 0.88)' : 'rgba(110, 255, 175, 0.52)';
+            ctx.shadowColor = hint.isAutoRock ? '#ff5500' : '#00ffaa';
+            ctx.shadowBlur = hint.isAutoRock ? 8 : 4;
+            ctx.fillText(hint.text, padL + hc * cellW + cellW / 2, padT + hr * cellH + cellH / 2);
+          }
         });
         ctx.restore();
       }
@@ -423,10 +447,24 @@ window.SonarLetParticles = (function() {
             return (hr === w.r && hc === w.c) || (el > 250 && Math.hypot((hc - w.c) * cellW, (hr - w.r) * cellH) <= cr);
           });
           if (coveredByWave) return;
-          ctx.fillStyle = hint.isAutoRock ? 'rgba(255, 110, 64, 0.78)' : 'rgba(110, 255, 175, 0.45)';
-          ctx.shadowColor = hint.isAutoRock ? '#ff5500' : '#00ffaa';
-          ctx.shadowBlur = hint.isAutoRock ? 6 : 3;
-          ctx.fillText(hint.text, padL + hc * cellW + cellW / 2, padT + hr * cellH + cellH / 2);
+          if (String(hint.text).startsWith('W')) {
+            ctx.fillStyle = 'rgba(34, 211, 238, 0.22)';
+            ctx.shadowColor = '#22d3ee';
+            ctx.shadowBlur = 4;
+            const pad = Math.max(1.5, cellW * 0.08);
+            ctx.fillRect(padL + hc * cellW + pad, padT + hr * cellH + pad, cellW - pad * 2, cellH - pad * 2);
+            if (String(hint.text).length > 1) {
+              ctx.fillStyle = 'rgba(110, 255, 175, 0.62)';
+              ctx.shadowColor = '#00ffaa';
+              ctx.shadowBlur = 3;
+              ctx.fillText(String(hint.text).slice(1), padL + hc * cellW + cellW / 2, padT + hr * cellH + cellH / 2);
+            }
+          } else {
+            ctx.fillStyle = hint.isAutoRock ? 'rgba(255, 110, 64, 0.78)' : 'rgba(110, 255, 175, 0.45)';
+            ctx.shadowColor = hint.isAutoRock ? '#ff5500' : '#00ffaa';
+            ctx.shadowBlur = hint.isAutoRock ? 6 : 3;
+            ctx.fillText(hint.text, padL + hc * cellW + cellW / 2, padT + hr * cellH + cellH / 2);
+          }
         });
         ctx.restore();
       }
@@ -472,7 +510,21 @@ window.SonarLetParticles = (function() {
             const cr = cellW * 0.5 + wp * (cellW * 1.7);
             return (nr === w.r && nc === w.c) || (el > 250 && Math.hypot((nc - w.c) * cellW, (nr - w.r) * cellH) <= cr);
           });
-          if (!coveredByWave) ctx.fillText(val, padL + nc * cellW + cellW / 2, padT + nr * cellH + cellH / 2);
+          if (!coveredByWave) {
+            if (val === 'W') {
+              ctx.save();
+              ctx.fillStyle = 'rgba(34, 211, 238, 0.36)';
+              ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+              ctx.lineWidth = 1.5;
+              ctx.shadowBlur = 8;
+              ctx.shadowColor = '#38bdf8';
+              ctx.fillRect(padL + nc * cellW + 2, padT + nr * cellH + 2, cellW - 4, cellH - 4);
+              ctx.strokeRect(padL + nc * cellW + 2, padT + nr * cellH + 2, cellW - 4, cellH - 4);
+              ctx.restore();
+            } else {
+              ctx.fillText(val, padL + nc * cellW + cellW / 2, padT + nr * cellH + cellH / 2);
+            }
+          }
         });
         ctx.restore();
       }
@@ -665,8 +717,21 @@ window.SonarLetParticles = (function() {
             if (isTarget || (elapsed > delayMs && cheb <= effRad && dist <= curR)) {
               const count = sk >= 99
                 ? (grid[r] && grid[r][c] && grid[r][c].isRock ? 'X' : '')
-                : (grid[r] && grid[r][c] ? (isTarget ? (grid[r][c].isRock ? 'X' : '0') : grid[r][c].adjacentCount) : 0);
-              if (count !== '') {
+                : (grid[r] && grid[r][c] ? (isTarget ? (grid[r][c].isRock ? 'X' : 'W' + grid[r][c].adjacentCount) : grid[r][c].adjacentCount) : 0);
+              if (String(count).startsWith('W')) {
+                ctx.save();
+                ctx.fillStyle = `rgba(34, 211, 238, ${(0.36 * alpha).toFixed(3)})`;
+                ctx.shadowColor = '#22d3ee';
+                ctx.shadowBlur = 8;
+                const pad = Math.max(1.5, cellW * 0.08);
+                ctx.fillRect(padX + c * cellW + pad, padY + r * cellH + pad, cellW - pad * 2, cellH - pad * 2);
+                ctx.restore();
+                if (String(count).length > 1) {
+                  const tx = padX + c * cellW + cellW / 2;
+                  const ty = padY + r * cellH + cellH / 2;
+                  ctx.fillText(String(count).slice(1), tx, ty);
+                }
+              } else if (count !== '') {
                 const tx = padX + c * cellW + cellW / 2;
                 const ty = padY + r * cellH + cellH / 2;
                 ctx.fillText(String(count), tx, ty);
@@ -706,7 +771,7 @@ window.SonarLetParticles = (function() {
     const mc = document.getElementById('mini-crt-canvas');
     if (!mc) return;
     const dpr = window.devicePixelRatio || 1;
-    const rect = mc.getBoundingClientRect();
+    const rect = { width: mc.offsetWidth || 100, height: mc.offsetHeight || 76 };
     if (rect.width > 0 && rect.height > 0) {
       mc.width = Math.round(rect.width * dpr);
       mc.height = Math.round(rect.height * dpr);
@@ -734,7 +799,7 @@ window.SonarLetParticles = (function() {
     }
     mctx.restore();
 
-    const COLS = { '1': '#22d3ee', '2': '#b85b28', '3': '#d4a345', '4': '#2eb85c', '5': '#5865f2', '6': '#ba438a', '0': '#38bdf8', 'X': '#ff3333' };
+    const COLS = { '1': '#22d3ee', '2': '#b85b28', '3': '#d4a345', '4': '#2eb85c', '5': '#5865f2', '6': '#ba438a', '0': '#38bdf8', 'W': '#38bdf8', 'X': '#ff3333' };
     if (snapMap && snapMap.size > 0) {
       snapMap.forEach((val, k) => {
         const [r, c] = k.split(',').map(Number);
@@ -745,9 +810,16 @@ window.SonarLetParticles = (function() {
         if (val === 'X') {
           mctx.fillStyle = col; mctx.globalAlpha = 0.88;
           mctx.fillRect(x0 + pad, y0 + pad, mw - pad * 2, mh - pad * 2);
-        } else if (val === '0') {
-          mctx.fillStyle = col; mctx.globalAlpha = 0.55;
+        } else if (val === '0' || String(val).startsWith('W')) {
+          mctx.fillStyle = '#38bdf8'; mctx.globalAlpha = 0.45;
           mctx.fillRect(x0 + pad, y0 + pad, mw - pad * 2, mh - pad * 2);
+          const numTxt = val === '0' ? '0' : String(val).slice(1);
+          if (numTxt) {
+            mctx.fillStyle = '#39ff14'; mctx.globalAlpha = 0.96;
+            mctx.font = `bold ${Math.max(8, Math.round(mh * 0.72))}px "Share Tech Mono", monospace`;
+            mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
+            mctx.fillText(numTxt, x0 + mw / 2, y0 + mh / 2 + 0.5);
+          }
         } else {
           mctx.fillStyle = col; mctx.globalAlpha = 0.85;
           mctx.fillRect(x0 + pad, y0 + pad, mw - pad * 2, mh - pad * 2);
@@ -764,22 +836,21 @@ window.SonarLetParticles = (function() {
     const cw = canvas.width * (1 - 0.1150 - 0.1173) / gridConfig.cols, ch = canvas.height * (1 - 0.0340 - 0.0349) / gridConfig.rows, sk = getNavSkill();
     const snap = new Map();
     persistentHints.forEach((h, k) => snap.set(k, h.text));
-    activeWaves.forEach(w => {
-      const el = now - w.startTime;
-      if (el >= w.duration || !grid) return;
-      const wp = el <= 250 ? 0 : (el - 250) / (w.duration - 250);
+    markedCells.forEach(k => snap.set(k, 'X')); cellNumbers.forEach((v, k) => snap.set(k, v));
+    const wavePool = (window._sonarWaveHistory && window._sonarWaveHistory.length) ? window._sonarWaveHistory : (activeWaves.length ? activeWaves : (window._lastSonarWave ? [window._lastSonarWave] : []));
+    wavePool.forEach(w => {
+      if (!grid) return;
       const pwr = w.power || 1;
       const navRad = sk >= 80 ? 4 : (sk >= 60 ? 3 : (sk >= 30 ? 2 : 1));
       const effRad = Math.max(navRad, pwr);
-      const cr = cw * 0.5 + wp * (cw * (effRad * 1.45 + 0.2) - cw * 0.5);
       for (let r = 0; r < gridConfig.rows; r++) {
         for (let c = 0; c < gridConfig.cols; c++) {
           const isT = (r === w.r && c === w.c);
           const cheb = Math.max(Math.abs(r - w.r), Math.abs(c - w.c));
-          if (isT || (el > 250 && cheb <= effRad && Math.hypot((c - w.c) * cw, (r - w.r) * ch) <= cr)) {
+          if (cheb <= effRad) {
             const val = sk >= 99
               ? (grid[r] && grid[r][c] && grid[r][c].isRock ? 'X' : '')
-              : String(grid[r] && grid[r][c] ? (isT ? (grid[r][c].isRock ? 'X' : '0') : grid[r][c].adjacentCount) : 0);
+              : String(grid[r] && grid[r][c] ? (isT ? (grid[r][c].isRock ? 'X' : 'W' + grid[r][c].adjacentCount) : grid[r][c].adjacentCount) : 0);
             if (val !== '') snap.set(`${r},${c}`, val);
           }
         }
@@ -825,7 +896,12 @@ window.SonarLetParticles = (function() {
     triggerSonarWave,
     triggerAutoNav,
     getState: () => displayState, setMode: (m) => { currentMode = m; },
-    setActiveNumber: (n) => { activeNumber = n; }, getActiveNumber: () => activeNumber, capturePrintScreen, importPrintScreen, hasUnimportedSnapshot: () => hasUnimportedSnap, clearUserMarks: () => { cellNumbers.clear(); markedCells.clear(); persistentHints.clear(); importedHints.clear(); lastSnapshot.clear(); hasUnimportedSnap = false; const mc = document.getElementById('mini-crt-canvas'); if (mc) { mc.style.boxShadow = 'none'; mc.style.cursor = 'default'; } routeCells = []; activeWaves = []; hoveredCell = null; window._parkedBoat = null; window._crashIdx = undefined; window._sailStartIdx = 0; if (window._crashedRocks) window._crashedRocks.clear(); },
+    setActiveNumber: (n) => { activeNumber = n; }, getActiveNumber: () => activeNumber, capturePrintScreen, importPrintScreen, hasUnimportedSnapshot: () => hasUnimportedSnap,
+    getHoveredCell: () => hoveredCell,
+    activateSelectedCell: () => { if (hoveredCell && displayState === 'GRID') { triggerSonarWave(hoveredCell.r, hoveredCell.c); return true; } return false; },
+    demoSetMark: (r, c, val) => { const k = `${r},${c}`; markedCells.delete(k); cellNumbers.delete(k); if (val === 'X') markedCells.add(k); else if (val !== null && val !== undefined) cellNumbers.set(k, String(val)); },
+    demoDrawRoute: () => { if (routeCells.length > 0) return; const sp = window.SonarEngine?.state?.secretPath; if (sp && sp.length > 1) { routeCells = sp.slice(1).map(p => ({ r: p.r, c: p.c })); } },
+    clearUserMarks: () => { cellNumbers.clear(); markedCells.clear(); persistentHints.clear(); importedHints.clear(); lastSnapshot.clear(); hasUnimportedSnap = false; window._sonarWaveHistory = []; window._lastSonarWave = null; const mc = document.getElementById('mini-crt-canvas'); if (mc) { mc.style.boxShadow = 'none'; mc.style.cursor = 'default'; } routeCells = []; activeWaves = []; hoveredCell = null; window._parkedBoat = null; window._crashIdx = undefined; window._sailStartIdx = 0; if (window._crashedRocks) window._crashedRocks.clear(); },
     resize
   };
 })();

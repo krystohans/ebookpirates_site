@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eBookPirates – Ködhasító Szonár (Tesztindító)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #241a12 0%, #0b0806 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      color: #f0dfa8;
+      padding: 24px;
+    }
+    .launcher-card {
+      width: 560px;
+      max-width: 100%;
+      background: linear-gradient(180deg, #2d2015 0%, #17100a 100%);
+      border: 2px solid #c59b4e;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(197, 155, 78, 0.18);
+      border: 1px solid rgba(197, 155, 78, 0.45);
+      color: #f4e2ad;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .lang-btn {
+      padding: 2px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(197, 155, 78, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .lang-btn:hover { opacity: 1; border-color: #ffe08a; }
+    .lang-btn.active {
+      opacity: 1;
+      border-color: #ffe08a;
+      box-shadow: 0 0 8px rgba(255, 224, 138, 0.55);
+      transform: translateY(-1px);
+    }
+    .lang-btn img {
+      width: 24px;
+      height: 16px;
+      display: block;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 25px;
+      color: #ffe399;
+    }
+    .sub {
+      margin: 0 0 22px 0;
+      font-size: 14px;
+      color: #bda87d;
+      line-height: 1.5;
+    }
+    .field {
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #e8d59e;
+      letter-spacing: 0.04em;
+    }
+    .presets {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      flex: 1 1 21%;
+      min-width: 68px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(197, 155, 78, 0.45);
+      background: rgba(0, 0, 0, 0.35);
+      color: #e8d59e;
+      font-size: 12.5px;
+      font-weight: bold;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: rgba(197, 155, 78, 0.25);
+      border-color: #ffe08a;
+      color: #fffbe8;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .launch-btn {
+      flex: 1;
+      padding: 13px 20px;
+      border-radius: 8px;
+      border: 2px solid #ffe08a;
+      background: linear-gradient(180deg, #b88424 0%, #7a520c 100%);
+      color: #fffbe8;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .launch-btn:hover { filter: brightness(1.14); }
+    .launch-btn:active { transform: translateY(1px); }
+    .meta-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(197, 155, 78, 0.2);
+      font-size: 12px;
+      color: #9e8a64;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="launcher-card">
+    <div class="top-row">
+      <div class="badge" id="ui-badge">eBookPirates • Fejlesztői Tesztindító</div>
+      <div class="lang-bar" id="lang-bar"></div>
+    </div>
+    <h1 id="ui-title">Ködhasító Szonár (W_UBRS_L_GEN_X_NAV_X_X_sn01)</h1>
+    <p class="sub" id="ui-sub">
+      Steampunk szonár-navigációs minijáték — állítsd be a szimulált Navigáció (NAV) képzettségi szintet a teszteléshez.
+    </p>
+
+    <div class="field">
+      <label for="opt-nav"><span id="ui-nav-lbl">Navigáció (NAV) képzettség:</span> <strong id="opt-nav-val" style="color:#ffe399;">0,0%</strong></label>
+      <input type="range" id="opt-nav" min="0" max="100" step="0.5" value="0" style="width:100%; accent-color:#d4a74a;" />
+      <div class="presets">
+        <button type="button" class="preset-btn active" data-val="0">0%</button>
+        <button type="button" class="preset-btn" data-val="30">30%</button>
+        <button type="button" class="preset-btn" data-val="50">50%</button>
+        <button type="button" class="preset-btn" data-val="60">60%</button>
+        <button type="button" class="preset-btn" data-val="70">70%</button>
+        <button type="button" class="preset-btn" data-val="80">80%</button>
+        <button type="button" class="preset-btn" data-val="90">90%</button>
+        <button type="button" class="preset-btn" data-val="99">99%</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-start" class="launch-btn">▶ Játék indítása</button>
+    </div>
+
+    <div class="meta-footer">
+      <span id="ui-code">Munkacím: W_UBRS_L_GEN_X_NAV_X_X_sn01</span>
+      <span id="ui-zone">Zóna-sablon: Szonár / 16:9</span>
+    </div>
+  </div>
+
+  <script>
+    const DICT = {
+      hu: {
+        pageTitle: "eBookPirates – Ködhasító Szonár (Tesztindító)",
+        badge: "eBookPirates • Fejlesztői Tesztindító",
+        title: "Ködhasító Szonár (W_UBRS_L_GEN_X_NAV_X_X_sn01)",
+        sub: "Steampunk szonár-navigációs minijáték — állítsd be a szimulált Navigáció (NAV) képzettségi szintet a teszteléshez.",
+        navLbl: "Navigáció (NAV) képzettség:",
+        start: "▶ Játék indítása",
+        code: "Munkacím: W_UBRS_L_GEN_X_NAV_X_X_sn01",
+        zone: "Zóna-sablon: Szonár / 16:9",
+        dec: ","
+      },
+      en: {
+        pageTitle: "eBookPirates – Fogbreaker Sonar (Test Launcher)",
+        badge: "eBookPirates • Developer Test Launcher",
+        title: "Fogbreaker Sonar (W_UBRS_L_GEN_X_NAV_X_X_sn01)",
+        sub: "Steampunk sonar navigation minigame — set the simulated Navigation (NAV) skill level for testing.",
+        navLbl: "Navigation (NAV) skill:",
+        start: "▶ Start Game",
+        code: "ID: W_UBRS_L_GEN_X_NAV_X_X_sn01",
+        zone: "Template: Sonar / 16:9",
+        dec: "."
+      },
+      de: {
+        pageTitle: "eBookPirates – Nebelbrecher-Sonar (Teststarter)",
+        badge: "eBookPirates • Entwickler-Teststarter",
+        title: "Nebelbrecher-Sonar (W_UBRS_L_GEN_X_NAV_X_X_sn01)",
+        sub: "Steampunk-Sonar-Navigationsspiel — stelle das simulierte Navigations-Level (NAV) zum Testen ein.",
+        navLbl: "Navigation (NAV) Fähigkeit:",
+        start: "▶ Spiel starten",
+        code: "ID: W_UBRS_L_GEN_X_NAV_X_X_sn01",
+        zone: "Vorlage: Sonar / 16:9",
+        dec: ","
+      },
+      fr: {
+        pageTitle: "eBookPirates – Sonar Perce-Brouillard (Lanceur Test)",
+        badge: "eBookPirates • Lanceur de Test",
+        title: "Sonar Perce-Brouillard (W_UBRS_L_GEN_X_NAV_X_X_sn01)",
+        sub: "Mini-jeu steampunk de navigation au sonar — règle le niveau simulé de Navigation (NAV) pour tester.",
+        navLbl: "Compétence Navigation (NAV) :",
+        start: "▶ Lancer le jeu",
+        code: "ID : W_UBRS_L_GEN_X_NAV_X_X_sn01",
+        zone: "Modèle : Sonar / 16:9",
+        dec: ","
+      },
+      es: {
+        pageTitle: "eBookPirates – Sonar Rompeniebla (Lanzador de Pruebas)",
+        badge: "eBookPirates • Lanzador de Pruebas",
+        title: "Sonar Rompeniebla (W_UBRS_L_GEN_X_NAV_X_X_sn01)",
+        sub: "Minijuego steampunk de navegación por sonar — ajusta el nivel simulado de Navegación (NAV) para probar.",
+        navLbl: "Habilidad de Navegación (NAV):",
+        start: "▶ Iniciar juego",
+        code: "ID: W_UBRS_L_GEN_X_NAV_X_X_sn01",
+        zone: "Plantilla: Sonar / 16:9",
+        dec: ","
+      },
+      pl: {
+        pageTitle: "eBookPirates – Sonar Mgłolamacz (Starter Testowy)",
+        badge: "eBookPirates • Starter Testowy",
+        title: "Sonar Mgłolamacz (W_UBRS_L_GEN_X_NAV_X_X_sn01)",
+        sub: "Steampunkowa minigra nawigacyjna z sonarem — ustaw symulowany poziom Nawigacji (NAV) do testów.",
+        navLbl: "Umiejętność Nawigacja (NAV):",
+        start: "▶ Uruchom grę",
+        code: "ID: W_UBRS_L_GEN_X_NAV_X_X_sn01",
+        zone: "Szablon: Sonar / 16:9",
+        dec: ","
+      },
+      ru: {
+        pageTitle: "eBookPirates – Сонар Туманорез (Тестовый запуск)",
+        badge: "eBookPirates • Тестовый запуск",
+        title: "Сонар Туманорез (W_UBRS_L_GEN_X_NAV_X_X_sn01)",
+        sub: "Стимпанк-миниигра навигации по сонару — выбери симулируемый уровень Навигации (NAV) для теста.",
+        navLbl: "Навык Навигации (NAV):",
+        start: "▶ Запустить игру",
+        code: "ID: W_UBRS_L_GEN_X_NAV_X_X_sn01",
+        zone: "Шаблон: Сонар / 16:9",
+        dec: ","
+      }
+    };
+
+    const LANGS = ["hu", "en", "de", "fr", "es", "pl", "ru"];
+    const params = new URLSearchParams(window.location.search);
+    let curLang = (params.get("lang") || localStorage.getItem("ebook_pirates_language") || localStorage.getItem("siteLang") || "hu").toLowerCase();
+    if (!DICT[curLang]) curLang = "hu";
+
+    const langBar = document.getElementById("lang-bar");
+    LANGS.forEach(l => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lang-btn";
+      btn.dataset.lang = l;
+      btn.title = l.toUpperCase();
+      btn.innerHTML = `<img src="https://storage.googleapis.com/kalozsziget-assets/tutorial/assets/images/flags/lang_${l}-removebg-preview.png" alt="${l.toUpperCase()}" />`;
+      btn.addEventListener("click", () => applyLang(l));
+      langBar.appendChild(btn);
+    });
+
+    const navInp = document.getElementById("opt-nav");
+    const navVal = document.getElementById("opt-nav-val");
+    const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+
+    function syncDisplay(v) {
+      const num = Math.max(0, Math.min(100, Number(v) || 0));
+      navInp.value = num;
+      const dec = (DICT[curLang] && DICT[curLang].dec) || ",";
+      navVal.textContent = `${num.toFixed(1).replace(".", dec)}%`;
+      presetBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.val) === num));
+    }
+
+    function applyLang(l) {
+      curLang = DICT[l] ? l : "hu";
+      try {
+        localStorage.setItem("ebook_pirates_language", curLang);
+        localStorage.setItem("siteLang", curLang);
+        localStorage.setItem("sonar_lang", curLang);
+      } catch (e) {}
+      const d = DICT[curLang];
+      document.documentElement.lang = curLang;
+      document.title = d.pageTitle;
+      document.getElementById("ui-badge").textContent = d.badge;
+      document.getElementById("ui-title").textContent = d.title;
+      document.getElementById("ui-sub").textContent = d.sub;
+      document.getElementById("ui-nav-lbl").textContent = d.navLbl;
+      document.getElementById("btn-start").textContent = d.start;
+      document.getElementById("ui-code").textContent = d.code;
+      document.getElementById("ui-zone").textContent = d.zone;
+      langBar.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === curLang));
+      syncDisplay(navInp.value);
+    }
+
+    const initParam = parseFloat(params.get("navSkill"));
+    if (!isNaN(initParam)) syncDisplay(initParam);
+    applyLang(curLang);
+
+    navInp.addEventListener("input", () => syncDisplay(navInp.value));
+    presetBtns.forEach(btn => {
+      btn.addEventListener("click", () => syncDisplay(btn.dataset.val));
+    });
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      const nav = navInp.value;
+      window.location.href = `W_UBRS_L_GEN_X_NAV_X_X_sn01_game.html?navSkill=${encodeURIComponent(nav)}&lang=${encodeURIComponent(curLang)}`;
+    });
+  </script>
+</body>
+</html>

@@ -213,7 +213,7 @@
             <div class="role-switcher-bar" style="margin-bottom: 14px;">
                 <span class="role-switcher-label">🏦 Nézet:</span>
                 <button class="role-tab-btn active" id="bank-mor-tab-btn-channels" onclick="switchBankMorTab('channels')">💳 Feltöltés &amp; Csatornák</button>
-                <button class="role-tab-btn" id="bank-mor-tab-btn-profile" onclick="switchBankMorTab('profile')">🔐 Fiók &amp; E-mail Párosítás</button>
+                <button class="role-tab-btn" id="bank-mor-tab-btn-profile" onclick="switchBankMorTab('profile')">🔐 Fiók &amp; Küldő Párosítás</button>
                 <button class="role-tab-btn" id="bank-mor-tab-btn-admin" style="display: none;" onclick="switchBankMorTab('admin')">🛠️ Kincstárnok Admin &amp; Trigger</button>
             </div>
 
@@ -239,6 +239,24 @@
                         <span class="kpi-title">Aktív Fizetési Csatornák</span>
                         <span class="kpi-value" id="bmor-kpi-active-mor">1 / 4</span>
                         <span class="kpi-sub" id="bmor-kpi-routing">Mód: Hibrid alapértelmezett</span>
+                    </div>
+                </div>
+
+                <div id="bmor-fx-bar" class="bank-mor-notice" style="margin-top: 12px; margin-bottom: 12px; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.55); color: #ecfdf5;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+                        <div>
+                            <b id="bmor-fx-rate-badge">💱 Élő árfolyam: betöltés...</b>
+                            <span id="bmor-fx-source" style="font-size: 0.78rem; color: #a7f3d0; margin-left: 8px;"></span>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+                            <input type="number" id="bmor-fx-huf" value="770" min="1" step="100" oninput="recalcBankMorFx('huf')" style="width: 105px; padding: 6px 8px; border-radius: 6px; border: 1px solid #34d399; background: #0b2419; color: #fff; font-weight: 700;">
+                            <span>Ft (HUF) ↔</span>
+                            <input type="number" id="bmor-fx-eur" value="2.00" min="0.1" step="0.5" oninput="recalcBankMorFx('eur')" style="width: 90px; padding: 6px 8px; border-radius: 6px; border: 1px solid #ffd700; background: #0b2419; color: #fde047; font-weight: 700;">
+                            <span>€ / Tálentum</span>
+                        </div>
+                    </div>
+                    <div id="bmor-fx-hint" style="font-size: 0.78rem; color: #d1fae5; margin-top: 6px;">
+                        PayPal átutaláskor írd a <b>Megjegyzés</b> rovatba a <b>regisztrációs e-mail címedet</b> (más kalóz támogatásánál a <b>címzett kalóz regisztrációs e-mailjét</b>)! A jóváírás a beérkezéskori élő HUF → EUR árfolyamon történik (dupla díjlevonás nélkül).
                     </div>
                 </div>
 
@@ -276,12 +294,13 @@
                 </div>
             </div>
 
-            <!-- PANEL 2: FIÓK & E-MAIL PÁROSÍTÁS -->
+            <!-- PANEL 2: FIÓK & KÜLDŐ PÁROSÍTÁS -->
             <div id="bank-mor-panel-profile" class="bank-mor-panel" style="display: none;">
                 <div class="ebank-panel">
-                    <h4 style="margin-top: 0; color: #ffd700;">🔐 MoR Fiók, Patreon Tagnév &amp; Alternatív Fizetési E-mail Párosítás</h4>
+                    <h4 style="margin-top: 0; color: #ffd700;">🔐 MoR Fiók, Patreon Tagnév &amp; PayPal Küldő Neve Párosítás</h4>
                     <p style="font-size: 0.9rem; color: #c8e6c9; margin-top: 0;">
-                        Ha Patreonon, PayPalon, Lemon Squeezy-n vagy Paddle-ön eltérő e-mail címmel vagy tagnévvel fizetsz, add meg itt, hogy a rendszer automatikusan a Te kalózszámládra írja jóvá a Tálentumokat.
+                        <b>1. számú, 100%-ban biztos azonosító: a regisztrációs e-mail cím a PayPal Megjegyzés rovatában</b> (saját feltöltésnél a sajátod, más kalóz támogatásánál a címzett kalóz regisztrációs e-mailje).
+                        Tartalékként az <b>R oszlopban</b> vesszővel elválasztva megadhatsz több alternatív fizetési e-mail címet és/vagy a PayPal küldő nevedet (egyediség-védelemmel: már foglalt név/e-mail nem vehető el mástól), a <b>P oszlopban</b> pedig a Patreon tagnevedet.
                         A mentés a <b>talentum_backing</b> háttérfedezetedet sértetlenül megőrzi.
                     </p>
                     <form onsubmit="return false;" class="bank-mor-form-grid">
@@ -290,8 +309,8 @@
                             <input type="text" id="bmor-prof-patreon" placeholder="Pl. Kaptany Bela">
                         </div>
                         <div>
-                            <label for="bmor-prof-email">Alternatív PayPal / MoR e-mail (R oszlop):</label>
-                            <input type="email" id="bmor-prof-email" placeholder="fizetes@example.com">
+                            <label for="bmor-prof-email">PayPal küldő neve / alternatív e-mail(ek) (R oszlop — vesszővel több is megadható):</label>
+                            <input type="text" id="bmor-prof-email" placeholder="Pl. Tamas Kiss, masik@gmail.com">
                         </div>
                         <div>
                             <label for="bmor-prof-preferred">Preferált fizetési csatorna:</label>

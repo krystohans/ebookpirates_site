@@ -16351,7 +16351,7 @@ function closeMasolatokMapCopyModal() {
 window.closeMasolatokMapCopyModal = closeMasolatokMapCopyModal;
 
 // === [#HEX:F.05.88.00] START | name: openMasolatokLogExtractModal | lines: 4 ===
-// @calls: none | @calledBy: [#HEX:F.04.282.00], [#HEX:F.04.289.00]
+// @calls: [#HEX:B.01.61.00] | @calledBy: [#HEX:F.04.282.00], [#HEX:F.04.289.00]
 function openMasolatokLogExtractModal() {
     var modal = document.getElementById('log-extract-modal');
     if (modal) modal.style.display = 'flex';
@@ -16360,7 +16360,7 @@ function openMasolatokLogExtractModal() {
 window.openMasolatokLogExtractModal = openMasolatokLogExtractModal;
 
 // === [#HEX:F.05.89.00] START | name: closeMasolatokLogExtractModal | lines: 4 ===
-// @calls: none | @calledBy: none
+// @calls: [#HEX:B.01.61.00] | @calledBy: none
 function closeMasolatokLogExtractModal() {
     var modal = document.getElementById('log-extract-modal');
     if (modal) modal.style.display = 'none';
@@ -25737,7 +25737,7 @@ function displayInReader(htmlContent) {
 
 // 1. HAJÓNAPLÓ OLVASÓ (Biztos módszer: getLogEntry + Kliens oldali HTML)
 // === [#HEX:F.04.C8.00] START | name: openLogReader | lines: 3644 ===
-// @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
+// @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.01.61.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00]
 function openLogReader(logId) {
     if (!logId) return;
     console.log(`Napló olvasásának indítása: ${logId}`);
@@ -25810,7 +25810,7 @@ function openLogReader(logId) {
 
 // 2. MÁSOLAT OLVASÓ (A TE LOGIKÁDDAL!)
 // === [#HEX:F.04.C9.00] START | name: openReaderFor | lines: 4221 ===
-// @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:B.02.07.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00]
+// @calls: [#HEX:A.02.06.00], [#HEX:B.01.03.00], [#HEX:B.01.61.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00] | @calledBy: [#HEX:F.04.353.00], [#HEX:F.04.AB.00], [#HEX:F.04.C4.00], [#HEX:F.04.C8.00]
 function openReaderFor(copyCode) {
     document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -26220,7 +26220,7 @@ function renderMyScrollList(myTekercs, container) {
  * JAVÍTVA: callBackend hívásokból kivéve a currentUserEmail.
  */
 // === [#HEX:F.04.CC.00] START | name: initializeMasolatokAndCopyMapPage | lines: 267 ===
-// @calls: [#HEX:B.01.03.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:F.04.13D.00], [#HEX:F.04.13E.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.FC.00]
+// @calls: [#HEX:B.01.03.00], [#HEX:B.01.61.00], [#HEX:B.02.03.00], [#HEX:B.02.04.00], [#HEX:F.04.13D.00] | @calledBy: [#HEX:F.04.17F.00], [#HEX:F.04.C8.00], [#HEX:F.04.C9.00], [#HEX:F.04.FC.00]
 function initializeMasolatokAndCopyMapPage(data) {
     var myCopiesLoader = document.getElementById('sajat-masolat-lista-loader');
     var myCopiesContainer = document.getElementById('sajat-masolat-lista-content');
@@ -26494,7 +26494,7 @@ function initializeMasolatokAndCopyMapPage(data) {
  * Betölti a kiválasztott hajónaplót kivonatolás céljából
  */
 // === [#HEX:F.04.CD.00] START | name: loadLogForExtraction | lines: 120 ===
-// @calls: [#HEX:B.07.1F.00], [#HEX:F.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.01.61.00], [#HEX:B.07.1F.00], [#HEX:F.04.13.00], [#HEX:F.04.1EE.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function loadLogForExtraction() {
     var select = document.getElementById('log-extract-select');
     var modalDiv = document.getElementById('log-extract-modal');
@@ -26665,7 +26665,7 @@ function submitPapatLogUpload() {
  * Végrehajtja a kiválasztott bejegyzések kivonatolását és a kifizetést
  */
 // === [#HEX:F.04.CF.00] START | name: executeLogExtraction | lines: 51 ===
-// @calls: [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.39.00], [#HEX:F.06.90.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
+// @calls: [#HEX:B.01.61.00], [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.39.00] | @calledBy: [#HEX:F.04.C8.00], [#HEX:F.04.C9.00]
 function executeLogExtraction() {
     var select = document.getElementById('log-extract-select');
     var checkboxes = document.querySelectorAll('.log-extract-checkbox:checked');
@@ -26691,7 +26691,7 @@ function executeLogExtraction() {
 
     if (typeof requestPin === 'function') {
 // === [#HEX:F.06.32.00] START | name: requestPin | lines: 23 ===
-// @calls: [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00], [#HEX:F.07.02.00] | @calledBy: none
+// @calls: [#HEX:B.01.61.00], [#HEX:B.04.0B.00], [#HEX:F.04.1EE.00], [#HEX:F.04.FC.00], [#HEX:F.06.90.00] | @calledBy: none
         requestPin(function (pinCode) {
             document.getElementById('loading-overlay').style.display = 'flex';
 
@@ -45626,7 +45626,7 @@ window.openKrystVaultNewTab = openKrystVaultNewTab;
 // === EBANKPIRATES MULTI-MOR PÉNZTÁR & PAYPAL TRIGGER CLIENT UI
 // =================================================================
 
-// === [#HEX:F.04.3B6.00] START | name: _bmorEsc | lines: 203 ===
+// === [#HEX:F.04.3B6.00] START | name: _bmorEsc | lines: 258 ===
 // @calls: [#HEX:B.02.19.00], [#HEX:F.04.1EE.00], [#HEX:F.04.3B7.00], [#HEX:F.04.3B8.00], [#HEX:F.04.3B9.00] | @calledBy: [#HEX:F.04.3B9.00], [#HEX:F.04.3BA.00], [#HEX:F.06.8E.00]
 function _bmorEsc(val) {
     return String(val === undefined || val === null ? '' : val)
@@ -45751,8 +45751,8 @@ function loadBankFinancialCenter() {
 }
 // === [#HEX:F.04.3B9.00] END ===
 
-// === [#HEX:F.04.3BA.00] START | name: renderBankMorCenter | lines: 182 ===
-// @calls: [#HEX:F.04.3B6.00], [#HEX:F.04.3BB.00], [#HEX:F.04.3BC.00], [#HEX:F.04.3BD.00], [#HEX:F.04.3BE.00] | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3B9.00], [#HEX:F.06.8E.00]
+// === [#HEX:F.04.3BA.00] START | name: renderBankMorCenter | lines: 237 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.3B6.00], [#HEX:F.04.3BB.00], [#HEX:F.04.3BC.00], [#HEX:F.04.3BD.00] | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3B9.00], [#HEX:F.06.8E.00]
 function renderBankMorCenter(data) {
     if (!data || !data.player) return;
     var p = data.player;
@@ -45790,6 +45790,69 @@ function renderBankMorCenter(data) {
     };
     if (elRoute) elRoute.textContent = routeLabels[cfg.routing_mode] || 'Mód: Hibrid';
 
+    var fx = data.fx || {};
+    var eurToHuf = (Number(fx.eurToHuf) > 100) ? Number(fx.eurToHuf) : 385;
+    var hufToEur = (Number(fx.hufToEur) > 0.0001) ? Number(fx.hufToEur) : (1 / eurToHuf);
+    window._bankMorFx = { eurToHuf: eurToHuf, hufToEur: hufToEur, source: fx.source || 'ECB / Élő árfolyam', date: fx.date || '' };
+    var elFxBadge = document.getElementById('bmor-fx-rate-badge');
+    var elFxSrc = document.getElementById('bmor-fx-source');
+    if (elFxBadge) elFxBadge.textContent = '💱 Élő árfolyam: 1 € (1 Tálentum) ≈ ' + eurToHuf.toFixed(2) + ' Ft';
+    if (elFxSrc) elFxSrc.textContent = '(' + (fx.source || 'Élő árfolyam') + (fx.date ? ' • ' + fx.date : '') + ')';
+// === [#HEX:F.04.3C6.00] START | name: recalcBankMorFx | lines: 13 ===
+// @calls: none | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3BA.00]
+    window.recalcBankMorFx = function (src) {
+        var fxState = window._bankMorFx || { eurToHuf: 385, hufToEur: 1 / 385 };
+        var inHuf = document.getElementById('bmor-fx-huf');
+        var inEur = document.getElementById('bmor-fx-eur');
+        if (!inHuf || !inEur) return;
+        if (src === 'huf') {
+            var h = Math.max(0, parseFloat(inHuf.value) || 0);
+            inEur.value = (h * fxState.hufToEur).toFixed(2);
+        } else {
+            var e = Math.max(0, parseFloat(inEur.value) || 0);
+            inHuf.value = Math.round(e * fxState.eurToHuf);
+        }
+    };
+// === [#HEX:F.04.3C6.00] END ===
+    window.recalcBankMorFx('eur');
+// === [#HEX:F.04.3C7.00] START | name: copyBankMorOwnEmail | lines: 31 ===
+// @calls: [#HEX:F.04.1EE.00], [#HEX:F.04.3C8.00] | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3BA.00]
+    window.copyBankMorOwnEmail = function () {
+        var em = (window._bankMorState && window._bankMorState.player && window._bankMorState.player.email) ? String(window._bankMorState.player.email).trim() : '';
+        if (!em) return;
+// === [#HEX:F.04.3C8.00] START | name: notifyOk | lines: 4 ===
+// @calls: [#HEX:F.04.1EE.00] | @calledBy: [#HEX:F.04.3B6.00], [#HEX:F.04.3BA.00], [#HEX:F.04.3C7.00]
+        var notifyOk = function () {
+            if (typeof uiAlert === 'function') uiAlert('A regisztrációs e-mail címed vágólapra másolva:\n' + em + '\n\nIlleszd be a PayPal átutalás Megjegyzés rovatába!', 'PayPal Azonosító Másolva');
+            else alert('Másolva: ' + em);
+        };
+// === [#HEX:F.04.3C8.00] END ===
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(em).then(notifyOk, function () {
+                try {
+                    var ta = document.createElement('textarea');
+                    ta.value = em;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    notifyOk();
+                } catch (eCp) { alert(em); }
+            });
+        } else {
+            try {
+                var ta2 = document.createElement('textarea');
+                ta2.value = em;
+                document.body.appendChild(ta2);
+                ta2.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta2);
+                notifyOk();
+            } catch (eCp2) { alert(em); }
+        }
+    };
+// === [#HEX:F.04.3C7.00] END ===
+
     var cardsDef = [
         {
             key: 'patreon',
@@ -45809,7 +45872,7 @@ function renderBankMorCenter(data) {
             hasUrl: Boolean(pp.checkout_url),
             badge: (pp.enabled && pp.checkout_url) ? 'GMAIL PARSER AKTÍV' : 'ELŐKÉSZÍTVE',
             badgeCls: (pp.enabled && pp.checkout_url) ? 'live' : 'prepared',
-            desc: 'A Patreontól 100%-ban különálló 5 perces Gmail értesítő feldolgozás. Baráti/családi (F&F) utalás szigorúan tilos!',
+            desc: 'A Patreontól 100%-ban különálló 5 perces Gmail feldolgozó. Átutaláskor a PayPal Megjegyzésbe írd a regisztrációs e-mail címedet (más kalóznak a címzett e-mailjét)! Tartalékként a küldő neved / több e-mail is megadható a Párosítás fülön. F&F tilos!',
             fee: 'Díj: ' + (pp.fee_pct || 3.4) + '% + ' + (pp.fee_fixed || 0.35) + ' (+ FX puffer)',
             btnLabel: '🔵 PayPal Fizetés Indítása'
         },
@@ -45850,6 +45913,7 @@ function renderBankMorCenter(data) {
                 '</div>' +
                 '<p>' + _bmorEsc(c.desc) + '</p>' +
                 '<small style="color:#fde68a;">' + _bmorEsc(c.fee) + '</small>' +
+                (c.key === 'paypal' ? '<button class="btn" style="width:100%; background:#1e3a8a; border:1px solid #60a5fa; color:#e0f2fe; font-size:0.8rem; padding:7px 10px;" onclick="copyBankMorOwnEmail()">📋 Saját e-mail másolása a Megjegyzéshez</button>' : '') +
                 '<button class="btn" style="margin-top:auto; width:100%; background:' + (btnDisabled ? '#334155' : '#047857') + '; border:1px solid ' + (btnDisabled ? '#64748b' : '#ffd700') + '; color:#fff;" onclick="launchBankMorChannel(\'' + c.key + '\')">' +
                 _bmorEsc(btnDisabled ? (c.title.split(' ')[0] + ' Hamarosan aktív') : c.btnLabel) +
                 '</button></div>';

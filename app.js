@@ -4374,8 +4374,8 @@ function initTaverna3DScene() {
 // === [#HEX:F.02.01.00] END ===
 window.initTaverna3DScene = initTaverna3DScene;
 
-// === [#HEX:F.04.30D.00] START | name: createInteriorCameraController | lines: 372 ===
-// @calls: [#HEX:F.02.35.00], [#HEX:F.04.160.00], [#HEX:F.04.2D0.00], [#HEX:F.04.2D1.00], [#HEX:F.04.2D3.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.233.00], [#HEX:F.04.266.00], [#HEX:F.04.281.00], [#HEX:F.04.282.00]
+// === [#HEX:F.04.30D.00] START | name: createInteriorCameraController | lines: 458 ===
+// @calls: [#HEX:F.02.35.00], [#HEX:F.02.36.00], [#HEX:F.04.160.00], [#HEX:F.04.2D0.00], [#HEX:F.04.2D1.00] | @calledBy: [#HEX:F.04.1F0.00], [#HEX:F.04.233.00], [#HEX:F.04.266.00], [#HEX:F.04.281.00], [#HEX:F.04.282.00]
 function createInteriorCameraController(config) {
     if (!config || !config.camera || !config.controls) return null;
 
@@ -4385,7 +4385,11 @@ function createInteriorCameraController(config) {
     var liftSpeed = typeof config.liftSpeed === 'number' ? config.liftSpeed : 3.0;
     var fallSpeed = typeof config.fallSpeed === 'number' ? config.fallSpeed : 4.0;
     var minHeight = typeof config.minHeight === 'number' ? config.minHeight : 1.2;
+    var defaultMinHeight = minHeight;
     var maxHeight = typeof config.maxHeight === 'number' ? config.maxHeight : 5.0;
+    var defaultMaxHeight = maxHeight;
+    var craneHeadroom = Math.max(1.5, defaultMaxHeight - defaultMinHeight);
+    var savedHeightApplied = false;
     var bounds = config.bounds || null;
     var getFloorHeightFn = typeof config.getFloorHeight === 'function' ? config.getFloorHeight : null;
 // === [#HEX:F.04.2CF.00] START | name: isGliding | lines: 1 ===
@@ -4457,7 +4461,7 @@ function createInteriorCameraController(config) {
 // === [#HEX:F.02.35.00] END ===
 
 // === [#HEX:F.04.3AD.00] START | name: applyLookTarget | lines: 14 ===
-// @calls: none | @calledBy: [#HEX:F.04.2D6.00], [#HEX:F.04.30D.00]
+// @calls: none | @calledBy: [#HEX:F.04.2D6.00], [#HEX:F.04.30D.00], [#HEX:F.04.3CA.00], [#HEX:F.04.3CB.00]
     function applyLookTarget() {
         var cosP = Math.cos(pitch);
         lookDir.set(
@@ -4651,8 +4655,8 @@ function createInteriorCameraController(config) {
         domElement.addEventListener('wheel', handleWheel, { passive: false });
     }
 
-// === [#HEX:F.04.2D6.00] START | name: update | lines: 111 ===
-// @calls: [#HEX:F.02.35.00], [#HEX:F.04.3AD.00] | @calledBy: none
+// === [#HEX:F.04.2D6.00] START | name: update | lines: 116 ===
+// @calls: [#HEX:F.02.35.00], [#HEX:F.04.3AD.00], [#HEX:F.04.3CC.00] | @calledBy: none
     function update(delta) {
         if (isGlidingFn()) {
             wasGliding = true;
@@ -4721,13 +4725,18 @@ function createInteriorCameraController(config) {
             pendingWheelMove = 0;
         }
 
+        if (!savedHeightApplied) {
+            applySavedBaseHeightIfAny();
+        }
+
         // 2. Vertikális mozgás: Automatikus lépcsőkövetés, Space emelés és padlóra süllyedés
         var currentFloor = getFloorHeightFn ? getFloorHeightFn(camera.position.x, camera.position.z) : 0.0;
         var effectiveMinHeight = (typeof currentFloor === 'number' && !isNaN(currentFloor)) ? (currentFloor + minHeight) : minHeight;
+        var effectiveMaxHeight = Math.max(maxHeight, effectiveMinHeight + craneHeadroom);
 
         if (keysPressed.lift) {
-            if (camera.position.y < maxHeight) {
-                var liftStep = Math.min(maxHeight - camera.position.y, liftSpeed * delta);
+            if (camera.position.y < effectiveMaxHeight) {
+                var liftStep = Math.min(effectiveMaxHeight - camera.position.y, liftSpeed * delta);
                 if (liftStep > 0) {
                     camera.position.y += liftStep;
                 }
@@ -4783,18 +4792,119 @@ function createInteriorCameraController(config) {
     }
 // === [#HEX:F.04.2D7.00] END ===
 
-    return {
+// === [#HEX:F.02.36.00] START | name: resolveSceneId | lines: 12 ===
+// @calls: none | @calledBy: [#HEX:F.04.30D.00], [#HEX:F.04.3CC.00]
+    function resolveSceneId() {
+        var reg = window.__ebp3DScenes;
+        if (!reg) return null;
+        var keys = Object.keys(reg);
+        for (var i = 0; i < keys.length; i++) {
+            var ent = reg[keys[i]];
+            if (ent && ent.camera === camera) {
+                return ent.id || keys[i];
+            }
+        }
+        return null;
+    }
+// === [#HEX:F.02.36.00] END ===
+
+// === [#HEX:F.04.3C9.00] START | name: getCurrentFloor | lines: 4 ===
+// @calls: none | @calledBy: [#HEX:F.04.30D.00], [#HEX:F.04.3CA.00], [#HEX:F.04.3CB.00]
+    function getCurrentFloor() {
+        var fl = getFloorHeightFn ? getFloorHeightFn(camera.position.x, camera.position.z) : 0.0;
+        return (typeof fl === 'number' && !isNaN(fl)) ? fl : 0.0;
+    }
+// === [#HEX:F.04.3C9.00] END ===
+
+// === [#HEX:F.04.3CA.00] START | name: setMinHeight | lines: 13 ===
+// @calls: [#HEX:F.04.160.00], [#HEX:F.04.3AD.00], [#HEX:F.04.3C9.00] | @calledBy: [#HEX:F.04.30D.00], [#HEX:F.04.3CC.00]
+    function setMinHeight(val, snapCameraNow) {
+        var num = Number(val);
+        if (!isFinite(num)) return minHeight;
+        num = Math.max(0.3, Math.min(12.0, Math.round(num * 100) / 100));
+        minHeight = num;
+        maxHeight = Math.max(defaultMaxHeight, minHeight + craneHeadroom);
+        if (snapCameraNow !== false) {
+            camera.position.y = getCurrentFloor() + minHeight;
+            applyLookTarget();
+            if (typeof controls.update === 'function') controls.update();
+        }
+        return minHeight;
+    }
+// === [#HEX:F.04.3CA.00] END ===
+
+// === [#HEX:F.04.3CB.00] START | name: resetMinHeight | lines: 10 ===
+// @calls: [#HEX:F.04.160.00], [#HEX:F.04.3AD.00], [#HEX:F.04.3C9.00] | @calledBy: [#HEX:F.04.30D.00]
+    function resetMinHeight(snapCameraNow) {
+        minHeight = defaultMinHeight;
+        maxHeight = Math.max(defaultMaxHeight, minHeight + craneHeadroom);
+        if (snapCameraNow !== false) {
+            camera.position.y = getCurrentFloor() + minHeight;
+            applyLookTarget();
+            if (typeof controls.update === 'function') controls.update();
+        }
+        return minHeight;
+    }
+// === [#HEX:F.04.3CB.00] END ===
+
+// === [#HEX:F.04.3CC.00] START | name: applySavedBaseHeightIfAny | lines: 17 ===
+// @calls: [#HEX:F.02.36.00], [#HEX:F.04.3CA.00] | @calledBy: [#HEX:F.04.2D6.00], [#HEX:F.04.30D.00]
+    function applySavedBaseHeightIfAny(explicitSceneId) {
+        var sid = explicitSceneId || resolveSceneId();
+        if (!sid) return false;
+        savedHeightApplied = true;
+        try {
+            var raw = localStorage.getItem('ebp_cam_base_height_v1');
+            if (!raw) return false;
+            var map = JSON.parse(raw);
+            if (!map || typeof map !== 'object') return false;
+            var saved = map[sid];
+            if (typeof saved === 'number' && isFinite(saved) && saved >= 0.3 && saved <= 12.0) {
+                setMinHeight(saved, true);
+                return true;
+            }
+        } catch (_e) {}
+        return false;
+    }
+// === [#HEX:F.04.3CC.00] END ===
+
+    var controllerApi = {
         update: update,
         dispose: dispose,
         keysPressed: keysPressed,
-        resetKeys: handleWindowBlur
+        resetKeys: handleWindowBlur,
+// === [#HEX:F.04.3CD.00] START | name: getMinHeight | lines: 1 ===
+// @calls: none | @calledBy: [#HEX:F.04.30D.00]
+        getMinHeight: function () { return minHeight; },
+// === [#HEX:F.04.3CD.00] END ===
+// === [#HEX:F.04.3CE.00] START | name: getDefaultMinHeight | lines: 1 ===
+// @calls: none | @calledBy: [#HEX:F.04.30D.00]
+        getDefaultMinHeight: function () { return defaultMinHeight; },
+// === [#HEX:F.04.3CE.00] END ===
+// === [#HEX:F.04.3CF.00] START | name: getMaxHeight | lines: 1 ===
+// @calls: none | @calledBy: [#HEX:F.04.30D.00]
+        getMaxHeight: function () { return maxHeight; },
+// === [#HEX:F.04.3CF.00] END ===
+        getCurrentFloor: getCurrentFloor,
+        setMinHeight: setMinHeight,
+        resetMinHeight: resetMinHeight,
+        applySavedBaseHeightIfAny: applySavedBaseHeightIfAny
     };
+
+    if (!camera.userData) camera.userData = {};
+    camera.userData.__interiorWalkController = controllerApi;
+    applySavedBaseHeightIfAny();
+    if (window.__EBP3DTools && typeof window.__EBP3DTools.syncCameraHeightUI === 'function') {
+        window.__EBP3DTools.syncCameraHeightUI();
+    }
+
+    return controllerApi;
 }
 // === [#HEX:F.04.30D.00] END ===
 window.createInteriorCameraController = createInteriorCameraController;
 
 
-// === [#HEX:F.04.1F0.00] START | name: runTaverna3DModule | lines: 1648 | action: 'RUN_FUNCTION' ===
+// === [#HEX:F.04.1F0.00] START | name: runTaverna3DModule | lines: 1649 | action: 'RUN_FUNCTION' ===
 // @calls: [#HEX:B.05.1B.00], [#HEX:B.05.1F.00], [#HEX:B.05.21.00], [#HEX:F.01.06.00], [#HEX:F.01.22.00] | @calledBy: [#HEX:F.02.01.00]
 function runTaverna3DModule(THREE, OrbitControls, GLTFLoader) {
     const container = document.getElementById('taverna-webgl-canvas-container');
@@ -4818,8 +4928,8 @@ function runTaverna3DModule(THREE, OrbitControls, GLTFLoader) {
     window._tavernaScene = scene;
 
     // 2. Kamera és Kontroll
-    const defaultCamPos = new THREE.Vector3(0, 3.0, 6.8);
-    const defaultTargetPos = new THREE.Vector3(0, 1.5, 0);
+    const defaultCamPos = new THREE.Vector3(1.024, 1.85, 5.629);
+    const defaultTargetPos = new THREE.Vector3(0.836, 1.826, 4.647);
 
     const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 80);
     camera.position.copy(defaultCamPos);
@@ -4975,8 +5085,8 @@ function runTaverna3DModule(THREE, OrbitControls, GLTFLoader) {
     var walkController = createInteriorCameraController({
         camera: camera,
         controls: controls,
-        minHeight: 1.6,
-        maxHeight: 11.5,
+        minHeight: 1.85,
+        maxHeight: 11.75,
         moveSpeed: 3.5,
         liftSpeed: 3.2,
         fallSpeed: 4.5,
@@ -5571,6 +5681,7 @@ function runTaverna3DModule(THREE, OrbitControls, GLTFLoader) {
     // ─── A. BÁRPULT ÉS SZŐKE ROZMÁR ───
     const barGroup = new THREE.Group();
     barGroup.position.set(3.2, 0, -2.8);
+    barGroup.scale.set(1, 0.935, 1);
 
     // Ideiglenes raycast dummy a 6.0 egység méretű körpult GLB modell betöltéséig
     const barCounterGeo = new THREE.CylinderGeometry(3.0, 3.0, 1.67, 32);
@@ -5939,7 +6050,7 @@ function runTaverna3DModule(THREE, OrbitControls, GLTFLoader) {
         camPos: new THREE.Vector3(-0.6, 2.2, 4.8),
         lookAt: new THREE.Vector3(-0.6, 1.6, 7.95),
 // === [#HEX:F.04.70.00] START | name: action | lines: 8 ===
-// @calls: [#HEX:F.04.FC.00] | @calledBy: [#HEX:B.01.00.00], [#HEX:B.01.03.00], [#HEX:B.01.05.00], [#HEX:B.01.07.00], [#HEX:B.01.26.00]
+// @calls: [#HEX:F.04.FC.00] | @calledBy: none
         action: function () {
             var modal = document.getElementById('taverna-kikoto-confirm-modal');
             if (modal) {
@@ -10970,8 +11081,8 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
     // 2. Kamera és Pozíciók: a bejárat előtt, megemelt pozícióban a funkcionális pontok tökéletes rálátásáért
     var camera = new THREE.PerspectiveCamera(56, width / height, 0.1, 140);
     // Kamera kezdő pozíciója KÍVÜL a Hajóműhelyen, a nyitott bejárat előtt, az aktív objektumok felett
-    var defaultCamPos = new THREE.Vector3(0, 3.8, 7.5);
-    var defaultLookAt = new THREE.Vector3(0, 1.3, -0.6);
+    var defaultCamPos = new THREE.Vector3(-0.02, 1.85, 6.85);
+    var defaultLookAt = new THREE.Vector3(-0.02, 1.69, 5.86);
     camera.position.copy(defaultCamPos);
     camera.lookAt(defaultLookAt);
     window._hajomuhelyDefaultCamPos = defaultCamPos;
@@ -11018,7 +11129,7 @@ function runHajomuhely3DModule(THREE, OrbitControls, GLTFLoader) {
     var walkController = createInteriorCameraController({
         camera: camera,
         controls: controls,
-        minHeight: 1.5,
+        minHeight: 1.85,
         maxHeight: 5.0,
         moveSpeed: 3.8,
         liftSpeed: 3.2,

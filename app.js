@@ -21933,7 +21933,7 @@ function getRoleCheckboxesHtml(checkedRolesArray, idPrefix) {
 }
 // === [#HEX:F.04.84.00] END ===
 
-// === [#HEX:F.04.85.00] START | name: submitMonasteryWork | lines: 215 ===
+// === [#HEX:F.04.85.00] START | name: submitMonasteryWork | lines: 279 ===
 // @calls: [#HEX:A.06.10.08], [#HEX:B.07.46.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.342.00] | @calledBy: none
 async function submitMonasteryWork() {
     var title = document.getElementById('monk-upload-title').value;
@@ -21980,8 +21980,21 @@ async function submitMonasteryWork() {
             uiAlert('Kérlek, add meg mind a 3 olvasói ellenőrző kérdést és helyes választ!');
             return;
         }
+        var contractSignModeEl = document.getElementById('monk-contract-sign-mode');
+        var contractFileInput = document.getElementById('monk-upload-contract');
+        var contractSignMode = contractSignModeEl ? String(contractSignModeEl.value || 'postal_or_later') : 'postal_or_later';
+        var contractFile = (contractFileInput && contractFileInput.files && contractFileInput.files.length > 0) ? contractFileInput.files[0] : null;
+
         if (acceptEl && !acceptEl.checked) {
-            uiAlert('Kérlek, fogadd el a Kolostor és az eBookPirates kézirat-befogadási és kiadási szabályait!');
+            uiAlert('Kérlek, olvasd el és fogadd el az eBookPirates Általános Szerzői Felhasználási és Kiadói Szerződést (ÁSZSZ v1.2)!');
+            return;
+        }
+        if (contractSignMode === 'attached_signed' && !contractFile) {
+            uiAlert('Kérlek, csatold az aláírt szerződés mellékletet (DÁP / eIDAS PDF, ASIC vagy szkennelt példány), vagy válaszd a külön beküldés opciót!');
+            return;
+        }
+        if (contractFile && contractFile.size > 12 * 1024 * 1024) {
+            uiAlert('Az aláírt szerződés melléklet mérete legfeljebb 12 MB lehet.');
             return;
         }
 
@@ -22027,12 +22040,25 @@ async function submitMonasteryWork() {
                 { question: q3, answer: a3 }
             ],
             acceptance: true,
+            contract: {
+                version: 'ASZSZ_v1.2',
+                accepted: true,
+                acceptedAt: new Date().toISOString(),
+                signMode: contractSignMode,
+                attached: !!contractFile,
+                status: contractFile ? 'SIGNED_ATTACHED' : 'PENDING_SIGNED_CONTRACT',
+                filename: contractFile ? String(contractFile.name || '') : '',
+                mimeType: contractFile ? String(contractFile.type || 'application/octet-stream') : '',
+                sizeBytes: contractFile ? (contractFile.size || 0) : 0,
+                sha256: '',
+                opfsRef: ''
+            },
             worldHierarchy: worldHierarchyMeta,
             sourceOrigin: window._monkIntakeSourceOrigin || '2d_detailed'
         };
     }
 
-// === [#HEX:F.06.26.00] START | name: requestPin | lines: 120 ===
+// === [#HEX:F.06.26.00] START | name: requestPin | lines: 158 ===
 // @calls: [#HEX:B.07.46.00], [#HEX:F.04.1EE.00], [#HEX:F.04.33B.00], [#HEX:F.04.342.00], [#HEX:F.04.343.00] | @calledBy: none
     requestPin(async function (pinCode) {
         document.getElementById('loading-overlay').style.display = 'flex';
@@ -22067,6 +22093,38 @@ async function submitMonasteryWork() {
             var authorEmailLower = String(currentUserEmail || localStorage.getItem('ebook_pirates_useremail') || '').toLowerCase().trim();
             var authorDisplayName = (window.currentUser && window.currentUser.kaloznev) ? window.currentUser.kaloznev : (authorEmailLower || 'Szerző');
 
+            // 1/B. Aláírt szerződés melléklet (ÁSZSZ v1.2) SHA-256 ujjlenyomat és opcionális OPFS mentés (<= 3 MB)
+            var contractOpfsPayload = null;
+            if (submissionType === 'work' && intakeMeta && intakeMeta.contract && contractFile) {
+                try {
+                    var cBuf = await contractFile.arrayBuffer();
+                    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+                        var cDigest = await window.crypto.subtle.digest('SHA-256', cBuf);
+                        var cBytes = new Uint8Array(cDigest);
+                        var cHex = '';
+                        for (var ci = 0; ci < cBytes.length; ci++) {
+                            cHex += ('0' + cBytes[ci].toString(16)).slice(-2);
+                        }
+                        intakeMeta.contract.sha256 = cHex;
+                    }
+                } catch (_cHashErr) {}
+                intakeMeta.contract.opfsRef = 'opfs://contract/' + workId;
+                if (contractFile.size <= 3 * 1024 * 1024) {
+                    try {
+                        var cB64 = await readFileToBase64(contractFile);
+                        contractOpfsPayload = {
+                            version: 'ASZSZ_v1.2',
+                            filename: cB64.filename,
+                            mimeType: cB64.mimeType || 'application/octet-stream',
+                            sizeBytes: contractFile.size || 0,
+                            sha256: intakeMeta.contract.sha256,
+                            base64: cB64.base64,
+                            attachedAt: intakeMeta.contract.acceptedAt
+                        };
+                    } catch (_cB64Err) {}
+                }
+            }
+
             // 2. Titkosított (AES-256-GCM) mentés az OPFS Monk Lemezre ideiglenes TEMP_PENDING_PAPAT státusszal
             var effectiveAuthorName = (intakeMeta && intakeMeta.authorName) ? intakeMeta.authorName : authorDisplayName;
             await window.KrystSecretOpfsVault.saveWorkPackage(workId, {
@@ -22082,6 +22140,8 @@ async function submitMonasteryWork() {
                 bodyHtml: parsed.bodyHtml,
                 wordCount: parsed.wordCount,
                 coverDataUrl: coverInfo ? coverInfo.fullDataUrl : '',
+                contractMeta: (intakeMeta && intakeMeta.contract) ? intakeMeta.contract : null,
+                contractAttachment: contractOpfsPayload,
                 acl: {
                     status: 'TEMP_PENDING_PAPAT',
                     authorEmail: authorEmailLower,
@@ -22134,6 +22194,10 @@ async function submitMonasteryWork() {
                             });
                             var accReset = document.getElementById('monk-upload-acceptance');
                             if (accReset) accReset.checked = false;
+                            var cFileReset = document.getElementById('monk-upload-contract');
+                            if (cFileReset) cFileReset.value = '';
+                            var cModeReset = document.getElementById('monk-contract-sign-mode');
+                            if (cModeReset) cModeReset.value = 'postal_or_later';
                             var wsReset = document.getElementById('monk-upload-world-scope');
                             if (wsReset) wsReset.value = '';
                             var wnReset = document.getElementById('monk-upload-world-new-name');
